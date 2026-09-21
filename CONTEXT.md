@@ -268,7 +268,7 @@ Use these pillars consistently across the website.
 ### Language
 
 - Primary language: **Bahasa Indonesia**
-- English may be used for export or international B2B sections if required.
+- Secondary: **English**
 - Keep the tagline in its exact Indonesian form.
 
 ---
