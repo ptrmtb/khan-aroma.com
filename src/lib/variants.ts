@@ -41,3 +41,45 @@ export function findHeroVariant(
 ): HeroVariant | undefined {
   return HERO_VARIANTS.find((variant) => variant.slug === slug);
 }
+
+/** How the market router in the hero treats its photography. */
+export type MarketLayout = "bleed" | "split" | "band";
+
+export interface MarketVariant {
+  slug: string;
+  label: string;
+  note: string;
+  layout: MarketLayout;
+}
+
+/**
+ * The full-bleed photo wants a wide, high-resolution original. Most of what we
+ * own today is portrait phone photography, which is why the split treatment is
+ * the default: it is the only one that flatters a portrait shot.
+ */
+export const MARKET_VARIANTS: MarketVariant[] = [
+  {
+    slug: "bleed",
+    label: "A · Full bleed",
+    note: "Photo fills the band with the copy over it. The boldest, and the hardest on the photography.",
+    layout: "bleed",
+  },
+  {
+    slug: "split",
+    label: "B · Split",
+    note: "Copy beside the photo. Safest for the portrait shots we already own, weakest at full-bleed impact.",
+    layout: "split",
+  },
+  {
+    slug: "band",
+    label: "C · Photo band",
+    note: "A wide photo strip with the copy underneath. Calmest when the body copy is long.",
+    layout: "band",
+  },
+];
+
+export function findMarketVariant(
+  slug: string | undefined,
+): MarketVariant | undefined {
+  return MARKET_VARIANTS.find((variant) => variant.slug === slug);
+}

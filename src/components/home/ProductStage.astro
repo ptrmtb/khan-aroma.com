@@ -111,6 +111,8 @@ const slideWidth = {
                 data-pack
                 class="relative z-10 mx-auto flex h-[var(--pack-h)] items-end justify-center"
               >
+                {/* No fetchpriority here: the market band above this shelf owns
+                    the largest image on the first screen. */}
                 <Image
                   src={media(product.image)}
                   alt={product.imageAlt ?? product.name}
@@ -118,7 +120,6 @@ const slideWidth = {
                   sizes="(min-width: 1024px) 24vw, 44vw"
                   class="h-full w-auto object-contain [filter:drop-shadow(0_16px_14px_rgb(20_20_15/0.14))]"
                   loading={index === 0 ? "eager" : "lazy"}
-                  fetchpriority={index === 0 ? "high" : "auto"}
                 />
                 {/* Contact shadow, so the pack sits on the shelf. */}
                 <span

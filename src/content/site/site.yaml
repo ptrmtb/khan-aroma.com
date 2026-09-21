@@ -35,18 +35,19 @@ marketplace:
   shopee: ""
   tokopedia: ""
 
+# Urutan nav mengikuti urutan slide di hero.markets supaya keduanya konsisten.
 nav:
   id:
-    - label: "Beli Produk"
-      href: "/#hero-panel-produk"
     - label: "Maklon"
       href: "/#hero-panel-maklon"
+    - label: "Beli Produk"
+      href: "/#hero-panel-produk"
     - label: "Reseller"
       href: "/#hero-panel-reseller"
   en:
-    - label: "Buy products"
-      href: "/en/#hero-panel-produk"
     - label: "Contract manufacturing"
       href: "/en/#hero-panel-maklon"
+    - label: "Buy products"
+      href: "/en/#hero-panel-produk"
     - label: "Reseller"
       href: "/en/#hero-panel-reseller"

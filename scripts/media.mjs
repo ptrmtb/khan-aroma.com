@@ -15,6 +15,16 @@ import sharp from "sharp";
 
 const WP = "https://www.khan-aroma.com/wp-content/uploads";
 
+/**
+ * Wikimedia Commons placeholder art for the home market carousel. Only free
+ * (CC BY) files are pulled, and only as stand-ins until commissioned
+ * photography exists — see src/media/markets/CREDITS.md for attribution and
+ * the list of shots still missing. Special:FilePath hands back a scaled
+ * thumbnail so we never download an 8k original.
+ */
+const COMMONS = (file, width = 2400) =>
+  `https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=${width}`;
+
 const MANIFEST = [
   {
     url: `${WP}/2025/08/logo-khan-horizontal.png`,
@@ -44,6 +54,20 @@ const MANIFEST = [
     url: `${WP}/2025/08/Kemitraan-1.webp`,
     dest: "src/media/partners/kemitraan-1.webp",
     width: 1400,
+    format: "webp",
+  },
+  // Placeholder art for the market carousel (full-bleed slides need landscape
+  // originals; the in-house shots are portrait). Replace before launch.
+  {
+    url: COMMONS("Tasty_Coffee_lab_cupping_Izhevsk_2025.jpg"),
+    dest: "src/media/markets/b2b-lab.webp",
+    width: 2400,
+    format: "webp",
+  },
+  {
+    url: COMMONS("Cardboard_boxes_by_Henry_S%C3%B6derlund.jpg"),
+    dest: "src/media/markets/reseller-boxes.webp",
+    width: 2400,
     format: "webp",
   },
 ];

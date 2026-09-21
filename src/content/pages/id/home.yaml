@@ -7,33 +7,69 @@ hero:
   stageLabel: "T’RASA by KHAN-Aroma"
   # Tagline wajib, jangan diubah.
   headline: "“Beverage Ingredient Solution” untuk bisnis F&B Anda!"
-  subheadline: "Enam rasa siap seduh dalam kemasan 1 kg — plus maklon dan formula kustom untuk bisnis Anda."
+  subheadline: "Bahan baku minuman, premix, dan formula kustom untuk bisnis F&B — plus enam rasa T’RASA kemasan 1 kg yang siap seduh."
 
-  # Satu baris yang berganti perlahan untuk tiap segmen.
-  audienceLine:
-    intervalMs: 4500
-    items:
-      - "Rasa yang sama di gelas pertama dan keseribu."
-      - "Formula eksklusif, kami yang produksi."
-      - "Mulai dari skala kecil, tumbuh bersama kami."
+  # Router audiens: satu slide penuh per pasar. Urutan di sini juga menentukan
+  # urutan tab dan urutan nav di site.yaml (Maklon → Beli Produk → Reseller).
+  markets:
+    - slug: "maklon"
+      tabLabel: "Maklon"
+      kicker: "Untuk brand & bisnis F&B"
+      title: "Formula eksklusif, kami yang produksi."
+      # Sesi Experience Centre: resep, bahan baku, HPP, rekomendasi harga jual.
+      body: "Duduk bareng tim kami di Experience Centre: resep disusun, bahan baku dipilih, HPP dihitung, dan rekomendasi harga jual disiapkan — dari sampel pertama sampai siap produksi."
+      image: "/media/markets/b2b-lab.webp"
+      imageAlt: "Tim R&D mencicipi sampel minuman sebelum masuk produksi"
+      primary:
+        label: "Konsultasi Gratis"
+        kind: "whatsapp"
+        audience: "b2b"
+        message: "Halo KHAN-Aroma, saya ingin konsultasi gratis soal maklon dan formula minuman untuk bisnis saya."
+      secondary:
+        label: "Jadwalkan Sesi Experience Centre"
+        kind: "whatsapp"
+        audience: "b2b"
+        message: "Halo KHAN-Aroma, saya ingin menjadwalkan sesi Experience Centre di tempat KHAN-Aroma."
 
-  # Tiga tautan teks biasa — menggantikan chip.
-  audienceLinks:
-    - label: "Untuk kafe & resto"
-      kind: "whatsapp"
-      audience: "b2b"
-      message: "Halo KHAN-Aroma, saya punya kafe/resto dan ingin tahu solusi bahan baku minuman."
-    - label: "Untuk brand F&B — maklon"
-      kind: "whatsapp"
-      audience: "b2b"
-      message: "Halo KHAN-Aroma, saya ingin konsultasi maklon dan pengembangan produk minuman untuk bisnis saya."
-    - label: "Untuk reseller"
-      kind: "whatsapp"
-      audience: "reseller"
-      message: "Halo KHAN-Aroma, saya tertarik menjadi reseller. Mohon informasi MOQ dan skema kemitraannya."
+    - slug: "produk"
+      tabLabel: "Beli Produk"
+      kicker: "T’RASA by KHAN-Aroma"
+      title: "Bubuk minuman premium, tinggal seduh."
+      body: "Enam rasa dalam kemasan 1 kg untuk kafe, warung, dan dapur rumahan. Tambah air dan es, langsung siap dijual."
+      image: "/media/trasa/hero-poster.webp"
+      imageAlt: "Segelas minuman T’RASA di atas meja kafe"
+      primary:
+        label: "Pesan via WhatsApp"
+        kind: "whatsapp"
+        audience: "b2c"
+        message: "Halo KHAN-Aroma, saya ingin pesan bubuk minuman T’RASA kemasan 1 kg."
+      # TODO(konfirmasi): jadikan kind "link" dan isi href-nya begitu URL toko Shopee sudah ada.
+      secondary:
+        label: "Belanja di Shopee"
+        kind: "placeholder"
+
+    - slug: "reseller"
+      tabLabel: "Reseller"
+      kicker: "Untuk reseller & mitra"
+      title: "Jualan produk yang rasanya sudah terbukti."
+      # TODO(konfirmasi): sebutkan MOQ dan skema margin reseller begitu angkanya disetujui.
+      body: "Produk yang sudah dipakai kafe dan warung kini bisa Anda jual lagi di kota Anda. Kami bantu dari pengiriman pertama sampai pelanggan Anda repeat order."
+      image: "/media/markets/reseller-boxes.webp"
+      imageAlt: "Kemasan produk siap dikirim ke reseller"
+      primary:
+        label: "Daftar Reseller"
+        kind: "whatsapp"
+        audience: "reseller"
+        message: "Halo KHAN-Aroma, saya tertarik menjadi reseller. Mohon informasi MOQ dan skema kemitraannya."
+
+  # Router di atas yang berputar sendiri. Rak produk di bawahnya dibiarkan
+  # manual supaya dua animasi tidak berebut perhatian.
+  marketCarousel:
+    autoAdvance: true
+    intervalMs: 6000
 
   carousel:
-    autoAdvance: true
+    autoAdvance: false
     intervalMs: 3500
 
   # Enam produk T’RASA 1 kg — ini katalog sebenarnya.

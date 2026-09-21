@@ -1,9 +1,8 @@
 ---
 import type { HeroContent, SiteContent } from "../../content/schemas";
 import type { Locale } from "../../lib/i18n";
-import type { StageVariant } from "../../lib/variants";
-import AudienceLine from "./AudienceLine.astro";
-import AudienceLinks from "./AudienceLinks.astro";
+import type { MarketLayout, StageVariant } from "../../lib/variants";
+import MarketCarousel from "./MarketCarousel.astro";
 import ProductStage from "./ProductStage.astro";
 
 interface Props {
@@ -12,15 +11,24 @@ interface Props {
   site: SiteContent;
   /** Compared in /preview/hero/. */
   stage?: StageVariant;
+  /** Compared in /preview/market/. */
+  market?: MarketLayout;
 }
 
-const { hero, site, stage = "spotlight" } = Astro.props;
+const {
+  locale,
+  hero,
+  site,
+  stage = "spotlight",
+  market = "split",
+} = Astro.props;
 ---
 
 <!--
-  White, full-bleed, product-led. The headline states the business, one line
-  cross-fades the audience promise, and the rest of the hero is the shelf of
-  real packs. No chips, no proof pills, no legal name.
+  White, audience-led. The headline states the business, the full-bleed band
+  under it routes the visitor to their own market — the only self-advancing
+  element on the page — and the shelf of real packs follows as the catalogue.
+  No chips, no proof pills, no legal name.
 -->
 <section class="relative bg-surface pt-6 pb-12 sm:pt-12 lg:pt-16 lg:pb-24">
   <div class="mx-auto max-w-5xl px-5 text-center sm:px-8">
@@ -34,19 +42,26 @@ const { hero, site, stage = "spotlight" } = Astro.props;
     >
       {hero.headline}
     </h1>
-    <!-- 
-    <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg">
-      {hero.subheadline}
-    </p> -->
 
-    <AudienceLine
-      items={hero.audienceLine.items}
-      intervalMs={hero.audienceLine.intervalMs}
-      class="mx-auto mt-4 max-w-xl text-sm sm:text-base"
+    <p
+      class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg"
+    >
+      {hero.subheadline}
+    </p>
+  </div>
+
+  <div class="mt-9 sm:mt-14">
+    <MarketCarousel
+      locale={locale}
+      markets={hero.markets}
+      site={site}
+      autoAdvance={hero.marketCarousel.autoAdvance}
+      intervalMs={hero.marketCarousel.intervalMs}
+      layout={market}
     />
   </div>
 
-  <div class="mx-auto mt-5 max-w-7xl px-5 sm:mt-10 sm:px-8">
+  <div class="mx-auto mt-12 max-w-7xl px-5 sm:mt-16 sm:px-8">
     <ProductStage
       products={hero.products}
       site={site}
@@ -54,13 +69,6 @@ const { hero, site, stage = "spotlight" } = Astro.props;
       autoAdvance={hero.carousel.autoAdvance}
       intervalMs={hero.carousel.intervalMs}
       stage={stage}
-    />
-  </div>
-
-  <div class="mx-auto mt-6 max-w-3xl px-5 sm:mt-12 sm:px-8">
-    <AudienceLinks
-      links={hero.audienceLinks}
-      site={site}
     />
   </div>
 </section>

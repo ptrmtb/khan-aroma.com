@@ -1,0 +1,608 @@
+---
+import { Image } from "astro:assets";
+
+import type { Market, SiteContent } from "../../content/schemas";
+import { ui } from "../../i18n/ui";
+import { resolveCta } from "../../lib/cta";
+import type { Locale } from "../../lib/i18n";
+import { media } from "../../lib/media";
+import type { MarketLayout } from "../../lib/variants";
+import Button from "../ui/Button.astro";
+
+interface Props {
+  locale: Locale;
+  markets: Market[];
+  site: SiteContent;
+  autoAdvance?: boolean;
+  intervalMs?: number;
+  /** Compared in /preview/market/. */
+  layout?: MarketLayout;
+}
+
+const {
+  locale,
+  markets,
+  site,
+  autoAdvance = true,
+  intervalMs = 6000,
+  layout = "split",
+} = Astro.props;
+
+const strings = ui[locale];
+
+/**
+ * Three treatments of the same content, so the photography decides which one
+ * ships. Each market brings its own slide: eyebrow, promise, art, CTAs.
+ *
+ * The secondary CTA is a plain text link rather than a second button — the
+ * same call the old audience row made, and the only shape that survives being
+ * placed on top of a photo.
+ */
+const treatments = {
+  bleed: {
+    frame:
+      "relative flex min-h-[22rem] flex-col justify-end sm:min-h-[28rem] lg:min-h-[34rem]",
+    copy: "relative z-10 mx-auto w-full max-w-5xl px-5 pt-20 pb-10 sm:px-8 sm:pt-24 sm:pb-12 lg:pb-16",
+    media: "absolute inset-0 z-0",
+    scrim: true,
+    kicker: "text-gold-300",
+    title:
+      "font-display text-4xl leading-[1.05] text-balance text-cream-50 sm:text-5xl lg:text-6xl",
+    body: "mt-4 max-w-prose text-base leading-relaxed text-ink-100 sm:text-lg",
+    secondary:
+      "text-ink-100 decoration-ink-100/40 hover:text-surface hover:decoration-gold-400",
+    secondaryOff: "text-ink-300",
+    button: "gold" as const,
+  },
+  split: {
+    frame:
+      "mx-auto grid w-full max-w-7xl items-center gap-7 px-5 py-1 sm:px-8 lg:grid-cols-2 lg:gap-14",
+    copy: "max-w-xl",
+    media:
+      "aspect-[4/3] overflow-hidden rounded-card sm:aspect-[3/2] lg:aspect-[5/4]",
+    scrim: false,
+    kicker: "text-gold-700",
+    title:
+      "font-display text-3xl leading-[1.06] text-balance text-ink-950 sm:text-4xl lg:text-5xl",
+    body: "mt-4 max-w-prose text-base leading-relaxed text-ink-600",
+    secondary:
+      "text-ink-500 decoration-line hover:text-ink-950 hover:decoration-gold-500",
+    secondaryOff: "text-ink-400",
+    button: "primary" as const,
+  },
+  band: {
+    frame:
+      "mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 py-1 sm:px-8 lg:gap-8",
+    copy: "max-w-3xl",
+    media:
+      "order-first aspect-[16/9] overflow-hidden rounded-card sm:aspect-[2/1] lg:aspect-[21/9]",
+    scrim: false,
+    kicker: "text-gold-700",
+    title:
+      "font-display text-3xl leading-[1.06] text-balance text-ink-950 sm:text-4xl lg:text-5xl",
+    body: "mt-4 max-w-prose text-base leading-relaxed text-ink-600",
+    secondary:
+      "text-ink-500 decoration-line hover:text-ink-950 hover:decoration-gold-500",
+    secondaryOff: "text-ink-400",
+    button: "primary" as const,
+  },
+}[layout];
+
+/**
+ * Keeps srcset honest: each treatment shows the art at a different size.
+ * The first market is the largest image above the fold in every treatment, so
+ * it is the LCP candidate and is fetched eagerly at high priority; the shelf
+ * further down the page no longer claims either.
+ */
+const imageSizes = {
+  bleed: "100vw",
+  split: "(min-width: 1024px) 46vw, 100vw",
+  band: "(min-width: 1280px) 1152px, 100vw",
+}[layout];
+---
+<!--
+  The audience router. One market per slide, the whole band is the carousel,
+  and it is the only thing on the page that advances by itself: the pack shelf
+  below stays manual so two animations never compete.
+
+  Without JavaScript every market is still in the rail and the rail still
+  swipes natively, exactly like the product shelf.
+-->
+<section
+  data-markets
+  data-market-layout={layout}
+  data-auto-advance={autoAdvance ? "true" : "false"}
+  data-interval={intervalMs}
+  class="relative"
+  aria-roledescription={strings.marketRole}
+  aria-label={strings.marketRegion}
+>
+  <div
+    class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8"
+  >
+    <div
+      data-market-tabs
+      role="tablist"
+      aria-label={strings.marketSelect}
+      class="flex min-w-0 snap-x gap-x-5 overflow-x-auto pb-1 [scrollbar-width:none] sm:gap-x-8 [&::-webkit-scrollbar]:hidden"
+    >
+      {
+        markets.map((market, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`market-tab-${market.slug}`}
+            data-market-tab
+            data-index={index}
+            aria-controls={`hero-panel-${market.slug}`}
+            aria-selected={index === 0 ? "true" : "false"}
+            tabindex={index === 0 ? 0 : -1}
+            class="shrink-0 snap-start border-0 bg-transparent p-0 pb-2 text-tab font-semibold tracking-[0.16em] text-ink-300 uppercase transition-colors duration-200 hover:text-ink-600"
+          >
+            {market.tabLabel}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Nothing moves until JavaScript says so, which is also why this control
+         ships hidden: with JS off there is no rotation to pause. -->
+    <button
+      type="button"
+      data-market-pause
+      data-label-pause={strings.marketPause}
+      data-label-play={strings.marketPlay}
+      aria-label={strings.marketPause}
+      hidden
+      class="shrink-0 rounded-pill border border-line p-2 text-ink-500 transition-colors duration-200 hover:border-ink-950 hover:text-ink-950"
+    >
+      <svg
+        data-market-pause-icon
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        class="h-4 w-4 fill-current"
+      >
+        <rect
+          x="7"
+          y="5"
+          width="3.5"
+          height="14"
+          rx="1"></rect>
+        <rect
+          x="13.5"
+          y="5"
+          width="3.5"
+          height="14"
+          rx="1"></rect>
+      </svg>
+      <svg
+        data-market-play-icon
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        class="hidden h-4 w-4 fill-current"
+      >
+        <path d="M8 5.2v13.6L19 12z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div
+    data-market-rail
+    class="mt-4 flex snap-x snap-mandatory overflow-x-auto pb-1 sm:mt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+  >
+    {
+      markets.map((market, index) => {
+        const primary = resolveCta(market.primary, site);
+        const secondary = market.secondary
+          ? resolveCta(market.secondary, site)
+          : undefined;
+
+        return (
+          <article
+            id={`hero-panel-${market.slug}`}
+            data-market-slide
+            data-index={index}
+            role="tabpanel"
+            aria-labelledby={`market-tab-${market.slug}`}
+            class="relative flex-none basis-full snap-center"
+          >
+            <div class:list={[treatments.frame]}>
+              <div
+                data-market-copy
+                class:list={[treatments.copy]}
+              >
+                <p
+                  class:list={[
+                    "text-[0.7rem] font-semibold tracking-[0.24em] uppercase",
+                    treatments.kicker,
+                  ]}
+                >
+                  {market.kicker}
+                </p>
+
+                <h2 class:list={["mt-3", treatments.title]}>{market.title}</h2>
+
+                <p class:list={[treatments.body]}>{market.body}</p>
+
+                <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <Button
+                    cta={primary}
+                    variant={treatments.button}
+                    size="lg"
+                  />
+
+                  {secondary &&
+                    (secondary.disabled ? (
+                      /* A marketplace we cannot link to yet: shown with its
+                         note instead of becoming a dead link. */
+                      <span
+                        aria-disabled="true"
+                        class:list={[
+                          "inline-flex items-center gap-2 text-sm font-semibold",
+                          treatments.secondaryOff,
+                        ]}
+                      >
+                        {secondary.label}
+                        {secondary.note && (
+                          <span class="rounded-pill bg-canvas px-2 py-0.5 text-[0.65rem] font-medium tracking-wide text-ink-500 uppercase">
+                            {secondary.note}
+                          </span>
+                        )}
+                      </span>
+                    ) : (
+                      <a
+                        href={secondary.href}
+                        target={secondary.external ? "_blank" : undefined}
+                        rel={
+                          secondary.external ? "noopener noreferrer" : undefined
+                        }
+                        class:list={[
+                          "text-sm font-semibold underline decoration-1 underline-offset-4 transition-colors duration-200",
+                          treatments.secondary,
+                        ]}
+                      >
+                        {secondary.label}
+                      </a>
+                    ))}
+                </div>
+              </div>
+
+              <div class:list={[treatments.media]}>
+                <Image
+                  src={media(market.image)}
+                  alt={market.imageAlt ?? ""}
+                  width={1920}
+                  sizes={imageSizes}
+                  class="h-full w-full object-cover"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchpriority={index === 0 ? "high" : "auto"}
+                />
+              </div>
+
+              {treatments.scrim && (
+                <span
+                  data-market-scrim
+                  aria-hidden="true"
+                  class="absolute inset-0 z-0"
+                />
+              )}
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>
+<script>
+  // Progressive enhancement, the same contract as the product shelf: without
+  // JavaScript every market is still in the rail and the rail still swipes
+  // natively. JS adds the active slide, the selector, the pause control and
+  // the auto advance.
+  const markets = document.querySelector<HTMLElement>("[data-markets]");
+
+  if (markets) {
+    const rail = markets.querySelector<HTMLElement>("[data-market-rail]");
+    const slides = Array.from(
+      markets.querySelectorAll<HTMLElement>("[data-market-slide]"),
+    );
+    const tabs = Array.from(
+      markets.querySelectorAll<HTMLButtonElement>("[data-market-tab]"),
+    );
+    const pauseButton = markets.querySelector<HTMLButtonElement>(
+      "[data-market-pause]",
+    );
+    const pauseIcon = markets.querySelector<HTMLElement>(
+      "[data-market-pause-icon]",
+    );
+    const playIcon = markets.querySelector<HTMLElement>(
+      "[data-market-play-icon]",
+    );
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const interval = Number(markets.dataset.interval ?? 6000);
+    const wantsAutoAdvance =
+      markets.dataset.autoAdvance === "true" && !reducedMotion;
+    const scrollBehavior: ScrollBehavior = reducedMotion ? "auto" : "smooth";
+
+    let activeIndex = 0;
+    let timer: number | undefined;
+    /** A deliberate choice outranks the timer, for good. */
+    let userPaused = false;
+    /** Off-screen carousels must not keep a timer alive. */
+    let onScreen = false;
+
+    const stopTimer = (): void => {
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = undefined;
+    };
+
+    /** Keeps the active market's tab in view, horizontally and nothing else. */
+    const revealTab = (index: number): void => {
+      const tab = tabs[index];
+      const list = tabs[0]?.parentElement;
+
+      if (!tab || !list) return;
+
+      const listRect = list.getBoundingClientRect();
+      const tabRect = tab.getBoundingClientRect();
+      const delta =
+        tabRect.left +
+        tabRect.width / 2 -
+        (listRect.left + listRect.width / 2);
+
+      // scrollIntoView would also scroll the page, which mid-swipe reads as a
+      // jump, so only this row moves.
+      list.scrollTo({ left: list.scrollLeft + delta, behavior: scrollBehavior });
+    };
+
+    const setActive = (index: number, reveal = true): void => {
+      activeIndex = index;
+
+      slides.forEach((slide, i) => {
+        if (i === index) {
+          slide.setAttribute("data-active", "");
+          // Inactive slides sit off-screen: keep their buttons out of the tab
+          // order and out of the accessibility tree entirely.
+          slide.removeAttribute("inert");
+          slide.removeAttribute("aria-hidden");
+        } else {
+          slide.removeAttribute("data-active");
+          slide.setAttribute("inert", "");
+          slide.setAttribute("aria-hidden", "true");
+        }
+      });
+
+      tabs.forEach((tab, i) => {
+        tab.setAttribute("aria-selected", i === index ? "true" : "false");
+        tab.tabIndex = i === index ? 0 : -1;
+      });
+
+      // Keep the active market visible in the selector. Not on the initial
+      // call: on a short phone that would drag the page down to the selector
+      // before the visitor has scrolled anything.
+      if (reveal) revealTab(index);
+    };
+
+    const goTo = (index: number): void => {
+      const target = slides[index];
+      if (!target) return;
+
+      setActive(index);
+      target.scrollIntoView({
+        behavior: scrollBehavior,
+        inline: "start",
+        block: "nearest",
+      });
+    };
+
+    const startTimer = (): void => {
+      stopTimer();
+
+      if (!wantsAutoAdvance || userPaused || !onScreen || slides.length < 2) {
+        return;
+      }
+
+      timer = window.setInterval(() => {
+        goTo((activeIndex + 1) % slides.length);
+      }, interval);
+    };
+
+    const setPaused = (paused: boolean): void => {
+      userPaused = paused;
+
+      if (pauseButton) {
+        const label = paused
+          ? pauseButton.dataset.labelPlay
+          : pauseButton.dataset.labelPause;
+
+        if (label) pauseButton.setAttribute("aria-label", label);
+
+        pauseIcon?.classList.toggle("hidden", paused);
+        playIcon?.classList.toggle("hidden", !paused);
+      }
+
+      if (paused) stopTimer();
+      else startTimer();
+    };
+
+    const slideIndexFromHash = (): number =>
+      slides.findIndex((slide) => slide.id === window.location.hash.slice(1));
+
+    // A nav click lands on `/#hero-panel-<slug>`. The browser scrolls the rail
+    // to that fragment for us, so this only syncs the state — and stops the
+    // rotation, because a visitor who asked for one market should not be moved
+    // off it a few seconds later.
+    window.addEventListener("hashchange", () => {
+      const index = slideIndexFromHash();
+      if (index < 0) return;
+
+      setActive(index);
+      setPaused(true);
+    });
+
+    const initialIndex = slideIndexFromHash();
+    setActive(initialIndex >= 0 ? initialIndex : 0, false);
+    markets.dataset.enhanced = "true";
+
+    if (pauseButton && wantsAutoAdvance) pauseButton.hidden = false;
+    if (initialIndex >= 0) setPaused(true);
+
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => {
+        setPaused(true);
+        goTo(Number(tab.dataset.index ?? 0));
+      });
+    }
+
+    if (pauseButton) {
+      pauseButton.addEventListener("click", () => setPaused(!userPaused));
+    }
+
+    markets.addEventListener("keydown", (event) => {
+      if (!(event instanceof KeyboardEvent)) return;
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+        return;
+      }
+
+      event.preventDefault();
+      setPaused(true);
+
+      const next =
+        event.key === "ArrowLeft"
+          ? (activeIndex - 1 + slides.length) % slides.length
+          : event.key === "ArrowRight"
+            ? (activeIndex + 1) % slides.length
+            : event.key === "Home"
+              ? 0
+              : slides.length - 1;
+
+      goTo(next);
+      tabs[next]?.focus();
+    });
+
+    // Hovering, or reading with the keyboard, must not have the slide swapped
+    // out from under the visitor. Both are temporary: leaving resumes.
+    markets.addEventListener("mouseenter", stopTimer);
+    markets.addEventListener("mouseleave", startTimer);
+    markets.addEventListener("focusin", stopTimer);
+    markets.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget;
+      if (next instanceof Node && markets.contains(next)) return;
+
+      startTimer();
+    });
+
+    // Dragging the rail is a deliberate choice, so it stops for good and the
+    // control then offers to resume. No wheel handler on purpose: the router
+    // fills the first screen, so a wheel event fires for anyone scrolling the
+    // page and would kill the rotation for every visitor.
+    rail?.addEventListener("pointerdown", () => setPaused(true), {
+      passive: true,
+    });
+
+    if (rail) {
+      let settle = 0;
+
+      rail.addEventListener(
+        "scroll",
+        () => {
+          window.clearTimeout(settle);
+
+          settle = window.setTimeout(() => {
+            // Which market is showing is the slide nearest the centre of the
+            // rail. Deferred until the swipe settles so the incoming slide is
+            // not made inert halfway through a drag.
+            const railRect = rail.getBoundingClientRect();
+            const centre = railRect.left + railRect.width / 2;
+
+            let best = activeIndex;
+            let bestDistance = Number.POSITIVE_INFINITY;
+
+            slides.forEach((slide, i) => {
+              const rect = slide.getBoundingClientRect();
+              const distance = Math.abs(rect.left + rect.width / 2 - centre);
+
+              if (distance < bestDistance) {
+                bestDistance = distance;
+                best = i;
+              }
+            });
+
+            if (best !== activeIndex) setActive(best);
+          }, 140);
+        },
+        { passive: true },
+      );
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) onScreen = entry.isIntersecting;
+
+          if (onScreen) startTimer();
+          else stopTimer();
+        },
+        { threshold: 0.3 },
+      );
+
+      observer.observe(markets);
+    } else {
+      onScreen = true;
+      startTimer();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopTimer();
+      else startTimer();
+    });
+  }
+</script>
+<style is:global>
+  /* New hooks only: the product shelf styles [data-stage] globally, so nothing
+     here may reuse its selectors. */
+  [data-market-scrim] {
+    background-image: linear-gradient(
+      to top,
+      rgb(20 20 15 / 0.92) 0%,
+      rgb(20 20 15 / 0.6) 45%,
+      rgb(20 20 15 / 0.15) 100%
+    );
+  }
+
+  [data-market-tabs] [role="tab"] {
+    border-bottom: 2px solid transparent;
+  }
+
+  [data-market-tabs] [role="tab"][aria-selected="true"] {
+    color: var(--color-ink-950);
+    border-bottom-color: var(--color-gold-500);
+  }
+
+  /* With JavaScript running only the market in view shows its copy, so a
+     neighbouring slide cannot sit there half-read mid-swipe. Visibility rather
+     than display: the copy keeps its space, so slide heights never jump.
+     Without JavaScript every market keeps its copy, as before. */
+  [data-markets][data-enhanced="true"]
+    [data-market-slide]:not([data-active])
+    [data-market-copy] {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  [data-markets][data-enhanced="true"]
+    [data-market-slide][data-active]
+    [data-market-copy] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 240ms var(--ease-out-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-markets] [data-market-copy] {
+      transition: none;
+    }
+  }
+</style>

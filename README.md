@@ -26,14 +26,14 @@ src/
 │   └── pages/{id,en}/    Page singletons, one file per locale
 ├── content.config.ts     Collections: `pages` (glob) and `site`
 ├── components/
-│   ├── home/             Hero, product stage, flavour tabs, audience line/links
+│   ├── home/             Hero, market router, product stage, flavour tabs
 │   ├── layout/           Header, Footer
 │   └── ui/               Button
 ├── i18n/ui.ts            Interface strings (non-editorial copy)
 ├── layouts/BaseLayout    Head, canonical, hreflang, OG, skip link
 ├── lib/                  media, whatsapp, cta, i18n, variants helpers
 ├── media/                Optimisable imagery (see conventions below)
-├── pages/                Routes: /, /en/, /404, /preview/hero/*
+├── pages/                Routes: /, /en/, /404, /preview/{hero,market}/*
 └── styles/global.css     Tailwind 4 `@theme` design tokens
 ```
 
@@ -41,7 +41,8 @@ src/
 
 - **Locale files, not inline translations.** Pages live at `src/content/pages/id/<page>.yaml` and `src/content/pages/en/<page>.yaml`; entry ids are `id/<page>` and `en/<page>`.
 - **Images are referenced as `/media/...` strings** — the shape PagesCMS writes, e.g. `/media/products/mango-tea.png`. `src/lib/media.ts` maps those onto Astro asset imports so images are still optimised. An unknown path **fails the build** and lists the available assets.
-- **Media folders:** `src/media/products`, `brand`, `facility`, `partners`, `trasa`.
+- **Media folders:** `src/media/products`, `brand`, `facility`, `partners`, `trasa`, `markets`.
+- **`src/media/markets/` holds stand-in hero art**, not the brand's own photography. See `src/media/markets/CREDITS.md` for the attribution and the shots still missing; it is deleted once real photographs land.
 - **Pack cutouts.** The hero treats each pack as a physical object, so the packaging photos have their backgrounds removed and are normalised to 900px tall WebP under `src/media/products/cutout/`. Regenerate them with `npm run cutout`; the scripts expect a Python venv with `rembg[cpu]` (see `scripts/cutout.py` header) and write QA contact sheets next to the output for a visual check on white and magenta before committing.
 - **The tagline is fixed.** The official Indonesian tagline appears verbatim in both locales.
 - **No form backend.** Every inquiry CTA resolves to a prefilled `wa.me` deep link through `src/lib/cta.ts`; per-segment numbers live in `site.yaml`.
@@ -52,14 +53,23 @@ Indonesian is the default locale and lives at the root; English is prefixed at `
 
 ## Hero variant harness (temporary)
 
-The hero currently ships in comparable variants so it can be judged on a real phone:
+Two independent comparisons, both judged on a real phone:
+
+**The market router** (the audience band under the headline) —
+
+- `/preview/market/` — index of all treatments
+- `/preview/market/bleed/` — photo fills the band, copy over it
+- `/preview/market/split/` — copy beside the photo (the current default)
+- `/preview/market/band/` — wide photo strip, copy underneath
+
+**The pack shelf** (the six T’RASA packs) —
 
 - `/preview/hero/` — index of all variants
 - `/preview/hero/spotlight/` — larger active pack, neighbours receding
 - `/preview/hero/shelf/` — six packs in a row, supermarket shelf read
 - `/preview/hero/drift/` — wide spacing, one pack on stage at a time
 
-These routes are `noindex`, excluded from the sitemap and blocked in `robots.txt`. Once a winner is chosen, `<Hero />` is hardcoded on `/` and the preview routes are deleted. Variants are real routes rather than query parameters because a prerendered page cannot vary by query string.
+These routes are `noindex`, excluded from the sitemap and blocked in `robots.txt`. Once a winner is chosen, `<Hero />` is hardcoded on `/` and the preview routes are deleted. Variants are real routes rather than query parameters because a prerendered page cannot vary by query string. Only the market router advances by itself (6 s, `hero.marketCarousel`); the shelf is manual on purpose (`hero.carousel.autoAdvance: false`) so two animations never compete.
 
 ## Deployment
 
@@ -69,6 +79,7 @@ For CI, use Workers Builds or a GitHub Action with build `npm ci && npm run buil
 
 ## Open items (placeholders in content)
 
+- Stand-in hero art in `src/media/markets/` (see that folder's `CREDITS.md`)
 - Shopee / Tokopedia store URLs (`site.yaml` → `marketplace`)
 - Reseller MOQ, margin and programme terms; maklon MOQ wording
 - Which WhatsApp number serves which segment (`site.yaml` → `contact.whatsapp`)

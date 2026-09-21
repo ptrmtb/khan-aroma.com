@@ -119,7 +119,8 @@ const alt = alternates(Astro.url.pathname);
       sizes="32x32"
     />
 
-    <!-- The headline is the LCP element, so its face is fetched up front. -->
+    <!-- The display face renders the headline and every market slide title, so it
+         is fetched up front rather than waiting on the stylesheet. -->
     <link
       rel="preload"
       as="font"

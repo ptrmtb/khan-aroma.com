@@ -37,20 +37,47 @@ export const productSchema = z.object({
   cta: ctaSchema,
 });
 
+/**
+ * One market the home hero routes to, rendered as a full-bleed slide.
+ *
+ * The slide carries the whole pitch for that audience — kicker, promise, art
+ * and its own CTAs — so the old buried audience row is no longer needed.
+ */
+export const marketSchema = z.object({
+  /** Anchor slug: the slide gets `id="hero-panel-<slug>"`, which the nav links to. */
+  slug: z.string(),
+  /** Short label for the selector above the slides, e.g. "Maklon". */
+  tabLabel: z.string(),
+  /** Eyebrow that names the audience. */
+  kicker: z.string(),
+  title: z.string(),
+  body: z.string(),
+  image: z.string(),
+  imageAlt: z.string().optional(),
+  primary: ctaSchema,
+  secondary: ctaSchema.optional(),
+});
+
 export const heroSchema = z.object({
   /** Small brand label above the product stage, e.g. "T'RASA by KHAN-Aroma". */
   stageLabel: z.string(),
   headline: z.string(),
   subheadline: z.string(),
-  /** A single line that cross-fades between audience promises. */
-  audienceLine: z.object({
-    intervalMs: z.number().default(4500),
-    items: z.array(z.string()).min(1),
-  }),
-  /** Plain text links that replace the old audience chips. */
-  audienceLinks: z.array(ctaSchema).min(1),
-  carousel: z.object({
+  /**
+   * The audience router: one slide per market, in the order they should be
+   * seen. This order also drives the selector and the header nav.
+   */
+  markets: z.array(marketSchema).min(1),
+  marketCarousel: z.object({
     autoAdvance: z.boolean().default(true),
+    intervalMs: z.number().default(6000),
+  }),
+  /**
+   * The pack shelf below the router. Kept manual: two things advancing at once
+   * fights for the same attention, and the router already carries the motion.
+   */
+  carousel: z.object({
+    autoAdvance: z.boolean().default(false),
     intervalMs: z.number().default(3500),
   }),
   products: z.array(productSchema).min(1),
@@ -110,6 +137,7 @@ export const siteSchema = z.object({
 
 export type Cta = z.infer<typeof ctaSchema>;
 export type Product = z.infer<typeof productSchema>;
+export type Market = z.infer<typeof marketSchema>;
 export type HeroContent = z.infer<typeof heroSchema>;
 export type SiteContent = z.infer<typeof siteSchema>;
 export type PageContent = z.infer<typeof pageSchema>;

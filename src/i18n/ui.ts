@@ -14,6 +14,11 @@ export const ui = {
     footerLegal: "Hak cipta dilindungi.",
     previewBadge: "Pratinjau — tidak untuk publik",
     placeholderNote: "Segera tersedia",
+    marketRegion: "Sorotan per segmen",
+    marketRole: "korsel",
+    marketSelect: "Pilih segmen pasar",
+    marketPause: "Jeda putaran otomatis",
+    marketPlay: "Lanjutkan putaran otomatis",
     notFoundTitle: "Halaman tidak ditemukan",
     notFoundBody:
       "Halaman yang Anda cari tidak tersedia. Silakan mulai dari beranda.",
@@ -31,6 +36,11 @@ export const ui = {
     footerLegal: "All rights reserved.",
     previewBadge: "Preview — not public",
     placeholderNote: "Coming soon",
+    marketRegion: "Highlights by audience",
+    marketRole: "carousel",
+    marketSelect: "Choose an audience",
+    marketPause: "Pause the automatic rotation",
+    marketPlay: "Resume the automatic rotation",
     notFoundTitle: "Page not found",
     notFoundBody:
       "The page you are looking for is not available. Start from the home page.",

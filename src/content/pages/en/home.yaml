@@ -7,33 +7,69 @@ hero:
   stageLabel: "T’RASA by KHAN-Aroma"
   # Mandatory: the official tagline stays in Bahasa Indonesia in every locale.
   headline: "“Beverage Ingredient Solution” untuk bisnis F&B Anda!"
-  subheadline: "Six ready-to-mix flavours in 1 kg packs — plus contract manufacturing and custom formulas for your business."
+  subheadline: "Beverage ingredients, premixes and custom formulas for F&B businesses — plus six ready-to-mix T’RASA flavours in 1 kg packs."
 
-  # One line that cross-fades between audience promises.
-  audienceLine:
-    intervalMs: 4500
-    items:
-      - "The same taste in the first cup and the thousandth."
-      - "Your exclusive formula, made by us."
-      - "Start small and grow with our team."
+  # The audience router: one full slide per market. This order also drives the
+  # tab order and the header nav in site.yaml (Maklon → Buy products → Reseller).
+  markets:
+    - slug: "maklon"
+      tabLabel: "Contract manufacturing"
+      kicker: "For F&B brands & businesses"
+      title: "Your exclusive formula, produced by us."
+      # An Experience Centre session: recipe, ingredients, cost of goods, price.
+      body: "Sit down with our team at the Experience Centre: we build the recipe, select the ingredients, work out your cost of goods and recommend a selling price — from the first sample to production-ready."
+      image: "/media/markets/b2b-lab.webp"
+      imageAlt: "R&D team cupping beverage samples before production"
+      primary:
+        label: "Free consultation"
+        kind: "whatsapp"
+        audience: "b2b"
+        message: "Hello KHAN-Aroma, I would like a free consultation about contract manufacturing and beverage formulas for my business."
+      secondary:
+        label: "Book an Experience Centre session"
+        kind: "whatsapp"
+        audience: "b2b"
+        message: "Hello KHAN-Aroma, I would like to book an Experience Centre session."
 
-  # Three plain text links — these replace the chips.
-  audienceLinks:
-    - label: "For cafés & restaurants"
-      kind: "whatsapp"
-      audience: "b2b"
-      message: "Hello KHAN-Aroma, I run a café/restaurant and would like to know about your beverage ingredient solutions."
-    - label: "For F&B brands — contract manufacturing"
-      kind: "whatsapp"
-      audience: "b2b"
-      message: "Hello KHAN-Aroma, I would like a consultation about contract manufacturing for my business."
-    - label: "For resellers"
-      kind: "whatsapp"
-      audience: "reseller"
-      message: "Hello KHAN-Aroma, I am interested in becoming a reseller. Please share the minimum order and partnership details."
+    - slug: "produk"
+      tabLabel: "Buy products"
+      kicker: "T’RASA by KHAN-Aroma"
+      title: "Premium drink powder, ready to mix."
+      body: "Six flavours in 1 kg packs for cafés, warungs and home kitchens. Add water and ice, and it is ready to sell."
+      image: "/media/trasa/hero-poster.webp"
+      imageAlt: "A glass of T’RASA on a café table"
+      primary:
+        label: "Order on WhatsApp"
+        kind: "whatsapp"
+        audience: "b2c"
+        message: "Hello KHAN-Aroma, I would like to order T’RASA drink powder in 1 kg packs."
+      # TODO(konfirmasi): switch to kind "link" and fill in href once the Shopee store URL exists.
+      secondary:
+        label: "Shop on Shopee"
+        kind: "placeholder"
+
+    - slug: "reseller"
+      tabLabel: "Reseller"
+      kicker: "For resellers & partners"
+      title: "Sell a product whose taste is already proven."
+      # TODO(konfirmasi): state the minimum order and the reseller margin once agreed.
+      body: "The product cafés and warungs already use can now be sold again in your own city. We support you from the first shipment until your customers reorder."
+      image: "/media/markets/reseller-boxes.webp"
+      imageAlt: "Product packaging ready to ship to resellers"
+      primary:
+        label: "Become a reseller"
+        kind: "whatsapp"
+        audience: "reseller"
+        message: "Hello KHAN-Aroma, I am interested in becoming a reseller. Please share the minimum order and partnership details."
+
+  # The router above rotates on its own. The pack shelf below stays manual so
+  # two animations never compete for attention.
+  marketCarousel:
+    autoAdvance: true
+    intervalMs: 6000
 
   carousel:
-    autoAdvance: true
+    autoAdvance: false
     intervalMs: 3500
 
   # The six T’RASA 1 kg packs are the real catalogue.
