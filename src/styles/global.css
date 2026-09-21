@@ -124,3 +124,37 @@
     }
   }
 }
+
+/* ==========================================================================
+   Carousel rails
+
+   Shared by the two rails on the home page: the market router in the hero and
+   the pack shelf under it. Both are driven by src/lib/carousel.ts, which is why
+   these hooks live here rather than in either component. Unlayered on purpose:
+   they have to override Tailwind's snap and transform utilities.
+   ========================================================================== */
+
+/* A rail is grabbable with a mouse — but only once JavaScript can drag it, so
+   the cursor never promises something a no-JS page cannot do. The controller
+   only ever drags a mouse: touch and pen keep the browser's own inertia, which
+   is better than ours. */
+[data-enhanced] [data-rail] {
+  cursor: grab;
+}
+
+/* While a drag is in flight the snap must not fight the pointer, and neither
+   must the smooth-scrolling we ask for when a slide changes. */
+[data-rail][data-dragging] {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+}
+
+/* The progress underline under the active tab, written once a frame by the
+   controller. Without JavaScript `--progress` is never set, so the bar stays
+   invisible and the tab keeps its plain rule. */
+[data-tab-progress] {
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left center;
+}

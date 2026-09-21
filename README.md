@@ -69,7 +69,17 @@ Two independent comparisons, both judged on a real phone:
 - `/preview/hero/shelf/` — six packs in a row, supermarket shelf read
 - `/preview/hero/drift/` — wide spacing, one pack on stage at a time
 
-These routes are `noindex`, excluded from the sitemap and blocked in `robots.txt`. Once a winner is chosen, `<Hero />` is hardcoded on `/` and the preview routes are deleted. Variants are real routes rather than query parameters because a prerendered page cannot vary by query string. Only the market router advances by itself (6 s, `hero.marketCarousel`); the shelf is manual on purpose (`hero.carousel.autoAdvance: false`) so two animations never compete.
+These routes are `noindex`, excluded from the sitemap and blocked in `robots.txt`. Once a winner is chosen, `<Hero />` is hardcoded on `/` and the preview routes are deleted. Variants are real routes rather than query parameters because a prerendered page cannot vary by query string.
+
+### How the two rails move
+
+Both rails — the market router and the pack shelf — are driven by one controller, `src/lib/carousel.ts`. Each slide declares `data-step-count` (one step per photo), which is how a market's run is split evenly: `hero.marketCarousel.intervalMs: 9000` gives a three-shot market about three seconds a shot.
+
+- **The router** advances on its own for its whole run, and each market cross-fades through its own `photos` as the run goes on.
+- **The shelf** advances only where it has to: a phone, where six packs cannot fit on one screen (`canAdvance` is a scroll-width test, so a desktop shelf never rotates).
+- **Only one at a time.** While more than half a screen of the router is still showing the shelf holds; scroll past and the shelf takes its turn. Off screen, neither runs.
+- **Freeze, never reset.** Hover, keyboard focus and going off screen hold the clock where it is and resume from there. An explicit choice — a tab, an arrow key, a real mouse drag, the pause control — stops it for good, and the control beside the tabs offers to resume: resuming advances one step straight away, so the press visibly lands.
+- The active tab carries a progress underline (`scaleX(var(--progress))`), and without JavaScript there is no rotation, no control and no underline to speak of.
 
 ## Deployment
 
@@ -79,7 +89,7 @@ For CI, use Workers Builds or a GitHub Action with build `npm ci && npm run buil
 
 ## Open items (placeholders in content)
 
-- Stand-in hero art in `src/media/markets/` (see that folder's `CREDITS.md`)
+- Stand-in hero art: `src/media/markets/b2b-lab.webp` (see that folder's `CREDITS.md`, which also lists the landscape shots the router still wants)
 - Shopee / Tokopedia store URLs (`site.yaml` → `marketplace`)
 - Reseller MOQ, margin and programme terms; maklon MOQ wording
 - Which WhatsApp number serves which segment (`site.yaml` → `contact.whatsapp`)

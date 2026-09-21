@@ -28,9 +28,18 @@ const { products } = Astro.props;
         aria-selected={index === 0 ? "true" : "false"}
         data-tab={index}
         style={`--tint:${product.tint}`}
-        class="shrink-0 snap-start border-0 bg-transparent p-0 pb-2 text-tab font-semibold tracking-[0.16em] text-ink-300 uppercase transition-colors duration-200 hover:text-ink-600"
+        class="relative shrink-0 snap-start border-0 bg-transparent p-0 pb-2 text-tab font-semibold tracking-[0.16em] text-ink-300 uppercase transition-colors duration-200 hover:text-ink-600"
       >
         {product.name}
+        <!-- How long this flavour stays on stage. Filled only while the shelf
+             rotates itself, which is only ever the case on a phone. -->
+        <span
+          data-tab-progress
+          aria-hidden="true"
+          class="absolute inset-x-0 bottom-0 h-[2px]"
+          style="background:var(--tint)"
+        >
+        </span>
       </button>
     ))
   }

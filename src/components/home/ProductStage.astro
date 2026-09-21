@@ -2,13 +2,16 @@
 import { Image } from "astro:assets";
 
 import type { Product, SiteContent } from "../../content/schemas";
+import { ui } from "../../i18n/ui";
 import { resolveCta } from "../../lib/cta";
+import type { Locale } from "../../lib/i18n";
 import { media } from "../../lib/media";
 import type { StageVariant } from "../../lib/variants";
 import Button from "../ui/Button.astro";
 import FlavourTabs from "./FlavourTabs.astro";
 
 interface Props {
+  locale: Locale;
   products: Product[];
   site: SiteContent;
   stageLabel: string;
@@ -19,6 +22,7 @@ interface Props {
 }
 
 const {
+  locale,
   products,
   site,
   stageLabel,
@@ -27,12 +31,7 @@ const {
   stage = "spotlight",
 } = Astro.props;
 
-/** How much of the shelf one pack occupies, per presentation variant. */
-const slideWidth = {
-  spotlight: "basis-[44%] sm:basis-[30%] lg:basis-[24%]",
-  shelf: "basis-[32%] sm:basis-[22%] lg:basis-[15.5%]",
-  drift: "basis-[52%] sm:basis-[36%] lg:basis-[21%]",
-}[stage];
+const strings = ui[locale];
 ---
 
 <section
@@ -43,10 +42,45 @@ const slideWidth = {
   class="relative"
   aria-roledescription="carousel"
 >
-  <p class="text-center text-[0.7rem] font-semibold tracking-[0.24em] text-ink-500 uppercase">
-    {stageLabel}
-  </p>
-    <div class="mt-5 sm:mt-10">
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+    <p class="text-center text-[0.7rem] font-semibold tracking-[0.24em] text-ink-500 uppercase">
+      {stageLabel}
+    </p>
+
+    <!-- The shelf only rotates where the row cannot fit — a phone — so this
+         control ships hidden and JavaScript shows it when there is something
+         to pause. A hidden button is not focusable, so no JS means no dead
+         control. -->
+    <button
+      type="button"
+      data-carousel-pause
+      data-label-pause={strings.stagePause}
+      data-label-play={strings.stagePlay}
+      aria-label={strings.stagePause}
+      hidden
+      class="absolute top-1/2 right-5 -translate-y-1/2 rounded-pill border border-line p-2 text-ink-500 transition-colors duration-200 hover:border-ink-950 hover:text-ink-950 sm:right-8"
+    >
+      <svg
+        data-pause-icon
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        class="h-4 w-4 fill-current"
+      >
+        <rect x="7" y="5" width="3.5" height="14" rx="1"></rect>
+        <rect x="13.5" y="5" width="3.5" height="14" rx="1"></rect>
+      </svg>
+      <svg
+        data-play-icon
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        class="hidden h-4 w-4 fill-current"
+      >
+        <path d="M8 5.2v13.6L19 12z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="mt-5 sm:mt-10">
     <FlavourTabs products={products} />
   </div>
 
@@ -84,8 +118,15 @@ const slideWidth = {
 
     <div
       data-stage-viewport
+      data-rail
       class="-mx-5 flex snap-x snap-mandatory gap-1 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0 [&::-webkit-scrollbar]:hidden"
     >
+      <!-- Half a viewport of empty rail at each end: without it the first and
+           last pack could never sit in the middle of the shelf, which is both
+           what the active state is measured from and what the presentation
+           looks like. -->
+      <span data-stage-edge aria-hidden="true" class="flex-none"></span>
+
       {
         products.map((product, index) => {
           const cta = resolveCta(product.cta, site);
@@ -98,7 +139,7 @@ const slideWidth = {
               role="tabpanel"
               aria-labelledby={`tab-${product.slug}`}
               style={`--tint:${product.tint}`}
-              class:list={["relative flex-none snap-center px-2 sm:px-3", slideWidth]}
+              class:list={["relative snap-center px-2 sm:px-3"]}
             >
               <div
                 data-bloom
@@ -119,6 +160,7 @@ const slideWidth = {
                   width={720}
                   sizes="(min-width: 1024px) 24vw, 44vw"
                   class="h-full w-auto object-contain [filter:drop-shadow(0_16px_14px_rgb(20_20_15/0.14))]"
+                  draggable={false}
                   loading={index === 0 ? "eager" : "lazy"}
                 />
                 {/* Contact shadow, so the pack sits on the shelf. */}
@@ -144,6 +186,8 @@ const slideWidth = {
           );
         })
       }
+
+      <span data-stage-edge aria-hidden="true" class="flex-none"></span>
     </div>
   </div>
 
@@ -176,9 +220,17 @@ const slideWidth = {
 </section>
 
 <script>
+  import {
+    createCarousel,
+    paintPauseControl,
+    paintTabProgress,
+  } from "../../lib/carousel";
+
   // Progressive enhancement. Without JavaScript every pack is still on the
-  // shelf and the row still swipes natively; JS adds the active state, the
-  // auto advance and the tab controls.
+  // shelf and the row still swipes natively; JS adds the active state, the tab
+  // controls and — on a phone, where the row does not fit on one screen — the
+  // auto advance. The rotation itself lives in src/lib/carousel.ts, which the
+  // market router above shares.
   const stage = document.querySelector<HTMLElement>("[data-stage]");
 
   if (stage) {
@@ -189,156 +241,176 @@ const slideWidth = {
     const stageCaptions = Array.from(
       stage.querySelectorAll<HTMLElement>("[data-stage-caption-item]"),
     );
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const interval = Number(stage.dataset.interval ?? 3500);
-    const wantsAutoAdvance = stage.dataset.autoAdvance === "true" && !reducedMotion;
-
-    /** Wide screens fit several packs at once, so there is nothing to advance. */
-    const isScrollable = (): boolean =>
-      viewport !== null && viewport.scrollWidth - viewport.clientWidth > 16;
-
-    let activeIndex = 0;
-    let timer: number | undefined;
-    let autoStopped = false;
-
-    const setActive = (index: number, revealTab = true): void => {
-      activeIndex = index;
-
-      slides.forEach((slide, i) => {
-        slide.toggleAttribute("data-active", i === index);
-      });
-
-      ghosts.forEach((ghost, i) => {
-        ghost.classList.toggle("hidden", i !== index);
-      });
-
-      stageCaptions.forEach((caption, i) => {
-        caption.classList.toggle("hidden", i !== index);
-      });
-
-      tabs.forEach((tab, i) => {
-        tab.setAttribute("aria-selected", i === index ? "true" : "false");
-      });
-
-      // Keep the active flavour name visible in the horizontal tab row. Not on
-      // the initial call: on a short phone that would drag the whole page down
-      // to the tab row before the visitor has scrolled anything.
-      if (revealTab) {
-        tabs[index]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      }
-    };
-
-    const goTo = (index: number, behavior: ScrollBehavior = "smooth"): void => {
-      const target = slides[index];
-      if (!target) return;
-
-      setActive(index);
-      target.scrollIntoView({ behavior, inline: "center", block: "nearest" });
-    };
-
-    const stopAuto = (): void => {
-      autoStopped = true;
-      if (timer !== undefined) window.clearInterval(timer);
-      timer = undefined;
-    };
-
-    const startAuto = (): void => {
-      if (!wantsAutoAdvance || autoStopped || !isScrollable() || slides.length < 2) return;
-      if (timer !== undefined) window.clearInterval(timer);
-
-      timer = window.setInterval(() => {
-        goTo((activeIndex + 1) % slides.length);
-      }, interval);
-    };
-
-    setActive(0, false);
-    stage.dataset.enhanced = "true";
-    startAuto();
+    const pauseButton = stage.querySelector<HTMLButtonElement>(
+      "[data-carousel-pause]",
+    );
 
     if (viewport) {
-      // Which pack is "on stage" is decided by proximity to the centre of the
-      // shelf, not by how much of it is visible: four packs can be fully
-      // visible at once on a wide screen, which makes visibility ambiguous.
-      // It is only evaluated on real scrolling, so the first pack is active on
-      // load rather than whichever happens to sit mid-shelf.
-      let frame = 0;
+      /** Wide screens fit several packs at once, so there is nothing to advance. */
+      const isScrollable = (): boolean =>
+        viewport.scrollWidth - viewport.clientWidth > 16;
 
-      const pickActiveByPosition = (): void => {
-        frame = 0;
+      // Hovering the shelf or reading it with the keyboard holds the clock
+      // rather than stopping it. The other two flags are the shelf's turn: the
+      // router above owns the motion while it is still on screen, and nothing
+      // advances while the shelf itself is out of view.
+      let hovered = false;
+      let focused = false;
+      let bandVisible = false;
+      let shelfVisible = false;
 
-        const viewportRect = viewport.getBoundingClientRect();
-        const centre = viewportRect.left + viewportRect.width / 2;
+      const controller = createCarousel({
+        rail: viewport,
+        slides,
+        runMs: Number(stage.dataset.interval ?? 3500),
+        autoAdvance: stage.dataset.autoAdvance === "true",
+        tabs,
+        canAdvance: isScrollable,
+        hold: () => hovered || focused || !shelfVisible || bandVisible,
+        onActive: (index) => {
+          slides.forEach((slide, i) => {
+            slide.toggleAttribute("data-active", i === index);
+          });
 
-        let best: HTMLElement | undefined;
-        let bestDistance = Number.POSITIVE_INFINITY;
+          ghosts.forEach((ghost, i) => {
+            ghost.classList.toggle("hidden", i !== index);
+          });
 
-        for (const slide of slides) {
-          const rect = slide.getBoundingClientRect();
-          if (rect.right < viewportRect.left || rect.left > viewportRect.right) continue;
+          stageCaptions.forEach((caption, i) => {
+            caption.classList.toggle("hidden", i !== index);
+          });
 
-          const distance = Math.abs(rect.left + rect.width / 2 - centre);
-          if (distance < bestDistance) {
-            bestDistance = distance;
-            best = slide;
-          }
-        }
+          tabs.forEach((tab, i) => {
+            tab.setAttribute("aria-selected", i === index ? "true" : "false");
+          });
+        },
+        onProgress: (index, progress) =>
+          paintTabProgress(tabs, index, progress),
+        onPauseChange: (paused) => {
+          if (pauseButton) paintPauseControl(pauseButton, paused);
+        },
+      });
 
-        if (best) setActive(Number(best.dataset.index ?? 0));
+      /** The control is only ever shown when there is a rotation to stop. */
+      const syncControl = (): void => {
+        if (!pauseButton) return;
+
+        pauseButton.hidden = !controller.canAutoRotate();
+        paintPauseControl(pauseButton, controller.paused);
       };
 
-      viewport.addEventListener(
-        "scroll",
-        () => {
-          if (!isScrollable()) return;
-          if (frame === 0) frame = window.requestAnimationFrame(pickActiveByPosition);
-        },
-        { passive: true },
-      );
+      controller.select(0, { scroll: false, reason: "init" });
+      stage.dataset.enhanced = "true";
+      syncControl();
+      controller.refresh();
+// An explicit choice — a tab, a drag, an arrow key — stops the rotation
+      // for good, and the control beside the label offers to resume it.
+      for (const tab of tabs) {
+        tab.addEventListener("click", () => {
+          controller.pause();
+          controller.select(Number(tab.dataset.tab ?? 0));
+        });
+      }
 
+      pauseButton?.addEventListener("click", () => controller.toggle());
+
+      stage.addEventListener("keydown", (event) => {
+        if (!(event instanceof KeyboardEvent)) return;
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+          return;
+        }
+
+        event.preventDefault();
+        controller.pause();
+
+        const next =
+          event.key === "ArrowLeft"
+            ? (controller.index - 1 + slides.length) % slides.length
+            : event.key === "ArrowRight"
+              ? (controller.index + 1) % slides.length
+              : event.key === "Home"
+                ? 0
+                : slides.length - 1;
+
+        controller.select(next);
+        tabs[next]?.focus();
+      });
+
+      // There is no wheel handler on purpose: a wheel event fires for anyone
+      // scrolling the page and would kill the rotation for every visitor.
+      stage.addEventListener("pointerenter", (event) => {
+        // A finger is not hovering: only a mouse, resting on the shelf, holds
+        // the clock.
+        if (event.pointerType !== "mouse") return;
+
+        hovered = true;
+        controller.refresh();
+      });
+
+      stage.addEventListener("pointerleave", (event) => {
+        if (event.pointerType !== "mouse") return;
+
+        hovered = false;
+        controller.refresh();
+      });
+
+      stage.addEventListener("focusin", () => {
+        focused = true;
+        controller.refresh();
+      });
+
+      stage.addEventListener("focusout", (event) => {
+        const next = event.relatedTarget;
+        if (next instanceof Node && stage.contains(next)) return;
+
+        focused = false;
+        controller.refresh();
+      });
+
+      if ("IntersectionObserver" in window) {
+        // The router's band, at the point where it has clearly handed over:
+        // while more than half a screen of it is still showing, the shelf
+        // waits. Measured in screen pixels rather than as a ratio, because on
+        // a phone the band is often taller than the viewport, which a ratio of
+        // 0.5 could never reach.
+        const band = document.querySelector<HTMLElement>("[data-markets]");
+
+        if (band) {
+          new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                bandVisible =
+                  entry.intersectionRect.height > window.innerHeight / 2;
+              }
+
+              controller.refresh();
+            },
+            {
+              threshold: Array.from({ length: 11 }, (_, i) => i / 10),
+            },
+          ).observe(band);
+        }
+
+        new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) shelfVisible = entry.isIntersecting;
+
+            controller.refresh();
+          },
+          { threshold: 0.2 },
+        ).observe(stage);
+      } else {
+        shelfVisible = true;
+        controller.refresh();
+      }
+
+      // A resize can make the row fit — a tablet turned sideways, a desktop
+      // window — and then there is nothing left to advance or to pause.
       window.addEventListener("resize", () => {
-        if (isScrollable()) startAuto();
-        else stopAuto();
+        syncControl();
+        controller.refresh();
       });
     }
-
-    // Any deliberate interaction wins over the timer, for good.
-    for (const tab of tabs) {
-      tab.addEventListener("click", () => {
-        stopAuto();
-        goTo(Number(tab.dataset.tab ?? 0));
-      });
-    }
-
-    stage.addEventListener("keydown", (event) => {
-      if (!(event instanceof KeyboardEvent)) return;
-      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-
-      event.preventDefault();
-      stopAuto();
-
-      const next =
-        event.key === "ArrowLeft"
-          ? (activeIndex - 1 + slides.length) % slides.length
-          : event.key === "ArrowRight"
-            ? (activeIndex + 1) % slides.length
-            : event.key === "Home"
-              ? 0
-              : slides.length - 1;
-
-      goTo(next);
-      tabs[next]?.focus();
-    });
-
-    for (const event of ["pointerdown", "touchstart", "wheel"] as const) {
-      viewport?.addEventListener(event, stopAuto, { passive: true });
-    }
-
-    stage.addEventListener("mouseenter", stopAuto);
-    stage.addEventListener("focusin", stopAuto);
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stopAuto();
-    });
   }
 </script>
 
@@ -347,6 +419,60 @@ const slideWidth = {
     /* Phones get a shorter pack so the tabs and the audience links below the
        shelf stay within the first screen. */
     --pack-h: clamp(12rem, 46vw, 19rem);
+  }
+
+  /* How much of the shelf one pack takes, per presentation variant. Written
+     here rather than as `basis-[…]` chains because the edge spacers below need
+     the same number, and because the exact centring in src/lib/carousel.ts is
+     only exact if the rail can really scroll that far. */
+  [data-stage][data-stage-variant="spotlight"] {
+    --slide: 44%;
+  }
+
+  [data-stage][data-stage-variant="shelf"] {
+    --slide: 32%;
+  }
+
+  [data-stage][data-stage-variant="drift"] {
+    --slide: 52%;
+  }
+
+  @media (min-width: 40rem) {
+    [data-stage][data-stage-variant="spotlight"] {
+      --slide: 30%;
+    }
+
+    [data-stage][data-stage-variant="shelf"] {
+      --slide: 22%;
+    }
+
+    [data-stage][data-stage-variant="drift"] {
+      --slide: 36%;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    [data-stage][data-stage-variant="spotlight"] {
+      --slide: 24%;
+    }
+
+    [data-stage][data-stage-variant="shelf"] {
+      --slide: 15.5%;
+    }
+
+    [data-stage][data-stage-variant="drift"] {
+      --slide: 21%;
+    }
+  }
+
+  [data-stage] [data-slide] {
+    flex: 0 0 var(--slide);
+  }
+
+  /* Half a viewport minus half a pack at each end. The rail's own padding is
+     symmetric, so this centres the first and last pack exactly. */
+  [data-stage] [data-stage-edge] {
+    flex: 0 0 calc((100% - var(--slide)) / 2);
   }
 
   [data-shelf] {

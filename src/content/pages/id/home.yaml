@@ -18,8 +18,17 @@ hero:
       title: "Formula eksklusif, kami yang produksi."
       # Sesi Experience Centre: resep, bahan baku, HPP, rekomendasi harga jual.
       body: "Duduk bareng tim kami di Experience Centre: resep disusun, bahan baku dipilih, HPP dihitung, dan rekomendasi harga jual disiapkan — dari sampel pertama sampai siap produksi."
-      image: "/media/markets/b2b-lab.webp"
-      imageAlt: "Tim R&D mencicipi sampel minuman sebelum masuk produksi"
+      # Tiga bidikan berurutan: meja cupping, ruang Experience Centre, lalu
+      # lini produksi — persis alur yang dijanjikan body di bawah ini.
+      photos:
+        - image: "/media/markets/b2b-lab.webp"
+          imageAlt: "Tim R&D mencicipi sampel minuman sebelum masuk produksi"
+        - image: "/media/khan-experience-center-01.jpeg"
+          imageAlt: "Bar Experience Centre KHAN-Aroma tempat resep disusun"
+          # Foto tegak: bidik bar dan kursinya, bukan langit-langit ruangan.
+          focal: "center 62%"
+        - image: "/media/facility/pabrik-1.webp"
+          imageAlt: "Dua operator memeriksa proses produksi di pabrik"
       primary:
         label: "Konsultasi Gratis"
         kind: "whatsapp"
@@ -36,8 +45,17 @@ hero:
       kicker: "T’RASA by KHAN-Aroma"
       title: "Bubuk minuman premium, tinggal seduh."
       body: "Enam rasa dalam kemasan 1 kg untuk kafe, warung, dan dapur rumahan. Tambah air dan es, langsung siap dijual."
-      image: "/media/trasa/hero-poster.webp"
-      imageAlt: "Segelas minuman T’RASA di atas meja kafe"
+      # Foto milik sendiri: satu gelas siap saji, satu sesi seduh, satu warung
+      # mitra — "tinggal seduh, langsung siap dijual".
+      photos:
+        - image: "/media/trasa/hero-poster.webp"
+          imageAlt: "Segelas minuman T’RASA di atas meja kafe"
+        - image: "/media/trasa-beverage-making.jpeg"
+          imageAlt: "Bubuk T’RASA diseduh lalu dituang ke beberapa gelas"
+          focal: "center 62%"
+        - image: "/media/partners/kemitraan-1.webp"
+          imageAlt: "Penjual minuman di warung mitra T’RASA"
+          focal: "center 45%"
       primary:
         label: "Pesan via WhatsApp"
         kind: "whatsapp"
@@ -54,22 +72,31 @@ hero:
       title: "Jualan produk yang rasanya sudah terbukti."
       # TODO(konfirmasi): sebutkan MOQ dan skema margin reseller begitu angkanya disetujui.
       body: "Produk yang sudah dipakai kafe dan warung kini bisa Anda jual lagi di kota Anda. Kami bantu dari pengiriman pertama sampai pelanggan Anda repeat order."
-      image: "/media/markets/reseller-boxes.webp"
-      imageAlt: "Kemasan produk siap dikirim ke reseller"
+      # Foto stok sendiri menggantikan stok pinjaman: palet siap kirim dan
+      # armada pengiriman — bukti pertama bahwa kami yang mengirim.
+      photos:
+        - image: "/media/our-product-ready-to-be-shipped.jpeg"
+          imageAlt: "Produk siap kirim ditumpuk di atas palet"
+          focal: "center 72%"
+        - image: "/media/our-product-delivery.jpeg"
+          imageAlt: "Kardus produk KHAN-Aroma di dalam armada pengiriman"
+          focal: "center 68%"
       primary:
         label: "Daftar Reseller"
         kind: "whatsapp"
         audience: "reseller"
         message: "Halo KHAN-Aroma, saya tertarik menjadi reseller. Mohon informasi MOQ dan skema kemitraannya."
 
-  # Router di atas yang berputar sendiri. Rak produk di bawahnya dibiarkan
-  # manual supaya dua animasi tidak berebut perhatian.
+  # Router di atas yang berputar sendiri. Rak produk di bawahnya ikut berputar
+  # hanya di layar sempit, dan berhenti selama router masih terlihat supaya dua
+  # animasi tidak berebut perhatian.
   marketCarousel:
     autoAdvance: true
-    intervalMs: 6000
+    # Satu putaran penuh per pasar; tiga foto dibagi rata jadi ±3 detik/foto.
+    intervalMs: 9000
 
   carousel:
-    autoAdvance: false
+    autoAdvance: true
     intervalMs: 3500
 
   # Enam produk T’RASA 1 kg — ini katalog sebenarnya.

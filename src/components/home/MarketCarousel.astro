@@ -59,7 +59,7 @@ const treatments = {
       "mx-auto grid w-full max-w-7xl items-center gap-7 px-5 py-1 sm:px-8 lg:grid-cols-2 lg:gap-14",
     copy: "max-w-xl",
     media:
-      "aspect-[4/3] overflow-hidden rounded-card sm:aspect-[3/2] lg:aspect-[5/4]",
+      "relative aspect-[4/3] overflow-hidden rounded-card sm:aspect-[3/2] lg:aspect-[5/4]",
     scrim: false,
     kicker: "text-gold-700",
     title:
@@ -75,7 +75,7 @@ const treatments = {
       "mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 py-1 sm:px-8 lg:gap-8",
     copy: "max-w-3xl",
     media:
-      "order-first aspect-[16/9] overflow-hidden rounded-card sm:aspect-[2/1] lg:aspect-[21/9]",
+      "relative order-first aspect-[16/9] overflow-hidden rounded-card sm:aspect-[2/1] lg:aspect-[21/9]",
     scrim: false,
     kicker: "text-gold-700",
     title:
@@ -90,9 +90,10 @@ const treatments = {
 
 /**
  * Keeps srcset honest: each treatment shows the art at a different size.
- * The first market is the largest image above the fold in every treatment, so
- * it is the LCP candidate and is fetched eagerly at high priority; the shelf
- * further down the page no longer claims either.
+ * The first photo of the first market is the largest image above the fold in
+ * every treatment, so it is the LCP candidate and is fetched eagerly at high
+ * priority; every other shot waits, and the shelf further down the page no
+ * longer claims either.
  */
 const imageSizes = {
   bleed: "100vw",
@@ -137,9 +138,18 @@ const imageSizes = {
             aria-controls={`hero-panel-${market.slug}`}
             aria-selected={index === 0 ? "true" : "false"}
             tabindex={index === 0 ? 0 : -1}
-            class="shrink-0 snap-start border-0 bg-transparent p-0 pb-2 text-tab font-semibold tracking-[0.16em] text-ink-300 uppercase transition-colors duration-200 hover:text-ink-600"
+            class="relative shrink-0 snap-start border-0 bg-transparent p-0 pb-2 text-tab font-semibold tracking-[0.16em] text-ink-300 uppercase transition-colors duration-200 hover:text-ink-600"
           >
             {market.tabLabel}
+            <!-- How far the router is through this market. Filled only while
+                 the rotation runs: with it paused, or without JavaScript, this
+                 stays empty and the tab keeps its plain underline. -->
+            <span
+              data-tab-progress
+              aria-hidden="true"
+              class="absolute inset-x-0 bottom-0 h-[2px] bg-gold-500"
+            >
+            </span>
           </button>
         ))
       }
@@ -149,7 +159,7 @@ const imageSizes = {
          ships hidden: with JS off there is no rotation to pause. -->
     <button
       type="button"
-      data-market-pause
+      data-carousel-pause
       data-label-pause={strings.marketPause}
       data-label-play={strings.marketPlay}
       aria-label={strings.marketPause}
@@ -157,7 +167,7 @@ const imageSizes = {
       class="shrink-0 rounded-pill border border-line p-2 text-ink-500 transition-colors duration-200 hover:border-ink-950 hover:text-ink-950"
     >
       <svg
-        data-market-pause-icon
+        data-pause-icon
         viewBox="0 0 24 24"
         aria-hidden="true"
         class="h-4 w-4 fill-current"
@@ -176,7 +186,7 @@ const imageSizes = {
           rx="1"></rect>
       </svg>
       <svg
-        data-market-play-icon
+        data-play-icon
         viewBox="0 0 24 24"
         aria-hidden="true"
         class="hidden h-4 w-4 fill-current"
@@ -188,6 +198,7 @@ const imageSizes = {
 
   <div
     data-market-rail
+    data-rail
     class="mt-4 flex snap-x snap-mandatory overflow-x-auto pb-1 sm:mt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
   >
     {
@@ -202,6 +213,7 @@ const imageSizes = {
             id={`hero-panel-${market.slug}`}
             data-market-slide
             data-index={index}
+            data-step-count={market.photos.length}
             role="tabpanel"
             aria-labelledby={`market-tab-${market.slug}`}
             class="relative flex-none basis-full snap-center"
@@ -268,15 +280,30 @@ const imageSizes = {
               </div>
 
               <div class:list={[treatments.media]}>
-                <Image
-                  src={media(market.image)}
-                  alt={market.imageAlt ?? ""}
-                  width={1920}
-                  sizes={imageSizes}
-                  class="h-full w-full object-cover"
-                  loading={index === 0 ? "eager" : "lazy"}
-                  fetchpriority={index === 0 ? "high" : "auto"}
-                />
+                {
+                  market.photos.map((photo, shot) => {
+                    const art = media(photo.image);
+
+                    return (
+                      <Image
+                        src={art}
+                        alt={photo.imageAlt ?? ""}
+                        /* Never ask for more pixels than the original has: most
+                           of this photography is 960–1280 px wide, and an
+                           upscale would only add weight. */
+                        width={Math.min(1920, art.width)}
+                        sizes={imageSizes}
+                        data-market-photo
+                        data-index={shot}
+                        style={photo.focal ? `object-position:${photo.focal}` : undefined}
+                        class="absolute inset-0 h-full w-full object-cover"
+                        draggable={false}
+                        loading={index === 0 && shot === 0 ? "eager" : "lazy"}
+                        fetchpriority={index === 0 && shot === 0 ? "high" : "auto"}
+                      />
+                    );
+                  })
+                }
               </div>
 
               {treatments.scrim && (
@@ -294,10 +321,17 @@ const imageSizes = {
   </div>
 </section>
 <script>
+  import {
+    createCarousel,
+    paintPauseControl,
+    paintTabProgress,
+  } from "../../lib/carousel";
+
   // Progressive enhancement, the same contract as the product shelf: without
   // JavaScript every market is still in the rail and the rail still swipes
-  // natively. JS adds the active slide, the selector, the pause control and
-  // the auto advance.
+  // natively. JS adds the active slide, the selector, the pause control, the
+  // photo rotation inside each market and the auto advance. All of it goes
+  // through src/lib/carousel.ts, which the pack shelf shares.
   const markets = document.querySelector<HTMLElement>("[data-markets]");
 
   if (markets) {
@@ -309,255 +343,173 @@ const imageSizes = {
       markets.querySelectorAll<HTMLButtonElement>("[data-market-tab]"),
     );
     const pauseButton = markets.querySelector<HTMLButtonElement>(
-      "[data-market-pause]",
+      "[data-carousel-pause]",
     );
-    const pauseIcon = markets.querySelector<HTMLElement>(
-      "[data-market-pause-icon]",
-    );
-    const playIcon = markets.querySelector<HTMLElement>(
-      "[data-market-play-icon]",
+    const photos = slides.map((slide) =>
+      Array.from(slide.querySelectorAll<HTMLElement>("[data-market-photo]")),
     );
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const interval = Number(markets.dataset.interval ?? 6000);
-    const wantsAutoAdvance =
-      markets.dataset.autoAdvance === "true" && !reducedMotion;
-    const scrollBehavior: ScrollBehavior = reducedMotion ? "auto" : "smooth";
-
-    let activeIndex = 0;
-    let timer: number | undefined;
-    /** A deliberate choice outranks the timer, for good. */
-    let userPaused = false;
-    /** Off-screen carousels must not keep a timer alive. */
-    let onScreen = false;
-
-    const stopTimer = (): void => {
-      if (timer !== undefined) window.clearInterval(timer);
-      timer = undefined;
-    };
-
-    /** Keeps the active market's tab in view, horizontally and nothing else. */
-    const revealTab = (index: number): void => {
-      const tab = tabs[index];
-      const list = tabs[0]?.parentElement;
-
-      if (!tab || !list) return;
-
-      const listRect = list.getBoundingClientRect();
-      const tabRect = tab.getBoundingClientRect();
-      const delta =
-        tabRect.left +
-        tabRect.width / 2 -
-        (listRect.left + listRect.width / 2);
-
-      // scrollIntoView would also scroll the page, which mid-swipe reads as a
-      // jump, so only this row moves.
-      list.scrollTo({ left: list.scrollLeft + delta, behavior: scrollBehavior });
-    };
-
-    const setActive = (index: number, reveal = true): void => {
-      activeIndex = index;
-
-      slides.forEach((slide, i) => {
-        if (i === index) {
-          slide.setAttribute("data-active", "");
-          // Inactive slides sit off-screen: keep their buttons out of the tab
-          // order and out of the accessibility tree entirely.
-          slide.removeAttribute("inert");
-          slide.removeAttribute("aria-hidden");
-        } else {
-          slide.removeAttribute("data-active");
-          slide.setAttribute("inert", "");
-          slide.setAttribute("aria-hidden", "true");
-        }
-      });
-
-      tabs.forEach((tab, i) => {
-        tab.setAttribute("aria-selected", i === index ? "true" : "false");
-        tab.tabIndex = i === index ? 0 : -1;
-      });
-
-      // Keep the active market visible in the selector. Not on the initial
-      // call: on a short phone that would drag the page down to the selector
-      // before the visitor has scrolled anything.
-      if (reveal) revealTab(index);
-    };
-
-    const goTo = (index: number): void => {
-      const target = slides[index];
-      if (!target) return;
-
-      setActive(index);
-      target.scrollIntoView({
-        behavior: scrollBehavior,
-        inline: "start",
-        block: "nearest",
-      });
-    };
-
-    const startTimer = (): void => {
-      stopTimer();
-
-      if (!wantsAutoAdvance || userPaused || !onScreen || slides.length < 2) {
-        return;
-      }
-
-      timer = window.setInterval(() => {
-        goTo((activeIndex + 1) % slides.length);
-      }, interval);
-    };
-
-    const setPaused = (paused: boolean): void => {
-      userPaused = paused;
-
-      if (pauseButton) {
-        const label = paused
-          ? pauseButton.dataset.labelPlay
-          : pauseButton.dataset.labelPause;
-
-        if (label) pauseButton.setAttribute("aria-label", label);
-
-        pauseIcon?.classList.toggle("hidden", paused);
-        playIcon?.classList.toggle("hidden", !paused);
-      }
-
-      if (paused) stopTimer();
-      else startTimer();
-    };
-
-    const slideIndexFromHash = (): number =>
-      slides.findIndex((slide) => slide.id === window.location.hash.slice(1));
-
-    // A nav click lands on `/#hero-panel-<slug>`. The browser scrolls the rail
-    // to that fragment for us, so this only syncs the state — and stops the
-    // rotation, because a visitor who asked for one market should not be moved
-    // off it a few seconds later.
-    window.addEventListener("hashchange", () => {
-      const index = slideIndexFromHash();
-      if (index < 0) return;
-
-      setActive(index);
-      setPaused(true);
-    });
-
-    const initialIndex = slideIndexFromHash();
-    setActive(initialIndex >= 0 ? initialIndex : 0, false);
-    markets.dataset.enhanced = "true";
-
-    if (pauseButton && wantsAutoAdvance) pauseButton.hidden = false;
-    if (initialIndex >= 0) setPaused(true);
-
-    for (const tab of tabs) {
-      tab.addEventListener("click", () => {
-        setPaused(true);
-        goTo(Number(tab.dataset.index ?? 0));
-      });
-    }
-
-    if (pauseButton) {
-      pauseButton.addEventListener("click", () => setPaused(!userPaused));
-    }
-
-    markets.addEventListener("keydown", (event) => {
-      if (!(event instanceof KeyboardEvent)) return;
-      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
-        return;
-      }
-
-      event.preventDefault();
-      setPaused(true);
-
-      const next =
-        event.key === "ArrowLeft"
-          ? (activeIndex - 1 + slides.length) % slides.length
-          : event.key === "ArrowRight"
-            ? (activeIndex + 1) % slides.length
-            : event.key === "Home"
-              ? 0
-              : slides.length - 1;
-
-      goTo(next);
-      tabs[next]?.focus();
-    });
-
-    // Hovering, or reading with the keyboard, must not have the slide swapped
-    // out from under the visitor. Both are temporary: leaving resumes.
-    markets.addEventListener("mouseenter", stopTimer);
-    markets.addEventListener("mouseleave", startTimer);
-    markets.addEventListener("focusin", stopTimer);
-    markets.addEventListener("focusout", (event) => {
-      const next = event.relatedTarget;
-      if (next instanceof Node && markets.contains(next)) return;
-
-      startTimer();
-    });
-
-    // Dragging the rail is a deliberate choice, so it stops for good and the
-    // control then offers to resume. No wheel handler on purpose: the router
-    // fills the first screen, so a wheel event fires for anyone scrolling the
-    // page and would kill the rotation for every visitor.
-    rail?.addEventListener("pointerdown", () => setPaused(true), {
-      passive: true,
-    });
-
+    // No rail, nothing to scroll: the markup is left exactly as shipped.
     if (rail) {
-      let settle = 0;
+      // Hover, keyboard focus and being off screen all *hold* the clock rather
+      // than stop it, so leaving the band resumes the run where it was instead
+      // of starting it over.
+      let hovered = false;
+      let focused = false;
+      let onScreen = false;
 
-      rail.addEventListener(
-        "scroll",
-        () => {
-          window.clearTimeout(settle);
+      const controller = createCarousel({
+        rail,
+        slides,
+        runMs: Number(markets.dataset.interval ?? 9000),
+        autoAdvance: markets.dataset.autoAdvance === "true",
+        tabs,
+        hold: () => hovered || focused || !onScreen,
+        onActive: (index) => {
+          slides.forEach((slide, i) => {
+            if (i === index) {
+              slide.setAttribute("data-active", "");
+              // Off-screen slides keep their buttons out of the tab order and
+              // out of the accessibility tree entirely.
+              slide.removeAttribute("inert");
+              slide.removeAttribute("aria-hidden");
+            } else {
+              slide.removeAttribute("data-active");
+              slide.setAttribute("inert", "");
+              slide.setAttribute("aria-hidden", "true");
+            }
+          });
 
-          settle = window.setTimeout(() => {
-            // Which market is showing is the slide nearest the centre of the
-            // rail. Deferred until the swipe settles so the incoming slide is
-            // not made inert halfway through a drag.
-            const railRect = rail.getBoundingClientRect();
-            const centre = railRect.left + railRect.width / 2;
-
-            let best = activeIndex;
-            let bestDistance = Number.POSITIVE_INFINITY;
-
-            slides.forEach((slide, i) => {
-              const rect = slide.getBoundingClientRect();
-              const distance = Math.abs(rect.left + rect.width / 2 - centre);
-
-              if (distance < bestDistance) {
-                bestDistance = distance;
-                best = i;
-              }
+          tabs.forEach((tab, i) => {
+            tab.setAttribute("aria-selected", i === index ? "true" : "false");
+            tab.tabIndex = i === index ? 0 : -1;
+          });
+        },
+        // One step is one shot: a market showing three photos cross-fades
+        // through them before the rail moves on to the next market.
+        onStep: (index, step) => {
+          photos.forEach((stack, i) => {
+            stack.forEach((photo, shot) => {
+              photo.toggleAttribute("data-visible", i === index && shot === step);
             });
-
-            if (best !== activeIndex) setActive(best);
-          }, 140);
+          });
         },
-        { passive: true },
-      );
-    }
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) onScreen = entry.isIntersecting;
-
-          if (onScreen) startTimer();
-          else stopTimer();
+        onProgress: (index, progress) =>
+          paintTabProgress(tabs, index, progress),
+        onPauseChange: (paused) => {
+          if (pauseButton) paintPauseControl(pauseButton, paused);
         },
-        { threshold: 0.3 },
-      );
+      });
 
-      observer.observe(markets);
-    } else {
-      onScreen = true;
-      startTimer();
+      const hashIndex = (): number =>
+        slides.findIndex((slide) => slide.id === window.location.hash.slice(1));
+
+      const initial = hashIndex();
+      controller.select(initial >= 0 ? initial : 0, {
+        scroll: false,
+        reason: "init",
+      });
+
+      markets.dataset.enhanced = "true";
+
+      // Nothing moves until JavaScript says so, which is also why this control
+      // ships hidden: with JS off there is no rotation to pause.
+      if (pauseButton && controller.canAutoRotate()) {
+        pauseButton.hidden = false;
+        paintPauseControl(pauseButton, controller.paused);
+      }
+
+      // A nav click lands on `/#hero-panel-<slug>`. The browser scrolls the rail
+      // to that fragment for us, so this only syncs the state — and stops the
+      // rotation, because a visitor who asked for one market should not be moved
+      // off it a few seconds later.
+      window.addEventListener("hashchange", () => {
+        const index = hashIndex();
+        if (index < 0) return;
+
+        controller.select(index, { scroll: false });
+        controller.pause();
+      });
+
+      if (initial >= 0) controller.pause();
+
+      for (const tab of tabs) {
+        tab.addEventListener("click", () => {
+          controller.pause();
+          controller.select(Number(tab.dataset.index ?? 0));
+        });
+      }
+
+      pauseButton?.addEventListener("click", () => controller.toggle());
+
+      markets.addEventListener("keydown", (event) => {
+        if (!(event instanceof KeyboardEvent)) return;
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+          return;
+        }
+
+        event.preventDefault();
+        controller.pause();
+
+        const next =
+          event.key === "ArrowLeft"
+            ? (controller.index - 1 + slides.length) % slides.length
+            : event.key === "ArrowRight"
+              ? (controller.index + 1) % slides.length
+              : event.key === "Home"
+                ? 0
+                : slides.length - 1;
+
+        controller.select(next);
+        tabs[next]?.focus();
+      });
+
+      markets.addEventListener("pointerenter", (event) => {
+        // A finger is not hovering: only a mouse, resting on the band, holds
+        // the clock.
+        if (event.pointerType !== "mouse") return;
+
+        hovered = true;
+        controller.refresh();
+      });
+
+      markets.addEventListener("pointerleave", (event) => {
+        if (event.pointerType !== "mouse") return;
+
+        hovered = false;
+        controller.refresh();
+      });
+
+      markets.addEventListener("focusin", () => {
+        focused = true;
+        controller.refresh();
+      });
+
+      markets.addEventListener("focusout", (event) => {
+        const next = event.relatedTarget;
+        if (next instanceof Node && markets.contains(next)) return;
+
+        focused = false;
+        controller.refresh();
+      });
+
+      // No wheel handler on purpose: the router fills the first screen, so a
+      // wheel event fires for anyone scrolling the page and would kill the
+      // rotation for every visitor.
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) onScreen = entry.isIntersecting;
+
+            controller.refresh();
+          },
+          { threshold: 0.3 },
+        ).observe(markets);
+      } else {
+        onScreen = true;
+        controller.refresh();
+      }
     }
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stopTimer();
-      else startTimer();
-    });
   }
 </script>
 <style is:global>
@@ -570,6 +522,22 @@ const imageSizes = {
       rgb(20 20 15 / 0.6) 45%,
       rgb(20 20 15 / 0.15) 100%
     );
+  }
+
+  /* A market cross-fades through its own shots once JavaScript can drive it.
+     Without JavaScript only the first shot is shown — the same single still
+     the slide used to carry. */
+  [data-market-photo] {
+    opacity: 0;
+    transition: opacity 900ms var(--ease-out-soft);
+  }
+
+  [data-markets]:not([data-enhanced]) [data-market-photo]:first-of-type {
+    opacity: 1;
+  }
+
+  [data-market-photo][data-visible] {
+    opacity: 1;
   }
 
   [data-market-tabs] [role="tab"] {
@@ -601,7 +569,8 @@ const imageSizes = {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-markets] [data-market-copy] {
+    [data-markets] [data-market-copy],
+    [data-market-photo] {
       transition: none;
     }
   }

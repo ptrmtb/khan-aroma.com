@@ -19,6 +19,8 @@ export const ui = {
     marketSelect: "Pilih segmen pasar",
     marketPause: "Jeda putaran otomatis",
     marketPlay: "Lanjutkan putaran otomatis",
+    stagePause: "Jeda putaran otomatis rak produk",
+    stagePlay: "Lanjutkan putaran otomatis rak produk",
     notFoundTitle: "Halaman tidak ditemukan",
     notFoundBody:
       "Halaman yang Anda cari tidak tersedia. Silakan mulai dari beranda.",
@@ -41,6 +43,8 @@ export const ui = {
     marketSelect: "Choose an audience",
     marketPause: "Pause the automatic rotation",
     marketPlay: "Resume the automatic rotation",
+    stagePause: "Pause the shelf’s automatic rotation",
+    stagePlay: "Resume the shelf’s automatic rotation",
     notFoundTitle: "Page not found",
     notFoundBody:
       "The page you are looking for is not available. Start from the home page.",

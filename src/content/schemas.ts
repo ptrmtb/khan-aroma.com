@@ -38,6 +38,21 @@ export const productSchema = z.object({
 });
 
 /**
+ * One shot in a market slide. A market shows up to four, cross-fading through
+ * them as its run goes on, so the photography carries the pitch instead of a
+ * single still.
+ */
+export const marketPhotoSchema = z.object({
+  image: z.string(),
+  imageAlt: z.string().optional(),
+  /**
+   * CSS `object-position` for shots whose subject sits off-centre once the
+   * frame crops them, e.g. `center 62%`. Defaults to `center`.
+   */
+  focal: z.string().optional(),
+});
+
+/**
  * One market the home hero routes to, rendered as a full-bleed slide.
  *
  * The slide carries the whole pitch for that audience — kicker, promise, art
@@ -52,8 +67,8 @@ export const marketSchema = z.object({
   kicker: z.string(),
   title: z.string(),
   body: z.string(),
-  image: z.string(),
-  imageAlt: z.string().optional(),
+  /** One to four shots. The first is the one that loads eagerly. */
+  photos: z.array(marketPhotoSchema).min(1).max(4),
   primary: ctaSchema,
   secondary: ctaSchema.optional(),
 });
@@ -70,14 +85,19 @@ export const heroSchema = z.object({
   markets: z.array(marketSchema).min(1),
   marketCarousel: z.object({
     autoAdvance: z.boolean().default(true),
-    intervalMs: z.number().default(6000),
+    /**
+     * The whole run for one market. A market showing three photos divides it
+     * evenly, so 9000 ms is about three seconds a shot.
+     */
+    intervalMs: z.number().default(9000),
   }),
   /**
-   * The pack shelf below the router. Kept manual: two things advancing at once
-   * fights for the same attention, and the router already carries the motion.
+   * The pack shelf below the router. It advances too, but only where it has to
+   * — a phone, where the row does not fit — and it holds while the router is
+   * still on screen, so the two never animate over each other.
    */
   carousel: z.object({
-    autoAdvance: z.boolean().default(false),
+    autoAdvance: z.boolean().default(true),
     intervalMs: z.number().default(3500),
   }),
   products: z.array(productSchema).min(1),

@@ -18,8 +18,17 @@ hero:
       title: "Your exclusive formula, produced by us."
       # An Experience Centre session: recipe, ingredients, cost of goods, price.
       body: "Sit down with our team at the Experience Centre: we build the recipe, select the ingredients, work out your cost of goods and recommend a selling price — from the first sample to production-ready."
-      image: "/media/markets/b2b-lab.webp"
-      imageAlt: "R&D team cupping beverage samples before production"
+      # Three shots in order: the cupping table, the Experience Centre, then
+      # production — the same arc the body below promises.
+      photos:
+        - image: "/media/markets/b2b-lab.webp"
+          imageAlt: "R&D team cupping beverage samples before production"
+        - image: "/media/khan-experience-center-01.jpeg"
+          imageAlt: "The KHAN-Aroma Experience Centre bar where recipes are built"
+          # A portrait frame: aim at the bar and its stools, not the ceiling.
+          focal: "center 62%"
+        - image: "/media/facility/pabrik-1.webp"
+          imageAlt: "Two operators checking the production line"
       primary:
         label: "Free consultation"
         kind: "whatsapp"
@@ -36,8 +45,17 @@ hero:
       kicker: "T’RASA by KHAN-Aroma"
       title: "Premium drink powder, ready to mix."
       body: "Six flavours in 1 kg packs for cafés, warungs and home kitchens. Add water and ice, and it is ready to sell."
-      image: "/media/trasa/hero-poster.webp"
-      imageAlt: "A glass of T’RASA on a café table"
+      # Our own shots: a glass ready to serve, a mixing session, a partner
+      # warung — "add water and ice, and it is ready to sell".
+      photos:
+        - image: "/media/trasa/hero-poster.webp"
+          imageAlt: "A glass of T’RASA on a café table"
+        - image: "/media/trasa-beverage-making.jpeg"
+          imageAlt: "T’RASA powder being mixed and poured into taster cups"
+          focal: "center 62%"
+        - image: "/media/partners/kemitraan-1.webp"
+          imageAlt: "A seller at a T’RASA partner warung"
+          focal: "center 45%"
       primary:
         label: "Order on WhatsApp"
         kind: "whatsapp"
@@ -54,22 +72,31 @@ hero:
       title: "Sell a product whose taste is already proven."
       # TODO(konfirmasi): state the minimum order and the reseller margin once agreed.
       body: "The product cafés and warungs already use can now be sold again in your own city. We support you from the first shipment until your customers reorder."
-      image: "/media/markets/reseller-boxes.webp"
-      imageAlt: "Product packaging ready to ship to resellers"
+      # Our own shots replace the borrowed stand-in: pallets ready to ship,
+      # then the delivery van — the first proof that we ship.
+      photos:
+        - image: "/media/our-product-ready-to-be-shipped.jpeg"
+          imageAlt: "Product stacked on pallets ready to be shipped"
+          focal: "center 72%"
+        - image: "/media/our-product-delivery.jpeg"
+          imageAlt: "KHAN-Aroma cartons loaded in the delivery van"
+          focal: "center 68%"
       primary:
         label: "Become a reseller"
         kind: "whatsapp"
         audience: "reseller"
         message: "Hello KHAN-Aroma, I am interested in becoming a reseller. Please share the minimum order and partnership details."
 
-  # The router above rotates on its own. The pack shelf below stays manual so
-  # two animations never compete for attention.
+  # The router above rotates on its own. The pack shelf below only rotates on
+  # narrow screens, and holds while the router is still on screen so two
+  # animations never compete.
   marketCarousel:
     autoAdvance: true
-    intervalMs: 6000
+    # One whole run per market; three photos divide it into about 3 s each.
+    intervalMs: 9000
 
   carousel:
-    autoAdvance: false
+    autoAdvance: true
     intervalMs: 3500
 
   # The six T’RASA 1 kg packs are the real catalogue.

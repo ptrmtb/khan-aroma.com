@@ -56,17 +56,13 @@ const MANIFEST = [
     width: 1400,
     format: "webp",
   },
-  // Placeholder art for the market carousel (full-bleed slides need landscape
-  // originals; the in-house shots are portrait). Replace before launch.
+  // Placeholder art for the market carousel. Only one borrowed file is left:
+  // the split treatment shipped as the default, and the other two slides now
+  // use our own photography. Replace this one before launch — see
+  // src/media/markets/CREDITS.md for attribution.
   {
     url: COMMONS("Tasty_Coffee_lab_cupping_Izhevsk_2025.jpg"),
     dest: "src/media/markets/b2b-lab.webp",
-    width: 2400,
-    format: "webp",
-  },
-  {
-    url: COMMONS("Cardboard_boxes_by_Henry_S%C3%B6derlund.jpg"),
-    dest: "src/media/markets/reseller-boxes.webp",
     width: 2400,
     format: "webp",
   },

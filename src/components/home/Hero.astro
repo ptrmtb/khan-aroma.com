@@ -26,9 +26,11 @@ const {
 
 <!--
   White, audience-led. The headline states the business, the full-bleed band
-  under it routes the visitor to their own market — the only self-advancing
-  element on the page — and the shelf of real packs follows as the catalogue.
-  No chips, no proof pills, no legal name.
+  under it routes the visitor to their own market, and the shelf of real packs
+  follows as the catalogue. Both bands rotate, but never at the same time: the
+  shelf only takes its turn on a screen too narrow to show it whole, and holds
+  while the router above is still in view. No chips, no proof pills, no legal
+  name.
 -->
 <section class="relative bg-surface pt-6 pb-12 sm:pt-12 lg:pt-16 lg:pb-24">
   <div class="mx-auto max-w-5xl px-5 text-center sm:px-8">
@@ -63,6 +65,7 @@ const {
 
   <div class="mx-auto mt-12 max-w-7xl px-5 sm:mt-16 sm:px-8">
     <ProductStage
+      locale={locale}
       products={hero.products}
       site={site}
       stageLabel={hero.stageLabel}
