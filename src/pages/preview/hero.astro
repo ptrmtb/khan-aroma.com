@@ -1,0 +1,59 @@
+---
+import { getEntry } from "astro:content";
+
+import { ui } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { HERO_VARIANTS } from "../../lib/variants";
+
+const site = await getEntry("site", "site");
+
+if (!site) {
+  throw new Error("Missing content: src/content/site/site.yaml");
+}
+
+const strings = ui.id;
+---
+
+<BaseLayout
+  locale="id"
+  site={site.data}
+  title="Hero variants — internal"
+  description="Internal hero comparison harness."
+  noindex
+>
+  <section class="mx-auto max-w-3xl px-5 py-16 sm:px-8">
+    <p class="text-xs font-semibold tracking-[0.28em] text-gold-600 uppercase">
+      {strings.previewBadge}
+    </p>
+    <h1 class="mt-4 text-display font-semibold text-ink-950">Hero variants</h1>
+    <p class="mt-4 text-ink-600">
+      Open each link on a real phone over mobile data, not on a laptop. The copy
+      is identical in every variant, so you are only comparing presentation.
+    </p>
+
+    <ol class="mt-8 space-y-3">
+      {
+        HERO_VARIANTS.map((variant) => (
+          <li>
+            <a
+              href={`/preview/hero/${variant.slug}/`}
+              class="block rounded-card border border-ink-900/10 p-5 transition-colors duration-200 hover:border-gold-500"
+            >
+              <span class="block font-semibold text-ink-950">
+                {variant.label}
+              </span>
+              <span class="mt-1 block text-sm text-ink-600">
+                {variant.note}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="mt-8 text-sm text-ink-400">
+      Removed before launch: the winning combination is hardcoded into the home
+      page with no switcher and no query parameters.
+    </p>
+  </section>
+</BaseLayout>

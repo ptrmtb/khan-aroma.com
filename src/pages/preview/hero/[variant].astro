@@ -1,0 +1,43 @@
+---
+import { getEntry } from "astro:content";
+
+import VariantSwitcher from "../../../components/dev/VariantSwitcher.astro";
+import Hero from "../../../components/home/Hero.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { HERO_VARIANTS, type HeroVariant } from "../../../lib/variants";
+
+export function getStaticPaths() {
+  return HERO_VARIANTS.map((variant) => ({
+    params: { variant: variant.slug },
+    props: { variant },
+  }));
+}
+
+const { variant } = Astro.props as { variant: HeroVariant };
+
+const site = await getEntry("site", "site");
+const page = await getEntry("pages", "id/home");
+
+if (!site || !page?.data.hero) {
+  throw new Error(
+    "Missing content: src/content/site/site.yaml or src/content/pages/id/home.yaml",
+  );
+}
+---
+
+<BaseLayout
+  locale="id"
+  site={site.data}
+  title={`Hero preview — ${variant.label}`}
+  description="Internal hero comparison harness."
+  noindex
+>
+  <Hero
+    locale="id"
+    hero={page.data.hero}
+    site={site.data}
+    mechanism={variant.mechanism}
+    desktop={variant.desktop}
+  />
+  <VariantSwitcher current={variant.slug} />
+</BaseLayout>

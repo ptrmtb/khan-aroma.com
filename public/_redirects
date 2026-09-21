@@ -1,0 +1,9 @@
+# Legacy WordPress → Astro 301 redirect map.
+#
+# Intentionally empty for release 1a (hero + copy only). The full map lands with
+# the remaining routes at cutover: 30x /product/<slug>/, 6x /product-category/<slug>/,
+# /tentang-kami/, /produksi-kami/, /katalog-produk/, /shop/, /page/N/, /cart/,
+# /checkout/, /my-account/ and /sitemap_index.xml.
+#
+# Format: <from> <to> [status]
+# Example: /tentang-kami/ /tentang/ 301

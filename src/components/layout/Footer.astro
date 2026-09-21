@@ -1,0 +1,95 @@
+---
+import type { SiteContent } from "../../content/schemas";
+import { ui } from "../../i18n/ui";
+import type { Locale } from "../../lib/i18n";
+
+interface Props {
+  locale: Locale;
+  site: SiteContent;
+}
+
+const { locale, site } = Astro.props;
+const strings = ui[locale];
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink-950 text-ink-200">
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-3">
+    <div>
+      <p class="text-lg font-semibold tracking-tight text-cream-50">
+        {site.brand.legalName}
+      </p>
+      <p class="mt-3 max-w-xs text-sm leading-relaxed text-ink-300">
+        {site.brand.tagline}
+      </p>
+    </div>
+
+    <div>
+      <h2
+        class="text-xs font-semibold tracking-[0.22em] text-gold-400 uppercase"
+      >
+        {strings.footerContact}
+      </h2>
+      <address class="mt-4 space-y-3 text-sm not-italic">
+        <p class="text-ink-300">{site.contact.address}</p>
+        <p>
+          <a
+            href={`mailto:${site.contact.email}`}
+            class="transition-colors duration-200 hover:text-cream-50"
+          >
+            {site.contact.email}
+          </a>
+        </p>
+        <p class="text-ink-300">
+          {site.contact.whatsapp.general.display}
+          {
+            site.contact.openingHours && (
+              <span class="block text-ink-400">
+                {site.contact.openingHours}
+              </span>
+            )
+          }
+        </p>
+      </address>
+    </div>
+
+    <div>
+      <h2
+        class="text-xs font-semibold tracking-[0.22em] text-gold-400 uppercase"
+      >
+        {strings.footerFollow}
+      </h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li>
+          <a
+            href={site.social.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition-colors duration-200 hover:text-cream-50"
+          >
+            Instagram
+          </a>
+        </li>
+        <li>
+          <a
+            href={site.social.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition-colors duration-200 hover:text-cream-50"
+          >
+            LinkedIn
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div
+      class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between sm:px-8"
+    >
+      <p>© {year} {site.brand.legalName}. {strings.footerLegal}</p>
+      <p>{site.brand.trasaName}</p>
+    </div>
+  </div>
+</footer>

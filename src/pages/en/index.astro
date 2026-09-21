@@ -1,0 +1,30 @@
+---
+import { getEntry } from "astro:content";
+
+import Hero from "../../components/home/Hero.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const site = await getEntry("site", "site");
+const page = await getEntry("pages", "en/home");
+
+if (!site || !page?.data.hero) {
+  throw new Error(
+    "Missing content: src/content/site/site.yaml or src/content/pages/en/home.yaml",
+  );
+}
+
+const { seo, hero } = page.data;
+---
+
+<BaseLayout
+  locale="en"
+  site={site.data}
+  title={seo.title}
+  description={seo.description}
+>
+  <Hero
+    locale="en"
+    hero={hero}
+    site={site.data}
+  />
+</BaseLayout>

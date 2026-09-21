@@ -1,0 +1,107 @@
+seo:
+  title: "KHAN-Aroma — Beverage Ingredient Solution untuk Bisnis F&B Anda"
+  description: "Bubuk minuman, premix, dan bahan baku minuman untuk café, hotel, resto, dan brand F&B. Maklon, formula kustom, sampai pendampingan HPP bersama KHAN-Aroma."
+
+hero:
+  eyebrow: "PT Kharisma Aroma Nusantara"
+  # Tagline wajib, jangan diubah.
+  title: "“Beverage Ingredient Solution” untuk bisnis F&B Anda!"
+  subtitle: "Bubuk, premix, dan bahan baku minuman — dari racikan resep sampai hitungan HPP. Satu pintu untuk bisnis Anda."
+  backdrop: "/media/trasa/hero-poster.webp"
+  chipsLabel: "Pilih kebutuhan Anda"
+
+  panels:
+    - id: produk
+      chipLabel: "Beli Produk"
+      kicker: "T’RASA by KHAN-Aroma"
+      title: "Minuman premium, tinggal seduh."
+      body: "Enam rasa favorit dalam kemasan 1 kg — praktis, konsisten, dan pas untuk kafe kecil, warung, maupun dinikmati di rumah."
+      highlightsLabel: "Varian andalan"
+      highlights:
+        - "Dark Chocolate"
+        - "Matcha Latte"
+        - "Lemon Tea"
+        - "Lemongrass Tea"
+        - "Lychee Tea"
+        - "Mango Tea"
+      image: "/media/trasa-beverage-making.jpeg"
+      imageAlt: "Proses penyajian minuman T’RASA"
+      ctaPrimary:
+        label: "Beli via WhatsApp"
+        kind: "whatsapp"
+        audience: "b2c"
+        message: "Halo KHAN-Aroma, saya ingin pesan produk T’RASA kemasan 1 kg."
+      ctaSecondary:
+        label: "Belanja di Shopee"
+        kind: "placeholder"
+        note: "Segera tersedia"
+
+    - id: maklon
+      chipLabel: "Maklon"
+      kicker: "Untuk brand & bisnis F&B"
+      title: "Formula eksklusif, kami yang produksi."
+      body: "KHAN Experience Centre menjadi pusat R&D kami: kami membantu menciptakan resep terbaik, menyediakan bahan baku, menghitung Harga Pokok Penjualan, hingga merekomendasi harga jual sesuai target market bisnis Anda."
+      highlightsLabel: "Yang Anda dapatkan"
+      highlights:
+        - "Kustom formula"
+        - "Konsistensi rasa antar batch"
+        - "Pendampingan HPP & harga jual"
+      image: "/media/khan-experience-center-01.jpeg"
+      imageAlt: "Area konsultasi dan pengembangan produk di KHAN Experience Centre"
+      ctaPrimary:
+        label: "Konsultasi Gratis"
+        kind: "whatsapp"
+        audience: "b2b"
+        message: "Halo KHAN-Aroma, saya ingin konsultasi maklon dan pengembangan produk minuman untuk bisnis saya."
+      ctaSecondary:
+        label: "Jadwalkan Sesi Experience Centre"
+        kind: "whatsapp"
+        audience: "b2b"
+        message: "Halo KHAN-Aroma, saya ingin menjadwalkan sesi di KHAN Experience Centre."
+
+    - id: reseller
+      chipLabel: "Reseller"
+      kicker: "Untuk reseller & mitra"
+      title: "Jualan produk yang rasanya sudah terbukti."
+      body: "Mulai dari skala kecil dengan dukungan produk dan tim kami. Cocok untuk penjual online, toko bahan kue & minuman, kios, dan komunitas."
+      highlightsLabel: "Keuntungan mitra"
+      highlights:
+        # TODO(konfirmasi): MOQ & skema kemitraan resmi dari klien.
+        - "MOQ kecil"
+        - "Dukungan produk & materi jualan"
+        - "Cepat mulai"
+      image: "/media/our-product-ready-to-be-shipped.jpeg"
+      imageAlt: "Stok produk KHAN-Aroma yang siap dikirim ke mitra reseller"
+      ctaPrimary:
+        label: "Daftar Reseller"
+        kind: "whatsapp"
+        audience: "reseller"
+        message: "Halo KHAN-Aroma, saya tertarik menjadi reseller. Mohon informasi MOQ dan skema kemitraannya."
+      ctaSecondary:
+        label: "Tanya Program Reseller"
+        kind: "whatsapp"
+        audience: "reseller"
+        message: "Halo KHAN-Aroma, saya ingin tahu lebih detail program reseller KHAN-Aroma."
+
+  rail:
+    label: "Rasa best-seller — kemasan 1 kg"
+    hint: "Geser untuk melihat semua rasa"
+    items:
+      - name: "Dark Chocolate"
+        note: "Cokelat pekat"
+        image: "/media/products/dark-chocolate.png"
+      - name: "Matcha Latte"
+        note: "Creamy & lembut"
+        image: "/media/products/matcha-latte.jpeg"
+      - name: "Lemon Tea"
+        note: "Segar sedikit asam"
+        image: "/media/products/lemon-tea.png"
+      - name: "Lemongrass Tea"
+        note: "Serai tropis"
+        image: "/media/products/lemongrass-tea.jpeg"
+      - name: "Lychee Tea"
+        note: "Manis aroma leci"
+        image: "/media/products/lychee-tea.jpeg"
+      - name: "Mango Tea"
+        note: "Mangga tropis"
+        image: "/media/products/mango-tea.png"

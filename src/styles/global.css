@@ -1,1 +1,101 @@
 @import "tailwindcss";
+
+/* ==========================================================================
+   KHAN-Aroma design tokens
+
+   Charcoal + gold are lifted from the KHAN logo; the T'RASA pack range
+   (matcha, cocoa, mango, lychee, lemon) supplies the panel accents.
+
+   Fonts intentionally stay on a system stack: it is the fastest possible LCP
+   and removes a render-blocking third-party request. Dropping in self-hosted
+   brand fonts later means changing --font-sans/--font-display only.
+   ========================================================================== */
+
+@theme {
+  /* Neutrals — "ink" is the near-black from the logo */
+  --color-ink-950: #08080a;
+  --color-ink-900: #101014;
+  --color-ink-800: #1a1a1f;
+  --color-ink-700: #26262d;
+  --color-ink-600: #3a3a43;
+  --color-ink-500: #55555f;
+  --color-ink-400: #6f6f7a;
+  --color-ink-300: #9a9aa4;
+  --color-ink-200: #c9c9d1;
+  --color-ink-100: #e9e9ee;
+  --color-cream-50: #faf8f4;
+  --color-cream-100: #f3efe7;
+  --color-cream-200: #e7e0d3;
+
+  /* Brand gold from the KHAN mark */
+  --color-gold-300: #f2d98f;
+  --color-gold-400: #e6c25c;
+  --color-gold-500: #d4a32a;
+  --color-gold-600: #b0851b;
+
+  /* T'RASA packaging accents */
+  --color-matcha-500: #3b7a45;
+  --color-matcha-600: #2f6b3c;
+  --color-cocoa-500: #4a2c1a;
+  --color-mango-500: #e8912b;
+  --color-lychee-500: #9e1b22;
+  --color-lemon-500: #8fb339;
+
+  /* Fluid display sizes */
+  --text-display: clamp(2rem, 1.3rem + 3.3vw, 3.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+  --text-panel: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+  --text-panel--line-height: 1.15;
+  --text-panel--letter-spacing: -0.015em;
+
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+
+  --shadow-lift: 0 18px 50px -24px rgb(8 8 10 / 0.55);
+
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Hero panel anchors sit under the sticky header */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-cream-50);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :where(img, picture, video) {
+    display: block;
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 2px;
+  }
+
+  /* Respect the user's motion preference everywhere, including the deck snap. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

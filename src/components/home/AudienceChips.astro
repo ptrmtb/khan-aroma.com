@@ -1,0 +1,58 @@
+---
+import type { Mechanism } from "../../lib/variants";
+
+interface Chip {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  mechanism: Mechanism;
+  chips: Chip[];
+  label: string;
+}
+
+const { mechanism, chips, label } = Astro.props;
+---
+
+<!--
+  Two mechanisms, identical markup for the visitor's eye:
+  · chips — labels wrapping a visually-hidden radio, switched with pure CSS (:has)
+  · deck  — anchor links that scroll the snap deck, active state set by IntersectionObserver
+-->
+<div
+  data-chips
+  role="group"
+  aria-label={label}
+  class="flex flex-wrap gap-2 sm:gap-3"
+>
+  {
+    mechanism === "chips"
+      ? chips.map((chip, index) => (
+          <label
+            data-chip={chip.id}
+            for={`hero-radio-${chip.id}`}
+            class="inline-flex cursor-pointer items-center gap-2 rounded-pill border border-white/20 px-4 py-2.5 text-sm font-medium text-ink-200 transition-colors duration-200"
+          >
+            <input
+              class="sr-only"
+              type="radio"
+              name="hero-panel"
+              id={`hero-radio-${chip.id}`}
+              data-radio={chip.id}
+              checked={index === 0}
+            />
+            {chip.label}
+          </label>
+        ))
+      : chips.map((chip) => (
+          <a
+            data-chip={chip.id}
+            href={`#hero-panel-${chip.id}`}
+            class="inline-flex items-center gap-2 rounded-pill border border-white/20 px-4 py-2.5 text-sm font-medium text-ink-200 transition-colors duration-200"
+          >
+            {chip.label}
+          </a>
+        ))
+  }
+</div>
