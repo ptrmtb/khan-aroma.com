@@ -58,8 +58,23 @@ const strings = ui[locale];
       data-label-play={strings.stagePlay}
       aria-label={strings.stagePause}
       hidden
-      class="absolute top-1/2 right-5 -translate-y-1/2 rounded-pill border border-line p-2 text-ink-500 transition-colors duration-200 hover:border-ink-950 hover:text-ink-950 sm:right-8"
+      class="absolute top-1/2 right-5 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-pill text-ink-500 transition-colors duration-200 hover:text-ink-950 sm:right-8"
     >
+      <!-- How long the pack on stage has left, as an arc around the control
+           rather than a 2 px bar under a flavour tab: at this size it cannot be
+           missed. `pathLength="1"` lets the controller write the dash length as
+           a plain 0 → 1 number, and without JavaScript — or on a wide screen,
+           where the row already fits — the arc is simply empty, so the track
+           alone reads as the button's border. -->
+      <svg
+        data-carousel-ring
+        viewBox="0 0 36 36"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+      >
+        <circle data-ring-track cx="18" cy="18" r="17"></circle>
+        <circle data-ring-fill cx="18" cy="18" r="17" pathLength="1"></circle>
+      </svg>
       <svg
         data-pause-icon
         viewBox="0 0 24 24"
@@ -107,14 +122,10 @@ const strings = ui[locale];
       }
     </div>
 
-    <!-- The hairline the packs stand on: one continuous shelf, drawn at their
-         shared baseline. -->
-    <div
-      data-shelf
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-x-0 z-0 border-t border-line"
-    >
-    </div>
+    <!-- The shelf used to draw one continuous hairline under the packs, at
+         their shared baseline. It is gone: the packs are held by their own
+         contact shadow, and the rule only ever read as a stray border floating
+         behind the active pack. -->
 
     <div
       data-stage-viewport
@@ -223,7 +234,7 @@ const strings = ui[locale];
   import {
     createCarousel,
     paintPauseControl,
-    paintTabProgress,
+    paintRingProgress,
   } from "../../lib/carousel";
 
   // Progressive enhancement. Without JavaScript every pack is still on the
@@ -250,11 +261,11 @@ const strings = ui[locale];
       const isScrollable = (): boolean =>
         viewport.scrollWidth - viewport.clientWidth > 16;
 
-      // Hovering the shelf or reading it with the keyboard holds the clock
-      // rather than stopping it. The other two flags are the shelf's turn: the
-      // router above owns the motion while it is still on screen, and nothing
-      // advances while the shelf itself is out of view.
-      let hovered = false;
+      // Keyboard focus holds the clock rather than stopping it; a pointer resting
+      // on the shelf deliberately does not, so the rotation keeps running under
+      // the cursor. The other two flags are the shelf's turn: the router above
+      // owns the motion while it is still on screen, and nothing advances while
+      // the shelf itself is out of view.
       let focused = false;
       let bandVisible = false;
       let shelfVisible = false;
@@ -266,7 +277,7 @@ const strings = ui[locale];
         autoAdvance: stage.dataset.autoAdvance === "true",
         tabs,
         canAdvance: isScrollable,
-        hold: () => hovered || focused || !shelfVisible || bandVisible,
+        hold: () => focused || !shelfVisible || bandVisible,
         onActive: (index) => {
           slides.forEach((slide, i) => {
             slide.toggleAttribute("data-active", i === index);
@@ -284,10 +295,18 @@ const strings = ui[locale];
             tab.setAttribute("aria-selected", i === index ? "true" : "false");
           });
         },
-        onProgress: (index, progress) =>
-          paintTabProgress(tabs, index, progress),
+        onProgress: (_index, progress) => {
+          if (pauseButton) paintRingProgress(pauseButton, progress);
+        },
         onPauseChange: (paused) => {
-          if (pauseButton) paintPauseControl(pauseButton, paused);
+          if (!pauseButton) return;
+
+          paintPauseControl(pauseButton, paused);
+
+          // A stopped clock writes no frames, so a ring left alone would freeze
+          // mid-arc and read as a stalled timer. Stopped means empty: the track
+          // alone is the button's border.
+          if (paused) paintRingProgress(pauseButton, 0);
         },
       });
 
@@ -337,24 +356,26 @@ const strings = ui[locale];
       });
 
       // There is no wheel handler on purpose: a wheel event fires for anyone
-      // scrolling the page and would kill the rotation for every visitor.
-      stage.addEventListener("pointerenter", (event) => {
-        // A finger is not hovering: only a mouse, resting on the shelf, holds
-        // the clock.
-        if (event.pointerType !== "mouse") return;
+      // scrolling the page and would kill the rotation for every visitor. Nor a
+      // hover one: a pointer resting on the shelf must not stop the rotation
+      // either.
+      stage.addEventListener("focusin", (event) => {
+        const target = event.target;
 
-        hovered = true;
-        controller.refresh();
-      });
+        // The control's own focus is not a hold. Pressing it is a request for
+        // motion, and a shelf that held its own clock could never resume — so
+        // focus on the control clears the flag, and focus anywhere else in the
+        // stage sets it.
+        if (
+          pauseButton &&
+          target instanceof Node &&
+          pauseButton.contains(target)
+        ) {
+          focused = false;
+          controller.refresh();
+          return;
+        }
 
-      stage.addEventListener("pointerleave", (event) => {
-        if (event.pointerType !== "mouse") return;
-
-        hovered = false;
-        controller.refresh();
-      });
-
-      stage.addEventListener("focusin", () => {
         focused = true;
         controller.refresh();
       });
@@ -473,10 +494,6 @@ const strings = ui[locale];
      symmetric, so this centres the first and last pack exactly. */
   [data-stage] [data-stage-edge] {
     flex: 0 0 calc((100% - var(--slide)) / 2);
-  }
-
-  [data-shelf] {
-    top: var(--pack-h);
   }
 
   /* Neighbours recede so the active pack reads as the one on stage. */

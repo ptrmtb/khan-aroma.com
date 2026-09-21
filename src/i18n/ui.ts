@@ -7,6 +7,8 @@ export const ui = {
     mainNav: "Navigasi utama",
     langSwitchLabel: "Ganti bahasa",
     langSwitchTo: "English",
+    /** How this locale names itself — an endonym, so it is never translated. */
+    langName: "Indonesia",
     whatsappCta: "Chat WhatsApp",
     whatsappShort: "WhatsApp",
     footerContact: "Kontak",
@@ -17,6 +19,7 @@ export const ui = {
     marketRegion: "Sorotan per segmen",
     marketRole: "korsel",
     marketSelect: "Pilih segmen pasar",
+    marketPhotos: "Foto",
     marketPause: "Jeda putaran otomatis",
     marketPlay: "Lanjutkan putaran otomatis",
     stagePause: "Jeda putaran otomatis rak produk",
@@ -31,6 +34,8 @@ export const ui = {
     mainNav: "Main navigation",
     langSwitchLabel: "Switch language",
     langSwitchTo: "Bahasa Indonesia",
+    /** How this locale names itself — an endonym, so it is never translated. */
+    langName: "English",
     whatsappCta: "Chat on WhatsApp",
     whatsappShort: "WhatsApp",
     footerContact: "Contact",
@@ -41,6 +46,7 @@ export const ui = {
     marketRegion: "Highlights by audience",
     marketRole: "carousel",
     marketSelect: "Choose an audience",
+    marketPhotos: "Photos",
     marketPause: "Pause the automatic rotation",
     marketPlay: "Resume the automatic rotation",
     stagePause: "Pause the shelf’s automatic rotation",

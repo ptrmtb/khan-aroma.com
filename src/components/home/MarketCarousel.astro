@@ -138,18 +138,9 @@ const imageSizes = {
             aria-controls={`hero-panel-${market.slug}`}
             aria-selected={index === 0 ? "true" : "false"}
             tabindex={index === 0 ? 0 : -1}
-            class="relative shrink-0 snap-start border-0 bg-transparent p-0 pb-2 text-tab font-semibold tracking-[0.16em] text-ink-300 uppercase transition-colors duration-200 hover:text-ink-600"
+            class="shrink-0 snap-start border-0 bg-transparent p-0 pb-2 text-tab font-semibold tracking-[0.16em] text-ink-300 uppercase transition-colors duration-200 hover:text-ink-600"
           >
             {market.tabLabel}
-            <!-- How far the router is through this market. Filled only while
-                 the rotation runs: with it paused, or without JavaScript, this
-                 stays empty and the tab keeps its plain underline. -->
-            <span
-              data-tab-progress
-              aria-hidden="true"
-              class="absolute inset-x-0 bottom-0 h-[2px] bg-gold-500"
-            >
-            </span>
           </button>
         ))
       }
@@ -164,8 +155,22 @@ const imageSizes = {
       data-label-play={strings.marketPlay}
       aria-label={strings.marketPause}
       hidden
-      class="shrink-0 rounded-pill border border-line p-2 text-ink-500 transition-colors duration-200 hover:border-ink-950 hover:text-ink-950"
+      class="relative grid h-10 w-10 shrink-0 place-items-center rounded-pill text-ink-500 transition-colors duration-200 hover:text-ink-950"
     >
+      <!-- How far the rotation is through this market, as an arc around the
+           control rather than a 2 px bar under a tab: at this size it cannot be
+           missed. `pathLength="1"` lets the controller write the dash length as
+           a plain 0 → 1 number, and without JavaScript the arc is simply
+           empty — the track alone reads as the button's border. -->
+      <svg
+        data-carousel-ring
+        viewBox="0 0 36 36"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+      >
+        <circle data-ring-track cx="18" cy="18" r="17"></circle>
+        <circle data-ring-fill cx="18" cy="18" r="17" pathLength="1"></circle>
+      </svg>
       <svg
         data-pause-icon
         viewBox="0 0 24 24"
@@ -304,6 +309,43 @@ const imageSizes = {
                     );
                   })
                 }
+
+                {
+                  market.photos.length > 1 && (
+                    /* Which shot of how many is showing. Inside the media box, so
+                       `bottom-4` and `top-5` anchor to the photo rather than to
+                       the whole slide, and so it works in every treatment — over
+                       the photo's bottom edge where the copy is below it, top
+                       right in `bleed`, where the bottom edge is where the copy
+                       lives. The visible dot is the inner span; the button around
+                       it is a 22 px touch target, because a 6 px dot cannot be
+                       hit. */
+                    <div
+                      data-market-dots
+                      role="group"
+                      aria-label={strings.marketPhotos}
+                      class:list={[
+                        "absolute z-10 w-max items-center gap-2.5 rounded-pill bg-ink-950/45 px-3 py-2 backdrop-blur-sm",
+                        layout === "bleed"
+                          ? "top-5 right-5 sm:top-6 sm:right-8"
+                          : "bottom-4 left-1/2 -translate-x-1/2 sm:bottom-5",
+                      ]}
+                    >
+                      {market.photos.map((_, shot) => (
+                        <button
+                          type="button"
+                          data-market-dot
+                          data-index={shot}
+                          data-current={shot === 0 ? "" : undefined}
+                          aria-label={`${strings.marketPhotos} ${shot + 1}/${market.photos.length}`}
+                          class="-m-2 grid h-[22px] w-[22px] shrink-0 place-items-center rounded-pill"
+                        >
+                          <span class="h-1.5 w-1.5 rounded-pill bg-cream-50/50" />
+                        </button>
+                      ))}
+                    </div>
+                  )
+                }
               </div>
 
               {treatments.scrim && (
@@ -322,10 +364,10 @@ const imageSizes = {
 </section>
 <script>
   import {
-    createCarousel,
-    paintPauseControl,
-    paintTabProgress,
-  } from "../../lib/carousel";
+  createCarousel,
+  paintPauseControl,
+  paintRingProgress,
+} from "../../lib/carousel";
 
   // Progressive enhancement, the same contract as the product shelf: without
   // JavaScript every market is still in the rail and the rail still swipes
@@ -348,13 +390,16 @@ const imageSizes = {
     const photos = slides.map((slide) =>
       Array.from(slide.querySelectorAll<HTMLElement>("[data-market-photo]")),
     );
+    const dots = slides.map((slide) =>
+      Array.from(slide.querySelectorAll<HTMLButtonElement>("[data-market-dot]")),
+    );
 
     // No rail, nothing to scroll: the markup is left exactly as shipped.
     if (rail) {
-      // Hover, keyboard focus and being off screen all *hold* the clock rather
-      // than stop it, so leaving the band resumes the run where it was instead
-      // of starting it over.
-      let hovered = false;
+      // Keyboard focus and being off screen *hold* the clock rather than stop
+      // it, so coming back resumes the run where it was instead of starting it
+      // over. A pointer resting on the band is deliberately not a hold: the
+      // rotation keeps running under the cursor.
       let focused = false;
       let onScreen = false;
 
@@ -364,7 +409,7 @@ const imageSizes = {
         runMs: Number(markets.dataset.interval ?? 9000),
         autoAdvance: markets.dataset.autoAdvance === "true",
         tabs,
-        hold: () => hovered || focused || !onScreen,
+        hold: () => focused || !onScreen,
         onActive: (index) => {
           slides.forEach((slide, i) => {
             if (i === index) {
@@ -393,11 +438,27 @@ const imageSizes = {
               photo.toggleAttribute("data-visible", i === index && shot === step);
             });
           });
+
+          // The dots say the same thing as the cross-fade, for a visitor who
+          // reads the band as a single still.
+          dots.forEach((stack, i) => {
+            stack.forEach((dot, shot) => {
+              dot.toggleAttribute("data-current", i === index && shot === step);
+            });
+          });
         },
-        onProgress: (index, progress) =>
-          paintTabProgress(tabs, index, progress),
+        onProgress: (_index, progress) => {
+          if (pauseButton) paintRingProgress(pauseButton, progress);
+        },
         onPauseChange: (paused) => {
-          if (pauseButton) paintPauseControl(pauseButton, paused);
+          if (!pauseButton) return;
+
+          paintPauseControl(pauseButton, paused);
+
+          // A stopped clock writes no frames, so a ring left alone would freeze
+          // mid-arc and read as a stalled timer. Stopped means empty: the track
+          // alone is the button's border.
+          if (paused) paintRingProgress(pauseButton, 0);
         },
       });
 
@@ -440,6 +501,15 @@ const imageSizes = {
         });
       }
 
+      for (const dot of dots.flat()) {
+        dot.addEventListener("click", () => {
+          // Picking a shot is driving the band, so the rotation steps aside —
+          // the same call the tabs make.
+          controller.pause();
+          controller.goToStep(Number(dot.dataset.index ?? 0));
+        });
+      }
+
       pauseButton?.addEventListener("click", () => controller.toggle());
 
       markets.addEventListener("keydown", (event) => {
@@ -464,23 +534,26 @@ const imageSizes = {
         tabs[next]?.focus();
       });
 
-      markets.addEventListener("pointerenter", (event) => {
-        // A finger is not hovering: only a mouse, resting on the band, holds
-        // the clock.
-        if (event.pointerType !== "mouse") return;
+      // No hover listener on purpose: a pointer resting on the band must not
+      // stop the rotation. Focus still holds it, which is what keeps a keyboard
+      // visitor from being moved mid-read.
+      markets.addEventListener("focusin", (event) => {
+        const target = event.target;
 
-        hovered = true;
-        controller.refresh();
-      });
+        // The control's own focus is not a hold. Pressing it is a request for
+        // motion, and a rail that held its own clock could never resume — so
+        // focus on the control clears the flag, and focus anywhere else in the
+        // band sets it.
+        if (
+          pauseButton &&
+          target instanceof Node &&
+          pauseButton.contains(target)
+        ) {
+          focused = false;
+          controller.refresh();
+          return;
+        }
 
-      markets.addEventListener("pointerleave", (event) => {
-        if (event.pointerType !== "mouse") return;
-
-        hovered = false;
-        controller.refresh();
-      });
-
-      markets.addEventListener("focusin", () => {
         focused = true;
         controller.refresh();
       });
@@ -540,6 +613,31 @@ const imageSizes = {
     opacity: 1;
   }
 
+  /* The dots inside a market's frame. Hidden until JavaScript runs, because
+     without it a slide shows a single still and there is nothing to count. The
+     visible dot is the inner span; the button around it is a 22 px touch
+     target, since a 6 px dot cannot be hit. */
+  [data-market-dots] {
+    display: none;
+  }
+
+  [data-markets][data-enhanced] [data-market-dots] {
+    display: flex;
+  }
+
+  [data-market-dot] > span {
+    transition:
+      width 240ms var(--ease-out-soft),
+      background-color 240ms var(--ease-out-soft);
+  }
+
+  /* The dot in view stretches into a short pill rather than just brightening:
+     on a photo the change has to survive whatever is behind it. */
+  [data-market-dot][data-current] > span {
+    width: 1rem;
+    background: var(--color-cream-50);
+  }
+
   [data-market-tabs] [role="tab"] {
     border-bottom: 2px solid transparent;
   }
@@ -570,7 +668,8 @@ const imageSizes = {
 
   @media (prefers-reduced-motion: reduce) {
     [data-markets] [data-market-copy],
-    [data-market-photo] {
+    [data-market-photo],
+    [data-market-dot] > span {
       transition: none;
     }
   }

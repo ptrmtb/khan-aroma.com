@@ -137,24 +137,48 @@
 /* A rail is grabbable with a mouse — but only once JavaScript can drag it, so
    the cursor never promises something a no-JS page cannot do. The controller
    only ever drags a mouse: touch and pen keep the browser's own inertia, which
-   is better than ours. */
+   is better than ours. The two cursors are 32 px drawings with a white halo, so
+   they read over the pale page and over dark photography alike; the keywords
+   after them are the fallback. See public/cursors/CREDITS.md. */
 [data-enhanced] [data-rail] {
-  cursor: grab;
+  cursor: url("/cursors/drag.svg") 16 16, grab;
 }
 
 /* While a drag is in flight the snap must not fight the pointer, and neither
-   must the smooth-scrolling we ask for when a slide changes. */
+   must the smooth-scrolling we ask for when a slide changes. The attribute
+   stays set through the settle that follows the release, which is the only way
+   that glide can be seen at all — see `moveTo` in src/lib/carousel.ts. */
 [data-rail][data-dragging] {
-  cursor: grabbing;
+  cursor: url("/cursors/drag-active.svg") 16 16, grabbing;
   scroll-snap-type: none;
   scroll-behavior: auto;
   user-select: none;
 }
 
-/* The progress underline under the active tab, written once a frame by the
-   controller. Without JavaScript `--progress` is never set, so the bar stays
-   invisible and the tab keeps its plain rule. */
-[data-tab-progress] {
-  transform: scaleX(var(--progress, 0));
-  transform-origin: left center;
+/* The ring around a rail's pause control, written once a frame by the
+   controller as a single 0 → 1 custom property on the button. `pathLength="1"`
+   on the progress circle makes its dash length equal that number, so no
+   arithmetic is needed here — `stroke-dashoffset: calc(…)` is avoided on
+   purpose, as some engines still handle it badly. Without JavaScript, or while
+   paused, `--progress` is unset: the arc is empty and the track alone reads as
+   the button's border. */
+[data-carousel-ring] [data-ring-track],
+[data-carousel-ring] [data-ring-fill] {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+[data-carousel-ring] [data-ring-track] {
+  stroke: var(--color-line);
+}
+
+[data-carousel-ring] [data-ring-fill] {
+  stroke: var(--color-gold-500);
+  stroke-linecap: round;
+  stroke-dasharray: var(--progress, 0) 1;
+}
+
+[data-carousel-pause]:hover [data-ring-track],
+[data-carousel-pause]:focus-visible [data-ring-track] {
+  stroke: var(--color-ink-950);
 }

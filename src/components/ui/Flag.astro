@@ -1,0 +1,74 @@
+---
+import type { Locale } from "../../lib/i18n";
+
+interface Props {
+  /** Which flag to draw. */
+  locale: Locale;
+  /** Extra classes, e.g. to override the size. */
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+
+/**
+ * One set of clip ids per locale, not per instance. The picker draws a flag
+ * twice at most — the locale in the trigger, the other one in the panel — so
+ * the same flag never appears twice on a page and these ids cannot collide.
+ */
+const counter = `flag-counter-${locale}`;
+---
+
+{/*
+  Both flags are drawn, not fetched. The locale set is exactly two, so a flag
+  pack would be build weight for nothing, and a drawn flag can be told to keep
+  the two the same size in the picker instead of shipping a file per size.
+
+  They share one 60×30 box rather than each flag's own ratio (Indonesia is 2:3,
+  the Jack 1:2), which is what makes them read as a pair. The Jack is the
+  canonical 60×30 construction, counterchanged diagonals and all; the Indonesian
+  bands are drawn in the flag's usual deep red rather than screen red, so a
+  20 px flag does not shout next to the brand's gold.
+*/}
+<svg
+  viewBox="0 0 60 30"
+  class:list={[
+    "h-2.5 w-5 shrink-0 rounded-[2px] ring-1 ring-ink-950/15 ring-inset",
+    className,
+  ]}
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    locale === "id" ? (
+      <>
+        <path d="M0 0h60v15H0z" fill="#ce1126" />
+        <path d="M0 15h60v15H0z" fill="#ffffff" />
+      </>
+    ) : (
+      <>
+        <defs>
+          <clipPath id={counter}>
+            {/*
+              The four triangles the red diagonals are confined to, copied from
+              the canonical 60×30 file. After each `z` the current point is the
+              start of the subpath it just closed, which is what the following
+              `v`/`h` commands move from — no explicit `M` needed.
+            */}
+            <path d="M30 15h30v15z v15h-30z h-30v-15z v-15h30z" />
+          </clipPath>
+        </defs>
+
+        <path d="M0 0h60v30H0z" fill="#012169" />
+        <path d="M0 0 60 30M60 0 0 30" stroke="#ffffff" stroke-width="6" />
+        <path
+          d="M0 0 60 30M60 0 0 30"
+          clip-path={`url(#${counter})`}
+          stroke="#c8102e"
+          stroke-width="4"
+        />
+        <path d="M30 0v30M0 15h60" stroke="#ffffff" stroke-width="10" />
+        <path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6" />
+      </>
+    )
+  }
+</svg>

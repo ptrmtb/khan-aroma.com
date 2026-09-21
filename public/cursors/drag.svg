@@ -1,0 +1,28 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="32"
+  height="32"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <!--
+    The drag cursor for the home-page rails: Lucide's `move-horizontal` glyph
+    (ISC licence — see CREDITS.md), drawn twice so the 2-unit stroke carries a
+    white halo. That is what lets the same cursor read over the pale page and
+    over dark photography. The three paths are copied verbatim from
+    https://lucide.dev/icons/move-horizontal — nothing else here is bespoke.
+    The pointer's hotspot is 16 16, the middle of the glyph.
+  -->
+  <g stroke="#ffffff" stroke-width="4">
+    <path d="m18 8 4 4-4 4" />
+    <path d="M2 12h20" />
+    <path d="m6 8-4 4 4 4" />
+  </g>
+  <g stroke="#14140f" stroke-width="2">
+    <path d="m18 8 4 4-4 4" />
+    <path d="M2 12h20" />
+    <path d="m6 8-4 4 4 4" />
+  </g>
+</svg>
