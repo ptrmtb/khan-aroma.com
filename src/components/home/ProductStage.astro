@@ -1,0 +1,416 @@
+---
+import { Image } from "astro:assets";
+
+import type { Product, SiteContent } from "../../content/schemas";
+import { resolveCta } from "../../lib/cta";
+import { media } from "../../lib/media";
+import type { StageVariant } from "../../lib/variants";
+import Button from "../ui/Button.astro";
+import FlavourTabs from "./FlavourTabs.astro";
+
+interface Props {
+  products: Product[];
+  site: SiteContent;
+  stageLabel: string;
+  autoAdvance?: boolean;
+  intervalMs?: number;
+  /** Compared in /preview/hero/. */
+  stage?: StageVariant;
+}
+
+const {
+  products,
+  site,
+  stageLabel,
+  autoAdvance = true,
+  intervalMs = 3500,
+  stage = "spotlight",
+} = Astro.props;
+
+/** How much of the shelf one pack occupies, per presentation variant. */
+const slideWidth = {
+  spotlight: "basis-[44%] sm:basis-[30%] lg:basis-[24%]",
+  shelf: "basis-[32%] sm:basis-[22%] lg:basis-[15.5%]",
+  drift: "basis-[52%] sm:basis-[36%] lg:basis-[21%]",
+}[stage];
+---
+
+<section
+  data-stage
+  data-stage-variant={stage}
+  data-auto-advance={autoAdvance ? "true" : "false"}
+  data-interval={intervalMs}
+  class="relative"
+  aria-roledescription="carousel"
+>
+  <p class="text-center text-[0.7rem] font-semibold tracking-[0.24em] text-ink-500 uppercase">
+    {stageLabel}
+  </p>
+    <div class="mt-5 sm:mt-10">
+    <FlavourTabs products={products} />
+  </div>
+
+  <div class="relative mt-4 overflow-hidden sm:mt-8">
+    <!-- One huge ghost flavour name behind the shelf, desktop only. It lives
+         here rather than inside a slide so a long name cannot widen the
+         horizontally scrollable row. -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 top-0 z-0 hidden h-[var(--pack-h)] items-center justify-center overflow-hidden lg:flex"
+    >
+      {
+        products.map((product, index) => (
+          <span
+            data-ghost
+            class:list={[
+              "font-display text-ghost whitespace-nowrap text-ink-950/6",
+              index !== 0 && "hidden",
+            ]}
+          >
+            {product.name}
+          </span>
+        ))
+      }
+    </div>
+
+    <!-- The hairline the packs stand on: one continuous shelf, drawn at their
+         shared baseline. -->
+    <div
+      data-shelf
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 z-0 border-t border-line"
+    >
+    </div>
+
+    <div
+      data-stage-viewport
+      class="-mx-5 flex snap-x snap-mandatory gap-1 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0 [&::-webkit-scrollbar]:hidden"
+    >
+      {
+        products.map((product, index) => {
+          const cta = resolveCta(product.cta, site);
+
+          return (
+            <article
+              id={`slide-${product.slug}`}
+              data-slide
+              data-index={index}
+              role="tabpanel"
+              aria-labelledby={`tab-${product.slug}`}
+              style={`--tint:${product.tint}`}
+              class:list={["relative flex-none snap-center px-2 sm:px-3", slideWidth]}
+            >
+              <div
+                data-bloom
+                aria-hidden="true"
+                class="pointer-events-none absolute top-[36%] left-1/2 -z-10 aspect-square w-[min(28rem,125%)] -translate-x-1/2 -translate-y-1/2 rounded-full"
+              >
+              </div>
+
+              <div
+                data-pack
+                class="relative z-10 mx-auto flex h-[var(--pack-h)] items-end justify-center"
+              >
+                <Image
+                  src={media(product.image)}
+                  alt={product.imageAlt ?? product.name}
+                  width={720}
+                  sizes="(min-width: 1024px) 24vw, 44vw"
+                  class="h-full w-auto object-contain [filter:drop-shadow(0_16px_14px_rgb(20_20_15/0.14))]"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchpriority={index === 0 ? "high" : "auto"}
+                />
+                {/* Contact shadow, so the pack sits on the shelf. */}
+                <span
+                  data-contact
+                  aria-hidden="true"
+                  class="pointer-events-none absolute -bottom-1 left-1/2 h-3 w-[58%] -translate-x-1/2"
+                >
+                </span>
+              </div>
+
+              <!-- Per-slide caption, wide screens only: a pack occupies a
+                   quarter of the shelf there, so this sits neatly under the
+                   active one. Phones use the shared block below instead. -->
+              <div data-caption class="mt-6 hidden text-center lg:block">
+                <p class="text-sm font-semibold tracking-tight text-ink-950">{product.name}</p>
+                {product.note && <p class="mt-1 text-xs text-ink-500">{product.note}</p>}
+                <div class="mt-4 flex justify-center">
+                  <Button cta={cta} variant="primary" size="md" />
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+
+  <!-- One shared caption for narrow screens. A phone slide is barely 140px
+       wide, which wrapped both the flavour name and the button; here the
+       block is as wide as the stage and simply follows the pack on stage. -->
+  <div data-stage-caption class="mt-5 text-center sm:mt-7 lg:hidden">
+    {
+      products.map((product, index) => {
+        const cta = resolveCta(product.cta, site);
+
+        return (
+          <div
+            data-stage-caption-item
+            data-index={index}
+            class:list={["flex flex-col items-center", index !== 0 && "hidden"]}
+          >
+            <p class="text-base font-semibold tracking-tight text-ink-950">{product.name}</p>
+            {product.note && <p class="mt-1 text-sm text-ink-500">{product.note}</p>}
+            <div class="mt-4">
+              <Button cta={cta} variant="primary" size="md" />
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+
+
+</section>
+
+<script>
+  // Progressive enhancement. Without JavaScript every pack is still on the
+  // shelf and the row still swipes natively; JS adds the active state, the
+  // auto advance and the tab controls.
+  const stage = document.querySelector<HTMLElement>("[data-stage]");
+
+  if (stage) {
+    const viewport = stage.querySelector<HTMLElement>("[data-stage-viewport]");
+    const slides = Array.from(stage.querySelectorAll<HTMLElement>("[data-slide]"));
+    const tabs = Array.from(stage.querySelectorAll<HTMLButtonElement>("[data-tab]"));
+    const ghosts = Array.from(stage.querySelectorAll<HTMLElement>("[data-ghost]"));
+    const stageCaptions = Array.from(
+      stage.querySelectorAll<HTMLElement>("[data-stage-caption-item]"),
+    );
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const interval = Number(stage.dataset.interval ?? 3500);
+    const wantsAutoAdvance = stage.dataset.autoAdvance === "true" && !reducedMotion;
+
+    /** Wide screens fit several packs at once, so there is nothing to advance. */
+    const isScrollable = (): boolean =>
+      viewport !== null && viewport.scrollWidth - viewport.clientWidth > 16;
+
+    let activeIndex = 0;
+    let timer: number | undefined;
+    let autoStopped = false;
+
+    const setActive = (index: number, revealTab = true): void => {
+      activeIndex = index;
+
+      slides.forEach((slide, i) => {
+        slide.toggleAttribute("data-active", i === index);
+      });
+
+      ghosts.forEach((ghost, i) => {
+        ghost.classList.toggle("hidden", i !== index);
+      });
+
+      stageCaptions.forEach((caption, i) => {
+        caption.classList.toggle("hidden", i !== index);
+      });
+
+      tabs.forEach((tab, i) => {
+        tab.setAttribute("aria-selected", i === index ? "true" : "false");
+      });
+
+      // Keep the active flavour name visible in the horizontal tab row. Not on
+      // the initial call: on a short phone that would drag the whole page down
+      // to the tab row before the visitor has scrolled anything.
+      if (revealTab) {
+        tabs[index]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    };
+
+    const goTo = (index: number, behavior: ScrollBehavior = "smooth"): void => {
+      const target = slides[index];
+      if (!target) return;
+
+      setActive(index);
+      target.scrollIntoView({ behavior, inline: "center", block: "nearest" });
+    };
+
+    const stopAuto = (): void => {
+      autoStopped = true;
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = undefined;
+    };
+
+    const startAuto = (): void => {
+      if (!wantsAutoAdvance || autoStopped || !isScrollable() || slides.length < 2) return;
+      if (timer !== undefined) window.clearInterval(timer);
+
+      timer = window.setInterval(() => {
+        goTo((activeIndex + 1) % slides.length);
+      }, interval);
+    };
+
+    setActive(0, false);
+    stage.dataset.enhanced = "true";
+    startAuto();
+
+    if (viewport) {
+      // Which pack is "on stage" is decided by proximity to the centre of the
+      // shelf, not by how much of it is visible: four packs can be fully
+      // visible at once on a wide screen, which makes visibility ambiguous.
+      // It is only evaluated on real scrolling, so the first pack is active on
+      // load rather than whichever happens to sit mid-shelf.
+      let frame = 0;
+
+      const pickActiveByPosition = (): void => {
+        frame = 0;
+
+        const viewportRect = viewport.getBoundingClientRect();
+        const centre = viewportRect.left + viewportRect.width / 2;
+
+        let best: HTMLElement | undefined;
+        let bestDistance = Number.POSITIVE_INFINITY;
+
+        for (const slide of slides) {
+          const rect = slide.getBoundingClientRect();
+          if (rect.right < viewportRect.left || rect.left > viewportRect.right) continue;
+
+          const distance = Math.abs(rect.left + rect.width / 2 - centre);
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            best = slide;
+          }
+        }
+
+        if (best) setActive(Number(best.dataset.index ?? 0));
+      };
+
+      viewport.addEventListener(
+        "scroll",
+        () => {
+          if (!isScrollable()) return;
+          if (frame === 0) frame = window.requestAnimationFrame(pickActiveByPosition);
+        },
+        { passive: true },
+      );
+
+      window.addEventListener("resize", () => {
+        if (isScrollable()) startAuto();
+        else stopAuto();
+      });
+    }
+
+    // Any deliberate interaction wins over the timer, for good.
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => {
+        stopAuto();
+        goTo(Number(tab.dataset.tab ?? 0));
+      });
+    }
+
+    stage.addEventListener("keydown", (event) => {
+      if (!(event instanceof KeyboardEvent)) return;
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+
+      event.preventDefault();
+      stopAuto();
+
+      const next =
+        event.key === "ArrowLeft"
+          ? (activeIndex - 1 + slides.length) % slides.length
+          : event.key === "ArrowRight"
+            ? (activeIndex + 1) % slides.length
+            : event.key === "Home"
+              ? 0
+              : slides.length - 1;
+
+      goTo(next);
+      tabs[next]?.focus();
+    });
+
+    for (const event of ["pointerdown", "touchstart", "wheel"] as const) {
+      viewport?.addEventListener(event, stopAuto, { passive: true });
+    }
+
+    stage.addEventListener("mouseenter", stopAuto);
+    stage.addEventListener("focusin", stopAuto);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopAuto();
+    });
+  }
+</script>
+
+<style is:global>
+  [data-stage] {
+    /* Phones get a shorter pack so the tabs and the audience links below the
+       shelf stay within the first screen. */
+    --pack-h: clamp(12rem, 46vw, 19rem);
+  }
+
+  [data-shelf] {
+    top: var(--pack-h);
+  }
+
+  /* Neighbours recede so the active pack reads as the one on stage. */
+  [data-stage] [data-pack] {
+    transform: scale(0.84);
+    opacity: 0.5;
+    transition:
+      transform 320ms var(--ease-out-soft),
+      opacity 320ms var(--ease-out-soft);
+  }
+
+  [data-stage] [data-slide][data-active] [data-pack] {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  [data-stage] [data-bloom] {
+    background: radial-gradient(
+      circle at center,
+      color-mix(in oklab, var(--tint) 26%, transparent) 0%,
+      transparent 68%
+    );
+    opacity: 0.4;
+    transition: opacity 320ms var(--ease-out-soft);
+  }
+
+  [data-stage] [data-slide][data-active] [data-bloom] {
+    opacity: 1;
+  }
+
+  [data-stage] [data-contact] {
+    background: radial-gradient(
+      ellipse at center,
+      rgb(20 20 15 / 0.3) 0%,
+      transparent 72%
+    );
+  }
+
+  [data-stage] [data-ghost] {
+    transition: opacity 320ms var(--ease-out-soft);
+  }
+
+  /* Once JavaScript is running only the pack on stage shows its caption, so
+     neighbouring names and buttons cannot be clipped mid-word at the edges.
+     Without JS every caption stays visible. */
+  [data-stage][data-enhanced] [data-slide]:not([data-active]) [data-caption] {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  [data-stage][data-enhanced] [data-slide][data-active] [data-caption] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 240ms var(--ease-out-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-stage] [data-pack],
+    [data-stage] [data-bloom],
+    [data-stage] [data-caption] {
+      transition: none;
+    }
+  }
+</style>

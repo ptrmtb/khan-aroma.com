@@ -20,42 +20,40 @@ export const ctaSchema = z.object({
   note: z.string().optional(),
 });
 
-export const panelSchema = z.object({
-  id: z.enum(["produk", "maklon", "reseller"]),
-  /** Label on the audience switcher chip. */
-  chipLabel: z.string(),
-  kicker: z.string(),
-  title: z.string(),
-  body: z.string(),
-  highlightsLabel: z.string().optional(),
-  highlights: z.array(z.string()).default([]),
-  /** Path in `/media/...` form, as written by the CMS. */
-  image: z.string().optional(),
+/**
+ * A flavour on the hero stage. The six T'RASA 1 kg packs are the real
+ * catalogue, shown as cut-out physical objects rather than flat mockups.
+ */
+export const productSchema = z.object({
+  name: z.string(),
+  slug: z.string(),
+  note: z.string().optional(),
+  /** Cut-out packshot, `/media/products/cutout/<slug>.webp`. */
+  image: z.string(),
   imageAlt: z.string().optional(),
-  ctaPrimary: ctaSchema,
-  ctaSecondary: ctaSchema.optional(),
+  /** Flavour colour: drives the bloom behind the pack and the active tab rule. */
+  tint: z.string(),
+  /** Contextual order CTA shown while this flavour is on stage. */
+  cta: ctaSchema,
 });
 
 export const heroSchema = z.object({
-  eyebrow: z.string(),
-  title: z.string(),
-  subtitle: z.string(),
-  /** Optional full-bleed background for the centered desktop composition. */
-  backdrop: z.string().optional(),
-  /** Accessible label for the audience switcher group. */
-  chipsLabel: z.string(),
-  panels: z.array(panelSchema).min(1),
-  rail: z.object({
-    label: z.string(),
-    hint: z.string().optional(),
-    items: z.array(
-      z.object({
-        name: z.string(),
-        note: z.string().optional(),
-        image: z.string(),
-      }),
-    ),
+  /** Small brand label above the product stage, e.g. "T'RASA by KHAN-Aroma". */
+  stageLabel: z.string(),
+  headline: z.string(),
+  subheadline: z.string(),
+  /** A single line that cross-fades between audience promises. */
+  audienceLine: z.object({
+    intervalMs: z.number().default(4500),
+    items: z.array(z.string()).min(1),
   }),
+  /** Plain text links that replace the old audience chips. */
+  audienceLinks: z.array(ctaSchema).min(1),
+  carousel: z.object({
+    autoAdvance: z.boolean().default(true),
+    intervalMs: z.number().default(3500),
+  }),
+  products: z.array(productSchema).min(1),
 });
 
 export const seoSchema = z.object({
@@ -111,7 +109,7 @@ export const siteSchema = z.object({
 });
 
 export type Cta = z.infer<typeof ctaSchema>;
-export type Panel = z.infer<typeof panelSchema>;
+export type Product = z.infer<typeof productSchema>;
 export type HeroContent = z.infer<typeof heroSchema>;
 export type SiteContent = z.infer<typeof siteSchema>;
 export type PageContent = z.infer<typeof pageSchema>;

@@ -1,6 +1,8 @@
 ---
 import "../styles/global.css";
 
+import instrumentSerifLatin from "@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url";
+
 import Footer from "../components/layout/Footer.astro";
 import Header from "../components/layout/Header.astro";
 import type { SiteContent } from "../content/schemas";
@@ -75,7 +77,7 @@ const alt = alternates(Astro.url.pathname);
 
     <meta
       name="theme-color"
-      content="#08080a"
+      content="#ffffff"
     />
     <meta
       property="og:type"
@@ -117,10 +119,19 @@ const alt = alternates(Astro.url.pathname);
       sizes="32x32"
     />
 
+    <!-- The headline is the LCP element, so its face is fetched up front. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={instrumentSerifLatin}
+      crossorigin
+    />
+
     <slot name="head" />
   </head>
 
-  <body class="min-h-dvh bg-cream-50">
+  <body class="min-h-dvh bg-surface">
     <a
       href="#main"
       class="sr-only rounded-pill focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-ink-950 focus:px-4 focus:py-2 focus:text-sm focus:text-cream-50"

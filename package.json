@@ -13,10 +13,13 @@
     "preview:worker": "wrangler dev",
     "deploy": "astro build && wrangler deploy",
     "media": "node scripts/media.mjs",
+    "cutout": "python3 scripts/cutout.py && node scripts/cutout.mjs",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.1.6",
     "tailwindcss": "^4.3.3"

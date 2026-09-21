@@ -6,45 +6,33 @@
  * string, so query params would silently render the default in production.
  */
 
-export type Mechanism = "chips" | "deck";
-export type DesktopLayout = "split" | "centered" | "three";
+export type StageVariant = "spotlight" | "shelf" | "drift";
 
 export interface HeroVariant {
   slug: string;
   label: string;
   note: string;
-  mechanism: Mechanism;
-  desktop: DesktopLayout;
+  stage: StageVariant;
 }
 
 export const HERO_VARIANTS: HeroVariant[] = [
   {
-    slug: "chips-split",
-    label: "A · Chip swap + split layout",
-    note: "Audience chips switch the panel instantly with zero JS. Candidate for production.",
-    mechanism: "chips",
-    desktop: "split",
+    slug: "spotlight",
+    label: "A · Spotlight",
+    note: "One pack on stage, neighbours peeking, auto-advancing. Candidate for production.",
+    stage: "spotlight",
   },
   {
-    slug: "deck-split",
-    label: "B · Swipe deck + split layout",
-    note: "Three panels side by side in a native snap rail. Richer, but panels 2–3 need discovery.",
-    mechanism: "deck",
-    desktop: "split",
+    slug: "shelf",
+    label: "B · Lineup shelf",
+    note: "All six packs on one shelf at once, the active one stepping forward. No auto-advance.",
+    stage: "shelf",
   },
   {
-    slug: "chips-centered",
-    label: "C · Centered over imagery",
-    note: "Editorial composition over the T’RASA backdrop. Desktop-only difference.",
-    mechanism: "chips",
-    desktop: "centered",
-  },
-  {
-    slug: "chips-three",
-    label: "D · Three panels at once",
-    note: "All three doors visible together from 1280px up.",
-    mechanism: "chips",
-    desktop: "three",
+    slug: "drift",
+    label: "C · Wide drift",
+    note: "Fewer, larger packs with more air between them, so the flavour typing carries the row.",
+    stage: "drift",
   },
 ];
 

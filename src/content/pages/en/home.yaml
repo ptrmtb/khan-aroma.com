@@ -3,104 +3,109 @@ seo:
   description: "Beverage powders, premixes and ingredient solutions for cafés, hotels, restaurants and F&B brands. Contract manufacturing, custom formulas and cost-of-goods support from KHAN-Aroma."
 
 hero:
-  eyebrow: "PT Kharisma Aroma Nusantara"
-  # Wajib: tagline resmi tetap dalam Bahasa Indonesia di kedua locale.
-  title: "“Beverage Ingredient Solution” untuk bisnis F&B Anda!"
-  subtitle: "Beverage powders, premixes and raw ingredients — from recipe development to cost-of-goods calculation. One stop for your F&B business."
-  backdrop: "/media/trasa/hero-poster.webp"
-  chipsLabel: "Choose what you need"
+  # Small label above the product stage.
+  stageLabel: "T’RASA by KHAN-Aroma"
+  # Mandatory: the official tagline stays in Bahasa Indonesia in every locale.
+  headline: "“Beverage Ingredient Solution” untuk bisnis F&B Anda!"
+  subheadline: "Six ready-to-mix flavours in 1 kg packs — plus contract manufacturing and custom formulas for your business."
 
-  panels:
-    - id: produk
-      chipLabel: "Buy products"
-      kicker: "T’RASA by KHAN-Aroma"
-      title: "Premium drinks, just add water."
-      body: "Six favourite flavours in 1 kg packs — practical, consistent, and sized for small cafés, warungs, or your own kitchen."
-      highlightsLabel: "Signature flavours"
-      highlights:
-        - "Dark Chocolate"
-        - "Matcha Latte"
-        - "Lemon Tea"
-        - "Lemongrass Tea"
-        - "Lychee Tea"
-        - "Mango Tea"
-      image: "/media/trasa-beverage-making.jpeg"
-      imageAlt: "T’RASA drinks being prepared"
-      ctaPrimary:
-        label: "Order via WhatsApp"
+  # One line that cross-fades between audience promises.
+  audienceLine:
+    intervalMs: 4500
+    items:
+      - "The same taste in the first cup and the thousandth."
+      - "Your exclusive formula, made by us."
+      - "Start small and grow with our team."
+
+  # Three plain text links — these replace the chips.
+  audienceLinks:
+    - label: "For cafés & restaurants"
+      kind: "whatsapp"
+      audience: "b2b"
+      message: "Hello KHAN-Aroma, I run a café/restaurant and would like to know about your beverage ingredient solutions."
+    - label: "For F&B brands — contract manufacturing"
+      kind: "whatsapp"
+      audience: "b2b"
+      message: "Hello KHAN-Aroma, I would like a consultation about contract manufacturing for my business."
+    - label: "For resellers"
+      kind: "whatsapp"
+      audience: "reseller"
+      message: "Hello KHAN-Aroma, I am interested in becoming a reseller. Please share the minimum order and partnership details."
+
+  carousel:
+    autoAdvance: true
+    intervalMs: 3500
+
+  # The six T’RASA 1 kg packs are the real catalogue.
+  products:
+    - name: "Dark Chocolate"
+      slug: "dark-chocolate"
+      note: "Deep cocoa"
+      tint: "#4a2c1a"
+      image: "/media/products/cutout/dark-chocolate.webp"
+      imageAlt: "T’RASA Dark Chocolate 1 kg pack"
+      cta:
+        label: "Order Dark Chocolate"
         kind: "whatsapp"
         audience: "b2c"
-        message: "Hello KHAN-Aroma, I would like to order T’RASA products in 1 kg packs."
-      ctaSecondary:
-        label: "Shop on Shopee"
-        kind: "placeholder"
-        note: "Coming soon"
+        message: "Hello KHAN-Aroma, I would like to order T’RASA Dark Chocolate in a 1 kg pack."
 
-    - id: maklon
-      chipLabel: "Manufacturing"
-      kicker: "For F&B brands and businesses"
-      title: "Your exclusive formula, made by us."
-      body: "KHAN Experience Centre is our R&D hub: we help you create the best recipe, supply the ingredients, calculate your cost of goods, and recommend a selling price that fits your target market."
-      highlightsLabel: "What you get"
-      highlights:
-        - "Custom formulas"
-        - "Batch-to-batch consistency"
-        - "Cost-of-goods and pricing support"
-      image: "/media/khan-experience-center-01.jpeg"
-      imageAlt: "Consultation and product development area at the KHAN Experience Centre"
-      ctaPrimary:
-        label: "Free consultation"
+    - name: "Matcha Latte"
+      slug: "matcha-latte"
+      note: "Creamy and smooth"
+      tint: "#2f6b3c"
+      image: "/media/products/cutout/matcha-latte.webp"
+      imageAlt: "T’RASA Matcha Latte 1 kg pack"
+      cta:
+        label: "Order Matcha Latte"
         kind: "whatsapp"
-        audience: "b2b"
-        message: "Hello KHAN-Aroma, I would like a consultation about contract manufacturing for my business."
-      ctaSecondary:
-        label: "Book an Experience Centre session"
-        kind: "whatsapp"
-        audience: "b2b"
-        message: "Hello KHAN-Aroma, I would like to book a session at the KHAN Experience Centre."
+        audience: "b2c"
+        message: "Hello KHAN-Aroma, I would like to order T’RASA Matcha Latte in a 1 kg pack."
 
-    - id: reseller
-      chipLabel: "Reseller"
-      kicker: "For resellers and partners"
-      title: "Sell drinks whose taste is already proven."
-      body: "Start small with support from our products and our team. A good fit for online sellers, baking and beverage supply stores, kiosks and communities."
-      highlightsLabel: "Partner benefits"
-      highlights:
-        - "Low minimum order"
-        - "Product and sales support"
-        - "Quick to start"
-      image: "/media/our-product-ready-to-be-shipped.jpeg"
-      imageAlt: "KHAN-Aroma stock packed and ready to ship to reseller partners"
-      ctaPrimary:
-        label: "Register as reseller"
+    - name: "Lemon Tea"
+      slug: "lemon-tea"
+      note: "Fresh, lightly tart"
+      tint: "#8fb339"
+      image: "/media/products/cutout/lemon-tea.webp"
+      imageAlt: "T’RASA Lemon Tea 1 kg pack"
+      cta:
+        label: "Order Lemon Tea"
         kind: "whatsapp"
-        audience: "reseller"
-        message: "Hello KHAN-Aroma, I am interested in becoming a reseller. Please share the minimum order and partnership details."
-      ctaSecondary:
-        label: "Ask about the programme"
-        kind: "whatsapp"
-        audience: "reseller"
-        message: "Hello KHAN-Aroma, I would like to know more about the reseller programme."
+        audience: "b2c"
+        message: "Hello KHAN-Aroma, I would like to order T’RASA Lemon Tea in a 1 kg pack."
 
-  rail:
-    label: "Best-selling flavours — 1 kg packs"
-    hint: "Swipe to see every flavour"
-    items:
-      - name: "Dark Chocolate"
-        note: "Deep cocoa"
-        image: "/media/products/dark-chocolate.png"
-      - name: "Matcha Latte"
-        note: "Creamy and smooth"
-        image: "/media/products/matcha-latte.jpeg"
-      - name: "Lemon Tea"
-        note: "Fresh, lightly tart"
-        image: "/media/products/lemon-tea.png"
-      - name: "Lemongrass Tea"
-        note: "Tropical lemongrass"
-        image: "/media/products/lemongrass-tea.jpeg"
-      - name: "Lychee Tea"
-        note: "Sweet lychee aroma"
-        image: "/media/products/lychee-tea.jpeg"
-      - name: "Mango Tea"
-        note: "Tropical mango"
-        image: "/media/products/mango-tea.png"
+    - name: "Lemongrass Tea"
+      slug: "lemongrass-tea"
+      note: "Tropical lemongrass"
+      tint: "#1f5e3a"
+      image: "/media/products/cutout/lemongrass-tea.webp"
+      imageAlt: "T’RASA Lemongrass Tea 1 kg pack"
+      cta:
+        label: "Order Lemongrass Tea"
+        kind: "whatsapp"
+        audience: "b2c"
+        message: "Hello KHAN-Aroma, I would like to order T’RASA Lemongrass Tea in a 1 kg pack."
+
+    - name: "Lychee Tea"
+      slug: "lychee-tea"
+      note: "Sweet lychee aroma"
+      tint: "#9e1b22"
+      image: "/media/products/cutout/lychee-tea.webp"
+      imageAlt: "T’RASA Lychee Tea 1 kg pack"
+      cta:
+        label: "Order Lychee Tea"
+        kind: "whatsapp"
+        audience: "b2c"
+        message: "Hello KHAN-Aroma, I would like to order T’RASA Lychee Tea in a 1 kg pack."
+
+    - name: "Mango Tea"
+      slug: "mango-tea"
+      note: "Tropical mango"
+      tint: "#e8912b"
+      image: "/media/products/cutout/mango-tea.webp"
+      imageAlt: "T’RASA Mango Tea 1 kg pack"
+      cta:
+        label: "Order Mango Tea"
+        kind: "whatsapp"
+        audience: "b2c"
+        message: "Hello KHAN-Aroma, I would like to order T’RASA Mango Tea in a 1 kg pack."

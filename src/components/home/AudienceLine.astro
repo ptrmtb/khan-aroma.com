@@ -1,0 +1,87 @@
+---
+interface Props {
+  items: string[];
+  /** How long each line stays on screen, in milliseconds. */
+  intervalMs?: number;
+  class?: string;
+}
+
+const { items, intervalMs = 4500, class: className } = Astro.props;
+
+/**
+ * Cross-fades through the audience promises with a pure CSS animation, so it
+ * keeps working without JavaScript. Screen readers get one static summary
+ * instead of three competing lines.
+ */
+const cycle = `${(items.length * intervalMs) / 1000}s`;
+---
+
+<p
+  class:list={["relative", className]}
+  style={`--cycle:${cycle};--count:${items.length}`}
+>
+  <span class="sr-only">{items.join(" · ")}</span>
+
+  <span
+    aria-hidden="true"
+    class="relative block"
+  >
+    {
+      items.map((item, index) => (
+        <span
+          data-audience-line
+          style={`--i:${index}`}
+          class:list={[
+            "block text-balance text-ink-600",
+            index === 0 ? "relative" : "absolute inset-0",
+          ]}
+        >
+          {item}
+        </span>
+      ))
+    }
+  </span>
+</p>
+
+<style is:global>
+  /* Each line fades in, holds, then fades out across one shared cycle.
+     The container keeps the height of the longest line so nothing shifts. */
+  [data-audience-line] {
+    opacity: 0;
+    animation: audience-line var(--cycle) linear infinite;
+    animation-delay: calc(var(--cycle) / var(--count) * var(--i));
+  }
+
+  [data-audience-line]:first-child {
+    opacity: 1;
+  }
+
+  @keyframes audience-line {
+    0% {
+      opacity: 0;
+    }
+    4% {
+      opacity: 1;
+    }
+    29% {
+      opacity: 1;
+    }
+    33%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Reduced motion: one static line, no timer. */
+  @media (prefers-reduced-motion: reduce) {
+    [data-audience-line] {
+      animation: none;
+      opacity: 0;
+    }
+
+    [data-audience-line]:first-child {
+      position: relative;
+      opacity: 1;
+    }
+  }
+</style>

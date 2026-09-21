@@ -1,430 +1,66 @@
 ---
-import { Image } from "astro:assets";
-
-import AudienceChips from "./AudienceChips.astro";
-import HeroPanels from "./HeroPanels.astro";
-import HeroProductRail from "./HeroProductRail.astro";
-import StickyCtaBar from "../ui/StickyCtaBar.astro";
 import type { HeroContent, SiteContent } from "../../content/schemas";
-import { resolveCta } from "../../lib/cta";
 import type { Locale } from "../../lib/i18n";
-import { optionalMedia } from "../../lib/media";
-import type { DesktopLayout, Mechanism } from "../../lib/variants";
+import type { StageVariant } from "../../lib/variants";
+import AudienceLine from "./AudienceLine.astro";
+import AudienceLinks from "./AudienceLinks.astro";
+import ProductStage from "./ProductStage.astro";
 
 interface Props {
   locale: Locale;
   hero: HeroContent;
   site: SiteContent;
-  /** Audience switching mechanism. Compared in /preview/hero. */
-  mechanism?: Mechanism;
-  /** Desktop composition. Compared in /preview/hero. */
-  desktop?: DesktopLayout;
+  /** Compared in /preview/hero/. */
+  stage?: StageVariant;
 }
 
-const {
-  locale,
-  hero,
-  site,
-  mechanism = "chips",
-  desktop = "split",
-} = Astro.props;
-
-const chips = hero.panels.map((panel) => ({
-  id: panel.id,
-  label: panel.chipLabel,
-}));
-
-const stickyItems = hero.panels.map((panel) => {
-  const cta = resolveCta(panel.ctaPrimary, site);
-  return {
-    id: panel.id,
-    label: cta.label,
-    href: cta.href ?? "#",
-    external: cta.external,
-  };
-});
-
-const firstPanelId = hero.panels[0]?.id ?? "produk";
-const backdrop =
-  desktop === "centered" ? optionalMedia(hero.backdrop) : undefined;
-
-const masterClass =
-  desktop === "split"
-    ? "lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12"
-    : "mx-auto max-w-3xl text-center";
+const { hero, site, stage = "spotlight" } = Astro.props;
 ---
 
-<section
-  data-hero
-  data-mechanism={mechanism}
-  data-desktop={desktop}
-  data-active={firstPanelId}
-  class="relative isolate overflow-hidden bg-ink-950 text-cream-50"
->
-  {
-    backdrop && (
-      <>
-        <Image
-          src={backdrop}
-          alt=""
-          width={1920}
-          class="absolute inset-0 -z-10 h-full w-full object-cover opacity-25"
-          loading="eager"
-          fetchpriority="high"
-        />
-        <div
-          class="absolute inset-0 -z-10 bg-gradient-to-b from-ink-950/80 via-ink-950/75 to-ink-950"
-          aria-hidden="true"
-        />
-      </>
-    )
-  }
+<!--
+  White, full-bleed, product-led. The headline states the business, one line
+  cross-fades the audience promise, and the rest of the hero is the shelf of
+  real packs. No chips, no proof pills, no legal name.
+-->
+<section class="relative bg-surface pt-6 pb-12 sm:pt-12 lg:pt-16 lg:pb-24">
+  <div class="mx-auto max-w-5xl px-5 text-center sm:px-8">
+    <span
+      aria-hidden="true"
+      class="mx-auto mb-5 block h-px w-14 bg-gold-500 sm:mb-6"
+    ></span>
 
-  <div
-    class="relative mx-auto w-full max-w-7xl px-5 pt-10 pb-28 sm:px-8 lg:pt-16 lg:pb-16"
-  >
-    <div
-      data-master
-      class={masterClass}
+    <h1
+      class="mx-auto max-w-4xl font-display text-hero text-balance text-ink-950"
     >
-      <div class:list={[desktop !== "split" && "flex flex-col items-center"]}>
-        <p
-          class="text-[0.7rem] font-semibold tracking-[0.28em] text-gold-400 uppercase"
-        >
-          {hero.eyebrow}
-        </p>
-        <h1 class="mt-4 text-display font-semibold text-balance">
-          {hero.title}
-        </h1>
-        <p
-          class="mt-5 max-w-xl text-base leading-relaxed text-ink-200 sm:text-lg"
-        >
-          {hero.subtitle}
-        </p>
-      </div>
+      {hero.headline}
+    </h1>
+    <!-- 
+    <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg">
+      {hero.subheadline}
+    </p> -->
 
-      <div
-        data-chips-wrap
-        class:list={[
-          "mt-6",
-          desktop === "split" ? "lg:mt-0" : "flex justify-center",
-        ]}
-      >
-        <AudienceChips
-          mechanism={mechanism}
-          chips={chips}
-          label={hero.chipsLabel}
-        />
-      </div>
-    </div>
-
-    <div class="mt-8 lg:mt-14">
-      <HeroPanels
-        panels={hero.panels}
-        site={site}
-      />
-    </div>
-
-    <HeroProductRail
-      label={hero.rail.label}
-      hint={hero.rail.hint}
-      items={hero.rail.items}
+    <AudienceLine
+      items={hero.audienceLine.items}
+      intervalMs={hero.audienceLine.intervalMs}
+      class="mx-auto mt-4 max-w-xl text-sm sm:text-base"
     />
   </div>
 
-  <StickyCtaBar items={stickyItems} />
+  <div class="mx-auto mt-5 max-w-7xl px-5 sm:mt-10 sm:px-8">
+    <ProductStage
+      products={hero.products}
+      site={site}
+      stageLabel={hero.stageLabel}
+      autoAdvance={hero.carousel.autoAdvance}
+      intervalMs={hero.carousel.intervalMs}
+      stage={stage}
+    />
+  </div>
+
+  <div class="mx-auto mt-6 max-w-3xl px-5 sm:mt-12 sm:px-8">
+    <AudienceLinks
+      links={hero.audienceLinks}
+      site={site}
+    />
+  </div>
 </section>
-
-<script>
-  // Progressive enhancement. With JS disabled the chips mechanism still works
-  // (pure CSS) and the deck still scrolls natively — JS only adds the active
-  // state that the sticky action bar and the deck chips depend on.
-  const hero = document.querySelector<HTMLElement>("[data-hero]");
-
-  if (hero) {
-    const panels = Array.from(
-      hero.querySelectorAll<HTMLElement>("[data-panel]"),
-    );
-    const chips = Array.from(hero.querySelectorAll<HTMLElement>("[data-chip]"));
-    const radios = Array.from(
-      hero.querySelectorAll<HTMLInputElement>('input[name="hero-panel"]'),
-    );
-    const mechanism = hero.getAttribute("data-mechanism");
-
-    const setActive = (id: string): void => {
-      hero.setAttribute("data-active", id);
-
-      for (const chip of chips) {
-        const isActive = chip.getAttribute("data-chip") === id;
-        chip.setAttribute("aria-current", isActive ? "true" : "false");
-      }
-    };
-
-    const activate = (id: string): void => {
-      const radio = radios.find(
-        (input) => input.getAttribute("data-radio") === id,
-      );
-      if (radio) radio.checked = true;
-      setActive(id);
-    };
-
-    const scrollDeckTo = (id: string): void => {
-      const target = hero.querySelector<HTMLElement>(`#hero-panel-${id}`);
-      target?.scrollIntoView({ inline: "center", block: "nearest" });
-    };
-
-    for (const radio of radios) {
-      radio.addEventListener("change", () => {
-        if (radio.checked) setActive(radio.getAttribute("data-radio") ?? "");
-      });
-    }
-
-    // Deck: whichever panel sits closest to the centre of the rail wins.
-    if (mechanism === "deck") {
-      const deck = hero.querySelector<HTMLElement>("[data-stage]");
-
-      if (deck) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            const visible = entries
-              .filter((entry) => entry.isIntersecting)
-              .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-            if (visible) {
-              setActive(
-                (visible.target as HTMLElement).getAttribute("data-panel") ??
-                  "",
-              );
-            }
-          },
-          { root: deck, threshold: 0.6 },
-        );
-
-        for (const panel of panels) observer.observe(panel);
-      }
-    }
-
-    // Anchor navigation (header links, deck chips) must switch the panel too.
-    hero.addEventListener("click", (event) => {
-      const target = event.target as HTMLElement | null;
-      const link = target?.closest<HTMLAnchorElement>(
-        'a[href^="#hero-panel-"]',
-      );
-      if (!link) return;
-
-      const id = (link.getAttribute("href") ?? "").replace("#hero-panel-", "");
-      activate(id);
-
-      if (mechanism === "deck") {
-        // Keep the jump horizontal; let the vertical scroll position be.
-        event.preventDefault();
-        scrollDeckTo(id);
-      }
-    });
-
-    // Sticky bar: only surface it when the active panel's own CTA row is off
-    // screen. Without JS the bar simply never appears and the inline CTA —
-    // which is always in the flow — remains the primary action.
-    const stickyBar = hero.querySelector<HTMLElement>("[data-sticky-bar]");
-    const ctaRows = Array.from(
-      hero.querySelectorAll<HTMLElement>("[data-cta-row]"),
-    );
-
-    if (stickyBar && ctaRows.length > 0) {
-      const visibleRows = new Set<Element>();
-
-      const ctaObserver = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) visibleRows.add(entry.target);
-            else visibleRows.delete(entry.target);
-          }
-
-          const activeId = hero.getAttribute("data-active");
-          const activeRowOnScreen = [...visibleRows].some(
-            (row) =>
-              (row as HTMLElement)
-                .closest("[data-panel]")
-                ?.getAttribute("data-panel") === activeId,
-          );
-
-          stickyBar.toggleAttribute("data-revealed", !activeRowOnScreen);
-        },
-        { threshold: 0.5 },
-      );
-
-      for (const row of ctaRows) ctaObserver.observe(row);
-    }
-
-    // Deep links such as /#hero-panel-maklon from the header on another page.
-    const hash = window.location.hash;
-
-    if (hash.startsWith("#hero-panel-")) {
-      const id = hash.replace("#hero-panel-", "");
-      activate(id);
-      if (mechanism === "deck") scrollDeckTo(id);
-    } else {
-      setActive(panels[0]?.getAttribute("data-panel") ?? "produk");
-    }
-  }
-</script>
-
-<style is:global>
-  /* ==========================================================================
-     Hero presentation variants. Global (not scoped) because the audience chips
-     and panels live in child components, but every rule is namespaced under
-     [data-hero] so nothing leaks.
-     ========================================================================== */
-
-  [data-hero] {
-    --hero-fade-in: 320ms;
-  }
-
-  /* Panels are hidden until the active mechanism reveals one. */
-  [data-hero] [data-panel] {
-    display: none;
-  }
-
-  /* --- Mechanism 1: chip switcher, pure CSS, zero JS ---------------------- */
-  /* Panel ids are fixed by the content schema, so these three rules are safe. */
-  [data-hero][data-mechanism="chips"]:has(#hero-radio-produk:checked)
-    [data-panel="produk"],
-  [data-hero][data-mechanism="chips"]:has(#hero-radio-maklon:checked)
-    [data-panel="maklon"],
-  [data-hero][data-mechanism="chips"]:has(#hero-radio-reseller:checked)
-    [data-panel="reseller"] {
-    display: block;
-  }
-
-  /* --- Mechanism 2: swipeable snap deck ---------------------------------- */
-  [data-hero][data-mechanism="deck"] [data-stage] {
-    display: flex;
-    gap: clamp(1rem, 3vw, 2rem);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  [data-hero][data-mechanism="deck"] [data-stage]::-webkit-scrollbar {
-    display: none;
-  }
-
-  [data-hero][data-mechanism="deck"] [data-stage] > [data-panel] {
-    display: block;
-    flex: 0 0 100%;
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
-  }
-
-  /* --- Panel internal composition --------------------------------------- */
-  /* Copy always comes first so the CTA stays reachable without scrolling. */
-  [data-hero] [data-panel-inner] {
-    display: grid;
-    gap: clamp(1.5rem, 4vw, 2.5rem);
-  }
-
-  @media (min-width: 1024px) {
-    [data-hero][data-desktop="split"] [data-panel-inner] {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-      align-items: center;
-    }
-
-    [data-hero][data-desktop="centered"] [data-panel-inner] {
-      justify-items: center;
-      text-align: center;
-    }
-  }
-
-  /* --- Chips appearance -------------------------------------------------- */
-  [data-hero] [data-chip]:hover {
-    border-color: color-mix(in oklab, var(--color-gold-400) 65%, transparent);
-    color: var(--color-cream-50);
-  }
-
-  [data-hero] [data-chip]:focus-within,
-  [data-hero] a[data-chip]:focus-visible {
-    outline: 2px solid var(--color-gold-400);
-    outline-offset: 2px;
-  }
-
-  [data-hero] [data-chip][aria-current="true"],
-  [data-hero][data-mechanism="chips"]:has(#hero-radio-produk:checked)
-    [data-chip="produk"],
-  [data-hero][data-mechanism="chips"]:has(#hero-radio-maklon:checked)
-    [data-chip="maklon"],
-  [data-hero][data-mechanism="chips"]:has(#hero-radio-reseller:checked)
-    [data-chip="reseller"] {
-    background-color: var(--color-gold-500);
-    border-color: transparent;
-    color: var(--color-ink-950);
-  }
-
-  /* --- Sticky action bar ------------------------------------------------- */
-  /* Mobile-only enhancement: the bar appears once the panel's own CTA has
-     scrolled out of view, so the fold never shows the same button twice.
-     Scoped to below lg so Tailwind's lg:hidden still wins on desktop. */
-  @media (max-width: 1023.98px) {
-    [data-hero] [data-sticky-bar] {
-      display: none;
-    }
-
-    [data-hero] [data-sticky-bar][data-revealed] {
-      display: block;
-      animation: hero-bar-in var(--hero-fade-in) var(--ease-out-soft) both;
-    }
-  }
-
-  @keyframes hero-bar-in {
-    from {
-      transform: translateY(100%);
-    }
-    to {
-      transform: translateY(0);
-    }
-  }
-
-  [data-hero] [data-sticky-cta] {
-    display: none;
-  }
-
-  [data-hero][data-active="produk"] [data-sticky-cta="produk"],
-  [data-hero][data-active="maklon"] [data-sticky-cta="maklon"],
-  [data-hero][data-active="reseller"] [data-sticky-cta="reseller"] {
-    display: inline-flex;
-  }
-
-  /* --- Product rail: native snap scrolling ------------------------------ */
-  [data-hero] [data-rail-track] {
-    display: flex;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  [data-hero] [data-rail-track]::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* --- Desktop variant D: all three doors visible at once ---------------- */
-  @media (min-width: 1280px) {
-    [data-hero][data-desktop="three"] [data-stage] {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
-    }
-
-    [data-hero][data-desktop="three"] [data-panel] {
-      display: block;
-    }
-
-    [data-hero][data-desktop="three"] [data-chips-wrap] {
-      display: none;
-    }
-
-    [data-hero][data-desktop="three"] [data-rail] {
-      display: none;
-    }
-  }
-</style>

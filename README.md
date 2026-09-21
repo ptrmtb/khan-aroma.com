@@ -4,16 +4,17 @@ Static rebuild of khan-aroma.com: **Astro 7 + Tailwind 4**, content edited in **
 
 ## Commands
 
-| Command | Action |
-| :------ | :----- |
-| `npm install` | Install dependencies (Node >= 22.12) |
-| `npm run dev` | Dev server on `localhost:4321` — per AGENTS.md run it with `astro dev --background` |
-| `npm run build` | Build the static site to `./dist` |
-| `npm run check` | Astro + TypeScript diagnostics |
-| `npm run preview:worker` | Serve `./dist` through the real Workers runtime (`wrangler dev`) |
-| `npm run deploy` | Build and deploy to Cloudflare Workers |
-| `npm run media` | Fetch and normalise borrowed WordPress imagery (`-- --force` to redo) |
-| `astro dev status` / `astro dev stop` / `astro dev logs` | Manage the background dev server |
+| Command                                                  | Action                                                                              |
+| :------------------------------------------------------- | :---------------------------------------------------------------------------------- |
+| `npm install`                                            | Install dependencies (Node >= 22.12)                                                |
+| `npm run dev`                                            | Dev server on `localhost:4321` — per AGENTS.md run it with `astro dev --background` |
+| `npm run build`                                          | Build the static site to `./dist`                                                   |
+| `npm run check`                                          | Astro + TypeScript diagnostics                                                      |
+| `npm run preview:worker`                                 | Serve `./dist` through the real Workers runtime (`wrangler dev`)                    |
+| `npm run deploy`                                         | Build and deploy to Cloudflare Workers                                              |
+| `npm run media`                                          | Fetch and normalise borrowed WordPress imagery (`-- --force` to redo)               |
+| `npm run cutout`                                         | Re-cut the hero pack cutouts (`scripts/cutout.py` + `.mjs`)                         |
+| `astro dev status` / `astro dev stop` / `astro dev logs` | Manage the background dev server                                                    |
 
 ## Structure
 
@@ -25,10 +26,9 @@ src/
 │   └── pages/{id,en}/    Page singletons, one file per locale
 ├── content.config.ts     Collections: `pages` (glob) and `site`
 ├── components/
-│   ├── home/             Hero, audience switcher, panels, product rail
+│   ├── home/             Hero, product stage, flavour tabs, audience line/links
 │   ├── layout/           Header, Footer
-│   ├── ui/               Button, sticky CTA bar
-│   └── dev/              Variant switcher (internal only)
+│   └── ui/               Button
 ├── i18n/ui.ts            Interface strings (non-editorial copy)
 ├── layouts/BaseLayout    Head, canonical, hreflang, OG, skip link
 ├── lib/                  media, whatsapp, cta, i18n, variants helpers
@@ -42,6 +42,7 @@ src/
 - **Locale files, not inline translations.** Pages live at `src/content/pages/id/<page>.yaml` and `src/content/pages/en/<page>.yaml`; entry ids are `id/<page>` and `en/<page>`.
 - **Images are referenced as `/media/...` strings** — the shape PagesCMS writes, e.g. `/media/products/mango-tea.png`. `src/lib/media.ts` maps those onto Astro asset imports so images are still optimised. An unknown path **fails the build** and lists the available assets.
 - **Media folders:** `src/media/products`, `brand`, `facility`, `partners`, `trasa`.
+- **Pack cutouts.** The hero treats each pack as a physical object, so the packaging photos have their backgrounds removed and are normalised to 900px tall WebP under `src/media/products/cutout/`. Regenerate them with `npm run cutout`; the scripts expect a Python venv with `rembg[cpu]` (see `scripts/cutout.py` header) and write QA contact sheets next to the output for a visual check on white and magenta before committing.
 - **The tagline is fixed.** The official Indonesian tagline appears verbatim in both locales.
 - **No form backend.** Every inquiry CTA resolves to a prefilled `wa.me` deep link through `src/lib/cta.ts`; per-segment numbers live in `site.yaml`.
 
@@ -54,12 +55,11 @@ Indonesian is the default locale and lives at the root; English is prefixed at `
 The hero currently ships in comparable variants so it can be judged on a real phone:
 
 - `/preview/hero/` — index of all variants
-- `/preview/hero/chips-split/` — A: audience chips swap panels, copy left / showcase right
-- `/preview/hero/deck-split/` — B: swipeable snap deck of three panels
-- `/preview/hero/chips-centered/` — C: centered composition over imagery
-- `/preview/hero/chips-three/` — D: all three audiences side by side from 1280px
+- `/preview/hero/spotlight/` — larger active pack, neighbours receding
+- `/preview/hero/shelf/` — six packs in a row, supermarket shelf read
+- `/preview/hero/drift/` — wide spacing, one pack on stage at a time
 
-These routes are `noindex`, excluded from the sitemap and blocked in `robots.txt`. Once a winner is chosen, `<Hero />` is hardcoded on `/` and the preview routes plus `src/components/dev/` are deleted. Variants are real routes rather than query parameters because a prerendered page cannot vary by query string.
+These routes are `noindex`, excluded from the sitemap and blocked in `robots.txt`. Once a winner is chosen, `<Hero />` is hardcoded on `/` and the preview routes are deleted. Variants are real routes rather than query parameters because a prerendered page cannot vary by query string.
 
 ## Deployment
 

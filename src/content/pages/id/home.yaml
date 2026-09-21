@@ -3,105 +3,109 @@ seo:
   description: "Bubuk minuman, premix, dan bahan baku minuman untuk café, hotel, resto, dan brand F&B. Maklon, formula kustom, sampai pendampingan HPP bersama KHAN-Aroma."
 
 hero:
-  eyebrow: "PT Kharisma Aroma Nusantara"
+  # Label kecil di atas panggung produk.
+  stageLabel: "T’RASA by KHAN-Aroma"
   # Tagline wajib, jangan diubah.
-  title: "“Beverage Ingredient Solution” untuk bisnis F&B Anda!"
-  subtitle: "Bubuk, premix, dan bahan baku minuman — dari racikan resep sampai hitungan HPP. Satu pintu untuk bisnis Anda."
-  backdrop: "/media/trasa/hero-poster.webp"
-  chipsLabel: "Pilih kebutuhan Anda"
+  headline: "“Beverage Ingredient Solution” untuk bisnis F&B Anda!"
+  subheadline: "Enam rasa siap seduh dalam kemasan 1 kg — plus maklon dan formula kustom untuk bisnis Anda."
 
-  panels:
-    - id: produk
-      chipLabel: "Beli Produk"
-      kicker: "T’RASA by KHAN-Aroma"
-      title: "Minuman premium, tinggal seduh."
-      body: "Enam rasa favorit dalam kemasan 1 kg — praktis, konsisten, dan pas untuk kafe kecil, warung, maupun dinikmati di rumah."
-      highlightsLabel: "Varian andalan"
-      highlights:
-        - "Dark Chocolate"
-        - "Matcha Latte"
-        - "Lemon Tea"
-        - "Lemongrass Tea"
-        - "Lychee Tea"
-        - "Mango Tea"
-      image: "/media/trasa-beverage-making.jpeg"
-      imageAlt: "Proses penyajian minuman T’RASA"
-      ctaPrimary:
-        label: "Beli via WhatsApp"
+  # Satu baris yang berganti perlahan untuk tiap segmen.
+  audienceLine:
+    intervalMs: 4500
+    items:
+      - "Rasa yang sama di gelas pertama dan keseribu."
+      - "Formula eksklusif, kami yang produksi."
+      - "Mulai dari skala kecil, tumbuh bersama kami."
+
+  # Tiga tautan teks biasa — menggantikan chip.
+  audienceLinks:
+    - label: "Untuk kafe & resto"
+      kind: "whatsapp"
+      audience: "b2b"
+      message: "Halo KHAN-Aroma, saya punya kafe/resto dan ingin tahu solusi bahan baku minuman."
+    - label: "Untuk brand F&B — maklon"
+      kind: "whatsapp"
+      audience: "b2b"
+      message: "Halo KHAN-Aroma, saya ingin konsultasi maklon dan pengembangan produk minuman untuk bisnis saya."
+    - label: "Untuk reseller"
+      kind: "whatsapp"
+      audience: "reseller"
+      message: "Halo KHAN-Aroma, saya tertarik menjadi reseller. Mohon informasi MOQ dan skema kemitraannya."
+
+  carousel:
+    autoAdvance: true
+    intervalMs: 3500
+
+  # Enam produk T’RASA 1 kg — ini katalog sebenarnya.
+  products:
+    - name: "Dark Chocolate"
+      slug: "dark-chocolate"
+      note: "Cokelat pekat"
+      tint: "#4a2c1a"
+      image: "/media/products/cutout/dark-chocolate.webp"
+      imageAlt: "Kemasan 1 kg T’RASA Dark Chocolate"
+      cta:
+        label: "Pesan Dark Chocolate"
         kind: "whatsapp"
         audience: "b2c"
-        message: "Halo KHAN-Aroma, saya ingin pesan produk T’RASA kemasan 1 kg."
-      ctaSecondary:
-        label: "Belanja di Shopee"
-        kind: "placeholder"
-        note: "Segera tersedia"
+        message: "Halo KHAN-Aroma, saya ingin pesan T’RASA Dark Chocolate kemasan 1 kg."
 
-    - id: maklon
-      chipLabel: "Maklon"
-      kicker: "Untuk brand & bisnis F&B"
-      title: "Formula eksklusif, kami yang produksi."
-      body: "KHAN Experience Centre menjadi pusat R&D kami: kami membantu menciptakan resep terbaik, menyediakan bahan baku, menghitung Harga Pokok Penjualan, hingga merekomendasi harga jual sesuai target market bisnis Anda."
-      highlightsLabel: "Yang Anda dapatkan"
-      highlights:
-        - "Kustom formula"
-        - "Konsistensi rasa antar batch"
-        - "Pendampingan HPP & harga jual"
-      image: "/media/khan-experience-center-01.jpeg"
-      imageAlt: "Area konsultasi dan pengembangan produk di KHAN Experience Centre"
-      ctaPrimary:
-        label: "Konsultasi Gratis"
+    - name: "Matcha Latte"
+      slug: "matcha-latte"
+      note: "Creamy & lembut"
+      tint: "#2f6b3c"
+      image: "/media/products/cutout/matcha-latte.webp"
+      imageAlt: "Kemasan 1 kg T’RASA Matcha Latte"
+      cta:
+        label: "Pesan Matcha Latte"
         kind: "whatsapp"
-        audience: "b2b"
-        message: "Halo KHAN-Aroma, saya ingin konsultasi maklon dan pengembangan produk minuman untuk bisnis saya."
-      ctaSecondary:
-        label: "Jadwalkan Sesi Experience Centre"
-        kind: "whatsapp"
-        audience: "b2b"
-        message: "Halo KHAN-Aroma, saya ingin menjadwalkan sesi di KHAN Experience Centre."
+        audience: "b2c"
+        message: "Halo KHAN-Aroma, saya ingin pesan T’RASA Matcha Latte kemasan 1 kg."
 
-    - id: reseller
-      chipLabel: "Reseller"
-      kicker: "Untuk reseller & mitra"
-      title: "Jualan produk yang rasanya sudah terbukti."
-      body: "Mulai dari skala kecil dengan dukungan produk dan tim kami. Cocok untuk penjual online, toko bahan kue & minuman, kios, dan komunitas."
-      highlightsLabel: "Keuntungan mitra"
-      highlights:
-        # TODO(konfirmasi): MOQ & skema kemitraan resmi dari klien.
-        - "MOQ kecil"
-        - "Dukungan produk & materi jualan"
-        - "Cepat mulai"
-      image: "/media/our-product-ready-to-be-shipped.jpeg"
-      imageAlt: "Stok produk KHAN-Aroma yang siap dikirim ke mitra reseller"
-      ctaPrimary:
-        label: "Daftar Reseller"
+    - name: "Lemon Tea"
+      slug: "lemon-tea"
+      note: "Segar sedikit asam"
+      tint: "#8fb339"
+      image: "/media/products/cutout/lemon-tea.webp"
+      imageAlt: "Kemasan 1 kg T’RASA Lemon Tea"
+      cta:
+        label: "Pesan Lemon Tea"
         kind: "whatsapp"
-        audience: "reseller"
-        message: "Halo KHAN-Aroma, saya tertarik menjadi reseller. Mohon informasi MOQ dan skema kemitraannya."
-      ctaSecondary:
-        label: "Tanya Program Reseller"
-        kind: "whatsapp"
-        audience: "reseller"
-        message: "Halo KHAN-Aroma, saya ingin tahu lebih detail program reseller KHAN-Aroma."
+        audience: "b2c"
+        message: "Halo KHAN-Aroma, saya ingin pesan T’RASA Lemon Tea kemasan 1 kg."
 
-  rail:
-    label: "Rasa best-seller — kemasan 1 kg"
-    hint: "Geser untuk melihat semua rasa"
-    items:
-      - name: "Dark Chocolate"
-        note: "Cokelat pekat"
-        image: "/media/products/dark-chocolate.png"
-      - name: "Matcha Latte"
-        note: "Creamy & lembut"
-        image: "/media/products/matcha-latte.jpeg"
-      - name: "Lemon Tea"
-        note: "Segar sedikit asam"
-        image: "/media/products/lemon-tea.png"
-      - name: "Lemongrass Tea"
-        note: "Serai tropis"
-        image: "/media/products/lemongrass-tea.jpeg"
-      - name: "Lychee Tea"
-        note: "Manis aroma leci"
-        image: "/media/products/lychee-tea.jpeg"
-      - name: "Mango Tea"
-        note: "Mangga tropis"
-        image: "/media/products/mango-tea.png"
+    - name: "Lemongrass Tea"
+      slug: "lemongrass-tea"
+      note: "Serai tropis"
+      tint: "#1f5e3a"
+      image: "/media/products/cutout/lemongrass-tea.webp"
+      imageAlt: "Kemasan 1 kg T’RASA Lemongrass Tea"
+      cta:
+        label: "Pesan Lemongrass Tea"
+        kind: "whatsapp"
+        audience: "b2c"
+        message: "Halo KHAN-Aroma, saya ingin pesan T’RASA Lemongrass Tea kemasan 1 kg."
+
+    - name: "Lychee Tea"
+      slug: "lychee-tea"
+      note: "Manis aroma leci"
+      tint: "#9e1b22"
+      image: "/media/products/cutout/lychee-tea.webp"
+      imageAlt: "Kemasan 1 kg T’RASA Lychee Tea"
+      cta:
+        label: "Pesan Lychee Tea"
+        kind: "whatsapp"
+        audience: "b2c"
+        message: "Halo KHAN-Aroma, saya ingin pesan T’RASA Lychee Tea kemasan 1 kg."
+
+    - name: "Mango Tea"
+      slug: "mango-tea"
+      note: "Mangga tropis"
+      tint: "#e8912b"
+      image: "/media/products/cutout/mango-tea.webp"
+      imageAlt: "Kemasan 1 kg T’RASA Mango Tea"
+      cta:
+        label: "Pesan Mango Tea"
+        kind: "whatsapp"
+        audience: "b2c"
+        message: "Halo KHAN-Aroma, saya ingin pesan T’RASA Mango Tea kemasan 1 kg."

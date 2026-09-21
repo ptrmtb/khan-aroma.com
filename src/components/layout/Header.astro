@@ -33,7 +33,7 @@ const languageHref = switchLocalePath(
 ---
 
 <header
-  class="sticky top-0 z-30 border-b border-ink-900/10 bg-cream-50/90 backdrop-blur-md"
+  class="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur-md"
   style="padding-top: env(safe-area-inset-top)"
 >
   <div
@@ -49,8 +49,8 @@ const languageHref = switchLocalePath(
           <Image
             src={logo}
             alt={site.brand.legalName}
-            width={200}
-            class="h-7 w-auto sm:h-8"
+            width={240}
+            class="h-9 w-auto sm:h-10"
           />
         ) : (
           <span class="text-lg font-semibold tracking-tight text-ink-950">
@@ -80,7 +80,7 @@ const languageHref = switchLocalePath(
       <a
         href={languageHref}
         hreflang={otherLocale}
-        class="rounded-pill border border-ink-900/15 px-3 py-1.5 text-xs font-semibold tracking-wider text-ink-600 uppercase transition-colors duration-200 hover:border-gold-500 hover:text-ink-950"
+        class="rounded-pill border border-line px-3 py-1.5 text-xs font-semibold tracking-wider text-ink-600 uppercase transition-colors duration-200 hover:border-ink-950 hover:text-ink-950"
         aria-label={strings.langSwitchLabel}
       >
         {otherLocale}
@@ -90,7 +90,7 @@ const languageHref = switchLocalePath(
         href={whatsapp}
         target="_blank"
         rel="noopener noreferrer"
-        class="rounded-pill bg-ink-950 px-4 py-2 text-sm font-semibold text-cream-50 transition-colors duration-200 hover:bg-ink-800"
+        class="rounded-pill bg-ink-950 px-4 py-2 text-sm font-semibold text-surface transition-colors duration-200 hover:bg-ink-800"
       >
         <span class="hidden sm:inline">{strings.whatsappCta}</span>
         <span class="sm:hidden">{strings.whatsappShort}</span>

@@ -1,58 +1,78 @@
 @import "tailwindcss";
 
+/* Self-hosted faces — the build environment cannot reach Google Fonts, and
+   self-hosting also avoids a render-blocking third-party request. Only the
+   subsets a visitor needs are downloaded, via fontsource's unicode-range. */
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource-variable/plus-jakarta-sans/index.css";
+
 /* ==========================================================================
    KHAN-Aroma design tokens
 
-   Charcoal + gold are lifted from the KHAN logo; the T'RASA pack range
-   (matcha, cocoa, mango, lychee, lemon) supplies the panel accents.
+   White-first: the page is white, the ink ramp supplies text, gold is the
+   brand accent, and the T'RASA pack tints drive the product-stage blooms.
+   Dark survives only in the footer.
 
-   Fonts intentionally stay on a system stack: it is the fastest possible LCP
-   and removes a render-blocking third-party request. Dropping in self-hosted
-   brand fonts later means changing --font-sans/--font-display only.
+   Fonts are self-hosted through @fontsource (the build environment cannot
+   reach Google Fonts). Two faces, few weights, font-display: swap.
    ========================================================================== */
 
 @theme {
-  /* Neutrals — "ink" is the near-black from the logo */
-  --color-ink-950: #08080a;
-  --color-ink-900: #101014;
-  --color-ink-800: #1a1a1f;
-  --color-ink-700: #26262d;
-  --color-ink-600: #3a3a43;
-  --color-ink-500: #55555f;
-  --color-ink-400: #6f6f7a;
-  --color-ink-300: #9a9aa4;
-  --color-ink-200: #c9c9d1;
-  --color-ink-100: #e9e9ee;
-  --color-cream-50: #faf8f4;
-  --color-cream-100: #f3efe7;
-  --color-cream-200: #e7e0d3;
+  /* Neutrals — near-black ink on white */
+  --color-ink-950: #14140f;
+  --color-ink-900: #1d1c17;
+  --color-ink-800: #2a2924;
+  --color-ink-700: #3d3b34;
+  --color-ink-600: #55534b;
+  --color-ink-500: #6f6c63;
+  --color-ink-400: #8a877e;
+  --color-ink-300: #b3afa5;
+  --color-ink-200: #d6d2c8;
+  --color-ink-100: #ebe7de;
+
+  /* Surfaces — hairline rules are a signature element on white */
+  --color-surface: #ffffff;
+  --color-canvas: #faf8f5;
+  --color-line: #e8e3d9;
+  --color-cream-50: #fffdf9;
+  --color-cream-100: #f6f2ea;
 
   /* Brand gold from the KHAN mark */
-  --color-gold-300: #f2d98f;
-  --color-gold-400: #e6c25c;
+  --color-gold-300: #f0dc9f;
+  --color-gold-400: #e2c063;
   --color-gold-500: #d4a32a;
   --color-gold-600: #b0851b;
+  /* Gold that is legible as text on white (>= 4.5:1) */
+  --color-gold-700: #8a6410;
 
-  /* T'RASA packaging accents */
-  --color-matcha-500: #3b7a45;
-  --color-matcha-600: #2f6b3c;
-  --color-cocoa-500: #4a2c1a;
-  --color-mango-500: #e8912b;
-  --color-lychee-500: #9e1b22;
-  --color-lemon-500: #8fb339;
+  /* T'RASA flavour tints: blooms behind the packs and the active tab rule */
+  --color-cocoa: #4a2c1a;
+  --color-matcha: #2f6b3c;
+  --color-lemon: #8fb339;
+  --color-lemongrass: #1f5e3a;
+  --color-lychee: #9e1b22;
+  --color-mango: #e8912b;
 
-  /* Fluid display sizes */
-  --text-display: clamp(2rem, 1.3rem + 3.3vw, 3.5rem);
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.02em;
-  --text-panel: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
-  --text-panel--line-height: 1.15;
-  --text-panel--letter-spacing: -0.015em;
+  /* Type */
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
 
-  --radius-card: 1.25rem;
+  --text-hero: clamp(2.25rem, 1.35rem + 3.8vw, 4.25rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.025em;
+  --text-ghost: clamp(3rem, 1rem + 12vw, 9.5rem);
+  --text-ghost--line-height: 0.9;
+  --text-ghost--letter-spacing: -0.04em;
+  --text-tab: 0.6875rem;
+  --text-tab--letter-spacing: 0.16em;
+
+  --radius-card: 1rem;
   --radius-pill: 999px;
 
-  --shadow-lift: 0 18px 50px -24px rgb(8 8 10 / 0.55);
+  --shadow-lift: 0 24px 60px -32px rgb(20 20 15 / 0.28);
+  /* Contact shadow for the cut-out packs standing on the shelf */
+  --shadow-pack: 0 26px 28px -20px rgb(20 20 15 / 0.38);
 
   --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -66,11 +86,16 @@
   }
 
   body {
-    background-color: var(--color-cream-50);
-    color: var(--color-ink-900);
+    background-color: var(--color-surface);
+    color: var(--color-ink-950);
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-gold-300);
+    color: var(--color-ink-950);
   }
 
   :where(img, picture, video) {
@@ -79,7 +104,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold-500);
+    outline: 2px solid var(--color-gold-600);
     outline-offset: 2px;
   }
 

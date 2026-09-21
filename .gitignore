@@ -3,6 +3,9 @@ dist/
 
 # cloudflare / wrangler local state
 .wrangler/
+
+# packshot cutout QA contact sheets
+.cutout-qa/
 # generated types
 .astro/
 

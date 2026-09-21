@@ -1,0 +1,48 @@
+---
+import type { Product } from "../../content/schemas";
+
+interface Props {
+  products: Product[];
+}
+
+const { products } = Astro.props;
+---
+
+<!--
+  The control for the product stage. Typographic rather than chunky chips:
+  the flavour names ARE the selector. JavaScript adds the active state and
+  arrow-key support; without JavaScript the shelf is still swipeable.
+-->
+<div
+  data-tabs
+  role="tablist"
+  class="mx-auto flex max-w-3xl snap-x gap-x-6 gap-y-3 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:overflow-visible [&::-webkit-scrollbar]:hidden"
+>
+  {
+    products.map((product, index) => (
+      <button
+        type="button"
+        role="tab"
+        id={`tab-${product.slug}`}
+        aria-controls={`slide-${product.slug}`}
+        aria-selected={index === 0 ? "true" : "false"}
+        data-tab={index}
+        style={`--tint:${product.tint}`}
+        class="shrink-0 snap-start border-0 bg-transparent p-0 pb-2 text-tab font-semibold tracking-[0.16em] text-ink-300 uppercase transition-colors duration-200 hover:text-ink-600"
+      >
+        {product.name}
+      </button>
+    ))
+  }
+</div>
+
+<style is:global>
+  [data-tabs] [role="tab"] {
+    border-bottom: 2px solid transparent;
+  }
+
+  [data-tabs] [role="tab"][aria-selected="true"] {
+    color: var(--color-ink-950);
+    border-bottom-color: var(--tint, var(--color-gold-500));
+  }
+</style>
