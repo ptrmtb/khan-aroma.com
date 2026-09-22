@@ -20,31 +20,55 @@ export function localePath(locale: Locale, path = "/"): string {
 }
 
 /**
- * Keeps the visitor on the same page and variant when they switch language,
- * e.g. /preview/hero?m=deck → /en/preview/hero?m=deck
+ * Route slugs that are spelled differently in the other locale.
+ *
+ * Home, Maklon and T'RASA use the same word in both languages, but the
+ * catalogue does not: the Indonesian list is `/produk/` and the English one is
+ * `/en/products/`. Without this map the English alternate of `/produk/` would
+ * be `/en/produk/`, which does not exist — so both the hreflang tags and the
+ * header's language switch would point at a 404.
+ *
+ * Add an entry here whenever a new route's slug differs per locale.
  */
+const SEGMENTS: Record<Locale, Record<string, string>> = {
+  id: { products: "produk" },
+  en: { produk: "products" },
+};
+
+/** Rewrites the first path segment into the target locale's spelling. */
+function localizeSegments(pathname: string, locale: Locale): string {
+  const segments = pathname.split("/").filter(Boolean);
+
+  if (segments.length === 0) {
+    return "/";
+  }
+
+  const [first, ...rest] = segments;
+  const translated = SEGMENTS[locale][first] ?? first;
+
+  return `/${[translated, ...rest].join("/")}/`;
+}
+
+/** The same page, in the given locale. */
+function localeAlternate(locale: Locale, pathname: string): string {
+  const withoutLocale = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
+
+  return localePath(locale, localizeSegments(withoutLocale, locale));
+}
+
+/** Keeps the visitor on the same page when they switch language. */
 export function switchLocalePath(
   locale: Locale,
   pathname: string,
   search = "",
 ): string {
-  const withoutLocale = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
-  const withSlash = withoutLocale.endsWith("/")
-    ? withoutLocale
-    : `${withoutLocale}/`;
-
-  return `${localePath(locale, withSlash)}${search}`;
+  return `${localeAlternate(locale, pathname)}${search}`;
 }
 
 /** hreflang alternates for the current path. */
 export function alternates(pathname: string) {
-  const withoutLocale = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
-  const withSlash = withoutLocale.endsWith("/")
-    ? withoutLocale
-    : `${withoutLocale}/`;
-
   return {
-    id: localePath("id", withSlash),
-    en: localePath("en", withSlash),
+    id: localeAlternate(defaultLocale, pathname),
+    en: localeAlternate("en", pathname),
   };
 }

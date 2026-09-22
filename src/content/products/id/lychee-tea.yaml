@@ -1,0 +1,21 @@
+name: "Lychee Tea"
+note: "Manis aroma leci"
+category: "Seri Teh"
+order: 50
+tint: "#9e1b22"
+image: "/media/products/cutout/lychee-tea.webp"
+imageAlt: "Kemasan 1 kg T’RASA Lychee Tea"
+summary: "Teh leci yang manis dengan aroma buah yang kuat. Disukai pelanggan yang tidak suka rasa asam."
+taste: "Manis, dengan aroma leci yang jelas."
+aroma: "Buah leci."
+servedAs:
+  - "Dingin dengan es"
+usage:
+  - "Es teh leci untuk menu favorit pelanggan."
+  - "Dasar minuman leci dengan buah potong."
+  - "Menu minuman untuk anak-anak dan remaja."
+cta:
+  label: "Pesan Lychee Tea"
+  kind: "whatsapp"
+  audience: "b2c"
+  message: "Halo KHAN-Aroma, saya ingin pesan T’RASA Lychee Tea kemasan 1 kg."

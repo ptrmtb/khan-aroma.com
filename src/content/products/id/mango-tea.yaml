@@ -1,0 +1,21 @@
+name: "Mango Tea"
+note: "Mangga tropis"
+category: "Seri Teh"
+order: 60
+tint: "#e8912b"
+image: "/media/products/cutout/mango-tea.webp"
+imageAlt: "Kemasan 1 kg T’RASA Mango Tea"
+summary: "Teh mangga dengan rasa tropis yang manis dan segar. Warnanya menarik saat disajikan dengan es."
+taste: "Manis, segar, dengan mangga yang terasa jelas."
+aroma: "Mangga matang."
+servedAs:
+  - "Dingin dengan es"
+usage:
+  - "Es teh mangga untuk menu andalan."
+  - "Dasar minuman mangga dengan potongan buah."
+  - "Menu minuman untuk paket makan."
+cta:
+  label: "Pesan Mango Tea"
+  kind: "whatsapp"
+  audience: "b2c"
+  message: "Halo KHAN-Aroma, saya ingin pesan T’RASA Mango Tea kemasan 1 kg."

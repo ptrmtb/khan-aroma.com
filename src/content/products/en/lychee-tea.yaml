@@ -1,0 +1,21 @@
+name: "Lychee Tea"
+note: "Sweet lychee aroma"
+category: "Tea series"
+order: 50
+tint: "#9e1b22"
+image: "/media/products/cutout/lychee-tea.webp"
+imageAlt: "T’RASA Lychee Tea 1 kg pack"
+summary: "A sweet lychee tea with a strong fruit aroma. A good option for customers who avoid anything tart."
+taste: "Sweet, with clear lychee."
+aroma: "Lychee."
+servedAs:
+  - "Iced"
+usage:
+  - "An iced lychee tea as a customer favourite."
+  - "The base for a lychee drink with cut fruit."
+  - "A menu drink for younger customers."
+cta:
+  label: "Order Lychee Tea"
+  kind: "whatsapp"
+  audience: "b2c"
+  message: "Hello KHAN-Aroma, I would like to order T’RASA Lychee Tea in a 1 kg pack."

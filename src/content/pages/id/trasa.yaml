@@ -1,0 +1,62 @@
+seo:
+  title: "T’RASA by KHAN-Aroma — Bubuk Minuman Siap Seduh 1 kg"
+  description: "Enam rasa bubuk minuman premium T’RASA kemasan 1 kg. Tinggal tambah air dan es — untuk kafe, warung, dan dapur rumahan."
+
+# Merek terpisah di bawah KHAN-Aroma. Halaman ini menghadap pembeli (B2C) dan
+# reseller; jangan campur dengan layanan maklon/B2B KHAN-Aroma.
+intro:
+  kicker: "Produk siap minum dari KHAN-Aroma"
+  title: "Tinggal tambah air dan es."
+  body: "T’RASA adalah merek minuman siap seduh dari KHAN-Aroma. Enam rasa dalam kemasan 1 kg, dibuat dengan standar bahan baku yang sama seperti produk yang kami pasok ke kafe dan restoran."
+  # Belanja di Shopee/Tokopedia ada di bagian penutup halaman ini, bukan di sini,
+  # supaya tidak ada dua daftar tautan belanja di satu halaman.
+  primary:
+    label: "Pesan via WhatsApp"
+    kind: "whatsapp"
+    audience: "b2c"
+    message: "Halo KHAN-Aroma, saya ingin pesan bubuk minuman T’RASA kemasan 1 kg."
+
+flavours:
+  kicker: "Pilihan rasa"
+  title: "Enam rasa dalam kemasan 1 kg."
+  body: "Satu kemasan 1 kg cukup untuk banyak porsi — cocok untuk dijual lagi maupun untuk stok dapur sendiri."
+  flavourSlugs:
+    - "dark-chocolate"
+    - "matcha-latte"
+    - "lemon-tea"
+    - "lemongrass-tea"
+    - "lychee-tea"
+    - "mango-tea"
+
+trustSignals:
+  kicker: "Kenapa T’RASA"
+  title: "Dibuat oleh produsen bahan baku, bukan sekadar merek."
+  points:
+    - title: "Praktis"
+      body: "Tinggal tambah air dan es, langsung siap disajikan."
+    - title: "Rasa konsisten"
+      body: "Formula yang sama di setiap kemasan, jadi pelanggan Anda tidak kecewa."
+    - title: "Kemasan 1 kg"
+      body: "Cukup untuk banyak porsi, hemat untuk pemakaian harian."
+    - title: "Diproduksi KHAN-Aroma"
+      body: "Standar bahan bakunya sama dengan yang kami pasok ke kafe dan restoran."
+    - title: "Bisa dijual lagi"
+      body: "Terbuka untuk reseller yang ingin menjual T’RASA di kotanya."
+
+# Satu tempat untuk semua cara membeli. Dua marketplace masih placeholder
+# sampai URL tokonya dikonfirmasi.
+closingCta:
+  title: "Mau beli, atau mau jual lagi?"
+  body: "Pesan langsung lewat WhatsApp, atau daftar sebagai reseller T’RASA di kota Anda."
+  actions:
+    - label: "Pesan via WhatsApp"
+      kind: "whatsapp"
+      audience: "b2c"
+      message: "Halo KHAN-Aroma, saya ingin pesan bubuk minuman T’RASA kemasan 1 kg."
+    # TODO(konfirmasi): jadikan kind "link" dan isi href-nya begitu URL toko Shopee sudah ada.
+    - label: "Belanja di Shopee"
+      kind: "placeholder"
+    - label: "Daftar Reseller"
+      kind: "whatsapp"
+      audience: "reseller"
+      message: "Halo KHAN-Aroma, saya tertarik menjadi reseller T’RASA. Mohon informasi MOQ dan skema kemitraannya."

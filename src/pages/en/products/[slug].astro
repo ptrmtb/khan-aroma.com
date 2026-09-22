@@ -1,0 +1,78 @@
+---
+import { getEntry } from "astro:content";
+
+import CatalogueGrid from "../../../components/sections/CatalogueGrid.astro";
+import ClosingCta from "../../../components/sections/ClosingCta.astro";
+import ProductDetail from "../../../components/sections/ProductDetail.astro";
+import type { Product } from "../../../content/schemas";
+import { ui } from "../../../i18n/ui";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getCatalogue } from "../../../lib/catalogue";
+
+/**
+ * One page per flavour. `others` is computed here rather than in the template
+ * so the row of remaining flavours costs nothing extra at render time.
+ */
+export async function getStaticPaths() {
+    const products = await getCatalogue("en");
+
+    return products.map((product) => ({
+        params: { slug: product.slug },
+        props: {
+            product,
+            others: products.filter((item) => item.slug !== product.slug),
+        },
+    }));
+}
+
+const { product, others } = Astro.props as {
+    product: Product;
+    others: Product[];
+};
+
+const site = await getEntry("site", "site");
+const page = await getEntry("pages", "en/products");
+
+if (!site || !page) {
+    throw new Error(
+        "Missing content: src/content/site/site.yaml or src/content/pages/en/products.yaml",
+    );
+}
+
+const strings = ui.en;
+const { closingCta } = page.data;
+---
+
+<BaseLayout
+    locale="en"
+    site={site.data}
+    title={`${product.name} — T’RASA 1 kg | KHAN-Aroma`}
+    description={product.summary ?? product.note}
+>
+    <ProductDetail
+        product={product}
+        locale="en"
+        site={site.data}
+        backHref="/en/products/"
+    />
+
+    {
+        others.length > 0 && (
+            <CatalogueGrid
+                products={others}
+                site={site.data}
+                detailBase="/en/products/"
+                title={strings.productOtherFlavours}
+            />
+        )
+    }
+
+    {
+        closingCta && (
+            <ClosingCta
+                section={closingCta}
+                site={site.data}
+            />
+        )
+    }
+</BaseLayout>

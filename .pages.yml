@@ -1,0 +1,790 @@
+# PagesCMS configuration — https://pagescms.org/docs/configuration/
+#
+# Editors get one entry per content file. The shapes here mirror
+# src/content/schemas.ts exactly: if a field is added to a zod schema, add it
+# here too, or it will be invisible in the CMS.
+#
+# Every page is a `file` rather than a `collection` entry, because the pages do
+# not share one field set — the home page has a hero and a router, the Maklon
+# page has a process and a FAQ. `collection` would force one schema on all of
+# them.
+#
+# Note: this file has not been opened in the PagesCMS app yet. Verify it there
+# before handing the CMS to the client.
+
+media:
+  input: src/media
+  output: /media
+
+components:
+  seo:
+    type: object
+    label: SEO
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        required: true
+
+  # The tagline is fixed copy: it appears verbatim in both locales and must not
+  # be translated.
+  brand:
+    type: object
+    label: Brand
+    fields:
+      - name: legalName
+        label: Legal name
+        type: string
+      - name: shortName
+        label: Short name
+        type: string
+      - name: trasaName
+        label: T’RASA lockup name
+        type: string
+      - name: tagline
+        label: Tagline (fixed — do not translate)
+        type: string
+      - name: logoLockup
+        label: Logo
+        type: image
+        options:
+          path: brand
+      - name: trasaLockup
+        label: T’RASA logo
+        type: image
+        options:
+          path: brand
+
+  whatsappTarget:
+    type: object
+    label: WhatsApp number
+    fields:
+      - name: display
+        label: Displayed number
+        type: string
+      - name: number
+        label: Number (digits only, e.g. 6281128013122)
+        type: string
+
+  navItem:
+    type: object
+    label: Nav item
+    fields:
+      - name: label
+        label: Label
+        type: string
+      - name: href
+        label: Link
+        type: string
+
+  # A call to action. `kind` decides what the button does: `whatsapp` builds a
+  # wa.me link from the per-segment number in site.yaml, `link` follows `href`,
+  # and `placeholder` renders as a disabled chip with `note` instead of a dead
+  # link (used for the Shopee and Tokopedia stores until their URLs exist).
+  cta:
+    type: object
+    label: Call to action
+    fields:
+      - name: label
+        label: Label
+        type: string
+        required: true
+      - name: kind
+        label: Type
+        type: select
+        options:
+          values: [whatsapp, link, placeholder]
+      - name: audience
+        label: Which WhatsApp number
+        type: select
+        options:
+          values: [general, b2b, b2c, reseller]
+      - name: message
+        label: Prefilled WhatsApp message
+        type: text
+      - name: href
+        label: Link (when type is "link")
+        type: string
+      - name: note
+        label: Note (when type is "placeholder")
+        type: string
+
+  photo:
+    type: object
+    label: Photo
+    fields:
+      - name: image
+        label: Image
+        type: image
+        required: true
+      - name: imageAlt
+        label: Alt text
+        type: string
+      - name: focal
+        label: Focal point (CSS object-position, e.g. "center 62%")
+        type: string
+
+  market:
+    type: object
+    label: Audience panel
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{tabLabel}"
+    fields:
+      - name: slug
+        label: Slug (the nav anchor uses it)
+        type: string
+        required: true
+      - name: tabLabel
+        label: Tab label
+        type: string
+        required: true
+      - name: kicker
+        label: Kicker
+        type: string
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: body
+        label: Body
+        type: text
+        required: true
+      - name: photos
+        label: Photos (one step each; 1–4)
+        type: object
+        list: true
+        component: photo
+      - name: primary
+        label: Primary button
+        component: cta
+      - name: secondary
+        label: Secondary button
+        component: cta
+
+  point:
+    type: object
+    label: Point
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{title}"
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: body
+        label: Body
+        type: text
+        required: true
+
+  # One shape, two uses: "Keunggulan KHAN" on the home page and "what you get"
+  # on the Maklon page.
+  pointGrid:
+    type: object
+    label: Point grid
+    fields:
+      - name: kicker
+        label: Kicker
+        type: string
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: body
+        label: Body
+        type: text
+      - name: points
+        label: Points
+        type: object
+        list: true
+        component: point
+
+  pageIntro:
+    type: object
+    label: Page intro
+    fields:
+      - name: kicker
+        label: Kicker
+        type: string
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: body
+        label: Body
+        type: text
+        required: true
+      - name: primary
+        label: Primary button
+        component: cta
+      - name: secondary
+        label: Secondary button
+        component: cta
+
+  experienceCentre:
+    type: object
+    label: Experience Centre
+    fields:
+      - name: kicker
+        label: Kicker
+        type: string
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: body
+        label: Body (client-supplied — keep verbatim)
+        type: text
+        required: true
+      - name: steps
+        label: Steps
+        type: string
+        list: true
+      - name: photo
+        label: Photo
+        component: photo
+      - name: primary
+        label: Primary button
+        component: cta
+
+  trasaSpotlight:
+    type: object
+    label: T’RASA band
+    fields:
+      - name: kicker
+        label: Kicker
+        type: string
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: body
+        label: Body
+        type: text
+        required: true
+      - name: flavourSlugs
+        label: Flavour slugs (from the products collection)
+        type: string
+        list: true
+      - name: primary
+        label: Primary button
+        component: cta
+      - name: secondary
+        label: Secondary button
+        component: cta
+
+  flavourGrid:
+    type: object
+    label: Flavour grid
+    fields:
+      - name: kicker
+        label: Kicker
+        type: string
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: body
+        label: Body
+        type: text
+      - name: flavourSlugs
+        label: Flavour slugs (from the products collection)
+        type: string
+        list: true
+
+  process:
+    type: object
+    label: Process
+    fields:
+      - name: kicker
+        label: Kicker
+        type: string
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: body
+        label: Body
+        type: text
+      - name: steps
+        label: Steps (in order)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: body
+            label: Body
+            type: text
+            required: true
+
+  faq:
+    type: object
+    label: FAQ
+    fields:
+      - name: kicker
+        label: Kicker
+        type: string
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: body
+        label: Body
+        type: text
+      - name: items
+        label: Questions
+        type: object
+        list: true
+        fields:
+          - name: question
+            label: Question
+            type: string
+            required: true
+          - name: answer
+            label: Answer
+            type: text
+            required: true
+
+  closingCta:
+    type: object
+    label: Closing call to action
+    fields:
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: body
+        label: Body
+        type: text
+      - name: actions
+        label: Buttons
+        type: object
+        list: true
+        component: cta
+
+content:
+  # ---------------------------------------------------------------- ID pages
+  - name: home-id
+    label: Beranda
+    type: file
+    path: src/content/pages/id/home.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: hero
+        label: Hero
+        type: object
+        fields:
+          - name: stageLabel
+            label: Label above the product shelf
+            type: string
+            required: true
+          - name: headline
+            label: Headline (fixed tagline — do not translate)
+            type: string
+            required: true
+          - name: subheadline
+            label: Subheadline
+            type: text
+            required: true
+          - name: markets
+            label: Audience router
+            component: market
+          - name: marketCarousel
+            label: Audience router rotation
+            type: object
+            fields:
+              - name: autoAdvance
+                label: Advance automatically
+                type: boolean
+              - name: intervalMs
+                label: Run length per audience (ms)
+                type: number
+          - name: carousel
+            label: Product shelf rotation
+            type: object
+            fields:
+              - name: autoAdvance
+                label: Advance automatically
+                type: boolean
+              - name: intervalMs
+                label: Interval (ms)
+                type: number
+      - name: experienceCentre
+        label: Experience Centre
+        component: experienceCentre
+      - name: trasaSpotlight
+        label: T’RASA band
+        component: trasaSpotlight
+      - name: trustSignals
+        label: Keunggulan KHAN
+        component: pointGrid
+      - name: closingCta
+        label: Closing call to action
+        component: closingCta
+
+  - name: maklon-id
+    label: Maklon (B2B)
+    type: file
+    path: src/content/pages/id/maklon.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: intro
+        component: pageIntro
+      - name: offer
+        label: What we can do
+        component: pointGrid
+      - name: process
+        component: process
+      - name: experienceCentre
+        label: Experience Centre
+        component: experienceCentre
+      - name: trustSignals
+        label: Why KHAN-Aroma
+        component: pointGrid
+      - name: faq
+        component: faq
+      - name: closingCta
+        component: closingCta
+
+  - name: produk-id
+    label: Katalog produk
+    type: file
+    path: src/content/pages/id/produk.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: intro
+        component: pageIntro
+      - name: closingCta
+        component: closingCta
+
+  - name: trasa-id
+    label: T’RASA
+    type: file
+    path: src/content/pages/id/trasa.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: intro
+        component: pageIntro
+      - name: flavours
+        label: Flavour grid
+        component: flavourGrid
+      - name: trustSignals
+        label: Why T’RASA
+        component: pointGrid
+      - name: closingCta
+        component: closingCta
+
+  # ---------------------------------------------------------------- EN pages
+  - name: home-en
+    label: Home (EN)
+    type: file
+    path: src/content/pages/en/home.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: hero
+        label: Hero
+        type: object
+        fields:
+          - name: stageLabel
+            label: Label above the product shelf
+            type: string
+          - name: headline
+            label: Headline (fixed tagline — Bahasa Indonesia)
+            type: string
+          - name: subheadline
+            label: Subheadline
+            type: text
+          - name: markets
+            label: Audience router
+            component: market
+          - name: marketCarousel
+            label: Audience router rotation
+            type: object
+            fields:
+              - name: autoAdvance
+                label: Advance automatically
+                type: boolean
+              - name: intervalMs
+                label: Run length per audience (ms)
+                type: number
+          - name: carousel
+            label: Product shelf rotation
+            type: object
+            fields:
+              - name: autoAdvance
+                label: Advance automatically
+                type: boolean
+              - name: intervalMs
+                label: Interval (ms)
+                type: number
+      - name: experienceCentre
+        label: Experience Centre
+        component: experienceCentre
+      - name: trasaSpotlight
+        label: T’RASA band
+        component: trasaSpotlight
+      - name: trustSignals
+        label: KHAN advantage
+        component: pointGrid
+      - name: closingCta
+        label: Closing call to action
+        component: closingCta
+
+  - name: maklon-en
+    label: Contract manufacturing (EN)
+    type: file
+    path: src/content/pages/en/maklon.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: intro
+        component: pageIntro
+      - name: offer
+        label: What we can do
+        component: pointGrid
+      - name: process
+        component: process
+      - name: experienceCentre
+        label: Experience Centre
+        component: experienceCentre
+      - name: trustSignals
+        label: Why KHAN-Aroma
+        component: pointGrid
+      - name: faq
+        component: faq
+      - name: closingCta
+        component: closingCta
+
+  - name: products-en
+    label: Products (EN)
+    type: file
+    path: src/content/pages/en/products.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: intro
+        component: pageIntro
+      - name: closingCta
+        component: closingCta
+
+  - name: trasa-en
+    label: T’RASA (EN)
+    type: file
+    path: src/content/pages/en/trasa.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: intro
+        component: pageIntro
+      - name: flavours
+        label: Flavour grid
+        component: flavourGrid
+      - name: trustSignals
+        label: Why T’RASA
+        component: pointGrid
+      - name: closingCta
+        component: closingCta
+
+  # ------------------------------------------------------------- Catalogue
+  # One file per flavour, so the filename is the URL slug: renaming a file
+  # changes the URL, which is why the slug is not an editable field.
+  - name: products-id
+    label: Produk (ID)
+    type: collection
+    path: src/content/products/id
+    filename:
+      template: "{name}.yaml"
+      format: slug
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: note
+        label: Short flavour note
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: string
+        required: true
+      - name: order
+        label: Sort order (lower first)
+        type: number
+      - name: image
+        label: Pack cut-out
+        type: image
+        options:
+          path: products/cutout
+        required: true
+      - name: imageAlt
+        label: Alt text
+        type: string
+      - name: tint
+        label: Flavour colour (hex, drives the bloom)
+        type: string
+        required: true
+      - name: cta
+        label: Order button
+        component: cta
+      - name: summary
+        label: Summary
+        type: text
+      - name: taste
+        label: Taste
+        type: text
+      - name: aroma
+        label: Aroma
+        type: text
+      - name: servedAs
+        label: Served as
+        type: string
+        list: true
+      - name: usage
+        label: Serving ideas
+        type: string
+        list: true
+
+  - name: products-en
+    label: Products (EN)
+    type: collection
+    path: src/content/products/en
+    filename:
+      template: "{name}.yaml"
+      format: slug
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: note
+        label: Short flavour note
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: string
+        required: true
+      - name: order
+        label: Sort order (lower first)
+        type: number
+      - name: image
+        label: Pack cut-out
+        type: image
+        options:
+          path: products/cutout
+        required: true
+      - name: imageAlt
+        label: Alt text
+        type: string
+      - name: tint
+        label: Flavour colour (hex, drives the bloom)
+        type: string
+        required: true
+      - name: cta
+        label: Order button
+        component: cta
+      - name: summary
+        label: Summary
+        type: text
+      - name: taste
+        label: Taste
+        type: text
+      - name: aroma
+        label: Aroma
+        type: text
+      - name: servedAs
+        label: Served as
+        type: string
+        list: true
+      - name: usage
+        label: Serving ideas
+        type: string
+        list: true
+
+  # -------------------------------------------------------------- Settings
+  - name: site
+    label: Pengaturan situs
+    type: file
+    path: src/content/site/site.yaml
+    fields:
+      - name: brand
+        component: brand
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - name: email
+            label: Email
+            type: string
+          - name: address
+            label: Address
+            type: text
+          - name: openingHours
+            label: Opening hours
+            type: string
+          - name: whatsapp
+            label: WhatsApp numbers
+            type: object
+            fields:
+              - name: general
+                label: General
+                component: whatsappTarget
+              - name: b2b
+                label: B2B / Maklon
+                component: whatsappTarget
+              - name: b2c
+                label: B2C / T’RASA orders
+                component: whatsappTarget
+              - name: reseller
+                label: Reseller
+                component: whatsappTarget
+      - name: social
+        label: Social
+        type: object
+        fields:
+          - name: instagram
+            label: Instagram URL
+            type: string
+          - name: linkedin
+            label: LinkedIn URL
+            type: string
+      - name: marketplace
+        label: Marketplace
+        type: object
+        fields:
+          - name: shopee
+            label: Shopee store URL (leave empty until it exists)
+            type: string
+          - name: tokopedia
+            label: Tokopedia store URL (leave empty until it exists)
+            type: string
+      - name: nav
+        label: Navigation
+        type: object
+        fields:
+          - name: id
+            label: Bahasa Indonesia
+            type: object
+            list: true
+            component: navItem
+          - name: en
+            label: English
+            type: object
+            list: true
+            component: navItem

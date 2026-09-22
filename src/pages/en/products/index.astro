@@ -1,0 +1,52 @@
+---
+import { getEntry } from "astro:content";
+
+import CatalogueGrid from "../../../components/sections/CatalogueGrid.astro";
+import ClosingCta from "../../../components/sections/ClosingCta.astro";
+import PageIntro from "../../../components/sections/PageIntro.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getCatalogue } from "../../../lib/catalogue";
+
+const site = await getEntry("site", "site");
+const page = await getEntry("pages", "en/products");
+
+if (!site || !page) {
+    throw new Error(
+        "Missing content: src/content/site/site.yaml or src/content/pages/en/products.yaml",
+    );
+}
+
+const { seo, intro, closingCta } = page.data;
+const products = await getCatalogue("en");
+---
+
+<BaseLayout
+    locale="en"
+    site={site.data}
+    title={seo.title}
+    description={seo.description}
+>
+    {
+        intro && (
+            <PageIntro
+                section={intro}
+                site={site.data}
+            />
+        )
+    }
+
+    <CatalogueGrid
+        products={products}
+        site={site.data}
+        detailBase="/en/products/"
+    />
+
+    {
+        closingCta && (
+            <ClosingCta
+                section={closingCta}
+                site={site.data}
+            />
+        )
+    }
+</BaseLayout>

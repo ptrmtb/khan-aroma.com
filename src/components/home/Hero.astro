@@ -1,27 +1,18 @@
 ---
-import type { HeroContent, SiteContent } from "../../content/schemas";
+import type { HeroContent, Product, SiteContent } from "../../content/schemas";
 import type { Locale } from "../../lib/i18n";
-import type { MarketLayout, StageVariant } from "../../lib/variants";
 import MarketCarousel from "./MarketCarousel.astro";
 import ProductStage from "./ProductStage.astro";
 
 interface Props {
   locale: Locale;
   hero: HeroContent;
+  /** The `products` collection, read through `getCatalogue()`. */
+  products: Product[];
   site: SiteContent;
-  /** Compared in /preview/hero/. */
-  stage?: StageVariant;
-  /** Compared in /preview/market/. */
-  market?: MarketLayout;
 }
 
-const {
-  locale,
-  hero,
-  site,
-  stage = "spotlight",
-  market = "split",
-} = Astro.props;
+const { locale, hero, products, site } = Astro.props;
 ---
 
 <!--
@@ -59,19 +50,17 @@ const {
       site={site}
       autoAdvance={hero.marketCarousel.autoAdvance}
       intervalMs={hero.marketCarousel.intervalMs}
-      layout={market}
     />
   </div>
 
   <div class="mx-auto mt-12 max-w-7xl px-5 sm:mt-16 sm:px-8">
     <ProductStage
       locale={locale}
-      products={hero.products}
+      products={products}
       site={site}
       stageLabel={hero.stageLabel}
       autoAdvance={hero.carousel.autoAdvance}
       intervalMs={hero.carousel.intervalMs}
-      stage={stage}
     />
   </div>
 </section>

@@ -1,0 +1,27 @@
+seo:
+  title: "T’RASA Products — 1 kg Drink Powder | KHAN-Aroma"
+  description: "Six T’RASA drink powder flavours in 1 kg packs: Dark Chocolate, Matcha Latte, Lemon Tea, Lemongrass Tea, Lychee Tea and Mango Tea."
+
+# The list itself is read from the `products` collection, not written here.
+intro:
+  kicker: "Product catalogue"
+  title: "Six flavours, one 1 kg pack."
+  body: "Every flavour below can be ordered straight through WhatsApp, or taken in larger quantities to resell."
+  primary:
+    label: "Order on WhatsApp"
+    kind: "whatsapp"
+    audience: "b2c"
+    message: "Hello KHAN-Aroma, I would like to order T’RASA drink powder in 1 kg packs."
+
+closingCta:
+  title: "Need volume, or your own brand?"
+  body: "For wholesale, reselling, or contract manufacturing under your own brand — talk to our team."
+  actions:
+    - label: "Contact the reseller team"
+      kind: "whatsapp"
+      audience: "reseller"
+      message: "Hello KHAN-Aroma, I would like to ask about wholesale buying and the reseller programme."
+    - label: "Start contract manufacturing"
+      kind: "whatsapp"
+      audience: "b2b"
+      message: "Hello KHAN-Aroma, I would like to start contract manufacturing under my own brand."

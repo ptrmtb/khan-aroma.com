@@ -1,0 +1,63 @@
+---
+import type {
+    FlavourGridContent,
+    Product,
+    SiteContent,
+} from "../../content/schemas";
+import ProductCard from "../ui/ProductCard.astro";
+
+interface Props {
+    section: FlavourGridContent;
+    /** The hero's catalogue. The flavours are looked up here by slug. */
+    products: Product[];
+    site: SiteContent;
+}
+
+const { section, products, site } = Astro.props;
+
+/**
+ * The catalogue as cards, for the page that has room to show every pack. The
+ * tints come from `hero.products`, so the bloom behind each pack is the same
+ * colour that pack uses on the home shelf.
+ */
+const flavours = section.flavourSlugs
+    .map((slug) => products.find((product) => product.slug === slug))
+    .filter((product): product is Product => Boolean(product));
+---
+
+<section class="bg-surface">
+    <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16 lg:py-20">
+        <div class="max-w-2xl">
+            <p
+                class="text-[0.7rem] font-semibold tracking-[0.24em] text-gold-700 uppercase"
+            >
+                {section.kicker}
+            </p>
+
+            <h2
+                class="mt-3 font-display text-3xl leading-[1.06] text-balance text-ink-950 sm:text-4xl lg:text-[2.75rem]"
+            >
+                {section.title}
+            </h2>
+
+            {
+                section.body && (
+                    <p class="mt-4 max-w-prose text-base leading-relaxed text-ink-600">
+                        {section.body}
+                    </p>
+                )
+            }
+        </div>
+
+        <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {
+                flavours.map((flavour) => (
+                    <ProductCard
+                        product={flavour}
+                        site={site}
+                    />
+                ))
+            }
+        </ul>
+    </div>
+</section>

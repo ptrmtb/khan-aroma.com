@@ -2,7 +2,12 @@
 import { getEntry } from "astro:content";
 
 import Hero from "../components/home/Hero.astro";
+import TrasaSpotlight from "../components/home/TrasaSpotlight.astro";
+import ClosingCta from "../components/sections/ClosingCta.astro";
+import ExperienceCentre from "../components/sections/ExperienceCentre.astro";
+import PointGrid from "../components/sections/PointGrid.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCatalogue } from "../lib/catalogue";
 
 const site = await getEntry("site", "site");
 const page = await getEntry("pages", "id/home");
@@ -13,7 +18,16 @@ if (!site || !page?.data.hero) {
   );
 }
 
-const { seo, hero } = page.data;
+const {
+  seo,
+  hero,
+  experienceCentre,
+  trasaSpotlight,
+  trustSignals,
+  closingCta,
+} = page.data;
+
+const products = await getCatalogue("id");
 ---
 
 <BaseLayout
@@ -25,6 +39,44 @@ const { seo, hero } = page.data;
   <Hero
     locale="id"
     hero={hero}
+    products={products}
     site={site.data}
   />
+
+  {
+    experienceCentre && (
+      <ExperienceCentre
+        section={experienceCentre}
+        site={site.data}
+      />
+    )
+  }
+
+  {
+    trasaSpotlight && (
+      <TrasaSpotlight
+        section={trasaSpotlight}
+        products={products}
+        site={site.data}
+      />
+    )
+  }
+
+  {
+    trustSignals && (
+      <PointGrid
+        section={trustSignals}
+        tone="cream"
+      />
+    )
+  }
+
+  {
+    closingCta && (
+      <ClosingCta
+        section={closingCta}
+        site={site.data}
+      />
+    )
+  }
 </BaseLayout>

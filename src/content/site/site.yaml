@@ -36,18 +36,20 @@ marketplace:
   tokopedia: ""
 
 # Urutan nav mengikuti urutan slide di hero.markets supaya keduanya konsisten.
+# Reseller masih menunjuk ke slide di hero karena halaman /reseller/ belum ada;
+# TODO(konfirmasi): pindahkan ke "/reseller/" begitu halamannya dibangun.
 nav:
   id:
     - label: "Maklon"
-      href: "/#hero-panel-maklon"
+      href: "/maklon/"
     - label: "Beli Produk"
-      href: "/#hero-panel-produk"
+      href: "/produk/"
     - label: "Reseller"
       href: "/#hero-panel-reseller"
   en:
     - label: "Contract manufacturing"
-      href: "/en/#hero-panel-maklon"
+      href: "/en/maklon/"
     - label: "Buy products"
-      href: "/en/#hero-panel-produk"
+      href: "/en/products/"
     - label: "Reseller"
       href: "/en/#hero-panel-reseller"

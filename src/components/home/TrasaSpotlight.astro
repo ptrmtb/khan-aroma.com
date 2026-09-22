@@ -1,0 +1,127 @@
+---
+import { Image } from "astro:assets";
+
+import type {
+    Product,
+    SiteContent,
+    TrasaSpotlightContent,
+} from "../../content/schemas";
+import { resolveCta } from "../../lib/cta";
+import { optionalMedia } from "../../lib/media";
+import Button from "../ui/Button.astro";
+
+interface Props {
+    section: TrasaSpotlightContent;
+    /** The hero's catalogue. The flavours are looked up here by slug. */
+    products: Product[];
+    site: SiteContent;
+}
+
+const { section, products, site } = Astro.props;
+
+/**
+ * T'RASA is a separate brand, so its band stands on its own lockup and its own
+ * copy. The flavours come from `hero.products` rather than being restated:
+ * they are the same six packs, and the pack art, tint and order CTA should
+ * never exist in two places.
+ */
+const flavours = section.flavourSlugs
+    .map((slug) => products.find((product) => product.slug === slug))
+    .filter((product): product is Product => Boolean(product));
+
+const primary = resolveCta(section.primary, site);
+const secondary = section.secondary
+    ? resolveCta(section.secondary, site)
+    : undefined;
+const lockup = optionalMedia(site.brand.trasaLockup);
+---
+
+<!--
+  A tint dot rather than a packshot: the shelf directly above this band already
+  shows all six packs at full size, so repeating them here would read as the
+  same section twice. The colour chips keep the connection without the echo.
+-->
+<section class="bg-surface">
+    <div
+        class="mx-auto max-w-5xl px-5 py-16 text-center sm:px-8 sm:py-20 lg:py-24"
+    >
+        {
+            lockup ? (
+                <Image
+                    src={lockup}
+                    alt={site.brand.trasaName}
+                    width={220}
+                    class="mx-auto h-9 w-auto sm:h-10"
+                    loading="lazy"
+                />
+            ) : (
+                <p class="font-display text-2xl text-ink-950">
+                    {site.brand.trasaName}
+                </p>
+            )
+        }
+
+        <p
+            class="mt-6 text-[0.7rem] font-semibold tracking-[0.24em] text-gold-700 uppercase"
+        >
+            {section.kicker}
+        </p>
+
+        <h2
+            class="mx-auto mt-3 max-w-2xl font-display text-3xl leading-[1.06] text-balance text-ink-950 sm:text-4xl lg:text-[2.75rem]"
+        >
+            {section.title}
+        </h2>
+
+        <p
+            class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-600"
+        >
+            {section.body}
+        </p>
+
+        <ul
+            class="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-4 text-left sm:grid-cols-3"
+        >
+            {
+                flavours.map((flavour) => (
+                    <li class="flex items-start gap-3">
+                        <span
+                            aria-hidden="true"
+                            class="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-pill"
+                            style={`background-color:${flavour.tint}`}
+                        />
+                        <span>
+                            <span class="block text-sm font-semibold text-ink-950">
+                                {flavour.name}
+                            </span>
+                            {flavour.note && (
+                                <span class="block text-xs text-ink-500">
+                                    {flavour.note}
+                                </span>
+                            )}
+                        </span>
+                    </li>
+                ))
+            }
+        </ul>
+
+        <div
+            class="mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-3"
+        >
+            <Button
+                cta={primary}
+                variant="gold"
+                size="lg"
+            />
+            {
+                secondary && (
+                    <Button
+                        cta={secondary}
+                        variant="outline"
+                        size="lg"
+                    />
+                )
+            }
+        </div>
+    </div>
+</section>

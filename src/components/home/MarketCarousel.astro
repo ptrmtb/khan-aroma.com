@@ -6,7 +6,6 @@ import { ui } from "../../i18n/ui";
 import { resolveCta } from "../../lib/cta";
 import type { Locale } from "../../lib/i18n";
 import { media } from "../../lib/media";
-import type { MarketLayout } from "../../lib/variants";
 import Button from "../ui/Button.astro";
 
 interface Props {
@@ -15,8 +14,6 @@ interface Props {
   site: SiteContent;
   autoAdvance?: boolean;
   intervalMs?: number;
-  /** Compared in /preview/market/. */
-  layout?: MarketLayout;
 }
 
 const {
@@ -25,81 +22,44 @@ const {
   site,
   autoAdvance = true,
   intervalMs = 6000,
-  layout = "split",
 } = Astro.props;
 
 const strings = ui[locale];
 
 /**
- * Three treatments of the same content, so the photography decides which one
- * ships. Each market brings its own slide: eyebrow, promise, art, CTAs.
+ * The shipped treatment: copy beside the photo. It is the one that flatters
+ * the portrait phone photography we own — the photo band and the full-bleed
+ * band both want a landscape shot we do not have yet — so it is the only one
+ * left standing. Each market brings its own slide: eyebrow, promise, art, CTAs.
  *
  * The secondary CTA is a plain text link rather than a second button — the
  * same call the old audience row made, and the only shape that survives being
- * placed on top of a photo.
+ * placed next to a photo.
  */
-const treatments = {
-  bleed: {
-    frame:
-      "relative flex min-h-[22rem] flex-col justify-end sm:min-h-[28rem] lg:min-h-[34rem]",
-    copy: "relative z-10 mx-auto w-full max-w-5xl px-5 pt-20 pb-10 sm:px-8 sm:pt-24 sm:pb-12 lg:pb-16",
-    media: "absolute inset-0 z-0",
-    scrim: true,
-    kicker: "text-gold-300",
-    title:
-      "font-display text-4xl leading-[1.05] text-balance text-cream-50 sm:text-5xl lg:text-6xl",
-    body: "mt-4 max-w-prose text-base leading-relaxed text-ink-100 sm:text-lg",
-    secondary:
-      "text-ink-100 decoration-ink-100/40 hover:text-surface hover:decoration-gold-400",
-    secondaryOff: "text-ink-300",
-    button: "gold" as const,
-  },
-  split: {
-    frame:
-      "mx-auto grid w-full max-w-7xl items-center gap-7 px-5 py-1 sm:px-8 lg:grid-cols-2 lg:gap-14",
-    copy: "max-w-xl",
-    media:
-      "relative aspect-[4/3] overflow-hidden rounded-card sm:aspect-[3/2] lg:aspect-[5/4]",
-    scrim: false,
-    kicker: "text-gold-700",
-    title:
-      "font-display text-3xl leading-[1.06] text-balance text-ink-950 sm:text-4xl lg:text-5xl",
-    body: "mt-4 max-w-prose text-base leading-relaxed text-ink-600",
-    secondary:
-      "text-ink-500 decoration-line hover:text-ink-950 hover:decoration-gold-500",
-    secondaryOff: "text-ink-400",
-    button: "primary" as const,
-  },
-  band: {
-    frame:
-      "mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 py-1 sm:px-8 lg:gap-8",
-    copy: "max-w-3xl",
-    media:
-      "relative order-first aspect-[16/9] overflow-hidden rounded-card sm:aspect-[2/1] lg:aspect-[21/9]",
-    scrim: false,
-    kicker: "text-gold-700",
-    title:
-      "font-display text-3xl leading-[1.06] text-balance text-ink-950 sm:text-4xl lg:text-5xl",
-    body: "mt-4 max-w-prose text-base leading-relaxed text-ink-600",
-    secondary:
-      "text-ink-500 decoration-line hover:text-ink-950 hover:decoration-gold-500",
-    secondaryOff: "text-ink-400",
-    button: "primary" as const,
-  },
-}[layout];
+const treatment = {
+  frame:
+    "mx-auto grid w-full max-w-7xl items-center gap-7 px-5 py-1 sm:px-8 lg:grid-cols-2 lg:gap-14",
+  copy: "max-w-xl",
+  media:
+    "relative aspect-[4/3] overflow-hidden rounded-card sm:aspect-[3/2] lg:aspect-[5/4]",
+  kicker: "text-gold-700",
+  title:
+    "font-display text-3xl leading-[1.06] text-balance text-ink-950 sm:text-4xl lg:text-5xl",
+  body: "mt-4 max-w-prose text-base leading-relaxed text-ink-600",
+  secondary:
+    "text-ink-500 decoration-line hover:text-ink-950 hover:decoration-gold-500",
+  secondaryOff: "text-ink-400",
+  button: "primary" as const,
+};
 
 /**
- * Keeps srcset honest: each treatment shows the art at a different size.
- * The first photo of the first market is the largest image above the fold in
- * every treatment, so it is the LCP candidate and is fetched eagerly at high
- * priority; every other shot waits, and the shelf further down the page no
- * longer claims either.
+ * Keeps srcset honest: the split frame shows the art at a little under half
+ * the viewport on a wide screen. The first photo of the first market is the
+ * largest image above the fold, so it is the LCP candidate and is fetched
+ * eagerly at high priority; every other shot waits, and the shelf further
+ * down the page no longer claims either.
  */
-const imageSizes = {
-  bleed: "100vw",
-  split: "(min-width: 1024px) 46vw, 100vw",
-  band: "(min-width: 1280px) 1152px, 100vw",
-}[layout];
+const imageSizes = "(min-width: 1024px) 46vw, 100vw";
 ---
 <!--
   The audience router. One market per slide, the whole band is the carousel,
@@ -111,7 +71,6 @@ const imageSizes = {
 -->
 <section
   data-markets
-  data-market-layout={layout}
   data-auto-advance={autoAdvance ? "true" : "false"}
   data-interval={intervalMs}
   class="relative"
@@ -223,28 +182,28 @@ const imageSizes = {
             aria-labelledby={`market-tab-${market.slug}`}
             class="relative flex-none basis-full snap-center"
           >
-            <div class:list={[treatments.frame]}>
+            <div class:list={[treatment.frame]}>
               <div
                 data-market-copy
-                class:list={[treatments.copy]}
+                class:list={[treatment.copy]}
               >
                 <p
                   class:list={[
                     "text-[0.7rem] font-semibold tracking-[0.24em] uppercase",
-                    treatments.kicker,
+                    treatment.kicker,
                   ]}
                 >
                   {market.kicker}
                 </p>
 
-                <h2 class:list={["mt-3", treatments.title]}>{market.title}</h2>
+                <h2 class:list={["mt-3", treatment.title]}>{market.title}</h2>
 
-                <p class:list={[treatments.body]}>{market.body}</p>
+                <p class:list={[treatment.body]}>{market.body}</p>
 
                 <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <Button
                     cta={primary}
-                    variant={treatments.button}
+                    variant={treatment.button}
                     size="lg"
                   />
 
@@ -256,7 +215,7 @@ const imageSizes = {
                         aria-disabled="true"
                         class:list={[
                           "inline-flex items-center gap-2 text-sm font-semibold",
-                          treatments.secondaryOff,
+                          treatment.secondaryOff,
                         ]}
                       >
                         {secondary.label}
@@ -275,7 +234,7 @@ const imageSizes = {
                         }
                         class:list={[
                           "text-sm font-semibold underline decoration-1 underline-offset-4 transition-colors duration-200",
-                          treatments.secondary,
+                          treatment.secondary,
                         ]}
                       >
                         {secondary.label}
@@ -284,7 +243,7 @@ const imageSizes = {
                 </div>
               </div>
 
-              <div class:list={[treatments.media]}>
+              <div class:list={[treatment.media]}>
                 {
                   market.photos.map((photo, shot) => {
                     const art = media(photo.image);
@@ -313,23 +272,15 @@ const imageSizes = {
                 {
                   market.photos.length > 1 && (
                     /* Which shot of how many is showing. Inside the media box, so
-                       `bottom-4` and `top-5` anchor to the photo rather than to
-                       the whole slide, and so it works in every treatment — over
-                       the photo's bottom edge where the copy is below it, top
-                       right in `bleed`, where the bottom edge is where the copy
-                       lives. The visible dot is the inner span; the button around
-                       it is a 22 px touch target, because a 6 px dot cannot be
-                       hit. */
+                       `bottom-4` anchors to the photo rather than to the whole
+                       slide. The visible dot is the inner span; the button
+                       around it is a 22 px touch target, because a 6 px dot
+                       cannot be hit. */
                     <div
                       data-market-dots
                       role="group"
                       aria-label={strings.marketPhotos}
-                      class:list={[
-                        "absolute z-10 w-max items-center gap-2.5 rounded-pill bg-ink-950/45 px-3 py-2 backdrop-blur-sm",
-                        layout === "bleed"
-                          ? "top-5 right-5 sm:top-6 sm:right-8"
-                          : "bottom-4 left-1/2 -translate-x-1/2 sm:bottom-5",
-                      ]}
+                      class="absolute bottom-4 left-1/2 z-10 w-max -translate-x-1/2 items-center gap-2.5 rounded-pill bg-ink-950/45 px-3 py-2 backdrop-blur-sm sm:bottom-5"
                     >
                       {market.photos.map((_, shot) => (
                         <button
@@ -347,14 +298,6 @@ const imageSizes = {
                   )
                 }
               </div>
-
-              {treatments.scrim && (
-                <span
-                  data-market-scrim
-                  aria-hidden="true"
-                  class="absolute inset-0 z-0"
-                />
-              )}
             </div>
           </article>
         );
@@ -588,14 +531,6 @@ const imageSizes = {
 <style is:global>
   /* New hooks only: the product shelf styles [data-stage] globally, so nothing
      here may reuse its selectors. */
-  [data-market-scrim] {
-    background-image: linear-gradient(
-      to top,
-      rgb(20 20 15 / 0.92) 0%,
-      rgb(20 20 15 / 0.6) 45%,
-      rgb(20 20 15 / 0.15) 100%
-    );
-  }
 
   /* A market cross-fades through its own shots once JavaScript can drive it.
      Without JavaScript only the first shot is shown — the same single still

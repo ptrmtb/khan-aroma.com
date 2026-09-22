@@ -99,76 +99,90 @@ hero:
     autoAdvance: true
     intervalMs: 3500
 
-  # Enam produk T’RASA 1 kg — ini katalog sebenarnya.
-  products:
-    - name: "Dark Chocolate"
-      slug: "dark-chocolate"
-      note: "Cokelat pekat"
-      tint: "#4a2c1a"
-      image: "/media/products/cutout/dark-chocolate.webp"
-      imageAlt: "Kemasan 1 kg T’RASA Dark Chocolate"
-      cta:
-        label: "Pesan Dark Chocolate"
-        kind: "whatsapp"
-        audience: "b2c"
-        message: "Halo KHAN-Aroma, saya ingin pesan T’RASA Dark Chocolate kemasan 1 kg."
+  # Katalog produk tidak lagi didaftarkan di sini. Enam rasa T’RASA tinggal di
+  # koleksi `products` (src/content/products/id/<slug>.yaml) dan dibaca lewat
+  # getCatalogue(), supaya rak di hero, band T’RASA, dan halaman produk memakai
+  # satu daftar yang sama.
 
-    - name: "Matcha Latte"
-      slug: "matcha-latte"
-      note: "Creamy & lembut"
-      tint: "#2f6b3c"
-      image: "/media/products/cutout/matcha-latte.webp"
-      imageAlt: "Kemasan 1 kg T’RASA Matcha Latte"
-      cta:
-        label: "Pesan Matcha Latte"
-        kind: "whatsapp"
-        audience: "b2c"
-        message: "Halo KHAN-Aroma, saya ingin pesan T’RASA Matcha Latte kemasan 1 kg."
+# --- Di bawah rak produk ------------------------------------------------
+# Bagian pembeda B2B. Body-nya teks wajib dari klien — jangan diubah.
+experienceCentre:
+  kicker: "KHAN Experience Centre"
+  title: "Tempat resep bisnis Anda disusun."
+  body: "KHAN Experience Center menjadi pusat Research & Development untuk menghasilkan produk minuman terbaik bagi usaha F&B Anda! Kami akan membantu Anda menciptakan resep terbaik, menyediakan bahan baku yang dibutuhkan, menghitung Harga Pokok Penjualan, hingga rekomendasi harga jual sesuai dengan target market bisnis Anda. Hubungi KHAN untuk konsultasi lebih lanjut!"
+  # Empat langkah ini urutannya sama dengan body di atas.
+  steps:
+    - "Buat resep terbaik bersama tim R&D kami."
+    - "Siapkan bahan baku yang dibutuhkan."
+    - "Hitung Harga Pokok Penjualan."
+    - "Rekomendasikan harga jual sesuai target market Anda."
+  photo:
+    image: "/media/khan-experience-center-01.jpeg"
+    imageAlt: "Bar Experience Centre KHAN-Aroma tempat resep disusun bersama pelanggan"
+    # Foto tegak: bidik bar dan kursinya, bukan langit-langit ruangan.
+    focal: "center 62%"
+  primary:
+    label: "Jadwalkan Sesi di Experience Centre"
+    kind: "whatsapp"
+    audience: "b2b"
+    message: "Halo KHAN-Aroma, saya ingin menjadwalkan sesi di KHAN Experience Centre."
 
-    - name: "Lemon Tea"
-      slug: "lemon-tea"
-      note: "Segar sedikit asam"
-      tint: "#8fb339"
-      image: "/media/products/cutout/lemon-tea.webp"
-      imageAlt: "Kemasan 1 kg T’RASA Lemon Tea"
-      cta:
-        label: "Pesan Lemon Tea"
-        kind: "whatsapp"
-        audience: "b2c"
-        message: "Halo KHAN-Aroma, saya ingin pesan T’RASA Lemon Tea kemasan 1 kg."
+# T’RASA berdiri sendiri sebagai merek. Rasanya merujuk ke daftar products di
+# atas — jangan ditulis ulang di sini, supaya kemasan dan CTA-nya satu sumber.
+trasaSpotlight:
+  kicker: "Minuman siap seduh"
+  title: "Enam rasa T’RASA dalam kemasan 1 kg."
+  body: "Tambah air dan es, langsung siap disajikan — untuk kafe, warung, maupun dapur rumahan."
+  flavourSlugs:
+    - "dark-chocolate"
+    - "matcha-latte"
+    - "lemon-tea"
+    - "lemongrass-tea"
+    - "lychee-tea"
+    - "mango-tea"
+  primary:
+    label: "Pesan via WhatsApp"
+    kind: "whatsapp"
+    audience: "b2c"
+    message: "Halo KHAN-Aroma, saya ingin pesan bubuk minuman T’RASA kemasan 1 kg."
+  # TODO(konfirmasi): jadikan kind "link" dan isi href-nya begitu URL toko Shopee sudah ada.
+  secondary:
+    label: "Belanja di Shopee"
+    kind: "placeholder"
 
-    - name: "Lemongrass Tea"
-      slug: "lemongrass-tea"
-      note: "Serai tropis"
-      tint: "#1f5e3a"
-      image: "/media/products/cutout/lemongrass-tea.webp"
-      imageAlt: "Kemasan 1 kg T’RASA Lemongrass Tea"
-      cta:
-        label: "Pesan Lemongrass Tea"
-        kind: "whatsapp"
-        audience: "b2c"
-        message: "Halo KHAN-Aroma, saya ingin pesan T’RASA Lemongrass Tea kemasan 1 kg."
+# TODO(konfirmasi): ganti isi bagian ini dengan caption "Keunggulan KHAN" yang
+# sudah ada di situs lama begitu teksnya diberikan. Klaim halal sengaja belum
+# ditulis di sini: situs lama menyebut "on proses", jadi jangan dijadikan klaim
+# sampai nomor sertifikat dan badan penerbitnya dikonfirmasi.
+trustSignals:
+  kicker: "Kenapa KHAN-Aroma"
+  title: "Keunggulan KHAN"
+  body: "Kami bukan sekadar supplier. Kami ikut merancang, menghitung, dan mengawal produk Anda sampai siap dijual."
+  points:
+    - title: "Konsistensi rasa"
+      body: "Rasa yang sama dari cangkir pertama sampai cangkir keseribu."
+    - title: "Inovasi & autentisitas"
+      body: "Cita rasa Nusantara yang dikembangkan mengikuti perkembangan pasar."
+    - title: "Kemitraan jangka panjang"
+      body: "Kami mendampingi, bukan hanya mengirim barang."
+    - title: "Kualitas premium & praktis"
+      body: "Produk siap pakai yang menghemat waktu operasional dapur Anda."
+    - title: "Dukungan riset & teknologi"
+      body: "Riset presisi dan teknologi mutakhir, ditangani tim yang kompeten."
 
-    - name: "Lychee Tea"
-      slug: "lychee-tea"
-      note: "Manis aroma leci"
-      tint: "#9e1b22"
-      image: "/media/products/cutout/lychee-tea.webp"
-      imageAlt: "Kemasan 1 kg T’RASA Lychee Tea"
-      cta:
-        label: "Pesan Lychee Tea"
-        kind: "whatsapp"
-        audience: "b2c"
-        message: "Halo KHAN-Aroma, saya ingin pesan T’RASA Lychee Tea kemasan 1 kg."
-
-    - name: "Mango Tea"
-      slug: "mango-tea"
-      note: "Mangga tropis"
-      tint: "#e8912b"
-      image: "/media/products/cutout/mango-tea.webp"
-      imageAlt: "Kemasan 1 kg T’RASA Mango Tea"
-      cta:
-        label: "Pesan Mango Tea"
-        kind: "whatsapp"
-        audience: "b2c"
-        message: "Halo KHAN-Aroma, saya ingin pesan T’RASA Mango Tea kemasan 1 kg."
+closingCta:
+  title: "Mau mulai dari mana?"
+  body: "Pilih jalur yang paling sesuai dengan bisnis Anda — tim kami siap membantu."
+  actions:
+    - label: "Konsultasi Gratis"
+      kind: "whatsapp"
+      audience: "b2b"
+      message: "Halo KHAN-Aroma, saya ingin konsultasi gratis soal maklon dan formula minuman untuk bisnis saya."
+    - label: "Beli Produk T’RASA"
+      kind: "whatsapp"
+      audience: "b2c"
+      message: "Halo KHAN-Aroma, saya ingin pesan bubuk minuman T’RASA kemasan 1 kg."
+    - label: "Daftar Reseller"
+      kind: "whatsapp"
+      audience: "reseller"
+      message: "Halo KHAN-Aroma, saya tertarik menjadi reseller. Mohon informasi MOQ dan skema kemitraannya."

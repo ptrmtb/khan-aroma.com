@@ -1,0 +1,70 @@
+---
+import { Image } from "astro:assets";
+
+import type { Product, SiteContent } from "../../content/schemas";
+import { resolveCta } from "../../lib/cta";
+import { media } from "../../lib/media";
+import Button from "./Button.astro";
+
+interface Props {
+    product: Product;
+    site: SiteContent;
+    /** The flavour's detail page. The card's title links here when it exists. */
+    detailHref?: string;
+}
+
+const { product, site, detailHref } = Astro.props;
+const cta = resolveCta(product.cta, site);
+---
+
+<!--
+  Must sit inside a `<ul>`: the card is a list item so the grid keeps its
+  semantics. Shared by the T'RASA flavour grid, the product list and the "other
+  flavours" row on a detail page, so a pack is presented the same way
+  everywhere. The button is pushed to the bottom edge, so cards with different
+  note lengths still line their buttons up.
+-->
+<li
+    class="relative flex flex-col overflow-hidden rounded-card border border-line bg-surface p-6 text-center"
+>
+    <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-0 h-44"
+        style={`background: radial-gradient(circle at 50% 40%, color-mix(in oklab, ${product.tint} 22%, transparent) 0%, transparent 70%)`}
+    ></span>
+
+    <Image
+        src={media(product.image)}
+        alt={product.imageAlt ?? product.name}
+        width={480}
+        sizes="(min-width: 1024px) 22vw, (min-width: 640px) 44vw, 80vw"
+        class="relative mx-auto h-40 w-auto object-contain [filter:drop-shadow(0_14px_12px_rgb(20_20_15/0.12))]"
+        draggable={false}
+        loading="lazy"
+    />
+
+    <h3 class="relative mt-5 font-display text-xl text-ink-950">
+        {
+            detailHref ? (
+                <a
+                    href={detailHref}
+                    class="transition-colors duration-200 hover:text-gold-700"
+                >
+                    {product.name}
+                </a>
+            ) : (
+                product.name
+            )
+        }
+    </h3>
+
+    <p class="relative mt-1 text-sm text-ink-500">{product.note}</p>
+
+    <div class="relative mt-5 flex flex-1 items-end justify-center">
+        <Button
+            cta={cta}
+            variant="outline"
+            size="sm"
+        />
+    </div>
+</li>

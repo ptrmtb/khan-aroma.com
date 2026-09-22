@@ -33,12 +33,7 @@ export default defineConfig({
     layout: "constrained",
   },
 
-  integrations: [
-    sitemap({
-      // The hero comparison harness must never be indexed.
-      filter: (page) => !page.includes("/preview/"),
-    }),
-  ],
+  integrations: [sitemap()],
 
   vite: {
     plugins: [tailwindcss()],

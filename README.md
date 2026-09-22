@@ -23,53 +23,48 @@ src/
 ├── content/
 │   ├── schemas.ts        Zod schemas and inferred types for all content
 │   ├── site/site.yaml    Brand, contact/WhatsApp numbers, socials, nav, marketplace links
-│   └── pages/{id,en}/    Page singletons, one file per locale
-├── content.config.ts     Collections: `pages` (glob) and `site`
+│   ├── pages/{id,en}/    Page singletons, one file per locale
+│   └── products/{id,en}/ One file per flavour, per locale — the filename is the slug
+├── content.config.ts     Collections: `pages`, `products` and `site`
 ├── components/
-│   ├── home/             Hero, market router, product stage, flavour tabs
+│   ├── home/             Hero, market router, product stage, flavour tabs, T'RASA band
+│   ├── sections/         Page bands reused across routes (see below)
 │   ├── layout/           Header, Footer
-│   └── ui/               Button
+│   └── ui/               Button, Flag, ProductCard
 ├── i18n/ui.ts            Interface strings (non-editorial copy)
 ├── layouts/BaseLayout    Head, canonical, hreflang, OG, skip link
-├── lib/                  media, whatsapp, cta, i18n, variants helpers
+├── lib/                  media, whatsapp, cta, i18n, catalogue, carousel helpers
 ├── media/                Optimisable imagery (see conventions below)
-├── pages/                Routes: /, /en/, /404, /preview/{hero,market}/*
+├── pages/                Routes: /, /en/, /404, /maklon/, /trasa/, /produk/[slug]/, /en/products/[slug]/
 └── styles/global.css     Tailwind 4 `@theme` design tokens
 ```
 
 ## Content and media conventions
 
 - **Locale files, not inline translations.** Pages live at `src/content/pages/id/<page>.yaml` and `src/content/pages/en/<page>.yaml`; entry ids are `id/<page>` and `en/<page>`.
+- **The catalogue is its own collection.** One file per flavour per locale, so **the filename is the slug** — `src/content/products/id/dark-chocolate.yaml` → `/produk/dark-chocolate/`. Renaming that file changes the URL. Everything that shows a pack (the home shelf, the T'RASA band, the flavour grid, the product pages) reads it through `getCatalogue()` in `src/lib/catalogue.ts`, so a flavour is declared exactly once. Bands refer to flavours by `flavourSlugs`, never by copying their copy.
+- **Page bands are shared components.** `src/components/sections/` holds the reusable blocks — `PageIntro`, `PointGrid`, `ProcessSteps`, `FaqList`, `ExperienceCentre`, `FlavourGrid`, `CatalogueGrid`, `ProductDetail`, `ClosingCta`. A page is assembled from whichever it needs, so adding a route is mostly content, not markup.
 - **Images are referenced as `/media/...` strings** — the shape PagesCMS writes, e.g. `/media/products/mango-tea.png`. `src/lib/media.ts` maps those onto Astro asset imports so images are still optimised. An unknown path **fails the build** and lists the available assets.
 - **Media folders:** `src/media/products`, `brand`, `facility`, `partners`, `trasa`, `markets`.
-- **`src/media/markets/` holds stand-in hero art**, not the brand's own photography. See `src/media/markets/CREDITS.md` for the attribution and the shots still missing; it is deleted once real photographs land.
+- **`src/media/markets/` holds stand-in hero art**, not the brand's own photography. See `src/media/markets/CREDITS.md` for the attribution and the shots still missing; it is deleted once real photographs land. If another slot needs a placeholder before the photo shoot, extend the `MANIFEST` in `scripts/media.mjs` the same way: openly-licensed files only (Wikimedia Commons CC0/CC BY, Unsplash, Pexels), filename kept stable so the real photograph drops in without touching content, and the attribution recorded in a `CREDITS.md` beside the folder.
 - **Pack cutouts.** The hero treats each pack as a physical object, so the packaging photos have their backgrounds removed and are normalised to 900px tall WebP under `src/media/products/cutout/`. Regenerate them with `npm run cutout`; the scripts expect a Python venv with `rembg[cpu]` (see `scripts/cutout.py` header) and write QA contact sheets next to the output for a visual check on white and magenta before committing.
 - **The tagline is fixed.** The official Indonesian tagline appears verbatim in both locales.
-- **No form backend.** Every inquiry CTA resolves to a prefilled `wa.me` deep link through `src/lib/cta.ts`; per-segment numbers live in `site.yaml`.
+- **No form backend.** Every inquiry CTA resolves to a prefilled `wa.me` deep link through `src/lib/cta.ts`; per-segment numbers live in `site.yaml`. A CTA whose target does not exist yet uses `kind: "placeholder"`, which renders as a disabled chip with a note rather than a dead link.
+- **Missing facts stay as placeholders.** Unconfirmed numbers (reseller MOQ, halal certificate wording) are marked with an explicit `PLACEHOLDER` or a `TODO(konfirmasi)` comment in the content file, never invented. Halal certification must not be stated as a claim until the certificate number and issuing body are approved.
+- **The CMS mirrors the schemas.** `.pages.yml` maps every content file to editable fields. If you add a field to `src/content/schemas.ts`, add it there too or it will be invisible to editors. Note that the file has not been opened in the PagesCMS app yet.
 
 ## Internationalisation
 
 Indonesian is the default locale and lives at the root; English is prefixed at `/en/` (`prefixDefaultLocale: false`). `BaseLayout` emits canonical plus `id-ID`, `en` and `x-default` hreflang tags.
 
-## Hero variant harness (temporary)
+## The home hero
 
-Two independent comparisons, both judged on a real phone:
+The hero ships one treatment of each rail, both judged on a real phone:
 
-**The market router** (the audience band under the headline) —
+- **The pack shelf** — the larger active pack with its neighbours receding, `--slide: 44% / 30% / 24%` across the three breakpoints.
+- **The market router** — copy beside the photo, the only one of the three treatments that flatters the portrait phone photography we own.
 
-- `/preview/market/` — index of all treatments
-- `/preview/market/bleed/` — photo fills the band, copy over it
-- `/preview/market/split/` — copy beside the photo (the current default)
-- `/preview/market/band/` — wide photo strip, copy underneath
-
-**The pack shelf** (the six T’RASA packs) —
-
-- `/preview/hero/` — index of all variants
-- `/preview/hero/spotlight/` — larger active pack, neighbours receding
-- `/preview/hero/shelf/` — six packs in a row, supermarket shelf read
-- `/preview/hero/drift/` — wide spacing, one pack on stage at a time
-
-These routes are `noindex`, excluded from the sitemap and blocked in `robots.txt`. Once a winner is chosen, `<Hero />` is hardcoded on `/` and the preview routes are deleted. Variants are real routes rather than query parameters because a prerendered page cannot vary by query string.
+The losing treatments were compared as real routes under `/preview/` and deleted once these two won. A comparison has to be a route rather than a query parameter, because a prerendered page cannot vary by query string.
 
 ### How the two rails move
 
@@ -92,12 +87,14 @@ For CI, use Workers Builds or a GitHub Action with build `npm ci && npm run buil
 ## Open items (placeholders in content)
 
 - Stand-in hero art: `src/media/markets/b2b-lab.webp` (see that folder's `CREDITS.md`, which also lists the landscape shots the router still wants)
-- Shopee / Tokopedia store URLs (`site.yaml` → `marketplace`)
-- Reseller MOQ, margin and programme terms; maklon MOQ wording
+- Shopee / Tokopedia store URLs (`site.yaml` → `marketplace`) — rendered as disabled "Segera tersedia" chips until they exist
+- Reseller MOQ, margin and programme terms; maklon MOQ wording — `/maklon/` carries an explicit `PLACEHOLDER` answer for the minimum order question
 - Which WhatsApp number serves which segment (`site.yaml` → `contact.whatsapp`)
-- Halal certification wording — the live site says "on proses", so it must not be stated as a claim
-- Lychee Tea launch status (already listed among the six hero flavours)
+- Halal certification wording — the live site says "on proses", so it must not be stated as a claim. The FAQ answers are written as "in progress" and flagged for legal sign-off; every `pointGrid` is deliberately claim-free.
+- "Keunggulan KHAN" copy — the home credibility row uses the value themes from CONTEXT.md §7.4 as a stand-in until the existing caption is supplied
+- The Maklon production steps and the product taste/aroma copy are drafted from the material supplied; both are flagged `TODO(konfirmasi)` for the team to confirm
+- The six legacy product slugs in `public/_redirects`; the remaining ~24 come from the WordPress export
 
 ## Not yet built
 
-About, Maklon/B2B, Products (list plus 30 detail pages), T'RASA, Experience Centre, Reseller, Contact, Privacy; the full 301 redirect map; `.pages.yml` wiring for the hero block; DNS cutover.
+About (`/tentang/`), KHAN Experience Centre, Reseller, Contact and Privacy pages; the remaining 24 product detail pages; the rest of the 301 redirect map; DNS cutover. The header nav points "Maklon" and "Beli Produk" at real routes now, but "Reseller" still anchors into the home hero until that page exists.

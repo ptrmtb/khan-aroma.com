@@ -6,7 +6,6 @@ import { ui } from "../../i18n/ui";
 import { resolveCta } from "../../lib/cta";
 import type { Locale } from "../../lib/i18n";
 import { media } from "../../lib/media";
-import type { StageVariant } from "../../lib/variants";
 import Button from "../ui/Button.astro";
 import FlavourTabs from "./FlavourTabs.astro";
 
@@ -17,8 +16,6 @@ interface Props {
   stageLabel: string;
   autoAdvance?: boolean;
   intervalMs?: number;
-  /** Compared in /preview/hero/. */
-  stage?: StageVariant;
 }
 
 const {
@@ -28,7 +25,6 @@ const {
   stageLabel,
   autoAdvance = true,
   intervalMs = 3500,
-  stage = "spotlight",
 } = Astro.props;
 
 const strings = ui[locale];
@@ -36,7 +32,6 @@ const strings = ui[locale];
 
 <section
   data-stage
-  data-stage-variant={stage}
   data-auto-advance={autoAdvance ? "true" : "false"}
   data-interval={intervalMs}
   class="relative"
@@ -232,10 +227,10 @@ const strings = ui[locale];
 
 <script>
   import {
-    createCarousel,
-    paintPauseControl,
-    paintRingProgress,
-  } from "../../lib/carousel";
+  createCarousel,
+  paintPauseControl,
+  paintRingProgress,
+} from "../../lib/carousel";
 
   // Progressive enhancement. Without JavaScript every pack is still on the
   // shelf and the row still swipes natively; JS adds the active state, the tab
@@ -440,49 +435,22 @@ const strings = ui[locale];
     /* Phones get a shorter pack so the tabs and the audience links below the
        shelf stay within the first screen. */
     --pack-h: clamp(12rem, 46vw, 19rem);
-  }
-
-  /* How much of the shelf one pack takes, per presentation variant. Written
-     here rather than as `basis-[…]` chains because the edge spacers below need
-     the same number, and because the exact centring in src/lib/carousel.ts is
-     only exact if the rail can really scroll that far. */
-  [data-stage][data-stage-variant="spotlight"] {
+    /* How much of the shelf one pack takes. Written here rather than as a
+       `basis-[…]` chain because the edge spacers below need the same number,
+       and because the exact centring in src/lib/carousel.ts is only exact if
+       the rail can really scroll that far. */
     --slide: 44%;
   }
 
-  [data-stage][data-stage-variant="shelf"] {
-    --slide: 32%;
-  }
-
-  [data-stage][data-stage-variant="drift"] {
-    --slide: 52%;
-  }
-
   @media (min-width: 40rem) {
-    [data-stage][data-stage-variant="spotlight"] {
+    [data-stage] {
       --slide: 30%;
-    }
-
-    [data-stage][data-stage-variant="shelf"] {
-      --slide: 22%;
-    }
-
-    [data-stage][data-stage-variant="drift"] {
-      --slide: 36%;
     }
   }
 
   @media (min-width: 64rem) {
-    [data-stage][data-stage-variant="spotlight"] {
+    [data-stage] {
       --slide: 24%;
-    }
-
-    [data-stage][data-stage-variant="shelf"] {
-      --slide: 15.5%;
-    }
-
-    [data-stage][data-stage-variant="drift"] {
-      --slide: 21%;
     }
   }
 
