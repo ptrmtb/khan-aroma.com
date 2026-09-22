@@ -141,7 +141,7 @@
    they read over the pale page and over dark photography alike; the keywords
    after them are the fallback. See public/cursors/CREDITS.md. */
 [data-enhanced] [data-rail] {
-  cursor: url("/cursors/drag.svg") 16 16, grab;
+  cursor: url("/cursors/scroll-horizontal.svg") 16 16, grab;
 }
 
 /* While a drag is in flight the snap must not fight the pointer, and neither
@@ -149,7 +149,7 @@
    stays set through the settle that follows the release, which is the only way
    that glide can be seen at all — see `moveTo` in src/lib/carousel.ts. */
 [data-rail][data-dragging] {
-  cursor: url("/cursors/drag-active.svg") 16 16, grabbing;
+  cursor: url("/cursors/scroll-horizontal-active.svg") 16 16, grabbing;
   scroll-snap-type: none;
   scroll-behavior: auto;
   user-select: none;
