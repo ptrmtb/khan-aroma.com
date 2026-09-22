@@ -6,9 +6,10 @@ interface Props {
     /** Reading measure: `narrow` for policy copy, `wide` for the story. */
     width?: "narrow" | "wide";
     tone?: "surface" | "canvas";
+    background?: string;
 }
 
-const { section, width = "narrow", tone = "surface" } = Astro.props;
+const { section, width = "narrow", tone = "surface", background } = Astro.props;
 ---
 
 <!--
@@ -16,7 +17,13 @@ const { section, width = "narrow", tone = "surface" } = Astro.props;
   deliberately unadorned so the story and the privacy policy read as documents
   rather than as marketing.
 -->
-<section class:list={[tone === "canvas" ? "bg-canvas" : "bg-surface"]}>
+<section
+    class:list={[
+        tone === "canvas" ? "bg-canvas" : "bg-surface",
+        background && "bg-cover bg-fixed",
+    ]}
+    style={background ? `background-image: url('${background}')` : undefined}
+>
     <div
         class:list={[
             "mx-auto px-5 py-14 sm:px-8 sm:py-16 lg:py-20",
@@ -25,7 +32,7 @@ const { section, width = "narrow", tone = "surface" } = Astro.props;
     >
         {
             section.kicker && (
-                <p class="text-[0.7rem] font-semibold tracking-[0.24em] text-gold-700 uppercase">
+                <p class="text-[0.7rem] font-semibold tracking-[0.24em] text-gold-300 uppercase">
                     {section.kicker}
                 </p>
             )
@@ -47,7 +54,12 @@ const { section, width = "narrow", tone = "surface" } = Astro.props;
         >
             {
                 section.paragraphs.map((paragraph) => (
-                    <p class="max-w-prose text-base leading-relaxed text-ink-600">
+                    <p
+                        class:list={[
+                            "max-w-prose text-base leading-relaxed",
+                            background ? "text-white" : "text-ink-600",
+                        ]}
+                    >
                         {paragraph}
                     </p>
                 ))

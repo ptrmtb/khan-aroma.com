@@ -58,10 +58,6 @@ nav:
       href: "/produk/"
       # Panelnya diisi otomatis dari koleksi `products` (brand khan).
       panel: "products"
-    - label: "T’RASA"
-      href: "/trasa/"
-      # Panelnya diisi otomatis dari koleksi `products` (brand trasa).
-      panel: "drinks"
     - label: "Reseller"
       href: "/reseller/"
     - label: "Tentang"
@@ -75,15 +71,16 @@ nav:
           href: "/kontak/"
         - label: "Kebijakan Privasi"
           href: "/kebijakan-privasi/"
+    - label: "T’RASA"
+      href: "/trasa/"
+      # Panelnya diisi otomatis dari koleksi `products` (brand trasa).
+      panel: "drinks"
   en:
     - label: "Contract manufacturing"
       href: "/en/maklon/"
     - label: "Buy products"
       href: "/en/products/"
       panel: "products"
-    - label: "T’RASA"
-      href: "/en/trasa/"
-      panel: "drinks"
     - label: "Reseller"
       href: "/en/reseller/"
     - label: "About"
@@ -97,3 +94,6 @@ nav:
           href: "/en/contact/"
         - label: "Privacy policy"
           href: "/en/privacy/"
+    - label: "T’RASA"
+      href: "/en/trasa/"
+      panel: "drinks"
