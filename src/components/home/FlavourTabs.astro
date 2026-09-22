@@ -28,7 +28,7 @@ const { products } = Astro.props;
         aria-selected={index === 0 ? "true" : "false"}
         data-tab={index}
         style={`--tint:${product.tint}`}
-        class="shrink-0 snap-start border-0 bg-transparent p-0 pb-2 text-tab font-semibold tracking-[0.16em] text-ink-300 uppercase transition-colors duration-200 hover:text-ink-600"
+        class="cursor-pointer shrink-0 snap-start border-0 bg-transparent p-0 pb-2 text-tab font-semibold tracking-[0.16em] text-ink-300 uppercase transition-colors duration-200 hover:text-ink-600"
       >
         {product.name}
       </button>
