@@ -68,11 +68,6 @@ const languageHref = switchLocalePath(
     </div>
 
     <div class="flex shrink-0 items-center gap-2">
-      <MainNav
-        locale={locale}
-        site={site}
-        variant="mobile"
-      />
       <!-- Language picker: the trigger names the language being read, the panel
            lists the one it can be switched to. A <details> rather than a hover
            panel, because this site is read on phones — a hover-only control
@@ -118,6 +113,11 @@ const languageHref = switchLocalePath(
         <span class="hidden sm:inline">{strings.whatsappCta}</span>
         <span class="sm:hidden">{strings.whatsappShort}</span>
       </a>
+      <MainNav
+        locale={locale}
+        site={site}
+        variant="mobile"
+      />
     </div>
   </div>
 </header>

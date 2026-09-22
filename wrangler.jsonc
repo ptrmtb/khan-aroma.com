@@ -5,5 +5,11 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "staging.khan-aroma.com",
+      "custom_domain": true
+    },
+  ],
 }
