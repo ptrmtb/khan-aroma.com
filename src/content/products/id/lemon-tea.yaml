@@ -19,4 +19,4 @@ cta:
   label: "Pesan Lemon Tea"
   kind: "whatsapp"
   audience: "b2c"
-message: "Halo KHAN-Aroma, saya ingin pesan Lemon Tea kemasan 1 kg."
+  message: "Halo KHAN-Aroma, saya ingin pesan Lemon Tea kemasan 1 kg."

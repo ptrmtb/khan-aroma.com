@@ -50,7 +50,6 @@ clients:
 # Urutan tiga entri pertama mengikuti urutan slide di hero.markets supaya
 # keduanya konsisten; T'RASA ditambahkan setelahnya karena merek itu tidak punya
 # slide di router (router menjual tiga jalur audiens, bukan tiga merek).
-# TODO(konfirmasi): pindahkan Reseller ke "/reseller/" begitu halamannya ada.
 nav:
   id:
     - label: "Maklon"

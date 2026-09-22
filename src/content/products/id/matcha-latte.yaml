@@ -19,4 +19,4 @@ cta:
   label: "Pesan Matcha Latte"
   kind: "whatsapp"
   audience: "b2c"
-message: "Halo KHAN-Aroma, saya ingin pesan Matcha Latte kemasan 1 kg."
+  message: "Halo KHAN-Aroma, saya ingin pesan Matcha Latte kemasan 1 kg."

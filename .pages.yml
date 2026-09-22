@@ -80,6 +80,26 @@ components:
       - name: href
         label: Link
         type: string
+      # `panel` turns the item into a dropdown and names which slice of the
+      # catalogue fills it. The products are read from the collection rather
+      # than listed here, so adding a product never means editing navigation.
+      - name: panel
+        label: Dropdown source (leave empty for no dropdown)
+        type: select
+        options:
+          values: [products, drinks]
+      # Used instead of `panel` for a dropdown that is not a product line.
+      - name: children
+        label: Dropdown links (only when there is no panel)
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: href
+            label: Link
+            type: string
 
   # A call to action. `kind` decides what the button does: `whatsapp` builds a
   # wa.me link from the per-segment number in site.yaml, `link` follows `href`,
@@ -205,6 +225,75 @@ components:
         type: object
         list: true
         component: point
+
+  # Straight body copy: an optional eyebrow and heading over a run of
+  # paragraphs. The company story, the vision statement and the privacy policy
+  # are all this shape, so `vision` reuses it and only its position differs.
+  prose:
+    type: object
+    label: Prose
+    fields:
+      - name: kicker
+        label: Kicker
+        type: string
+      - name: title
+        label: Heading
+        type: string
+      - name: paragraphs
+        label: Paragraphs
+        type: text
+        list: true
+
+  # The contact band's copy only. The address, email, four WhatsApp numbers
+  # and socials come from Settings, so a phone number changes in one place.
+  contact:
+    type: object
+    label: Contact band
+    fields:
+      - name: kicker
+        label: Kicker
+        type: string
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: body
+        label: Body
+        type: text
+      - name: note
+        label: Closing note
+        type: text
+
+  # The T’RASA booth offer. The same block appears on the T’RASA page and on
+  # the Reseller page, so the investment figure is written down once.
+  franchise:
+    type: object
+    label: Partnership offer
+    fields:
+      - name: kicker
+        label: Kicker
+        type: string
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: amount
+        label: Investment figure
+        type: string
+        required: true
+      - name: amountNote
+        label: Note under the figure
+        type: string
+      - name: points
+        label: Supporting points (in order)
+        type: string
+        list: true
+      - name: photo
+        label: Booth photo
+        component: photo
+      - name: primary
+        label: Primary button
+        component: cta
 
   pageIntro:
     type: object
@@ -482,6 +571,9 @@ content:
       - name: flavours
         label: Flavour grid
         component: flavourGrid
+      - name: franchise
+        label: T’RASA booth package
+        component: franchise
       - name: trustSignals
         label: Why T’RASA
         component: pointGrid
@@ -594,9 +686,200 @@ content:
       - name: flavours
         label: Flavour grid
         component: flavourGrid
+      - name: franchise
+        label: T’RASA booth package
+        component: franchise
       - name: trustSignals
         label: Why T’RASA
         component: pointGrid
+      - name: closingCta
+        component: closingCta
+
+  # --------------------------------------------------- ID inner pages
+  # Declared block by block, because the pages do not share one field set.
+  - name: tentang-id
+    label: Tentang KHAN
+    type: file
+    path: src/content/pages/id/tentang.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: intro
+        component: pageIntro
+      - name: prose
+        label: Company story
+        component: prose
+      - name: vision
+        label: Vision
+        component: prose
+      - name: trustSignals
+        label: Keunggulan KHAN
+        component: pointGrid
+      - name: closingCta
+        component: closingCta
+
+  - name: experience-centre-id
+    label: KHAN Experience Centre
+    type: file
+    path: src/content/pages/id/experience-centre.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: intro
+        component: pageIntro
+      - name: experienceCentre
+        label: Experience Centre
+        component: experienceCentre
+      - name: process
+        label: How a session runs
+        component: process
+      - name: faq
+        component: faq
+      - name: closingCta
+        component: closingCta
+
+  - name: reseller-id
+    label: Reseller
+    type: file
+    path: src/content/pages/id/reseller.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: intro
+        component: pageIntro
+      - name: offer
+        label: What partners get
+        component: pointGrid
+      - name: process
+        label: How to start
+        component: process
+      - name: franchise
+        label: T’RASA booth package
+        component: franchise
+      - name: faq
+        component: faq
+      - name: closingCta
+        component: closingCta
+
+  - name: kontak-id
+    label: Kontak
+    type: file
+    path: src/content/pages/id/kontak.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: intro
+        component: pageIntro
+      # The details themselves are read from Settings, not typed here.
+      - name: contact
+        label: Contact band copy
+        component: contact
+
+  - name: kebijakan-privasi-id
+    label: Kebijakan Privasi
+    type: file
+    path: src/content/pages/id/kebijakan-privasi.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: intro
+        component: pageIntro
+      - name: prose
+        label: Policy text
+        component: prose
+      - name: closingCta
+        component: closingCta
+
+  # --------------------------------------------------- EN inner pages
+  - name: about-en
+    label: About KHAN (EN)
+    type: file
+    path: src/content/pages/en/about.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: intro
+        component: pageIntro
+      - name: prose
+        label: Company story
+        component: prose
+      - name: vision
+        label: Vision
+        component: prose
+      - name: trustSignals
+        label: Why KHAN-Aroma
+        component: pointGrid
+      - name: closingCta
+        component: closingCta
+
+  - name: experience-centre-en
+    label: KHAN Experience Centre (EN)
+    type: file
+    path: src/content/pages/en/experience-centre.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: intro
+        component: pageIntro
+      - name: experienceCentre
+        label: Experience Centre
+        component: experienceCentre
+      - name: process
+        label: How a session runs
+        component: process
+      - name: faq
+        component: faq
+      - name: closingCta
+        component: closingCta
+
+  - name: reseller-en
+    label: Reseller (EN)
+    type: file
+    path: src/content/pages/en/reseller.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: intro
+        component: pageIntro
+      - name: offer
+        label: What partners get
+        component: pointGrid
+      - name: process
+        label: How to start
+        component: process
+      - name: franchise
+        label: T’RASA booth package
+        component: franchise
+      - name: faq
+        component: faq
+      - name: closingCta
+        component: closingCta
+
+  - name: contact-en
+    label: Contact (EN)
+    type: file
+    path: src/content/pages/en/contact.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: intro
+        component: pageIntro
+      - name: contact
+        label: Contact band copy
+        component: contact
+
+  - name: privacy-en
+    label: Privacy policy (EN)
+    type: file
+    path: src/content/pages/en/privacy.yaml
+    fields:
+      - name: seo
+        component: seo
+      - name: intro
+        component: pageIntro
+      - name: prose
+        label: Policy text
+        component: prose
       - name: closingCta
         component: closingCta
 
@@ -611,6 +894,11 @@ content:
       template: "{name}.yaml"
       format: slug
     fields:
+      - name: brand
+        label: Brand (decides which brand page it appears on)
+        type: select
+        options:
+          values: [khan, trasa]
       - name: name
         label: Name
         type: string
@@ -620,9 +908,14 @@ content:
         type: string
         required: true
       - name: category
-        label: Category
+        label: Category (must match a product line exactly)
         type: string
         required: true
+      - name: presentation
+        label: Presentation (cut-out pack, or a photograph)
+        type: select
+        options:
+          values: [cutout, photo]
       - name: order
         label: Sort order (lower first)
         type: number
@@ -668,6 +961,11 @@ content:
       template: "{name}.yaml"
       format: slug
     fields:
+      - name: brand
+        label: Brand (decides which brand page it appears on)
+        type: select
+        options:
+          values: [khan, trasa]
       - name: name
         label: Name
         type: string
@@ -677,9 +975,14 @@ content:
         type: string
         required: true
       - name: category
-        label: Category
+        label: Category (must match a product line exactly)
         type: string
         required: true
+      - name: presentation
+        label: Presentation (cut-out pack, or a photograph)
+        type: select
+        options:
+          values: [cutout, photo]
       - name: order
         label: Sort order (lower first)
         type: number
@@ -764,6 +1067,23 @@ content:
           - name: linkedin
             label: LinkedIn URL
             type: string
+      # Logos for the hero marquee. Leave `logo` empty and the marquee sets the
+      # name in type instead, so no invented logo can ship and the build never
+      # breaks on a file that does not exist yet.
+      - name: clients
+        label: Client logos (hero marquee)
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: logo
+            label: Logo (optional)
+            type: image
+            options:
+              path: partners
       - name: marketplace
         label: Marketplace
         type: object

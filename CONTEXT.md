@@ -10,34 +10,51 @@
 
 **Last updated:** 2026-09-22. This section tracks what is actually built, and supersedes the instruction-style sections below where the two disagree.
 
-### Brand decisions resolved
+### Decisions resolved
 
 - **The 1 kg beverage powders are KHAN-Aroma products, not T'RASA.** T'RASA is the **ready-to-drink line only**. This cleared §12 Q1 and Q2 and corrected an earlier mistake: the six powders had been labelled T'RASA in the hero, in every product's order message, and on the catalogue page. All of that is now KHAN-Aroma.
 - **The six T'RASA drinks** are, per the live site's "Premium Drinks": Coklat Klasik T'Rasa, Kopi Susu Aren T'Rasa, Matcha T'rasa Strawberry, Taro Senja Ungu, Teh Segar Hijau Merekah, Teh Serai Tropis.
-- **Language:** both locales, always (§12 Q4).
-- **Navigation order** follows the hero router: Maklon → Beli Produk → T'RASA → Reseller, with product dropdowns filled from the catalogue.
+- **Language:** both locales, always (§12 Q4). English lives under `/en/`.
+- **The KHAN catalogue is grouped into three product lines** the owner supplied: **Premium Powder** (the six 1 kg packs), **Premium Beans** (Arabica, Special Blend) and **Popping Boba** (Mango, Strawberry). A product's own `category` field decides its line; `src/lib/product-lines.ts` only fixes the order, so a new line is added in content and in that one list. The grouping applies to the nav panels, the catalogue page, and the home shelf — which now shows the six Premium Powders only, because they are the one line shot as cut-outs and so read as a row of objects rather than a mix of packs and photographs.
+- **There are no forms, which retires §12 Q9.** Every CTA is a prefilled `wa.me` link, routed to the WhatsApp number for its audience by `src/lib/cta.ts`. There is nothing to configure for a B2B lead form, and the site collects nothing.
+- **Navigation** is five items — Maklon, Beli Produk, T'RASA, Reseller, Tentang. The two product entries are filled from the catalogue and grouped by line; Tentang carries About, Experience Centre, Contact and Privacy.
 
 ### Built and verified
 
+Verification is repeatable, not a one-off: `npm run check` is clean (75 files, 0 errors/warnings/hints), `npm run build` emits **51 pages**, `node scripts/link-audit.mjs` reports **50 routes with 0 orphans** (no route is reachable only by typing its URL), and `node scripts/pages-audit.mjs` confirms `.pages.yml` knows every key in the content.
+
 | Area | State |
 | --- | --- |
-| Home | Hero (headline, audience router, KHAN pack shelf), Experience Centre, T'RASA band, Keunggulan KHAN, closing CTA, client-logo marquee |
-| Catalogue | `/produk/` + 10 product detail pages — 6 powders, 2 coffee beans, 2 popping boba |
+| Home | Hero (headline, audience router, Premium Powder shelf), Experience Centre, T'RASA band, Keunggulan KHAN, closing CTA, client-logo marquee |
+| Catalogue | `/produk/` + 10 product detail pages, grouped into the three lines — 6 powders, 2 coffee beans, 2 popping boba |
 | T'RASA | `/trasa/` + 6 drink detail pages, plus the franchise band |
 | B2B | `/maklon/` |
-| English | Every route mirrored under `/en/` |
-| Navigation | Fulldev UI navigation menu with catalogue-driven dropdowns; mobile panel; footer column |
-| Content model | `pages`, `products`, `site` collections, mirrored in `.pages.yml` for PagesCMS |
+| About | `/tentang/` — company story, vision, Keunggulan KHAN |
+| Experience Centre | `/experience-centre/` — R&D services, session FAQ, consultation CTA |
+| Reseller | `/reseller/` — both routes, product reselling and the Rp15.000.000 T'RASA booth package |
+| Contact | `/kontak/` — four per-segment WhatsApp numbers, address, email, hours, socials, Google Maps link |
+| Privacy | `/kebijakan-privasi/` — written around the fact that the site has no forms, cookies or server logs |
+| English | Every route mirrored under `/en/`, with hreflang verified in both directions on the slugs that differ (`tentang`↔`about`, `kontak`↔`contact`, `kebijakan-privasi`↔`privacy`) |
+| Navigation | Fulldev UI navigation menu with catalogue-driven, line-grouped dropdowns; scriptless mobile panel; footer column |
+| Content model | `pages`, `products`, `site` collections. Inner pages are declared as content blocks and rendered by a single `PageSections` component, so adding a page is a YAML file and a thin route. |
 
-**Products in scope: 10.** The live site carries roughly 30 others (Avocado, Berry, Chocolate Milk, Jasmine, Pure Matcha, Taro, Strawberry, Yoghurt Blend…) that are deliberately **not** migrated — see §4 and §12.
+**Products in scope: 10 KHAN-Aroma products and 6 T'RASA drinks.** The live site carries roughly 14 further powders (Avocado, Berry, Chocolate Milk, Coconut Candy, Creamer, Frappe-based, Green Tea Lemon, Jasmine, Matcha Susu Lembut, Pure Matcha, Strawberry, Taro, Vanilla Fruity, Yoghurt Blend) that are **abandoned by decision** — not migrated, and not mapped one to one, so they fall through to the `/product/*` splat and land on the catalogue. See §4 and `public/_redirects`.
 
 ### Not built yet
 
-About, KHAN Experience Centre, Reseller and Contact pages; Privacy; the remaining ~14 product detail pages; the rest of the 301 redirect map; DNS cutover.
+The pages in scope are complete. What remains is hardening rather than building:
 
-### Known placeholders that must be replaced before launch
+- **`.pages.yml` is now current.** All 21 entries and 19 components cover every key in the content — the five new pages, the three product lines, `clients`, and the `panel`/`children` keys the navigation is built on. `scripts/pages-audit.mjs` checks this and exits non-zero if the config falls behind again, so run it after touching `schemas.ts` or `.pages.yml`. The one thing still unverified: the file has never been opened in the PagesCMS app itself.
+- **The media layer.** All 13 new photographs are in, but the systematic part is not: there is no `Figure` component with fixed slot ratios and no written shot list (§14).
+- **Share previews.** `og:image` and `twitter:image` are absent, so a link shared to WhatsApp renders as a text card with no picture — on this brand's primary channel, the cheapest visible gap left.
+- **Structured data and measurement.** No JSON-LD, no analytics, no outbound `wa.me` click tracking.
+- **The 301 map.** `/tentang-kami/` and WordPress pagination (`/page/N/`) still need real targets; this was blocked until the pages existed and is now unblocked. Deliberately deferred: DNS cutover.
 
-1. **Earnings claim** on the T'RASA franchise band ("income jutaan per bulan") — needs the owner's sign-off; Indonesian franchise marketing is regulated.
+### Known placeholders
+
+Item 1 is resolved. The rest are open and must be replaced before launch.
+
+1. ~~**Earnings claim** ("income jutaan per bulan")~~ — **approved by the owner** and shipping. Two stale `TODO(hukum)` comments still sit in `src/content/pages/{id,en}/trasa.yaml` and should be deleted; the matching comment in `reseller.yaml` already records the approval.
 2. **Halal wording** — the live site says "on proses", so it is never stated as a claim. The Maklon FAQ says certification is in progress and is flagged for legal review.
 3. **Reseller and maklon MOQ / margin** — the Maklon FAQ carries an explicit `PLACEHOLDER` answer.
 4. **Shopee and Tokopedia URLs** — rendered as disabled "Segera tersedia" chips.
@@ -231,7 +248,7 @@ The new website must funnel visitors into three clear paths.
 
 These are the priority products to feature prominently.
 
-**Beverage Powders, 1000 gram — these are KHAN-Aroma products, not T'RASA:**
+**Premium Powder line — the 1000 gram beverage powders, KHAN-Aroma products, not T'RASA:**
 
 1. Dark Chocolate
 2. Matcha Latte
@@ -240,9 +257,9 @@ These are the priority products to feature prominently.
 5. Lychee Tea
 6. Mango Tea
 
-**Coffee beans (KHAN-Aroma), 2 products:** Arabica, Special Blend.
+**Premium Beans line (KHAN-Aroma), 2 products:** Arabica, Special Blend.
 
-**Popping boba (KHAN-Aroma), 2 products:** Mango, Strawberry.
+**Popping Boba line (KHAN-Aroma), 2 products:** Mango, Strawberry.
 
 **T'RASA ready-to-drink, 6 products:** Coklat Klasik T'Rasa, Kopi Susu Aren T'Rasa, Matcha T'rasa Strawberry, Taro Senja Ungu, Teh Segar Hijau Merekah, Teh Serai Tropis.
 
@@ -366,7 +383,7 @@ Use the following text as provided:
 
 ## 8. Recommended Website Architecture
 
-This is a suggested structure for copywriting and funnel clarity.
+This is a suggested structure for copywriting and funnel clarity. **Build status:** sections 1–8 all exist as routes — Home, About (`/tentang/`), Maklon (`/maklon/`), Products (`/produk/`), T'RASA (`/trasa/`), Experience Centre (`/experience-centre/`), Reseller (`/reseller/`) and Contact (`/kontak/`). Section 9, the blog, is the only part deliberately left unbuilt, and stays deferred until there is someone to write it.
 
 1. **Home**
    - Hero with tagline
@@ -507,18 +524,18 @@ Use naturally in copy.
 
 ## 12. Open Questions / Decisions Needed
 
-Before final copy is written, confirm:
+Status as of the current build. Anything marked **Answered** is already reflected in the site and should not be reopened without a content change.
 
-1. **T’RASA scope:** Is T’RASA only ready-to-drink, or will it also cover retail beverage powders?
-2. **Retail powder branding:** Do the 1000g beverage powders sit under KHAN-Aroma, T’RASA, or both?
-3. **Existing Keunggulan caption:** What is the exact existing caption from the current website?
-4. **Language:** Bahasa Indonesia only, or bilingual?
-5. **Domain strategy:** Will T’RASA have its own domain/subdomain, or a page under khan-aroma.com?
-6. **Reseller program details:** Margin, minimum order, requirements, support, training.
-7. **Halal certification:** Certificate number, issuing body, and approved wording.
-8. **Marketplace links:** Exact Shopee and Tokopedia URLs.
-9. **B2B lead form fields:** What information should be collected?
-10. **Brand assets:** Logo, colors, fonts, product photos, Experience Centre photos.
+1. **T’RASA scope — Answered.** Ready-to-drink only. The retail powders are KHAN-Aroma.
+2. **Retail powder branding — Answered.** The 1 kg powders sit under KHAN-Aroma. See §0.
+3. **Existing “Keunggulan KHAN” caption — Open.** Still standing in with the §7.4 value themes. This is the oldest open item and the only one that is purely a copy round-trip.
+4. **Language — Answered.** Both locales, always. English under `/en/`.
+5. **Domain strategy — Decided in practice, not confirmed.** T'RASA ships as `/trasa/` under the main domain, and the nav, footer, hreflang and redirect map all now assume that. If T'RASA should ever have its own domain, this is the assumption to revisit — cheap today, expensive after launch.
+6. **Reseller program details — Partly answered.** The T'RASA booth package is Rp15.000.000 and that figure is in the copy. Still open: the product-reselling MOQ, margin, territory scheme and booth package contents. All four render as visible `PLACEHOLDER` answers rather than invented numbers.
+7. **Halal certification — Open.** The live site says “on proses”, so it is never stated as a claim. The Maklon FAQ says certification is in progress and is flagged for legal review before publication.
+8. **Marketplace links — Open.** No Shopee or Tokopedia URL exists. They render as disabled “Segera tersedia” chips instead of dead links; switching one on is a `kind` change from `placeholder` to `link` plus the `href`.
+9. **B2B lead form fields — Retired.** There is no form. Every CTA opens a prefilled WhatsApp conversation, routed per audience. See §0.
+10. **Brand assets — Partly supplied.** Logo, colours and fonts are in and drive the design tokens; 13 product and facility photographs have been added. Still wanted: clean packshots for the beans and boba, clean T'RASA drink photography, the T'RASA booth, and an Experience Centre session shot.
 
 ---
 
@@ -533,6 +550,7 @@ When writing copy:
 - Use the provided About Us, Vision, and Experience Centre text as foundational copy.
 - For “Keunggulan KHAN,” use the existing caption once supplied.
 - Emphasize the best-seller beverage powders.
+- The KHAN catalogue is presented in three named lines — **Premium Powder**, **Premium Beans**, **Popping Boba**. Use those names verbatim; they are product-line names, not descriptions, so they are not translated (the same rule as the tagline).
 - Drive B2B visitors toward consultation or Maklon.
 - Drive B2C visitors toward Shopee, Tokopedia, or website purchase.
 - Drive reseller visitors toward registration or contact.
@@ -544,14 +562,36 @@ When writing copy:
 
 ## 14. Next Steps
 
-Sections 1–11 are now largely reflected in the build, and Section 12's first six questions are answered. What remains:
+Sections 1–11 are reflected in the build, and the five remaining pages shipped. Section 12's substantive questions are closed — what is left there is supplying copy and numbers, not making decisions.
 
-1. **Build the four remaining pages** — About (`/tentang/`), KHAN Experience Centre (`/experience-centre/`), Reseller (`/reseller/`) and Contact (`/kontak/`), plus Privacy. Reseller currently anchors into the home hero because the page does not exist.
-2. **Supply the placeholders listed in §0.** The earnings claim, halal wording and reseller/maklon terms are the three that block a launch.
-3. **Photography.** The shot list that still matters: a landscape B2B/Experience Centre session, landscape versions of the portrait phone shots, clean packshots for the beans and boba, and the T'RASA booth.
-4. **Complete the 301 map** from the WordPress export — the ~14 unmigrated product slugs and the six product-category paths need a deliberate 301-or-410 decision.
-5. **Verify `.pages.yml` in the PagesCMS app.** It parses, but it has never been opened there.
-6. **Mobile QA on a real device**, plus a decision on the optional blog/resources section from §8.
+This round also closed the CMS gap and fixed a live conversion bug. The order message on the six Premium Powder products sat outside their `cta` block, so the schema dropped it and those order buttons opened WhatsApp with an empty message instead of naming the product — a silent failure, because everything still built. Both are corrected, and `scripts/pages-audit.mjs` now guards the first. The next iteration, in priority order:
+
+### 1. Share previews and structured data
+
+- `og:image` and `twitter:image` in `BaseLayout.astro`. The rest of the Open Graph block is already in place — title, description, url, locale — so only the image is missing, and its absence shows on every WhatsApp share.
+- JSON-LD: `Organization` sitewide, `Product` on the detail pages, `FAQPage` on `/maklon/`.
+
+### 2. The media system
+
+The site is text-driven and should be media-driven, and this is the largest piece of unscoped work left. Three parts:
+
+1. A `Figure` component — fixed slot ratios, `sizes`, first image eager then lazy, optional caption and tint bloom.
+2. Named slot types, so photography can be briefed to a ratio: 16:9 bands, 3:2 splits, 4:3 cards, 4:5 portrait.
+3. A written shot list, by subject and ratio, for the photographer.
+
+No new photography is needed to build parts 1 and 2 — the existing 13 assets can be poured into the slots, and the shot list then says what to replace.
+
+### 3. Small tidy-ups
+
+- Fix or remove `DRINKS_LINE` in `src/lib/product-lines.ts`. It is exported but unused, and its value (`"Ready to Drink"`) matches neither locale's actual T'RASA category (`"Minuman Siap Saji"` / `"Ready to drink"`) — so if anyone starts using it to group drinks it would silently match nothing.
+- Complete the 301 map: `/tentang-kami/` → `/tentang/` (note the new slug drops `-kami`), and a decision on WordPress pagination `/page/N/`.
+- Analytics plus a `wa.me` outbound-click event, so the WhatsApp CTAs stop being invisible. Every conversion on this site goes through that link.
+
+### 4. Before launch
+
+- Mobile QA on a real device.
+- Supply the four open items from §12: the Keunggulan caption, halal wording, the reseller and maklon terms, and the marketplace URLs.
+- DNS cutover, then verify the redirect map against the live legacy URLs.
 
 ---
 

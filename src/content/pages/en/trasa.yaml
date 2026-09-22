@@ -26,8 +26,7 @@ flavours:
     - "teh-segar-hijau"
     - "teh-serai-tropis"
 
-# Client-supplied copy. TODO(hukum): the "income jutaan per bulan" earnings
-# claim needs the owner's sign-off before this goes live.
+# Client-supplied copy. The earnings claim is approved by the owner.
 franchise:
   kicker: "A T’RASA partnership"
   title: "Start a drinks business with a small budget?"

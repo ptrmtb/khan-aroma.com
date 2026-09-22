@@ -19,4 +19,4 @@ cta:
   label: "Order Lemon Tea"
   kind: "whatsapp"
   audience: "b2c"
-message: "Hello KHAN-Aroma, I would like to order Lemon Tea in a 1 kg pack."
+  message: "Hello KHAN-Aroma, I would like to order Lemon Tea in a 1 kg pack."

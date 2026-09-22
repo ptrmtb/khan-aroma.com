@@ -27,8 +27,7 @@ flavours:
     - "teh-segar-hijau"
     - "teh-serai-tropis"
 
-# Teks dari klien. TODO(hukum): klaim penghasilan "income jutaan per bulan"
-# perlu disetujui pemilik bisnis sebelum tayang.
+# Teks dari klien. Klaim penghasilan sudah disetujui pemilik bisnis.
 franchise:
   kicker: "Peluang Kemitraan T’RASA"
   title: "Mulai bisnis minuman dengan modal kecil?"
