@@ -8,7 +8,7 @@ export const ui = {
     langSwitchLabel: "Ganti bahasa",
     langSwitchTo: "English",
     /** How this locale names itself — an endonym, so it is never translated. */
-    langName: "Indonesia",
+    langName: "ID",
     whatsappCta: "Chat WhatsApp",
     whatsappShort: "WhatsApp",
     footerContact: "Kontak",
@@ -35,7 +35,7 @@ export const ui = {
     langSwitchLabel: "Switch language",
     langSwitchTo: "Bahasa Indonesia",
     /** How this locale names itself — an endonym, so it is never translated. */
-    langName: "English",
+    langName: "EN",
     whatsappCta: "Chat on WhatsApp",
     whatsappShort: "WhatsApp",
     footerContact: "Contact",
