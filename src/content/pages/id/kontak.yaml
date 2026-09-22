@@ -1,0 +1,16 @@
+seo:
+  title: "Kontak KHAN-Aroma — WhatsApp, Email & Alamat"
+  description: "Hubungi KHAN-Aroma: WhatsApp per segmen untuk maklon, pesanan produk, dan reseller, plus email, alamat di Tangerang, dan jam buka."
+
+intro:
+  kicker: "Kontak"
+  title: "Bicara langsung dengan tim kami."
+  body: "Pilih jalur yang paling sesuai — pesan Anda akan masuk ke tim yang menangani kebutuhan itu, bukan ke satu kotak masuk umum."
+
+# Detailnya (alamat, email, nomor per segmen, media sosial) dibaca dari
+# site.yaml, bukan ditulis di sini, supaya nomor telepon hanya ada di satu tempat.
+contact:
+  kicker: "Hubungi kami"
+  title: "Semua jalur ada di sini."
+  body: "Untuk maklon dan kemitraan, tim B2B yang menjawab. Untuk pesanan produk, tim T’RASA."
+  note: "Kami membalas pada jam kerja. WhatsApp adalah jalur tercepat untuk pesanan produk."

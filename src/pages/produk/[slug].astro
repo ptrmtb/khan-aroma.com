@@ -10,8 +10,15 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCatalogue } from "../../lib/catalogue";
 
 /**
- * One page per flavour. `others` is computed here rather than in the template
- * so the row of remaining flavours costs nothing extra at render time.
+ * One page per product, for both brands.
+ *
+ * KHAN-Aroma ingredients and the T'RASA ready-to-drink line share this route
+ * because they share a collection and a detail layout. Only the back link, the
+ * sibling row and the closing band differ, and those are chosen from
+ * `product.brand` below.
+ *
+ * The drinks deliberately live under `/produk/` rather than `/trasa/` so the
+ * legacy `/product/<slug>/` redirects all land somewhere real.
  */
 export async function getStaticPaths() {
     const products = await getCatalogue("id");
@@ -20,7 +27,12 @@ export async function getStaticPaths() {
         params: { slug: product.slug },
         props: {
             product,
-            others: products.filter((item) => item.slug !== product.slug),
+            // Siblings of the same brand only: a chocolate powder is not an
+            // alternative to a strawberry drink.
+            others: products.filter(
+                (item) =>
+                    item.slug !== product.slug && item.brand === product.brand,
+            ),
         },
     }));
 }
@@ -31,29 +43,40 @@ const { product, others } = Astro.props as {
 };
 
 const site = await getEntry("site", "site");
-const page = await getEntry("pages", "id/produk");
+const cataloguePage = await getEntry("pages", "id/produk");
+const trasaPage = await getEntry("pages", "id/trasa");
 
-if (!site || !page) {
+if (!site || !cataloguePage) {
     throw new Error(
         "Missing content: src/content/site/site.yaml or src/content/pages/id/produk.yaml",
     );
 }
 
 const strings = ui.id;
-const { closingCta } = page.data;
+const isDrink = product.brand === "trasa";
+
+/** A drink belongs to T'RASA, which the catalogue page does not list. */
+const backHref = isDrink ? "/trasa/" : "/produk/";
+const backLabel = isDrink ? strings.productAllDrinks : strings.productAll;
+const closingCta = isDrink
+    ? (trasaPage?.data.closingCta ?? cataloguePage.data.closingCta)
+    : cataloguePage.data.closingCta;
 ---
 
 <BaseLayout
     locale="id"
     site={site.data}
-    title={`${product.name} — T’RASA 1 kg | KHAN-Aroma`}
+    title={isDrink
+        ? `${product.name} — T’RASA | KHAN-Aroma`
+        : `${product.name} — KHAN-Aroma`}
     description={product.summary ?? product.note}
 >
     <ProductDetail
         product={product}
         locale="id"
         site={site.data}
-        backHref="/produk/"
+        backHref={backHref}
+        backLabel={backLabel}
     />
 
     {
@@ -61,6 +84,7 @@ const { closingCta } = page.data;
             <CatalogueGrid
                 products={others}
                 site={site.data}
+                locale="id"
                 detailBase="/produk/"
                 title={strings.productOtherFlavours}
             />

@@ -1,10 +1,10 @@
 name: "Dark Chocolate"
 note: "Deep cocoa"
-category: "Chocolate"
+category: "Premium Powder"
 order: 10
 tint: "#4a2c1a"
 image: "/media/products/cutout/dark-chocolate.webp"
-imageAlt: "T’RASA Dark Chocolate 1 kg pack"
+imageAlt: "Dark Chocolate 1 kg pack by KHAN-Aroma"
 summary: "Deep cocoa for hot and cold drinks. The chocolate still reads after milk or ice goes in."
 taste: "Deep, moderately sweet, lightly bitter on the finish."
 aroma: "Strong cocoa powder."
@@ -19,4 +19,4 @@ cta:
   label: "Order Dark Chocolate"
   kind: "whatsapp"
   audience: "b2c"
-  message: "Hello KHAN-Aroma, I would like to order T’RASA Dark Chocolate in a 1 kg pack."
+message: "Hello KHAN-Aroma, I would like to order Dark Chocolate in a 1 kg pack."

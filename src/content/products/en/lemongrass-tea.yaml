@@ -1,10 +1,10 @@
 name: "Lemongrass Tea"
 note: "Tropical lemongrass"
-category: "Tea series"
+category: "Premium Powder"
 order: 40
 tint: "#1f5e3a"
 image: "/media/products/cutout/lemongrass-tea.webp"
-imageAlt: "T’RASA Lemongrass Tea 1 kg pack"
+imageAlt: "Lemongrass Tea 1 kg pack by KHAN-Aroma"
 summary: "A lemongrass tea with a distinctly tropical aroma. Light, and not overly sweet."
 taste: "Light and refreshing, with lemongrass clearly up front."
 aroma: "Tropical lemongrass."
@@ -19,4 +19,4 @@ cta:
   label: "Order Lemongrass Tea"
   kind: "whatsapp"
   audience: "b2c"
-  message: "Hello KHAN-Aroma, I would like to order T’RASA Lemongrass Tea in a 1 kg pack."
+message: "Hello KHAN-Aroma, I would like to order Lemongrass Tea in a 1 kg pack."

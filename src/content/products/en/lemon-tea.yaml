@@ -1,10 +1,10 @@
 name: "Lemon Tea"
 note: "Fresh, lightly tart"
-category: "Tea series"
+category: "Premium Powder"
 order: 30
 tint: "#8fb339"
 image: "/media/products/cutout/lemon-tea.webp"
-imageAlt: "T’RASA Lemon Tea 1 kg pack"
+imageAlt: "Lemon Tea 1 kg pack by KHAN-Aroma"
 summary: "A fresh lemon tea with a light tartness. Easy to drink every day, which is what a house pour needs to be."
 taste: "Fresh, lightly tart, gently sweet."
 aroma: "Lemon and tea."
@@ -19,4 +19,4 @@ cta:
   label: "Order Lemon Tea"
   kind: "whatsapp"
   audience: "b2c"
-  message: "Hello KHAN-Aroma, I would like to order T’RASA Lemon Tea in a 1 kg pack."
+message: "Hello KHAN-Aroma, I would like to order Lemon Tea in a 1 kg pack."

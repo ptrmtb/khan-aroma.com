@@ -1,0 +1,23 @@
+brand: "khan"
+name: "Popping Boba Strawberry"
+note: "Bursts in the mouth"
+category: "Popping Boba"
+presentation: "photo"
+order: 100
+tint: "#c9455f"
+image: "/media/products/boba/strawberry.webp"
+imageAlt: "A jar of KHAN-Aroma strawberry popping boba"
+summary: "Strawberry popping boba that bursts in the mouth."
+taste: "Sweet strawberry."
+aroma: "Strawberry."
+servedAs:
+  - "Iced"
+usage:
+  - "Placed in the bottom of the serving glass."
+  - "Topped up with the accompanying drink."
+  - "Ready to enjoy."
+cta:
+  label: "Order Popping Boba Strawberry"
+  kind: "whatsapp"
+  audience: "b2c"
+  message: "Hello KHAN-Aroma, I would like to order strawberry popping boba."

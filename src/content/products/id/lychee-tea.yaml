@@ -1,10 +1,10 @@
 name: "Lychee Tea"
 note: "Manis aroma leci"
-category: "Seri Teh"
+category: "Premium Powder"
 order: 50
 tint: "#9e1b22"
 image: "/media/products/cutout/lychee-tea.webp"
-imageAlt: "Kemasan 1 kg T’RASA Lychee Tea"
+imageAlt: "Kemasan 1 kg Lychee Tea KHAN-Aroma"
 summary: "Teh leci yang manis dengan aroma buah yang kuat. Disukai pelanggan yang tidak suka rasa asam."
 taste: "Manis, dengan aroma leci yang jelas."
 aroma: "Buah leci."
@@ -18,4 +18,4 @@ cta:
   label: "Pesan Lychee Tea"
   kind: "whatsapp"
   audience: "b2c"
-  message: "Halo KHAN-Aroma, saya ingin pesan T’RASA Lychee Tea kemasan 1 kg."
+message: "Halo KHAN-Aroma, saya ingin pesan Lychee Tea kemasan 1 kg."

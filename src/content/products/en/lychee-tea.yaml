@@ -1,10 +1,10 @@
 name: "Lychee Tea"
 note: "Sweet lychee aroma"
-category: "Tea series"
+category: "Premium Powder"
 order: 50
 tint: "#9e1b22"
 image: "/media/products/cutout/lychee-tea.webp"
-imageAlt: "T’RASA Lychee Tea 1 kg pack"
+imageAlt: "Lychee Tea 1 kg pack by KHAN-Aroma"
 summary: "A sweet lychee tea with a strong fruit aroma. A good option for customers who avoid anything tart."
 taste: "Sweet, with clear lychee."
 aroma: "Lychee."
@@ -18,4 +18,4 @@ cta:
   label: "Order Lychee Tea"
   kind: "whatsapp"
   audience: "b2c"
-  message: "Hello KHAN-Aroma, I would like to order T’RASA Lychee Tea in a 1 kg pack."
+message: "Hello KHAN-Aroma, I would like to order Lychee Tea in a 1 kg pack."

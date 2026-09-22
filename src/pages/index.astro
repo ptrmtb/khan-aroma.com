@@ -8,6 +8,7 @@ import ExperienceCentre from "../components/sections/ExperienceCentre.astro";
 import PointGrid from "../components/sections/PointGrid.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCatalogue } from "../lib/catalogue";
+import { FEATURED_LINE } from "../lib/product-lines";
 
 const site = await getEntry("site", "site");
 const page = await getEntry("pages", "id/home");
@@ -27,7 +28,13 @@ const {
   closingCta,
 } = page.data;
 
-const products = await getCatalogue("id");
+/**
+ * The shelf shows only the Premium Powder line — the spearhead cut-outs, which
+ * is the one range that reads as a row of objects. The T'RASA band looks its
+ * drinks up by slug, so it needs the whole catalogue rather than the shelf.
+ */
+const catalogue = await getCatalogue("id");
+const shelf = catalogue.filter((product) => product.category === FEATURED_LINE);
 ---
 
 <BaseLayout
@@ -39,7 +46,7 @@ const products = await getCatalogue("id");
   <Hero
     locale="id"
     hero={hero}
-    products={products}
+    products={shelf}
     site={site.data}
   />
 
@@ -56,7 +63,7 @@ const products = await getCatalogue("id");
     trasaSpotlight && (
       <TrasaSpotlight
         section={trasaSpotlight}
-        products={products}
+        products={catalogue}
         site={site.data}
       />
     )

@@ -1,62 +1,72 @@
 seo:
-  title: "T’RASA by KHAN-Aroma — Ready-to-Mix Drink Powder, 1 kg"
-  description: "Six premium T’RASA drink powder flavours in 1 kg packs. Add water and ice — for cafés, warungs and home kitchens."
+  title: "T’RASA by KHAN-Aroma — Ready-to-Drink Beverages"
+  description: "Six T’RASA ready-to-serve drinks: Coklat Klasik, Kopi Susu Aren, Matcha Strawberry, Taro Senja Ungu, Teh Segar Hijau and Teh Serai Tropis. Order single, or open a T’RASA booth."
 
-# A separate brand under KHAN-Aroma. This page faces buyers (B2C) and resellers;
-# it must not be mixed up with KHAN-Aroma's contract manufacturing business.
+# A separate brand under KHAN-Aroma, and ready-to-drink only. The 1 kg powders,
+# coffee beans and popping boba are KHAN-Aroma products — do not add them here.
 intro:
-  kicker: "A ready-to-drink product from KHAN-Aroma"
-  title: "Just add water and ice."
-  body: "T’RASA is KHAN-Aroma's ready-to-mix drinks brand. Six flavours in 1 kg packs, made to the same ingredient standard we supply to cafés and restaurants."
-  # Marketplaces live in the closing band below, not here, so the page never
-  # offers two competing lists of shop links.
+  kicker: "A ready-to-serve product from KHAN-Aroma"
+  title: "Ready to serve, straight away."
+  body: "T’RASA is KHAN-Aroma's ready-to-serve drinks brand. Six flavours already pouring in cafés and partner booths, made to the same ingredient standard we supply."
   primary:
     label: "Order on WhatsApp"
     kind: "whatsapp"
     audience: "b2c"
-    message: "Hello KHAN-Aroma, I would like to order T’RASA drink powder in 1 kg packs."
+    message: "Hello KHAN-Aroma, I would like to order T’RASA drinks."
 
 flavours:
   kicker: "The flavours"
-  title: "Six flavours in 1 kg packs."
-  body: "One 1 kg pack makes many servings — worth reselling, or keeping in your own kitchen."
+  title: "Six T’RASA drinks."
+  body: "All served iced, and available singly or for booth stock."
   flavourSlugs:
-    - "dark-chocolate"
-    - "matcha-latte"
-    - "lemon-tea"
-    - "lemongrass-tea"
-    - "lychee-tea"
-    - "mango-tea"
+    - "coklat-klasik"
+    - "kopi-susu-aren"
+    - "matcha-strawberry"
+    - "taro-senja-ungu"
+    - "teh-segar-hijau"
+    - "teh-serai-tropis"
+
+# Client-supplied copy. TODO(hukum): the "income jutaan per bulan" earnings
+# claim needs the owner's sign-off before this goes live.
+franchise:
+  kicker: "A T’RASA partnership"
+  title: "Start a drinks business with a small budget?"
+  amount: "Rp15.000.000"
+  amountNote: "That is enough to get your business started."
+  points:
+    - "Become a T’RASA partner and earn millions a month."
+    - "Guaranteed product quality, affordable pricing, and full support from a professional team."
+  primary:
+    label: "Become a T’RASA partner"
+    kind: "whatsapp"
+    audience: "reseller"
+    message: "Hello KHAN-Aroma, I am interested in becoming a T’RASA booth partner with a Rp15.000.000 investment. Please send the details."
 
 trustSignals:
   kicker: "Why T’RASA"
   title: "Made by an ingredient producer, not just a brand."
   points:
-    - title: "Practical"
-      body: "Add water and ice and it is ready to serve."
+    - title: "Ready to serve"
+      body: "The drink is already mixed — add ice and it is ready to sell."
     - title: "Consistent taste"
-      body: "The same formula in every pack, so your customers are never disappointed."
-    - title: "1 kg packs"
-      body: "Enough for many servings, and economical for daily use."
+      body: "The same formula in every serve, so your customers are never disappointed."
     - title: "Made by KHAN-Aroma"
       body: "The same ingredient standard we supply to cafés and restaurants."
     - title: "Worth reselling"
       body: "Open to resellers who want to sell T’RASA in their own city."
 
-# One place for every way to buy. Both marketplaces stay placeholders until the
-# store URLs are confirmed.
 closingCta:
-  title: "Buying, or reselling?"
-  body: "Order straight through WhatsApp, or register as a T’RASA reseller in your city."
+  title: "Buying, or opening a booth?"
+  body: "Order straight through WhatsApp, or ask about the T’RASA booth partnership."
   actions:
     - label: "Order on WhatsApp"
       kind: "whatsapp"
       audience: "b2c"
-      message: "Hello KHAN-Aroma, I would like to order T’RASA drink powder in 1 kg packs."
+      message: "Hello KHAN-Aroma, I would like to order T’RASA drinks."
     # TODO(konfirmasi): switch to kind "link" and fill in href once the Shopee store URL exists.
     - label: "Shop on Shopee"
       kind: "placeholder"
-    - label: "Become a reseller"
+    - label: "Ask about partnership"
       kind: "whatsapp"
       audience: "reseller"
-      message: "Hello KHAN-Aroma, I am interested in becoming a T’RASA reseller. Please share the minimum order and partnership details."
+      message: "Hello KHAN-Aroma, I would like to ask about the T’RASA booth partnership."

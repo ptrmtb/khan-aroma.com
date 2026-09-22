@@ -12,13 +12,22 @@ interface Props {
     product: Product;
     locale: Locale;
     site: SiteContent;
-    /** Back link to the catalogue list. */
+    /** Back link to the list this product belongs to. */
     backHref: string;
+    /**
+     * Label for that link. T'RASA drinks go back to the T'RASA page rather
+     * than the KHAN catalogue, which does not list them.
+     */
+    backLabel?: string;
 }
 
-const { product, locale, site, backHref } = Astro.props;
+const { product, locale, site, backHref, backLabel } = Astro.props;
 const strings = ui[locale];
 const cta = resolveCta(product.cta, site);
+
+/** A pack is a cut-out object photographed as an object; a drink is a photograph. */
+const isPhoto = product.presentation === "photo";
+const art = media(product.image);
 ---
 
 <!--
@@ -33,31 +42,50 @@ const cta = resolveCta(product.cta, site);
             href={backHref}
             class="text-sm font-medium text-ink-500 transition-colors duration-200 hover:text-ink-950"
         >
-            ← {strings.productAll}
+            ← {backLabel ?? strings.productAll}
         </a>
     </div>
 
     <div
         class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-2 lg:gap-16"
     >
-        <div class="relative grid h-64 place-items-center sm:h-80 lg:h-[26rem]">
-            <span
-                aria-hidden="true"
-                class="pointer-events-none absolute inset-0"
-                style={`background: radial-gradient(circle at 50% 50%, color-mix(in oklab, ${product.tint} 24%, transparent) 0%, transparent 68%)`}
-            ></span>
+        {
+            isPhoto ? (
+                /* A photograph brings its own background, so it fills a frame
+                   rather than floating on a bloom. */
+                <div class="relative aspect-4/5 w-full overflow-hidden rounded-card bg-canvas lg:aspect-square">
+                    <Image
+                        src={art}
+                        alt={product.imageAlt ?? product.name}
+                        width={900}
+                        sizes="(min-width: 1024px) 46vw, 90vw"
+                        class="h-full w-full object-cover"
+                        draggable={false}
+                        loading="eager"
+                        fetchpriority="high"
+                    />
+                </div>
+            ) : (
+                <div class="relative grid h-64 place-items-center sm:h-80 lg:h-[26rem]">
+                    <span
+                        aria-hidden="true"
+                        class="pointer-events-none absolute inset-0"
+                        style={`background: radial-gradient(circle at 50% 50%, color-mix(in oklab, ${product.tint} 24%, transparent) 0%, transparent 68%)`}
+                    />
 
-            <Image
-                src={media(product.image)}
-                alt={product.imageAlt ?? product.name}
-                width={720}
-                sizes="(min-width: 1024px) 46vw, 80vw"
-                class="relative h-full w-auto object-contain [filter:drop-shadow(0_20px_18px_rgb(20_20_15/0.16))]"
-                draggable={false}
-                loading="eager"
-                fetchpriority="high"
-            />
-        </div>
+                    <Image
+                        src={art}
+                        alt={product.imageAlt ?? product.name}
+                        width={720}
+                        sizes="(min-width: 1024px) 46vw, 80vw"
+                        class="relative h-full w-auto object-contain [filter:drop-shadow(0_20px_18px_rgb(20_20_15/0.16))]"
+                        draggable={false}
+                        loading="eager"
+                        fetchpriority="high"
+                    />
+                </div>
+            )
+        }
 
         <div>
             <p

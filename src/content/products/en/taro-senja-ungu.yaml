@@ -1,0 +1,22 @@
+brand: "trasa"
+name: "Taro Senja Ungu"
+note: "Creamy taro"
+category: "Ready to drink"
+presentation: "photo"
+order: 140
+tint: "#7b5ea7"
+image: "/media/trasa/drinks/taro-senja-ungu.webp"
+imageAlt: "A glass of Taro Senja Ungu over ice"
+summary: "A taro drink with its distinctive purple colour, served iced."
+taste: "Soft and creamy taro."
+aroma: "Taro."
+servedAs:
+  - "Iced"
+usage:
+  - "A favourite with younger customers."
+  - "The colour carries well in social media photos."
+cta:
+  label: "Order Taro Senja Ungu"
+  kind: "whatsapp"
+  audience: "b2c"
+  message: "Hello KHAN-Aroma, I would like to order Taro Senja Ungu."

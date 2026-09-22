@@ -1,0 +1,23 @@
+brand: "trasa"
+name: "Coklat Klasik T’Rasa"
+note: "Cokelat klasik"
+category: "Minuman Siap Saji"
+presentation: "photo"
+order: 110
+tint: "#4a2c1a"
+image: "/media/trasa/drinks/coklat-klasik.webp"
+imageAlt: "Segelas Coklat Klasik T’Rasa dengan es"
+summary: "Minuman cokelat klasik T’Rasa, disajikan dingin dengan es."
+taste: "Cokelat pekat dengan manis yang pas."
+aroma: "Cokelat."
+servedAs:
+  - "Dingin dengan es"
+usage:
+  - "Menu cokelat andalan di booth mitra."
+  - "Pendamping paket minuman."
+  - "Pilihan yang aman untuk semua usia."
+cta:
+  label: "Pesan Coklat Klasik"
+  kind: "whatsapp"
+  audience: "b2c"
+  message: "Halo KHAN-Aroma, saya ingin pesan Coklat Klasik T’Rasa."

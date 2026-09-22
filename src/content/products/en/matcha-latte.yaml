@@ -1,10 +1,10 @@
 name: "Matcha Latte"
 note: "Creamy and smooth"
-category: "Latte"
+category: "Premium Powder"
 order: 20
 tint: "#2f6b3c"
 image: "/media/products/cutout/matcha-latte.webp"
-imageAlt: "T’RASA Matcha Latte 1 kg pack"
+imageAlt: "Matcha Latte 1 kg pack by KHAN-Aroma"
 summary: "Smooth, creamy matcha. It mixes straight up, with no need to add milk."
 taste: "Creamy and smooth, without an overly bitter matcha edge."
 aroma: "Fresh green tea."
@@ -19,4 +19,4 @@ cta:
   label: "Order Matcha Latte"
   kind: "whatsapp"
   audience: "b2c"
-  message: "Hello KHAN-Aroma, I would like to order T’RASA Matcha Latte in a 1 kg pack."
+message: "Hello KHAN-Aroma, I would like to order Matcha Latte in a 1 kg pack."

@@ -30,12 +30,28 @@ export const ctaSchema = z.object({
  * cut-out.
  */
 export const productSchema = z.object({
+  /**
+   * Which brand the product belongs to. This is a real distinction, not a tag:
+   * the 1 kg powders, the beans and the boba are KHAN-Aroma ingredients, while
+   * the ready-to-drink line is T'RASA. It drives which page a product appears
+   * on, and the two brands are art-directed differently (see `presentation`).
+   */
+  brand: z.enum(["khan", "trasa"]).default("khan"),
   name: z.string(),
   /** Short flavour note, e.g. "Cokelat pekat". Used on the shelf and on cards. */
   note: z.string(),
   /** Groups the list page, e.g. "Tea series". */
   category: z.string(),
-  /** Cut-out packshot, `/media/products/cutout/<slug>.webp`. */
+  /**
+   * How the product's art is shot, which decides how it is framed.
+   *
+   * `cutout` is a pack whose background has been removed — it is treated as a
+   * physical object standing on a shelf, and gets a tint bloom behind it.
+   * `photo` is a photograph or a product shot with its own background, so it
+   * fills a fixed frame instead of floating.
+   */
+  presentation: z.enum(["cutout", "photo"]).default("cutout"),
+  /** Cut-out packshot or product photograph, `/media/products/...`. */
   image: z.string(),
   imageAlt: z.string().optional(),
   /** Flavour colour: drives the bloom behind the pack and the active tab rule. */
@@ -206,6 +222,48 @@ export const pageIntroSchema = z.object({
   secondary: ctaSchema.optional(),
 });
 
+/**
+ * The T'RASA partnership offer: a booth, an investment figure and the support
+ * that comes with it. It is the same block on `/trasa/` and on `/reseller/`,
+ * so the figure and the supporting lines are written down once.
+ */
+export const franchiseSchema = z.object({
+  kicker: z.string(),
+  title: z.string(),
+  /** The investment figure, kept as its own field so it can be set large. */
+  amount: z.string(),
+  amountNote: z.string().optional(),
+  /** Supporting lines, in the order they should be read. */
+  points: z.array(z.string()).min(1),
+  /** The booth photograph. Still to be supplied — the block renders without it. */
+  photo: marketPhotoSchema.optional(),
+  primary: ctaSchema,
+});
+
+/**
+ * Straight body copy: an optional eyebrow and heading over a run of
+ * paragraphs. Used for the company story, the vision statement and the privacy
+ * policy — pages whose whole content is prose rather than cards or a grid.
+ */
+export const proseSchema = z.object({
+  kicker: z.string().optional(),
+  title: z.string().optional(),
+  paragraphs: z.array(z.string()).min(1),
+});
+
+/**
+ * The contact band's copy. The details themselves — address, email, the four
+ * WhatsApp numbers, the socials — are read from `site.yaml` rather than being
+ * repeated here, so there is one place to change a phone number.
+ */
+export const contactSchema = z.object({
+  kicker: z.string(),
+  title: z.string(),
+  body: z.string().optional(),
+  /** Closes the block, e.g. "We reply during working hours". */
+  note: z.string().optional(),
+});
+
 /** The order the work happens in, one numbered step at a time. */
 export const processSchema = z.object({
   kicker: z.string(),
@@ -248,14 +306,49 @@ export const pageSchema = z.object({
   seo: seoSchema,
   hero: heroSchema.optional(),
   intro: pageIntroSchema.optional(),
+  prose: proseSchema.optional(),
+  /** The vision statement, set apart from the story that precedes it. */
+  vision: proseSchema.optional(),
   offer: pointGridSchema.optional(),
   process: processSchema.optional(),
   experienceCentre: experienceCentreSchema.optional(),
   trasaSpotlight: trasaSpotlightSchema.optional(),
   flavours: flavourGridSchema.optional(),
+  franchise: franchiseSchema.optional(),
   trustSignals: pointGridSchema.optional(),
+  contact: contactSchema.optional(),
   faq: faqSchema.optional(),
   closingCta: closingCtaSchema.optional(),
+});
+
+/**
+ * One customer logo for the hero marquee.
+ *
+ * The logo is optional on purpose: until the real marks arrive the marquee
+ * sets the name in type, so no invented logo ever ships and the build never
+ * breaks on a missing file.
+ */
+export const clientSchema = z.object({
+  name: z.string(),
+  logo: z.string().optional(),
+});
+
+/**
+ * A top-level navigation item.
+ *
+ * `panel` turns the item into a dropdown and names which slice of the catalogue
+ * fills it. The products themselves are read from the collection rather than
+ * listed here, so adding a product never means editing the navigation.
+ */
+export const navItemSchema = z.object({
+  label: z.string(),
+  href: z.string(),
+  /** Fills the dropdown from the catalogue rather than from this file. */
+  panel: z.enum(["products", "drinks"]).optional(),
+  /** Explicit dropdown links, for a section that is not a product line. */
+  children: z
+    .array(z.object({ label: z.string(), href: z.string() }))
+    .optional(),
 });
 
 export const whatsappTargetSchema = z.object({
@@ -293,9 +386,14 @@ export const siteSchema = z.object({
     shopee: z.string(),
     tokopedia: z.string(),
   }),
+  /**
+   * The customer logos in the hero marquee. Defaulted to empty so the hero
+   * still renders if the list is cleared.
+   */
+  clients: z.array(clientSchema).default([]),
   nav: z.object({
-    id: z.array(z.object({ label: z.string(), href: z.string() })),
-    en: z.array(z.object({ label: z.string(), href: z.string() })),
+    id: z.array(navItemSchema),
+    en: z.array(navItemSchema),
   }),
 });
 
@@ -307,12 +405,16 @@ export type Market = z.infer<typeof marketSchema>;
 export type MarketPhoto = z.infer<typeof marketPhotoSchema>;
 export type HeroContent = z.infer<typeof heroSchema>;
 export type PageIntroContent = z.infer<typeof pageIntroSchema>;
+export type ProseContent = z.infer<typeof proseSchema>;
+export type ContactContent = z.infer<typeof contactSchema>;
 export type PointGridContent = z.infer<typeof pointGridSchema>;
 export type ProcessContent = z.infer<typeof processSchema>;
 export type ExperienceCentreContent = z.infer<typeof experienceCentreSchema>;
 export type TrasaSpotlightContent = z.infer<typeof trasaSpotlightSchema>;
 export type FlavourGridContent = z.infer<typeof flavourGridSchema>;
+export type FranchiseContent = z.infer<typeof franchiseSchema>;
 export type FaqContent = z.infer<typeof faqSchema>;
 export type ClosingCtaContent = z.infer<typeof closingCtaSchema>;
+export type ClientLogo = z.infer<typeof clientSchema>;
 export type SiteContent = z.infer<typeof siteSchema>;
 export type PageContent = z.infer<typeof pageSchema>;

@@ -4,10 +4,12 @@ seo:
 
 hero:
   # Small label above the product stage.
-  stageLabel: "T’RASA by KHAN-Aroma"
+  # Small label above the pack shelf. These 1 kg packs are KHAN-Aroma's; the
+  # T’RASA name is only used for the ready-to-drink line.
+  stageLabel: "KHAN-Aroma"
   # Mandatory: the official tagline stays in Bahasa Indonesia in every locale.
   headline: "“Beverage Ingredient Solution” untuk bisnis F&B Anda!"
-  subheadline: "Beverage ingredients, premixes and custom formulas for F&B businesses — plus six ready-to-mix T’RASA flavours in 1 kg packs."
+  subheadline: "Beverage ingredients, premixes and custom formulas for F&B businesses — plus six ready-to-mix 1 kg flavours."
 
   # The audience router: one full slide per market. This order also drives the
   # tab order and the header nav in site.yaml (Maklon → Buy products → Reseller).
@@ -42,25 +44,24 @@ hero:
 
     - slug: "produk"
       tabLabel: "Buy products"
-      kicker: "T’RASA by KHAN-Aroma"
+      kicker: "KHAN-Aroma ingredients"
       title: "Premium drink powder, ready to mix."
       body: "Six flavours in 1 kg packs for cafés, warungs and home kitchens. Add water and ice, and it is ready to sell."
-      # Our own shots: a glass ready to serve, a mixing session, a partner
-      # warung — "add water and ice, and it is ready to sell".
+      # TODO(foto): this slide still uses T’RASA-badged photography. The T’RASA
+      # drink poster has moved to /en/trasa/ because that is a different brand;
+      # replace the rest with the KHAN-Aroma powder range as it is shot.
       photos:
-        - image: "/media/trasa/hero-poster.webp"
-          imageAlt: "A glass of T’RASA on a café table"
         - image: "/media/trasa-beverage-making.jpeg"
-          imageAlt: "T’RASA powder being mixed and poured into taster cups"
+          imageAlt: "Drink powder being mixed and poured into taster cups"
           focal: "center 62%"
         - image: "/media/partners/kemitraan-1.webp"
-          imageAlt: "A seller at a T’RASA partner warung"
+          imageAlt: "A seller at a partner warung"
           focal: "center 45%"
       primary:
         label: "Order on WhatsApp"
         kind: "whatsapp"
         audience: "b2c"
-        message: "Hello KHAN-Aroma, I would like to order T’RASA drink powder in 1 kg packs."
+        message: "Hello KHAN-Aroma, I would like to order drink powder in 1 kg packs."
       # TODO(konfirmasi): switch to kind "link" and fill in href once the Shopee store URL exists.
       secondary:
         label: "Shop on Shopee"
@@ -128,29 +129,29 @@ experienceCentre:
     audience: "b2b"
     message: "Hello KHAN-Aroma, I would like to book a session at the KHAN Experience Centre."
 
-# T'RASA stands on its own as a brand. Its flavours are looked up from the
-# `products` list above — never restated here, so the pack art and the order
-# CTA have a single source.
+# T'RASA stands on its own, and it is ready-to-drink only. Its flavours are
+# looked up from the `products` collection by slug — never restated here, so the
+# name, the photo and the order CTA keep a single source.
 trasaSpotlight:
-  kicker: "Ready to mix"
-  title: "Six T’RASA flavours in 1 kg packs."
-  body: "Add water and ice and it is ready to serve — for cafés, warungs and home kitchens alike."
+  kicker: "The ready-to-drink brand"
+  title: "T’RASA by KHAN-Aroma."
+  body: "Six drinks ready to serve for cafés, booths and resellers. T’RASA stands on its own, separate from the KHAN-Aroma ingredient range."
   flavourSlugs:
-    - "dark-chocolate"
-    - "matcha-latte"
-    - "lemon-tea"
-    - "lemongrass-tea"
-    - "lychee-tea"
-    - "mango-tea"
+    - "coklat-klasik"
+    - "kopi-susu-aren"
+    - "matcha-strawberry"
+    - "taro-senja-ungu"
+    - "teh-segar-hijau"
+    - "teh-serai-tropis"
   primary:
-    label: "Order on WhatsApp"
-    kind: "whatsapp"
-    audience: "b2c"
-    message: "Hello KHAN-Aroma, I would like to order T’RASA drink powder in 1 kg packs."
-  # TODO(konfirmasi): switch to kind "link" and fill in href once the Shopee store URL exists.
+    label: "See T’RASA"
+    kind: "link"
+    href: "/en/trasa/"
   secondary:
-    label: "Shop on Shopee"
-    kind: "placeholder"
+    label: "Become a T’RASA partner"
+    kind: "whatsapp"
+    audience: "reseller"
+    message: "Hello KHAN-Aroma, I am interested in becoming a T’RASA booth partner."
 
 # TODO(konfirmasi): replace this block with the existing "Keunggulan KHAN"
 # caption from the live site once the text is supplied. No halal claim is made

@@ -4,21 +4,25 @@ import type {
     Product,
     SiteContent,
 } from "../../content/schemas";
+import type { Locale } from "../../lib/i18n";
 import ProductCard from "../ui/ProductCard.astro";
 
 interface Props {
     section: FlavourGridContent;
-    /** The hero's catalogue. The flavours are looked up here by slug. */
+    /** The catalogue. The products are looked up here by slug. */
     products: Product[];
     site: SiteContent;
+    locale: Locale;
+    /** Prefix for each product's detail page, e.g. `/produk/`. */
+    detailBase: string;
 }
 
-const { section, products, site } = Astro.props;
+const { section, products, site, locale, detailBase } = Astro.props;
 
 /**
- * The catalogue as cards, for the page that has room to show every pack. The
- * tints come from `hero.products`, so the bloom behind each pack is the same
- * colour that pack uses on the home shelf.
+ * The grid as cards, for a page that has room to show every product. The
+ * products come from the catalogue and are matched by slug, never restated
+ * here, so a name or a pack shot only ever exists in one place.
  */
 const flavours = section.flavourSlugs
     .map((slug) => products.find((product) => product.slug === slug))
@@ -55,6 +59,8 @@ const flavours = section.flavourSlugs
                     <ProductCard
                         product={flavour}
                         site={site}
+                        locale={locale}
+                        detailHref={`${detailBase}${flavour.slug}/`}
                     />
                 ))
             }

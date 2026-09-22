@@ -3,11 +3,12 @@ seo:
   description: "Bubuk minuman, premix, dan bahan baku minuman untuk café, hotel, resto, dan brand F&B. Maklon, formula kustom, sampai pendampingan HPP bersama KHAN-Aroma."
 
 hero:
-  # Label kecil di atas panggung produk.
-  stageLabel: "T’RASA by KHAN-Aroma"
+  # Label kecil di atas rak produk. Enam kemasan 1 kg ini milik KHAN-Aroma;
+  # merek T’RASA hanya dipakai untuk minuman siap saji.
+  stageLabel: "KHAN-Aroma"
   # Tagline wajib, jangan diubah.
   headline: "“Beverage Ingredient Solution” untuk bisnis F&B Anda!"
-  subheadline: "Bahan baku minuman, premix, dan formula kustom untuk bisnis F&B — plus enam rasa T’RASA kemasan 1 kg yang siap seduh."
+  subheadline: "Bahan baku minuman, premix, dan formula kustom untuk bisnis F&B — plus enam rasa bubuk kemasan 1 kg yang siap seduh."
 
   # Router audiens: satu slide penuh per pasar. Urutan di sini juga menentukan
   # urutan tab dan urutan nav di site.yaml (Maklon → Beli Produk → Reseller).
@@ -42,25 +43,24 @@ hero:
 
     - slug: "produk"
       tabLabel: "Beli Produk"
-      kicker: "T’RASA by KHAN-Aroma"
+      kicker: "Bahan baku KHAN-Aroma"
       title: "Bubuk minuman premium, tinggal seduh."
       body: "Enam rasa dalam kemasan 1 kg untuk kafe, warung, dan dapur rumahan. Tambah air dan es, langsung siap dijual."
-      # Foto milik sendiri: satu gelas siap saji, satu sesi seduh, satu warung
-      # mitra — "tinggal seduh, langsung siap dijual".
+      # TODO(foto): slide ini masih memakai foto berciri T’RASA. Poster minuman
+      # T’RASA sudah dipindahkan ke /trasa/ karena itu merek yang berbeda;
+      # ganti sisa foto ini dengan lini bubuk KHAN-Aroma begitu tersedia.
       photos:
-        - image: "/media/trasa/hero-poster.webp"
-          imageAlt: "Segelas minuman T’RASA di atas meja kafe"
         - image: "/media/trasa-beverage-making.jpeg"
-          imageAlt: "Bubuk T’RASA diseduh lalu dituang ke beberapa gelas"
+          imageAlt: "Bubuk minuman diseduh lalu dituang ke beberapa gelas"
           focal: "center 62%"
         - image: "/media/partners/kemitraan-1.webp"
-          imageAlt: "Penjual minuman di warung mitra T’RASA"
+          imageAlt: "Penjual minuman di warung mitra"
           focal: "center 45%"
       primary:
         label: "Pesan via WhatsApp"
         kind: "whatsapp"
         audience: "b2c"
-        message: "Halo KHAN-Aroma, saya ingin pesan bubuk minuman T’RASA kemasan 1 kg."
+        message: "Halo KHAN-Aroma, saya ingin pesan bubuk minuman kemasan 1 kg."
       # TODO(konfirmasi): jadikan kind "link" dan isi href-nya begitu URL toko Shopee sudah ada.
       secondary:
         label: "Belanja di Shopee"
@@ -127,28 +127,29 @@ experienceCentre:
     audience: "b2b"
     message: "Halo KHAN-Aroma, saya ingin menjadwalkan sesi di KHAN Experience Centre."
 
-# T’RASA berdiri sendiri sebagai merek. Rasanya merujuk ke daftar products di
-# atas — jangan ditulis ulang di sini, supaya kemasan dan CTA-nya satu sumber.
+# T’RASA adalah merek terpisah, dan hanya untuk minuman siap saji. Daftar
+# rasanya merujuk ke koleksi `products` lewat slug — jangan ditulis ulang di
+# sini supaya nama, foto, dan CTA-nya tetap satu sumber.
 trasaSpotlight:
-  kicker: "Minuman siap seduh"
-  title: "Enam rasa T’RASA dalam kemasan 1 kg."
-  body: "Tambah air dan es, langsung siap disajikan — untuk kafe, warung, maupun dapur rumahan."
+  kicker: "Merek minuman siap saji"
+  title: "T’RASA by KHAN-Aroma."
+  body: "Enam minuman siap disajikan untuk kafe, booth, dan reseller. T’RASA berdiri sendiri, terpisah dari lini bahan baku KHAN-Aroma."
   flavourSlugs:
-    - "dark-chocolate"
-    - "matcha-latte"
-    - "lemon-tea"
-    - "lemongrass-tea"
-    - "lychee-tea"
-    - "mango-tea"
+    - "coklat-klasik"
+    - "kopi-susu-aren"
+    - "matcha-strawberry"
+    - "taro-senja-ungu"
+    - "teh-segar-hijau"
+    - "teh-serai-tropis"
   primary:
-    label: "Pesan via WhatsApp"
-    kind: "whatsapp"
-    audience: "b2c"
-    message: "Halo KHAN-Aroma, saya ingin pesan bubuk minuman T’RASA kemasan 1 kg."
-  # TODO(konfirmasi): jadikan kind "link" dan isi href-nya begitu URL toko Shopee sudah ada.
+    label: "Lihat T’RASA"
+    kind: "link"
+    href: "/trasa/"
   secondary:
-    label: "Belanja di Shopee"
-    kind: "placeholder"
+    label: "Jadi Mitra T’RASA"
+    kind: "whatsapp"
+    audience: "reseller"
+    message: "Halo KHAN-Aroma, saya tertarik menjadi mitra booth T’RASA."
 
 # TODO(konfirmasi): ganti isi bagian ini dengan caption "Keunggulan KHAN" yang
 # sudah ada di situs lama begitu teksnya diberikan. Klaim halal sengaja belum

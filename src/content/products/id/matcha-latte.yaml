@@ -1,10 +1,10 @@
 name: "Matcha Latte"
 note: "Creamy & lembut"
-category: "Latte"
+category: "Premium Powder"
 order: 20
 tint: "#2f6b3c"
 image: "/media/products/cutout/matcha-latte.webp"
-imageAlt: "Kemasan 1 kg T’RASA Matcha Latte"
+imageAlt: "Kemasan 1 kg Matcha Latte KHAN-Aroma"
 summary: "Matcha dengan tekstur lembut dan rasa creamy. Praktis diseduh tanpa perlu menambahkan susu."
 taste: "Creamy, lembut, dengan rasa matcha yang tidak pahit berlebihan."
 aroma: "Teh hijau segar."
@@ -19,4 +19,4 @@ cta:
   label: "Pesan Matcha Latte"
   kind: "whatsapp"
   audience: "b2c"
-  message: "Halo KHAN-Aroma, saya ingin pesan T’RASA Matcha Latte kemasan 1 kg."
+message: "Halo KHAN-Aroma, saya ingin pesan Matcha Latte kemasan 1 kg."

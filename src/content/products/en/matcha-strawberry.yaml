@@ -1,0 +1,22 @@
+brand: "trasa"
+name: "Matcha T’rasa Strawberry"
+note: "Matcha and strawberry"
+category: "Ready to drink"
+presentation: "photo"
+order: 130
+tint: "#c9556f"
+image: "/media/trasa/drinks/matcha-strawberry.webp"
+imageAlt: "A glass of Matcha T’rasa Strawberry over ice"
+summary: "Matcha paired with strawberry, served iced."
+taste: "Soft matcha with a sweet strawberry edge."
+aroma: "Matcha and strawberry."
+servedAs:
+  - "Iced"
+usage:
+  - "A signature pour for drawing in new customers."
+  - "An option for customers who do not drink coffee."
+cta:
+  label: "Order Matcha Strawberry"
+  kind: "whatsapp"
+  audience: "b2c"
+  message: "Hello KHAN-Aroma, I would like to order Matcha T’rasa Strawberry."

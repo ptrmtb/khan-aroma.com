@@ -6,6 +6,48 @@
 
 ---
 
+## 0. Project Status
+
+**Last updated:** 2026-09-22. This section tracks what is actually built, and supersedes the instruction-style sections below where the two disagree.
+
+### Brand decisions resolved
+
+- **The 1 kg beverage powders are KHAN-Aroma products, not T'RASA.** T'RASA is the **ready-to-drink line only**. This cleared §12 Q1 and Q2 and corrected an earlier mistake: the six powders had been labelled T'RASA in the hero, in every product's order message, and on the catalogue page. All of that is now KHAN-Aroma.
+- **The six T'RASA drinks** are, per the live site's "Premium Drinks": Coklat Klasik T'Rasa, Kopi Susu Aren T'Rasa, Matcha T'rasa Strawberry, Taro Senja Ungu, Teh Segar Hijau Merekah, Teh Serai Tropis.
+- **Language:** both locales, always (§12 Q4).
+- **Navigation order** follows the hero router: Maklon → Beli Produk → T'RASA → Reseller, with product dropdowns filled from the catalogue.
+
+### Built and verified
+
+| Area | State |
+| --- | --- |
+| Home | Hero (headline, audience router, KHAN pack shelf), Experience Centre, T'RASA band, Keunggulan KHAN, closing CTA, client-logo marquee |
+| Catalogue | `/produk/` + 10 product detail pages — 6 powders, 2 coffee beans, 2 popping boba |
+| T'RASA | `/trasa/` + 6 drink detail pages, plus the franchise band |
+| B2B | `/maklon/` |
+| English | Every route mirrored under `/en/` |
+| Navigation | Fulldev UI navigation menu with catalogue-driven dropdowns; mobile panel; footer column |
+| Content model | `pages`, `products`, `site` collections, mirrored in `.pages.yml` for PagesCMS |
+
+**Products in scope: 10.** The live site carries roughly 30 others (Avocado, Berry, Chocolate Milk, Jasmine, Pure Matcha, Taro, Strawberry, Yoghurt Blend…) that are deliberately **not** migrated — see §4 and §12.
+
+### Not built yet
+
+About, KHAN Experience Centre, Reseller and Contact pages; Privacy; the remaining ~14 product detail pages; the rest of the 301 redirect map; DNS cutover.
+
+### Known placeholders that must be replaced before launch
+
+1. **Earnings claim** on the T'RASA franchise band ("income jutaan per bulan") — needs the owner's sign-off; Indonesian franchise marketing is regulated.
+2. **Halal wording** — the live site says "on proses", so it is never stated as a claim. The Maklon FAQ says certification is in progress and is flagged for legal review.
+3. **Reseller and maklon MOQ / margin** — the Maklon FAQ carries an explicit `PLACEHOLDER` answer.
+4. **Shopee and Tokopedia URLs** — rendered as disabled "Segera tersedia" chips.
+5. **Client logos** — the marquee sets placeholder names in type. No invented logo ships; a real logo drops in by filling the `logo` field.
+6. **Bean and boba photography** — the only originals are promotional flyers with a QR code and a phone number that is not one of ours. They are cropped to the pouch, which removes most of that chrome; clean packshots are still wanted.
+7. **T'RASA booth photograph** — the franchise band is built to read as a deliberate single column until it arrives.
+8. **"Keunggulan KHAN"** — still using the value themes from §7.4 as a stand-in for the existing caption.
+
+---
+
 ## 1. Company Snapshot
 
 - **Legal name:** PT Kharisma Aroma Nusantara
@@ -189,7 +231,7 @@ The new website must funnel visitors into three clear paths.
 
 These are the priority products to feature prominently.
 
-**Beverage Powders, 1000 gram:**
+**Beverage Powders, 1000 gram — these are KHAN-Aroma products, not T'RASA:**
 
 1. Dark Chocolate
 2. Matcha Latte
@@ -197,6 +239,14 @@ These are the priority products to feature prominently.
 4. Lemongrass Tea
 5. Lychee Tea
 6. Mango Tea
+
+**Coffee beans (KHAN-Aroma), 2 products:** Arabica, Special Blend.
+
+**Popping boba (KHAN-Aroma), 2 products:** Mango, Strawberry.
+
+**T'RASA ready-to-drink, 6 products:** Coklat Klasik T'Rasa, Kopi Susu Aren T'Rasa, Matcha T'rasa Strawberry, Taro Senja Ungu, Teh Segar Hijau Merekah, Teh Serai Tropis.
+
+That is the full product scope for this release: **10 KHAN-Aroma products and 6 T'RASA drinks.** The live site carries roughly 14 further powders (Avocado, Berry, Chocolate Milk, Coconut Candy, Creamer, Frappe-based, Green Tea Lemon, Jasmine, Matcha Susu Lembut, Pure Matcha, Strawberry, Taro, Vanilla Fruity, Yoghurt Blend) that are deliberately out of scope; their legacy URLs still need a redirect decision.
 
 **Copy implications:**
 
@@ -494,12 +544,14 @@ When writing copy:
 
 ## 14. Next Steps
 
-1. Confirm the open questions in Section 12.
-2. Finalize the website architecture.
-3. Write the Home page copy first, because it sets the funnel.
-4. Then write B2B / Maklon, T’RASA, Products, Experience Centre, Reseller, and About Us pages.
-5. Review all copy for segment clarity and brand separation.
-6. Optimize for SEO and conversion CTAs.
+Sections 1–11 are now largely reflected in the build, and Section 12's first six questions are answered. What remains:
+
+1. **Build the four remaining pages** — About (`/tentang/`), KHAN Experience Centre (`/experience-centre/`), Reseller (`/reseller/`) and Contact (`/kontak/`), plus Privacy. Reseller currently anchors into the home hero because the page does not exist.
+2. **Supply the placeholders listed in §0.** The earnings claim, halal wording and reseller/maklon terms are the three that block a launch.
+3. **Photography.** The shot list that still matters: a landscape B2B/Experience Centre session, landscape versions of the portrait phone shots, clean packshots for the beans and boba, and the T'RASA booth.
+4. **Complete the 301 map** from the WordPress export — the ~14 unmigrated product slugs and the six product-category paths need a deliberate 301-or-410 decision.
+5. **Verify `.pages.yml` in the PagesCMS app.** It parses, but it has never been opened there.
+6. **Mobile QA on a real device**, plus a decision on the optional blog/resources section from §8.
 
 ---
 

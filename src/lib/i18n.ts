@@ -31,8 +31,18 @@ export function localePath(locale: Locale, path = "/"): string {
  * Add an entry here whenever a new route's slug differs per locale.
  */
 const SEGMENTS: Record<Locale, Record<string, string>> = {
-  id: { products: "produk" },
-  en: { produk: "products" },
+  id: {
+    products: "produk",
+    about: "tentang",
+    contact: "kontak",
+    privacy: "kebijakan-privasi",
+  },
+  en: {
+    produk: "products",
+    tentang: "about",
+    kontak: "contact",
+    "kebijakan-privasi": "privacy",
+  },
 };
 
 /** Rewrites the first path segment into the target locale's spelling. */

@@ -3,6 +3,7 @@ import { getEntry } from "astro:content";
 
 import ClosingCta from "../components/sections/ClosingCta.astro";
 import FlavourGrid from "../components/sections/FlavourGrid.astro";
+import FranchiseBand from "../components/sections/FranchiseBand.astro";
 import PageIntro from "../components/sections/PageIntro.astro";
 import PointGrid from "../components/sections/PointGrid.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -17,8 +18,12 @@ if (!site || !page) {
     );
 }
 
-const { seo, intro, flavours, trustSignals, closingCta } = page.data;
-const products = await getCatalogue("id");
+const { seo, intro, flavours, franchise, trustSignals, closingCta } = page.data;
+/**
+ * T'RASA is the ready-to-drink brand, so this page reads only the drinks —
+ * the 1 kg powders, beans and boba are KHAN-Aroma and live on /produk/.
+ */
+const products = await getCatalogue("id", { brand: "trasa" });
 ---
 
 <BaseLayout
@@ -41,6 +46,17 @@ const products = await getCatalogue("id");
             <FlavourGrid
                 section={flavours}
                 products={products}
+                site={site.data}
+                locale="id"
+                detailBase="/produk/"
+            />
+        )
+    }
+
+    {
+        franchise && (
+            <FranchiseBand
+                section={franchise}
                 site={site.data}
             />
         )

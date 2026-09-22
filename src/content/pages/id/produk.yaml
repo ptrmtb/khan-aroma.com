@@ -1,6 +1,6 @@
 seo:
-  title: "Produk T’RASA — Bubuk Minuman 1 kg | KHAN-Aroma"
-  description: "Enam rasa bubuk minuman T’RASA kemasan 1 kg: Dark Chocolate, Matcha Latte, Lemon Tea, Lemongrass Tea, Lychee Tea, dan Mango Tea."
+  title: "Produk KHAN-Aroma — Bubuk Minuman, Biji Kopi & Popping Boba"
+  description: "Bubuk minuman kemasan 1 kg, biji kopi arabica dan special blend, serta popping boba untuk kafe, warung, reseller, dan dapur rumahan."
 
 # Daftar produk itu sendiri dibaca dari koleksi `products`, bukan ditulis di sini.
 intro:
@@ -11,7 +11,7 @@ intro:
     label: "Pesan via WhatsApp"
     kind: "whatsapp"
     audience: "b2c"
-    message: "Halo KHAN-Aroma, saya ingin pesan bubuk minuman T’RASA kemasan 1 kg."
+    message: "Halo KHAN-Aroma, saya ingin pesan bubuk minuman kemasan 1 kg."
 
 closingCta:
   title: "Butuh jumlah besar, atau merek sendiri?"

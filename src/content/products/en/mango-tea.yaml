@@ -1,10 +1,10 @@
 name: "Mango Tea"
 note: "Tropical mango"
-category: "Tea series"
+category: "Premium Powder"
 order: 60
 tint: "#e8912b"
 image: "/media/products/cutout/mango-tea.webp"
-imageAlt: "T’RASA Mango Tea 1 kg pack"
+imageAlt: "Mango Tea 1 kg pack by KHAN-Aroma"
 summary: "A sweet, tropical mango tea. The colour carries well when it is served over ice."
 taste: "Sweet and refreshing, with mango clearly up front."
 aroma: "Ripe mango."
@@ -18,4 +18,4 @@ cta:
   label: "Order Mango Tea"
   kind: "whatsapp"
   audience: "b2c"
-  message: "Hello KHAN-Aroma, I would like to order T’RASA Mango Tea in a 1 kg pack."
+message: "Hello KHAN-Aroma, I would like to order Mango Tea in a 1 kg pack."

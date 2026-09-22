@@ -56,6 +56,63 @@ const MANIFEST = [
     width: 1400,
     format: "webp",
   },
+  // The T'RASA ready-to-drink line. These six are the only products the live
+  // site brands T'RASA; the 1 kg packs are KHAN-Aroma. Portrait 2:3, and the
+  // filenames here are the slugs the `products` collection uses, so the two
+  // stay in step.
+  ...[
+    ["coklat-klasik", "nomor-8-scaled"],
+    ["kopi-susu-aren", "nomor-4-scaled"],
+    ["matcha-strawberry", "nomor-6-scaled"],
+    ["taro-senja-ungu", "nomor-7-scaled"],
+    ["teh-segar-hijau", "nomor-3-scaled"],
+    ["teh-serai-tropis", "nomor-2-scaled"],
+  ].map(([slug, file]) => ({
+    url: `${WP}/2025/10/${file}.webp`,
+    dest: `src/media/trasa/drinks/${slug}.webp`,
+    width: 1200,
+    format: "webp",
+  })),
+  // Coffee beans and popping boba, numbered like the rest of the 2025 range.
+  //
+  // These four originals are promotional graphics, not product shots: each one
+  // carries a KHAN logo, a "BEANS/BOBA" label, a QR code and a phone number
+  // that is not one of ours. `extract` crops to the pouch so none of that
+  // chrome reaches the site. Replace the originals with clean packshots and the
+  // crop can go.
+  ...[
+    ["beans/arabica", "18-Arabica-01-new"],
+    ["beans/special-blend", "17-Special-Blend-01-new"],
+    ["boba/mango", "23-Mango-01-new"],
+    ["boba/strawberry", "22-Strawberry-01-new"],
+  ].map(([dest, file]) => ({
+    url: `${WP}/2025/09/${file}.webp`,
+    dest: `src/media/products/${dest}.webp`,
+    width: 1000,
+    format: "webp",
+    extract: { left: 340, top: 180, width: 680, height: 820 },
+  })),
+  // Landscape facility and workshop shots, for the About and Experience Centre
+  // pages. The one we already had (`pabrik-1`) is only ever used in a portrait
+  // crop, so these two are the first wide production imagery we own.
+  {
+    url: `${WP}/2025/08/pabrik-2.webp`,
+    dest: "src/media/facility/pabrik-2.webp",
+    width: 1600,
+    format: "webp",
+  },
+  {
+    url: `${WP}/2025/08/pabrik-3.webp`,
+    dest: "src/media/facility/pabrik-3.webp",
+    width: 1600,
+    format: "webp",
+  },
+  {
+    url: `${WP}/2025/08/about-hero-1b.webp`,
+    dest: "src/media/facility/about-hero.webp",
+    width: 1600,
+    format: "webp",
+  },
   // Placeholder art for the market carousel. Only one borrowed file is left:
   // the split treatment shipped as the default, and the other two slides now
   // use our own photography. Replace this one before launch — see
@@ -98,9 +155,16 @@ for (const item of MANIFEST) {
   const input = Buffer.from(await response.arrayBuffer());
   await mkdir(dirname(item.dest), { recursive: true });
 
-  let pipeline = sharp(input)
-    .rotate()
-    .resize({ width: item.width, withoutEnlargement: true });
+  let pipeline = sharp(input).rotate();
+
+  // Some originals are promotional graphics with a logo, a QR code and a
+  // contact row drawn around the product. Cropping first keeps that chrome out
+  // of the page.
+  if (item.extract) {
+    pipeline = pipeline.extract(item.extract);
+  }
+
+  pipeline = pipeline.resize({ width: item.width, withoutEnlargement: true });
 
   pipeline =
     item.format === "png"

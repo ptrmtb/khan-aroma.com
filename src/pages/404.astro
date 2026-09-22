@@ -37,5 +37,26 @@ const strings = ui.id;
     >
       {strings.notFoundCta}
     </a>
+
+    <!-- A dead end is the one page that most needs somewhere to go next. -->
+    <nav
+      aria-label={strings.mainNav}
+      class="mt-12 w-full border-t border-line pt-6"
+    >
+      <ul class="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm">
+        {
+          site.data.nav.id.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-ink-600 transition-colors duration-200 hover:text-ink-950"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </section>
 </BaseLayout>

@@ -7,6 +7,7 @@ import { localePath, switchLocalePath, type Locale } from "../../lib/i18n";
 import { optionalMedia } from "../../lib/media";
 import { waLink } from "../../lib/whatsapp";
 import Flag from "../ui/Flag.astro";
+import MainNav from "./MainNav.astro";
 
 interface Props {
   locale: Locale;
@@ -16,7 +17,6 @@ interface Props {
 const { locale, site } = Astro.props;
 const strings = ui[locale];
 const logo = optionalMedia(site.brand.logoLockup);
-const nav = site.nav[locale];
 
 const whatsapp = waLink(
   site.contact.whatsapp.general.number,
@@ -61,23 +61,17 @@ const languageHref = switchLocalePath(
       }
     </a>
 
-    <nav
-      aria-label={strings.mainNav}
-      class="hidden items-center gap-6 md:flex"
-    >
-      {
-        nav.map((item) => (
-          <a
-            href={item.href}
-            class="text-sm font-medium text-ink-600 transition-colors duration-200 hover:text-ink-950"
-          >
-            {item.label}
-          </a>
-        ))
-      }
-    </nav>
+    <MainNav
+      locale={locale}
+      site={site}
+    />
 
     <div class="flex shrink-0 items-center gap-2">
+      <MainNav
+        locale={locale}
+        site={site}
+        variant="mobile"
+      />
       <!-- Language picker: the trigger names the language being read, the panel
            lists the one it can be switched to. A <details> rather than a hover
            panel, because this site is read on phones — a hover-only control

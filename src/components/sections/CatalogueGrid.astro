@@ -1,22 +1,41 @@
 ---
 import type { Product, SiteContent } from "../../content/schemas";
+import type { Locale } from "../../lib/i18n";
+import type { ProductLine } from "../../lib/product-lines";
 import ProductCard from "../ui/ProductCard.astro";
 
 interface Props {
-    products: Product[];
     site: SiteContent;
-    /** Prefix for each flavour's detail page, e.g. `/produk/`. */
+    locale: Locale;
+    /** Prefix for each product's detail page, e.g. `/produk/`. */
     detailBase: string;
-    /** Heading above the grid. Omitted on the list page, where the page `h1` says it. */
+    /** A flat grid, for products that already belong to one line. */
+    products?: Product[];
+    /** A grouped grid, for the whole catalogue. */
+    groups?: ProductLine[];
+    /** Heading above the whole grid. */
     title?: string;
 }
 
-const { products, site, detailBase, title } = Astro.props;
+const { site, locale, detailBase, products, groups, title } = Astro.props;
+
+/**
+ * Normalised to one shape so the markup has a single path: explicit `groups`
+ * render as product-line sections, a flat `products` list renders as one
+ * unnamed section.
+ */
+const sections: { line?: string; products: Product[] }[] = groups ?? [
+    { products: products ?? [] },
+];
 ---
 
 <!--
   No top padding: the grid continues the intro above it rather than starting a
   new band, so the list page opens with the catalogue actually in view.
+
+  When handed `groups`, each product line gets its own heading and its own grid.
+  That is what keeps ten cards legible: three labelled racks rather than one
+  undifferentiated wall.
 -->
 <section class="bg-surface">
     <div class="mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20">
@@ -28,16 +47,32 @@ const { products, site, detailBase, title } = Astro.props;
             )
         }
 
-        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {
-                products.map((product) => (
-                    <ProductCard
-                        product={product}
-                        site={site}
-                        detailHref={`${detailBase}${product.slug}/`}
-                    />
-                ))
-            }
-        </ul>
+        {
+            sections.map((section, index) => (
+                <div class:list={[index > 0 && "mt-14 sm:mt-16"]}>
+                    {section.line && (
+                        <h2 class="font-display text-2xl text-ink-950 sm:text-3xl">
+                            {section.line}
+                        </h2>
+                    )}
+
+                    <ul
+                        class:list={[
+                            "grid gap-5 sm:grid-cols-2 lg:grid-cols-3",
+                            section.line && "mt-7",
+                        ]}
+                    >
+                        {section.products.map((product) => (
+                            <ProductCard
+                                product={product}
+                                site={site}
+                                locale={locale}
+                                detailHref={`${detailBase}${product.slug}/`}
+                            />
+                        ))}
+                    </ul>
+                </div>
+            ))
+        }
     </div>
 </section>

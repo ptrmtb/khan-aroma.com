@@ -1,0 +1,23 @@
+brand: "khan"
+name: "Special Blend"
+note: "Complex and balanced"
+category: "Premium Beans"
+presentation: "photo"
+order: 80
+tint: "#4a3524"
+image: "/media/products/beans/special-blend.webp"
+imageAlt: "KHAN-Aroma Special Blend coffee bean pack"
+summary: "A special blend of coffee beans with a complex, balanced cup."
+taste: "Complex and balanced."
+aroma: "Roasted coffee."
+servedAs:
+  - "Hot"
+usage:
+  - "Ground to suit your brewing method."
+  - "Brewed with water at around 95°C."
+  - "Served hot as black coffee."
+cta:
+  label: "Order Special Blend"
+  kind: "whatsapp"
+  audience: "b2c"
+  message: "Hello KHAN-Aroma, I would like to order Special Blend coffee beans."

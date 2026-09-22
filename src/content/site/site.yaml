@@ -35,21 +35,66 @@ marketplace:
   shopee: ""
   tokopedia: ""
 
-# Urutan nav mengikuti urutan slide di hero.markets supaya keduanya konsisten.
-# Reseller masih menunjuk ke slide di hero karena halaman /reseller/ belum ada;
-# TODO(konfirmasi): pindahkan ke "/reseller/" begitu halamannya dibangun.
+# Logo klien untuk marquee di hero.
+# TODO(konfirmasi): ganti dengan logo asli. Selama `logo` kosong, marquee
+# menampilkan namanya sebagai teks — jadi tidak ada logo palsu yang tayang dan
+# build tidak pernah gagal karena berkas yang belum ada.
+clients:
+  - name: "Klien A"
+  - name: "Klien B"
+  - name: "Klien C"
+  - name: "Klien D"
+  - name: "Klien E"
+  - name: "Klien F"
+
+# Urutan tiga entri pertama mengikuti urutan slide di hero.markets supaya
+# keduanya konsisten; T'RASA ditambahkan setelahnya karena merek itu tidak punya
+# slide di router (router menjual tiga jalur audiens, bukan tiga merek).
+# TODO(konfirmasi): pindahkan Reseller ke "/reseller/" begitu halamannya ada.
 nav:
   id:
     - label: "Maklon"
       href: "/maklon/"
     - label: "Beli Produk"
       href: "/produk/"
+      # Panelnya diisi otomatis dari koleksi `products` (brand khan).
+      panel: "products"
+    - label: "T’RASA"
+      href: "/trasa/"
+      # Panelnya diisi otomatis dari koleksi `products` (brand trasa).
+      panel: "drinks"
     - label: "Reseller"
-      href: "/#hero-panel-reseller"
+      href: "/reseller/"
+    - label: "Tentang"
+      href: "/tentang/"
+      children:
+        - label: "Tentang KHAN"
+          href: "/tentang/"
+        - label: "KHAN Experience Centre"
+          href: "/experience-centre/"
+        - label: "Kontak"
+          href: "/kontak/"
+        - label: "Kebijakan Privasi"
+          href: "/kebijakan-privasi/"
   en:
     - label: "Contract manufacturing"
       href: "/en/maklon/"
     - label: "Buy products"
       href: "/en/products/"
+      panel: "products"
+    - label: "T’RASA"
+      href: "/en/trasa/"
+      panel: "drinks"
     - label: "Reseller"
-      href: "/en/#hero-panel-reseller"
+      href: "/en/reseller/"
+    - label: "About"
+      href: "/en/about/"
+      children:
+        - label: "About KHAN"
+          href: "/en/about/"
+        - label: "KHAN Experience Centre"
+          href: "/en/experience-centre/"
+        - label: "Contact"
+          href: "/en/contact/"
+        - label: "Privacy policy"
+          href: "/en/privacy/"

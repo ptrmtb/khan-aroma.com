@@ -1,6 +1,7 @@
 ---
 import type { HeroContent, Product, SiteContent } from "../../content/schemas";
 import type { Locale } from "../../lib/i18n";
+import ClientMarquee from "./ClientMarquee.astro";
 import MarketCarousel from "./MarketCarousel.astro";
 import ProductStage from "./ProductStage.astro";
 
@@ -61,6 +62,15 @@ const { locale, hero, products, site } = Astro.props;
       stageLabel={hero.stageLabel}
       autoAdvance={hero.carousel.autoAdvance}
       intervalMs={hero.carousel.intervalMs}
+    />
+  </div>
+
+  <!-- The client logos close the hero, so the shelf above keeps the eye and the
+       proof reads as a quiet footnote rather than a second headline. -->
+  <div class="mt-12 sm:mt-16">
+    <ClientMarquee
+      clients={site.clients}
+      locale={locale}
     />
   </div>
 </section>

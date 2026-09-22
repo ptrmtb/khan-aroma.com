@@ -1,6 +1,6 @@
 seo:
-  title: "T’RASA Products — 1 kg Drink Powder | KHAN-Aroma"
-  description: "Six T’RASA drink powder flavours in 1 kg packs: Dark Chocolate, Matcha Latte, Lemon Tea, Lemongrass Tea, Lychee Tea and Mango Tea."
+  title: "KHAN-Aroma Products — Drink Powder, Coffee Beans & Popping Boba"
+  description: "1 kg drink powders, arabica and special blend coffee beans, and popping boba for cafés, warungs, resellers and home kitchens."
 
 # The list itself is read from the `products` collection, not written here.
 intro:
@@ -11,7 +11,7 @@ intro:
     label: "Order on WhatsApp"
     kind: "whatsapp"
     audience: "b2c"
-    message: "Hello KHAN-Aroma, I would like to order T’RASA drink powder in 1 kg packs."
+    message: "Hello KHAN-Aroma, I would like to order drink powder in 1 kg packs."
 
 closingCta:
   title: "Need volume, or your own brand?"
