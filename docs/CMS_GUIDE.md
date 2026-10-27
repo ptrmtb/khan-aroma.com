@@ -126,3 +126,71 @@ saat build; kesalahan tipe muncul sebagai error build, bukan error CMS.
   `backend.branch`.
 - Bila suatu saat pindah ke editorial workflow, tambahkan
   `publish_mode: editorial_workflow`; saat ini commit langsung ke `master`.
+
+---
+
+## 6. Troubleshooting: `*.workers.dev` diblokir ISP
+
+**Gejala.** Saat menekan *Sign In with GitHub*, Chrome menampilkan:
+
+> …normally uses encryption to protect your information… sent back unusual and
+> incorrect credentials… because the website uses HSTS.
+
+**Penyebab.** Ini bukan bug CMS atau Worker. Sejumlah ISP di Indonesia
+mengarahkan `*.workers.dev` ke halaman blokir. DNS ISP mengembalikan IP
+`blockpage.<isp>` dan sertifikat TLS milik halaman blokir itu, bukan sertifikat
+`*.workers.dev` — persis yang memicu pesan HSTS di Chrome.
+
+Cek cepat:
+
+```bash
+# DNS ISP (akan menunjuk blockpage)
+getent hosts sveltia-cms-auth.putra-m-tampubolon.workers.dev
+
+# DNS publik (harus menunjuk Cloudflare 104.x / 172.67.x)
+curl -s -H 'accept: application/dns-json' \
+  'https://cloudflare-dns.com/dns-query?name=sveltia-cms-auth.putra-m-tampubolon.workers.dev&type=A'
+```
+
+Bila hasilnya berbeda, masalahnya di jaringan, bukan di deployment.
+
+### Solusi permanen (disarankan): custom domain untuk Worker
+
+1. Cloudflare dashboard → **Workers & Pages** → `sveltia-cms-auth` →
+   **Settings → Domains & Routes → Add → Custom domain**.
+2. Pakai subdomain zona yang sudah ada, misalnya `cms-auth.khan-aroma.com`
+   (Cloudflare membuat DNS + sertifikat otomatis).
+3. Ubah `backend.base_url` di `public/admin/config.yml` menjadi
+   `https://cms-auth.khan-aroma.com`.
+4. Ubah **Authorization callback URL** GitHub OAuth App menjadi
+   `https://cms-auth.khan-aroma.com/callback`.
+5. Deploy ulang situs; verifikasi:
+
+   ```bash
+   curl -I https://cms-auth.khan-aroma.com/auth
+   ```
+
+### Solusi sementara (untuk login hari ini)
+
+- Ganti DNS perangkat/router ke `1.1.1.1` / `8.8.8.8`, atau nyalakan
+  Cloudflare WARP / VPN, lalu coba lagi.
+- Atau pakai hotspot dari operator lain.
+- Setelah jaringan beres, hapus entri HSTS yang tersimpan:
+  `chrome://net-internals/#hsts` → **Delete domain security policies** →
+  `sveltia-cms-auth.putra-m-tampubolon.workers.dev`, lalu buka ulang.
+
+### Wajib: `ALLOWED_DOMAINS` di Worker
+
+Halaman `/auth` memuat daftar `trustedPatterns`. Bila daftar itu kosong
+(`trustedPatterns = []`), popup OAuth menolak mengirim token ke CMS meskipun
+login GitHub berhasil. Isi environment variable Worker:
+
+```
+GITHUB_CLIENT_ID      = …
+GITHUB_CLIENT_SECRET  = …   (encrypt)
+ALLOWED_DOMAINS       = khan-aroma.com, *.khan-aroma.com, staging.khan-aroma.com
+```
+
+`ALLOWED_DOMAINS` adalah domain **situs** yang boleh memakai Worker, bukan
+domain Worker-nya. Setelah mengubah variabel, redeploy Worker dan cek kembali
+halaman `/auth` — pola domain harus muncul di `trustedPatterns`.

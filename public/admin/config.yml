@@ -16,7 +16,7 @@ backend:
   branch: master
   # OAuth: Cloudflare Worker dari https://github.com/sveltia/sveltia-cms-auth.
   # Ganti dengan URL Worker Anda setelah deploy — lihat docs/CMS_GUIDE.md.
-  base_url: https://sveltia-cms-auth.putra-m-tampubolon.workers.dev
+  base_url: https://sveltia-cms-auth.eukarya.id
   commit_messages:
     create: "content: tambah {{collection}} — {{slug}}"
     update: "content: perbarui {{collection}} — {{slug}}"

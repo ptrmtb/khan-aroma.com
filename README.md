@@ -130,7 +130,10 @@ production behind the custom domain.
 - Bean and boba packshots; T'RASA booth photo; an Experience Centre session photo.
 - "Keunggulan KHAN" caption — the value themes from CONTEXT.md §7.4 stand in.
 - `base_url` is set to the deployed Worker
-  (`sveltia-cms-auth.putra-m-tampubolon.workers.dev`). Confirm its
-  `ALLOWED_DOMAINS` covers `khan-aroma.com` and `staging.khan-aroma.com`, and
-  that the GitHub OAuth app's callback is `<WORKER_URL>/callback`.
+  (`sveltia-cms-auth.putra-m-tampubolon.workers.dev`). Some Indonesian ISPs
+  hijack `*.workers.dev` DNS, which surfaces as a Chrome HSTS/TLS error at
+  sign-in; move the Worker to a custom domain (e.g. `cms-auth.khan-aroma.com`)
+  and update `base_url` + the GitHub OAuth callback. See
+  `docs/CMS_GUIDE.md` §6. Also confirm the Worker's `ALLOWED_DOMAINS` is set —
+  without it the OAuth popup will not hand the token back to the CMS.
 
