@@ -1,0 +1,119 @@
+seo:
+  title: "Maklon Minuman & Custom R&D — KHAN-Aroma"
+  description: "Maklon minuman, premix, dan formula kustom untuk brand F&B Anda. Dari resep, bahan baku, dan HPP sampai siap produksi — didampingi KHAN Experience Centre."
+
+# Halaman B2B. Setiap pertanyaan di halaman ini berakhir di WhatsApp nomor B2B.
+intro:
+  kicker: "Maklon & Custom R&D"
+  title: "Formula eksklusif, kami yang produksi."
+  body: "Anda fokus pada merek dan pasarnya, kami urus formula, bahan baku, dan produksinya — mulai dari sampel pertama sampai kiriman rutin."
+  primary:
+    label: "Konsultasi Gratis"
+    kind: "whatsapp"
+    audience: "b2b"
+    message: "Halo KHAN-Aroma, saya ingin konsultasi gratis soal maklon dan formula minuman untuk bisnis saya."
+  secondary:
+    label: "Diskusikan Formula Anda"
+    kind: "whatsapp"
+    audience: "b2b"
+    message: "Halo KHAN-Aroma, saya ingin mendiskusikan formula minuman untuk produk saya."
+
+offer:
+  kicker: "Yang bisa kami kerjakan"
+  title: "Satu pintu untuk bahan minuman Anda."
+  body: "Lima lini layanan yang bisa dipakai terpisah, atau sekaligus dalam satu produk."
+  points:
+    - title: "Bubuk minuman & premix"
+      body: "Bubuk minuman rasa autentik untuk kafe, restoran, dan brand Anda sendiri."
+    - title: "Bahan baku minuman premium"
+      body: "Termasuk creamer, yang kami posisikan sebagai fondasi rasa sebuah minuman."
+    - title: "Solusi kopi"
+      body: "Green bean, roasted & ground, sampai spray-dried coffee."
+    - title: "Konsentrat buah"
+      body: "Konsentrat untuk minuman buah dan varian menu turunannya."
+    - title: "Custom R&D & maklon"
+      body: "Formula eksklusif yang dikembangkan khusus untuk merek Anda, lalu kami yang produksi."
+
+# TODO(konfirmasi): pastikan urutan dan istilah langkah produksi ini sesuai
+# proses internal yang sebenarnya sebelum halaman dipublikasikan.
+process:
+  kicker: "Alur kerja"
+  title: "Dari obrolan pertama sampai siap produksi."
+  steps:
+    - title: "Konsultasi & sesi Experience Centre"
+      body: "Kami pelajari target market dan target harga Anda, lalu resepnya disusun bersama tim R&D."
+    - title: "Sampel & pengembangan formula"
+      body: "Anda mencicipi sampel, kami sesuaikan komposisinya sampai rasanya pas."
+    - title: "HPP & rekomendasi harga jual"
+      body: "Harga Pokok Penjualan dihitung, rekomendasi harga jual mengikuti target market Anda."
+    - title: "Produksi"
+      body: "Formula diproduksi dengan standar yang sama di setiap batch."
+    - title: "Pengiriman & pasokan ulang"
+      body: "Kiriman pertama, lalu pasokan rutin supaya pelanggan Anda bisa repeat order."
+
+# Teks wajib dari klien — jangan diubah.
+experienceCentre:
+  kicker: "KHAN Experience Centre"
+  title: "Coba dulu di Experience Centre, baru diproduksi."
+  body: "KHAN Experience Center menjadi pusat Research & Development untuk menghasilkan produk minuman terbaik bagi usaha F&B Anda! Kami akan membantu Anda menciptakan resep terbaik, menyediakan bahan baku yang dibutuhkan, menghitung Harga Pokok Penjualan, hingga rekomendasi harga jual sesuai dengan target market bisnis Anda. Hubungi KHAN untuk konsultasi lebih lanjut!"
+  steps:
+    - "Buat resep terbaik bersama tim R&D kami."
+    - "Siapkan bahan baku yang dibutuhkan."
+    - "Hitung Harga Pokok Penjualan."
+    - "Rekomendasikan harga jual sesuai target market Anda."
+  photo:
+    image: "/media/khan-experience-center-01.jpeg"
+    imageAlt: "Bar Experience Centre KHAN-Aroma tempat resep disusun bersama pelanggan"
+    focal: "center 62%"
+  primary:
+    label: "Jadwalkan Sesi di Experience Centre"
+    kind: "whatsapp"
+    audience: "b2b"
+    message: "Halo KHAN-Aroma, saya ingin menjadwalkan sesi di KHAN Experience Centre."
+
+trustSignals:
+  kicker: "Kenapa KHAN-Aroma"
+  title: "Alasan brand menyerahkan produksinya ke kami."
+  points:
+    - title: "Konsistensi tiap batch"
+      body: "Rasa yang sama dari produksi pertama sampai produksi keseribu."
+    - title: "Formula kustom"
+      body: "Resep yang dikembangkan khusus, bukan menu generik yang dipakai bersama."
+    - title: "HPP kompetitif"
+      body: "Komposisi dirancang supaya harga jual Anda tetap menyisakan margin."
+    - title: "Pasokan terjaga"
+      body: "Produk siap kirim, dengan pengiriman rutin ke lokasi Anda."
+    - title: "Riset & teknologi"
+      body: "Riset presisi dan teknologi mutakhir, ditangani tim yang kompeten."
+
+faq:
+  kicker: "FAQ"
+  title: "Pertanyaan yang sering masuk."
+  items:
+    - question: "Apa saja yang termasuk layanan maklon KHAN-Aroma?"
+      answer: "Pengembangan resep, penyediaan bahan baku, perhitungan Harga Pokok Penjualan, rekomendasi harga jual, sampai produksi dan pengiriman rutin."
+    - question: "Bisakah saya mencoba sampel dulu sebelum produksi?"
+      answer: "Bisa. Sampel dikembangkan dan dicicipi bersama di KHAN Experience Centre, dan komposisinya kami sesuaikan sampai rasanya pas."
+    - question: "Apakah formulanya jadi milik saya?"
+      answer: "Formula yang dikembangkan untuk Anda bersifat eksklusif dan tidak dipakai untuk merek lain."
+    # TODO(konfirmasi): sertifikasi halal sedang berjalan di situs lama
+    # ("on proses"). Jangan ubah jawaban ini menjadi klaim sertifikat sebelum
+    # nomor sertifikat dan badan penerbitnya disetujui.
+    - question: "Apakah produknya sudah bersertifikat halal?"
+      answer: "Proses sertifikasi halal sedang berjalan. Nomor sertifikat dan badan penerbitnya akan kami cantumkan begitu terbit."
+    # TODO(konfirmasi): ganti PLACEHOLDER dengan MOQ dan estimasi waktu yang disetujui tim.
+    - question: "Berapa minimum order dan berapa lama prosesnya?"
+      answer: "PLACEHOLDER — MOQ dan estimasi waktu produksi belum ditetapkan. Angka ini wajib dikonfirmasi tim sebelum halaman dipublikasikan."
+
+closingCta:
+  title: "Mulai dari satu sesi di Experience Centre."
+  body: "Bawa target market dan target harga Anda — sisanya kita kerjakan bersama."
+  actions:
+    - label: "Konsultasi Gratis"
+      kind: "whatsapp"
+      audience: "b2b"
+      message: "Halo KHAN-Aroma, saya ingin konsultasi gratis soal maklon dan formula minuman untuk bisnis saya."
+    - label: "Minta Penawaran"
+      kind: "whatsapp"
+      audience: "b2b"
+      message: "Halo KHAN-Aroma, saya ingin meminta penawaran untuk produksi minuman."

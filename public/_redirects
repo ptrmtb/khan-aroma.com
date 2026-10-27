@@ -1,0 +1,46 @@
+# Legacy WordPress → Astro 301 redirect map.
+#
+# Only redirects whose target already exists are listed here. Pointing a legacy
+# URL at a page that does not answer the same intent would be a soft 404, which
+# is worse than a clean one: someone asking for /tentang-kami/ (About) should
+# not silently land on the home page.
+#
+# TODO(konfirmasi): pull the full legacy list from the WordPress export before
+# cutover — /tentang-kami/, /reseller/, /experience-centre/, /kontak/ and
+# /page/N/ still need real targets once those pages exist.
+#
+# Deliberately NOT preserved: roughly fourteen legacy products the client no
+# longer carries (Avocado, Berry, Chocolate Milk, Coconut Candy, Creamer,
+# Frappe-based, Green Tea Lemon, Jasmine, Matcha Susu Lembut, Pure Matcha,
+# Strawberry, Taro, Vanilla Fruity, Yoghurt Blend). They are abandoned rather
+# than migrated, so they are left to the splat below instead of being mapped
+# one to one.
+#
+# Format: <from> <to> [status]
+
+# --- Product pages (WooCommerce) → the catalogue -----------------------------
+# The six flavours we carry today, mapped one to one so the slug survives.
+/product/dark-chocolate/   /produk/dark-chocolate/   301
+/product/matcha-latte/     /produk/matcha-latte/     301
+/product/lemon-tea/        /produk/lemon-tea/        301
+/product/lemongrass-tea/   /produk/lemongrass-tea/   301
+/product/lychee-tea/       /produk/lychee-tea/       301
+/product/mango-tea/        /produk/mango-tea/        301
+# Anything else at least reaches the catalogue instead of a 404.
+/product/*                 /produk/                  301
+/product-category/*        /produk/                  301
+
+# --- Catalogue and shop ------------------------------------------------------
+/katalog-produk/           /produk/                  301
+/shop/                     /produk/                  301
+# There is no cart or checkout on the new site — every order hands off to
+# WhatsApp — so both land on the catalogue that starts that conversation.
+/cart/                     /produk/                  301
+/checkout/                 /produk/                  301
+
+# --- Production / contract manufacturing -------------------------------------
+/produksi-kami/            /maklon/                  301
+
+# --- WordPress sitemap → Astro sitemap ---------------------------------------
+/sitemap_index.xml         /sitemap-index.xml        301
+

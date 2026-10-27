@@ -1,0 +1,89 @@
+---
+import { getEntry } from "astro:content";
+
+import Hero from "../../components/home/Hero.astro";
+import TrasaSpotlight from "../../components/home/TrasaSpotlight.astro";
+import ClosingCta from "../../components/sections/ClosingCta.astro";
+import ExperienceCentre from "../../components/sections/ExperienceCentre.astro";
+import PointGrid from "../../components/sections/PointGrid.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCatalogue } from "../../lib/catalogue";
+import { FEATURED_LINE } from "../../lib/product-lines";
+
+const site = await getEntry("site", "site");
+const page = await getEntry("pages", "en/home");
+
+if (!site || !page?.data.hero) {
+  throw new Error(
+    "Missing content: src/content/site/site.yaml or src/content/pages/en/home.yaml",
+  );
+}
+
+const {
+  seo,
+  hero,
+  experienceCentre,
+  trasaSpotlight,
+  trustSignals,
+  closingCta,
+} = page.data;
+
+/**
+ * The shelf shows only the Premium Powder line — the spearhead cut-outs, which
+ * is the one range that reads as a row of objects. The T'RASA band looks its
+ * drinks up by slug, so it needs the whole catalogue rather than the shelf.
+ */
+const catalogue = await getCatalogue("en");
+const shelf = catalogue.filter((product) => product.category === FEATURED_LINE);
+---
+
+<BaseLayout
+  locale="en"
+  site={site.data}
+  title={seo.title}
+  description={seo.description}
+>
+  <Hero
+    locale="en"
+    hero={hero}
+    products={shelf}
+    site={site.data}
+  />
+
+  {
+    experienceCentre && (
+      <ExperienceCentre
+        section={experienceCentre}
+        site={site.data}
+      />
+    )
+  }
+
+  {
+    trasaSpotlight && (
+      <TrasaSpotlight
+        section={trasaSpotlight}
+        products={catalogue}
+        site={site.data}
+      />
+    )
+  }
+
+  {
+    trustSignals && (
+      <PointGrid
+        section={trustSignals}
+        tone="cream"
+      />
+    )
+  }
+
+  {
+    closingCta && (
+      <ClosingCta
+        section={closingCta}
+        site={site.data}
+      />
+    )
+  }
+</BaseLayout>

@@ -1,0 +1,72 @@
+---
+import type { PageIntroContent, SiteContent } from "../../content/schemas";
+import { resolveCta } from "../../lib/cta";
+import Button from "../ui/Button.astro";
+
+interface Props {
+    section: PageIntroContent;
+    site: SiteContent;
+}
+
+const { section, site } = Astro.props;
+
+const primary = section.primary ? resolveCta(section.primary, site) : undefined;
+const secondary = section.secondary
+    ? resolveCta(section.secondary, site)
+    : undefined;
+---
+
+<!--
+  The home hero's bookend, reused as an opener: the same short gold rule and
+  the same centred column, so an inner page reads as the same site without
+  pretending to be the home page. This is the page's `h1`.
+-->
+<section class="bg-surface">
+    <div
+        class="mx-auto max-w-3xl px-5 py-14 text-center sm:px-8 sm:py-16 lg:py-20"
+    >
+        <span
+            aria-hidden="true"
+            class="mx-auto mb-6 block h-px w-14 bg-gold-500"
+        ></span>
+
+        <p
+            class="text-[0.7rem] font-semibold tracking-[0.24em] text-gold-700 uppercase"
+        >
+            {section.kicker}
+        </p>
+
+        <h1
+            class="mt-3 font-display text-4xl leading-[1.04] text-balance text-ink-950 sm:text-5xl lg:text-[3.5rem]"
+        >
+            {section.title}
+        </h1>
+
+        <p
+            class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg"
+        >
+            {section.body}
+        </p>
+
+        {
+            (primary || secondary) && (
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                    {primary && (
+                        <Button
+                            cta={primary}
+                            variant="primary"
+                            size="lg"
+                        />
+                    )}
+                    {secondary && (
+                        <Button
+                            cta={secondary}
+                            variant="outline"
+                            size="lg"
+                        />
+                    )}
+                </div>
+            )
+        }
+    </div>
+</section>

@@ -1,0 +1,76 @@
+---
+import type { HeroContent, Product, SiteContent } from "../../content/schemas";
+import type { Locale } from "../../lib/i18n";
+import ClientMarquee from "./ClientMarquee.astro";
+import MarketCarousel from "./MarketCarousel.astro";
+import ProductStage from "./ProductStage.astro";
+
+interface Props {
+  locale: Locale;
+  hero: HeroContent;
+  /** The `products` collection, read through `getCatalogue()`. */
+  products: Product[];
+  site: SiteContent;
+}
+
+const { locale, hero, products, site } = Astro.props;
+---
+
+<!--
+  White, audience-led. The headline states the business, the full-bleed band
+  under it routes the visitor to their own market, and the shelf of real packs
+  follows as the catalogue. Both bands rotate, but never at the same time: the
+  shelf only takes its turn on a screen too narrow to show it whole, and holds
+  while the router above is still in view. No chips, no proof pills, no legal
+  name.
+-->
+<section class="relative bg-surface pt-6 pb-12 sm:pt-12 lg:pt-16 lg:pb-24">
+  <div class="mx-auto max-w-5xl px-5 text-center sm:px-8">
+    <span
+      aria-hidden="true"
+      class="mx-auto mb-5 block h-px w-14 bg-gold-500 sm:mb-6"
+    ></span>
+
+    <h1
+      class="mx-auto max-w-4xl font-display text-hero text-balance text-ink-950"
+    >
+      {hero.headline}
+    </h1>
+
+    <p
+      class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg"
+    >
+      {hero.subheadline}
+    </p>
+  </div>
+
+  <div class="mt-9 sm:mt-14">
+    <MarketCarousel
+      locale={locale}
+      markets={hero.markets}
+      site={site}
+      autoAdvance={hero.marketCarousel.autoAdvance}
+      intervalMs={hero.marketCarousel.intervalMs}
+    />
+  </div>
+
+  <div class="mx-auto mt-12 max-w-7xl px-5 sm:mt-16 sm:px-8">
+    <ProductStage
+      locale={locale}
+      products={products}
+      site={site}
+      stageLabel={hero.stageLabel}
+      autoAdvance={hero.carousel.autoAdvance}
+      intervalMs={hero.carousel.intervalMs}
+    />
+  </div>
+
+  <!-- The client logos close the hero, so the shelf above keeps the eye and the
+       proof reads as a quiet footnote rather than a second headline. -->
+  <div class="mt-12 sm:mt-16">
+    <ClientMarquee
+      clients={site.clients}
+      locale={locale}
+    />
+  </div>
+</section>

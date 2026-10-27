@@ -1,0 +1,183 @@
+---
+import { Image } from "astro:assets";
+
+import type { Product, SiteContent } from "../../content/schemas";
+import { ui } from "../../i18n/ui";
+import { resolveCta } from "../../lib/cta";
+import type { Locale } from "../../lib/i18n";
+import { media } from "../../lib/media";
+import Button from "../ui/Button.astro";
+
+interface Props {
+    product: Product;
+    locale: Locale;
+    site: SiteContent;
+    /** Back link to the list this product belongs to. */
+    backHref: string;
+    /**
+     * Label for that link. T'RASA drinks go back to the T'RASA page rather
+     * than the KHAN catalogue, which does not list them.
+     */
+    backLabel?: string;
+}
+
+const { product, locale, site, backHref, backLabel } = Astro.props;
+const strings = ui[locale];
+const cta = resolveCta(product.cta, site);
+
+/** A pack is a cut-out object photographed as an object; a drink is a photograph. */
+const isPhoto = product.presentation === "photo";
+const art = media(product.image);
+---
+
+<!--
+  The pack on one side, the facts on the other: the same split the home market
+  band uses, so a detail page reads as part of the same site. Everything below
+  the summary is optional — a flavour can be published before its long copy has
+  been written, and the block simply does not appear.
+-->
+<section class="bg-surface">
+    <div class="mx-auto max-w-7xl px-5 pt-8 sm:px-8 sm:pt-10">
+        <a
+            href={backHref}
+            class="text-sm font-medium text-ink-500 transition-colors duration-200 hover:text-ink-950"
+        >
+            ← {backLabel ?? strings.productAll}
+        </a>
+    </div>
+
+    <div
+        class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-2 lg:gap-16"
+    >
+        {
+            isPhoto ? (
+                /* A photograph brings its own background, so it fills a frame
+                   rather than floating on a bloom. */
+                <div class="relative aspect-4/5 w-full overflow-hidden rounded-card bg-canvas lg:aspect-square">
+                    <Image
+                        src={art}
+                        alt={product.imageAlt ?? product.name}
+                        width={900}
+                        sizes="(min-width: 1024px) 46vw, 90vw"
+                        class="h-full w-full object-cover"
+                        draggable={false}
+                        loading="eager"
+                        fetchpriority="high"
+                    />
+                </div>
+            ) : (
+                <div class="relative grid h-64 place-items-center sm:h-80 lg:h-[26rem]">
+                    <span
+                        aria-hidden="true"
+                        class="pointer-events-none absolute inset-0"
+                        style={`background: radial-gradient(circle at 50% 50%, color-mix(in oklab, ${product.tint} 24%, transparent) 0%, transparent 68%)`}
+                    />
+
+                    <Image
+                        src={art}
+                        alt={product.imageAlt ?? product.name}
+                        width={720}
+                        sizes="(min-width: 1024px) 46vw, 80vw"
+                        class="relative h-full w-auto object-contain [filter:drop-shadow(0_20px_18px_rgb(20_20_15/0.16))]"
+                        draggable={false}
+                        loading="eager"
+                        fetchpriority="high"
+                    />
+                </div>
+            )
+        }
+
+        <div>
+            <p
+                class="text-[0.7rem] font-semibold tracking-[0.24em] text-gold-700 uppercase"
+            >
+                {product.category}
+            </p>
+
+            <h1
+                class="mt-3 font-display text-4xl leading-[1.04] text-balance text-ink-950 sm:text-5xl"
+            >
+                {product.name}
+            </h1>
+
+            <p class="mt-3 text-base font-medium text-ink-500">
+                {product.note}
+            </p>
+
+            {
+                product.summary && (
+                    <p class="mt-5 max-w-prose text-base leading-relaxed text-ink-600">
+                        {product.summary}
+                    </p>
+                )
+            }
+
+            {
+                (product.taste ||
+                    product.aroma ||
+                    product.servedAs?.length) && (
+                    <dl class="mt-8 border-t border-line text-sm">
+                        {product.taste && (
+                            <div class="flex gap-6 border-b border-line py-3">
+                                <dt class="w-32 shrink-0 font-semibold text-ink-950">
+                                    {strings.productTaste}
+                                </dt>
+                                <dd class="text-ink-600">{product.taste}</dd>
+                            </div>
+                        )}
+
+                        {product.aroma && (
+                            <div class="flex gap-6 border-b border-line py-3">
+                                <dt class="w-32 shrink-0 font-semibold text-ink-950">
+                                    {strings.productAroma}
+                                </dt>
+                                <dd class="text-ink-600">{product.aroma}</dd>
+                            </div>
+                        )}
+
+                        {product.servedAs?.length && (
+                            <div class="flex gap-6 border-b border-line py-3">
+                                <dt class="w-32 shrink-0 font-semibold text-ink-950">
+                                    {strings.productServedAs}
+                                </dt>
+                                <dd class="text-ink-600">
+                                    {product.servedAs.join(" · ")}
+                                </dd>
+                            </div>
+                        )}
+                    </dl>
+                )
+            }
+
+            <div class="mt-8">
+                <Button
+                    cta={cta}
+                    variant="primary"
+                    size="lg"
+                />
+            </div>
+        </div>
+    </div>
+
+    {
+        product.usage?.length && (
+            <div class="mx-auto max-w-3xl px-5 pb-14 sm:px-8 sm:pb-16">
+                <h2 class="font-display text-2xl text-ink-950">
+                    {strings.productUsage}
+                </h2>
+
+                <ul class="mt-5">
+                    {product.usage.map((idea) => (
+                        <li class="flex gap-3 border-t border-line py-3 text-sm leading-relaxed text-ink-600">
+                            <span
+                                aria-hidden="true"
+                                class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-pill bg-gold-500"
+                            />
+                            {idea}
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        )
+    }
+</section>

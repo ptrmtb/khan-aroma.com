@@ -1,0 +1,22 @@
+brand: "trasa"
+name: "Matcha T’rasa Strawberry"
+note: "Matcha dan stroberi"
+category: "Minuman Siap Saji"
+presentation: "photo"
+order: 130
+tint: "#c9556f"
+image: "/media/trasa/drinks/matcha-strawberry.webp"
+imageAlt: "Segelas Matcha T’rasa Strawberry dengan es"
+summary: "Matcha dipadukan stroberi, disajikan dingin dengan es."
+taste: "Matcha lembut dengan manis stroberi."
+aroma: "Matcha dan stroberi."
+servedAs:
+  - "Dingin dengan es"
+usage:
+  - "Menu signature untuk menarik pelanggan baru."
+  - "Pilihan untuk pelanggan yang tidak minum kopi."
+cta:
+  label: "Pesan Matcha Strawberry"
+  kind: "whatsapp"
+  audience: "b2c"
+  message: "Halo KHAN-Aroma, saya ingin pesan Matcha T’rasa Strawberry."

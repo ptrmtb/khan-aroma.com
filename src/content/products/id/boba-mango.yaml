@@ -1,0 +1,23 @@
+brand: "khan"
+name: "Popping Boba Mango"
+note: "Pecah saat digigit"
+category: "Popping Boba"
+presentation: "photo"
+order: 90
+tint: "#e8912b"
+image: "/media/products/boba/mango.webp"
+imageAlt: "Toples popping boba rasa mangga KHAN-Aroma"
+summary: "Bubble rasa mangga segar yang pecah saat digigit."
+taste: "Manis mangga."
+aroma: "Mangga."
+servedAs:
+  - "Dingin dengan es"
+usage:
+  - "Tambahkan sebagai topping di atas minuman."
+  - "Tuang minuman utama bersama es."
+  - "Sajikan segera setelah topping ditambahkan."
+cta:
+  label: "Pesan Popping Boba Mango"
+  kind: "whatsapp"
+  audience: "b2c"
+  message: "Halo KHAN-Aroma, saya ingin pesan popping boba rasa mangga."

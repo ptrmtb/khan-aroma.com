@@ -1,0 +1,22 @@
+name: "Lemongrass Tea"
+note: "Serai tropis"
+category: "Premium Powder"
+order: 40
+tint: "#1f5e3a"
+image: "/media/products/cutout/lemongrass-tea.webp"
+imageAlt: "Kemasan 1 kg Lemongrass Tea KHAN-Aroma"
+summary: "Teh serai dengan aroma tropis yang khas. Rasanya ringan dan tidak terlalu manis."
+taste: "Ringan, menyegarkan, dengan serai yang terasa jelas."
+aroma: "Serai tropis."
+servedAs:
+  - "Panas"
+  - "Dingin dengan es"
+usage:
+  - "Teh serai hangat untuk menemani makan."
+  - "Es teh serai untuk menu yang lebih ringan."
+  - "Dasar minuman serai dengan madu."
+cta:
+  label: "Pesan Lemongrass Tea"
+  kind: "whatsapp"
+  audience: "b2c"
+  message: "Halo KHAN-Aroma, saya ingin pesan Lemongrass Tea kemasan 1 kg."

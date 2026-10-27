@@ -1,0 +1,72 @@
+---
+import type { ProcessContent } from "../../content/schemas";
+
+interface Props {
+    section: ProcessContent;
+    /** Which band colour the steps sit on. */
+    tone?: "surface" | "canvas" | "cream";
+}
+
+const { section, tone = "canvas" } = Astro.props;
+
+const tones = {
+    surface: "bg-surface",
+    canvas: "bg-canvas",
+    cream: "bg-cream-100",
+}[tone];
+---
+
+<!--
+  An ordered list rather than a card grid, because these steps happen in
+  sequence: the numeral has to mean something. The gold ring is the same
+  device the Experience Centre band uses for its own steps, so the two read as
+  one method rather than two different diagrams.
+-->
+<section class:list={[tones]}>
+    <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16 lg:py-20">
+        <div class="max-w-2xl">
+            <p
+                class="text-[0.7rem] font-semibold tracking-[0.24em] text-gold-700 uppercase"
+            >
+                {section.kicker}
+            </p>
+
+            <h2
+                class="mt-3 font-display text-3xl leading-[1.06] text-balance text-ink-950 sm:text-4xl lg:text-[2.75rem]"
+            >
+                {section.title}
+            </h2>
+
+            {
+                section.body && (
+                    <p class="mt-4 max-w-prose text-base leading-relaxed text-ink-600">
+                        {section.body}
+                    </p>
+                )
+            }
+        </div>
+
+        <ol class="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {
+                section.steps.map((step, index) => (
+                    <li class="border-t border-line pt-5">
+                        <div class="flex items-center gap-3">
+                            <span
+                                aria-hidden="true"
+                                class="grid h-7 w-7 shrink-0 place-items-center rounded-pill border border-line bg-surface text-xs font-semibold text-gold-700"
+                            >
+                                {index + 1}
+                            </span>
+                            <h3 class="font-display text-xl text-ink-950">
+                                {step.title}
+                            </h3>
+                        </div>
+                        <p class="mt-3 text-sm leading-relaxed text-ink-600">
+                            {step.body}
+                        </p>
+                    </li>
+                ))
+            }
+        </ol>
+    </div>
+</section>

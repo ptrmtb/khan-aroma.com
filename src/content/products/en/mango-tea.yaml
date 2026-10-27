@@ -1,0 +1,21 @@
+name: "Mango Tea"
+note: "Tropical mango"
+category: "Premium Powder"
+order: 60
+tint: "#e8912b"
+image: "/media/products/cutout/mango-tea.webp"
+imageAlt: "Mango Tea 1 kg pack by KHAN-Aroma"
+summary: "A sweet, tropical mango tea. The colour carries well when it is served over ice."
+taste: "Sweet and refreshing, with mango clearly up front."
+aroma: "Ripe mango."
+servedAs:
+  - "Iced"
+usage:
+  - "An iced mango tea as a signature pour."
+  - "The base for a mango drink with cut fruit."
+  - "A menu drink for a set meal."
+cta:
+  label: "Order Mango Tea"
+  kind: "whatsapp"
+  audience: "b2c"
+  message: "Hello KHAN-Aroma, I would like to order Mango Tea in a 1 kg pack."

@@ -1,0 +1,152 @@
+---
+import "../styles/global.css";
+
+import instrumentSerifLatin from "@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url";
+
+import Footer from "../components/layout/Footer.astro";
+import Header from "../components/layout/Header.astro";
+import type { SiteContent } from "../content/schemas";
+import { ui } from "../i18n/ui";
+import { alternates, type Locale } from "../lib/i18n";
+
+interface Props {
+  locale: Locale;
+  site: SiteContent;
+  title: string;
+  description: string;
+  /** Preview and internal routes: no indexing, no hreflang pairing. */
+  noindex?: boolean;
+}
+
+const { locale, site, title, description, noindex = false } = Astro.props;
+const strings = ui[locale];
+
+const origin = Astro.site ?? new URL("https://khan-aroma.com");
+const canonical = new URL(Astro.url.pathname, origin).href;
+const alt = alternates(Astro.url.pathname);
+---
+
+<!doctype html>
+<html lang={locale === "id" ? "id-ID" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>{title}</title>
+    <meta
+      name="description"
+      content={description}
+    />
+    <link
+      rel="canonical"
+      href={canonical}
+    />
+
+    {
+      !noindex && (
+        <>
+          <link
+            rel="alternate"
+            hreflang="id-ID"
+            href={new URL(alt.id, origin).href}
+          />
+          <link
+            rel="alternate"
+            hreflang="en"
+            href={new URL(alt.en, origin).href}
+          />
+          <link
+            rel="alternate"
+            hreflang="x-default"
+            href={new URL(alt.id, origin).href}
+          />
+        </>
+      )
+    }
+
+    {
+      noindex && (
+        <meta
+          name="robots"
+          content="noindex, nofollow"
+        />
+      )
+    }
+
+    <meta
+      name="theme-color"
+      content="#ffffff"
+    />
+    <meta
+      property="og:type"
+      content="website"
+    />
+    <meta
+      property="og:site_name"
+      content={site.brand.shortName}
+    />
+    <meta
+      property="og:title"
+      content={title}
+    />
+    <meta
+      property="og:description"
+      content={description}
+    />
+    <meta
+      property="og:url"
+      content={canonical}
+    />
+    <meta
+      property="og:locale"
+      content={locale === "id" ? "id_ID" : "en_US"}
+    />
+    <meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
+
+    <link
+      rel="icon"
+      href="/favicon.png"
+      sizes="32x32"
+    />
+
+    <!-- The display face renders the headline and every market slide title, so it
+         is fetched up front rather than waiting on the stylesheet. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={instrumentSerifLatin}
+      crossorigin
+    />
+
+    <slot name="head" />
+  </head>
+
+  <body class="min-h-dvh bg-surface">
+    <a
+      href="#main"
+      class="sr-only rounded-pill focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-ink-950 focus:px-4 focus:py-2 focus:text-sm focus:text-cream-50"
+    >
+      {strings.skipToContent}
+    </a>
+
+    <Header
+      locale={locale}
+      site={site}
+    />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer
+      locale={locale}
+      site={site}
+    />
+  </body>
+</html>

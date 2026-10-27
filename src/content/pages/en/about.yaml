@@ -1,0 +1,57 @@
+seo:
+  title: "About KHAN-Aroma — PT Kharisma Aroma Nusantara"
+  description: "PT Kharisma Aroma Nusantara (KHAN-Aroma) is a creative partner to the food and beverage ingredient industry: premix powders, premium ingredients, and support from recipe to selling price."
+
+intro:
+  kicker: "About us"
+  title: "A creative partner to the beverage ingredient industry."
+  body: "It began with the craft of making drink powder with an authentic taste. We combine imagination, innovation and experience to solve problems for F&B customers."
+  primary:
+    label: "Free consultation"
+    kind: "whatsapp"
+    audience: "b2b"
+    message: "Hello KHAN-Aroma, I would like a consultation about beverage ingredients for my business."
+
+# Client-supplied copy (§7.2), translated for the English locale.
+prose:
+  title: "Our story"
+  paragraphs:
+    - "PT Kharisma Aroma Nusantara (KHAN) is a trusted partner on your F&B journey, and a one-stop solution for creativity in the food and beverage ingredient industry. It began with the craft of making drink powder with an authentic taste; we combine imagination, innovation and experience to give our customers a solution."
+    - "The name KHAN reflects our philosophy: Kharisma (uniqueness), Aroma (richness of taste) and Nusantara (local flavour). KHAN is committed to premix drinks that keep pace with the market while meeting Indonesian taste."
+    - "With precise research, modern technology and a competent team, KHAN helps customers create without limits."
+
+# The vision (§7.3), translated.
+vision:
+  kicker: "Our vision"
+  paragraphs:
+    - "To be a trusted partner in creating limitless creativity in the F&B industry, turning imagination into a taste experience that is unique and relevant."
+
+# TODO(konfirmasi): match this to the existing "Keunggulan KHAN" caption once
+# the text is supplied. No halal claim is made here on purpose.
+trustSignals:
+  kicker: "Why KHAN-Aroma"
+  title: "The KHAN advantage"
+  body: "We are more than a supplier. We help design, cost and shepherd your product until it is ready to sell."
+  points:
+    - title: "Consistent taste"
+      body: "The same taste from the first cup to the thousandth."
+    - title: "Innovation & authenticity"
+      body: "Indonesian flavour, developed to keep pace with the market."
+    - title: "A long-term partnership"
+      body: "We stay alongside you, rather than just shipping boxes."
+    - title: "Premium & practical"
+      body: "Ready-to-use product that saves your kitchen time."
+    - title: "Research & technology"
+      body: "Precise R&D and modern technology, handled by a competent team."
+
+closingCta:
+  title: "Not sure which product fits you?"
+  body: "Tell us your target market and target price — we will help you pick the route."
+  actions:
+    - label: "Free consultation"
+      kind: "whatsapp"
+      audience: "b2b"
+      message: "Hello KHAN-Aroma, I would like a consultation about beverage ingredients for my business."
+    - label: "See products"
+      kind: "link"
+      href: "/en/products/"

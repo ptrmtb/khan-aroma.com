@@ -1,0 +1,23 @@
+brand: "trasa"
+name: "Teh Serai Tropis"
+note: "Teh serai"
+category: "Minuman Siap Saji"
+presentation: "photo"
+order: 160
+tint: "#2f7a4a"
+image: "/media/trasa/drinks/teh-serai-tropis.webp"
+imageAlt: "Segelas Teh Serai Tropis dengan es"
+summary: "Teh serai dengan aroma tropis, disajikan dingin maupun hangat."
+taste: "Ringan dan menyegarkan, dengan serai yang jelas."
+aroma: "Serai tropis."
+servedAs:
+  - "Dingin dengan es"
+  - "Panas"
+usage:
+  - "Menu teh hangat untuk malam."
+  - "Es teh serai untuk siang hari."
+cta:
+  label: "Pesan Teh Serai Tropis"
+  kind: "whatsapp"
+  audience: "b2c"
+  message: "Halo KHAN-Aroma, saya ingin pesan Teh Serai Tropis."

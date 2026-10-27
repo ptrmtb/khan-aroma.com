@@ -1,0 +1,94 @@
+---
+import { getEntry } from "astro:content";
+
+import ClosingCta from "../components/sections/ClosingCta.astro";
+import ExperienceCentre from "../components/sections/ExperienceCentre.astro";
+import FaqList from "../components/sections/FaqList.astro";
+import PageIntro from "../components/sections/PageIntro.astro";
+import PointGrid from "../components/sections/PointGrid.astro";
+import ProcessSteps from "../components/sections/ProcessSteps.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const site = await getEntry("site", "site");
+const page = await getEntry("pages", "id/maklon");
+
+if (!site || !page) {
+    throw new Error(
+        "Missing content: src/content/site/site.yaml or src/content/pages/id/maklon.yaml",
+    );
+}
+
+const {
+    seo,
+    intro,
+    offer,
+    process: processSection,
+    experienceCentre,
+    trustSignals,
+    faq,
+    closingCta,
+} = page.data;
+---
+
+<BaseLayout
+    locale="id"
+    site={site.data}
+    title={seo.title}
+    description={seo.description}
+>
+    {
+        intro && (
+            <PageIntro
+                section={intro}
+                site={site.data}
+            />
+        )
+    }
+
+    {
+        offer && (
+            <PointGrid
+                section={offer}
+                tone="cream"
+            />
+        )
+    }
+
+    {
+        processSection && (
+            <ProcessSteps
+                section={processSection}
+                tone="surface"
+            />
+        )
+    }
+
+    {
+        experienceCentre && (
+            <ExperienceCentre
+                section={experienceCentre}
+                site={site.data}
+            />
+        )
+    }
+
+    {
+        trustSignals && (
+            <PointGrid
+                section={trustSignals}
+                tone="cream"
+            />
+        )
+    }
+
+    {faq && <FaqList section={faq} />}
+
+    {
+        closingCta && (
+            <ClosingCta
+                section={closingCta}
+                site={site.data}
+            />
+        )
+    }
+</BaseLayout>

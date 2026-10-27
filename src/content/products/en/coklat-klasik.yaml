@@ -1,0 +1,23 @@
+brand: "trasa"
+name: "Coklat Klasik T’Rasa"
+note: "Classic chocolate"
+category: "Ready to drink"
+presentation: "photo"
+order: 110
+tint: "#4a2c1a"
+image: "/media/trasa/drinks/coklat-klasik.webp"
+imageAlt: "A glass of Coklat Klasik T’Rasa over ice"
+summary: "T’Rasa's classic chocolate drink, served iced."
+taste: "Deep chocolate, sweetened just enough."
+aroma: "Chocolate."
+servedAs:
+  - "Iced"
+usage:
+  - "The chocolate option at a partner booth."
+  - "A companion to a drinks bundle."
+  - "A safe choice for every age."
+cta:
+  label: "Order Coklat Klasik"
+  kind: "whatsapp"
+  audience: "b2c"
+  message: "Hello KHAN-Aroma, I would like to order Coklat Klasik T’Rasa."

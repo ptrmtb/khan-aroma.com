@@ -1,0 +1,123 @@
+---
+import { Image } from "astro:assets";
+
+import type { SiteContent } from "../../content/schemas";
+import { ui } from "../../i18n/ui";
+import { localePath, switchLocalePath, type Locale } from "../../lib/i18n";
+import { optionalMedia } from "../../lib/media";
+import { waLink } from "../../lib/whatsapp";
+import Flag from "../ui/Flag.astro";
+import MainNav from "./MainNav.astro";
+
+interface Props {
+  locale: Locale;
+  site: SiteContent;
+}
+
+const { locale, site } = Astro.props;
+const strings = ui[locale];
+const logo = optionalMedia(site.brand.logoLockup);
+
+const whatsapp = waLink(
+  site.contact.whatsapp.general.number,
+  locale === "id"
+    ? "Halo KHAN-Aroma, saya ingin bertanya."
+    : "Hello KHAN-Aroma, I have a question.",
+);
+
+const otherLocale: Locale = locale === "id" ? "en" : "id";
+const languageHref = switchLocalePath(
+  otherLocale,
+  Astro.url.pathname,
+  Astro.url.search,
+);
+---
+
+<header
+  class="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur-md"
+  style="padding-top: env(safe-area-inset-top)"
+>
+  <div
+    class="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8"
+  >
+    <a
+      href={localePath(locale, "/")}
+      class="flex shrink-0 items-center gap-3"
+      aria-label={site.brand.legalName}
+    >
+      {
+        logo ? (
+          <Image
+            src={logo}
+            alt={site.brand.legalName}
+            width={240}
+            class="h-9 w-auto sm:h-10"
+          />
+        ) : (
+          <span class="text-lg font-semibold tracking-tight text-ink-950">
+            {site.brand.shortName}
+          </span>
+        )
+      }
+    </a>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+      <MainNav
+        locale={locale}
+        site={site}
+      />
+    </div>
+
+    <div class="flex shrink-0 items-center gap-2">
+      <!-- Language picker: the trigger names the language being read, the panel
+           lists the one it can be switched to. A <details> rather than a hover
+           panel, because this site is read on phones — a hover-only control
+           cannot be opened with a thumb, and there is no JavaScript here that
+           could close it again either. -->
+      <details class="group relative">
+        <summary
+          class="flex cursor-pointer list-none items-center gap-1.5 rounded-pill border border-line py-1.5 pr-2 pl-2 text-xs font-semibold tracking-wider text-ink-600 uppercase transition-colors duration-200 hover:border-ink-950 hover:text-ink-950 [&::-webkit-details-marker]:hidden"
+        >
+          <Flag locale={locale} />
+          {strings.langName}
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            class="h-3 w-3 fill-none stroke-current stroke-[2.5] transition-transform duration-200 group-open:rotate-180"
+          >
+            <path
+              d="m6 9 6 6 6-6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </summary>
+
+        <a
+          href={languageHref}
+          hreflang={otherLocale}
+          lang={otherLocale}
+          aria-label={strings.langSwitchLabel}
+          class="absolute top-full right-0 z-40 mt-2 flex w-max items-center gap-2 rounded-card border border-line bg-surface px-3 py-2 text-xs font-semibold tracking-wider text-ink-600 uppercase shadow-sm transition-colors duration-200 hover:border-ink-950 hover:text-ink-950"
+        >
+          <Flag locale={otherLocale} />
+          {ui[otherLocale].langName}
+        </a>
+      </details>
+
+      <a
+        href={whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-pill bg-ink-950 px-4 py-2 text-sm font-semibold text-surface transition-colors duration-200 hover:bg-ink-800"
+      >
+        <span class="hidden sm:inline">{strings.whatsappCta}</span>
+        <span class="sm:hidden">{strings.whatsappShort}</span>
+      </a>
+      <MainNav
+        locale={locale}
+        site={site}
+        variant="mobile"
+      />
+    </div>
+  </div>
+</header>

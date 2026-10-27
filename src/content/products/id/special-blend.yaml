@@ -1,0 +1,23 @@
+brand: "khan"
+name: "Special Blend"
+note: "Rasa kompleks & seimbang"
+category: "Premium Beans"
+presentation: "photo"
+order: 80
+tint: "#4a3524"
+image: "/media/products/beans/special-blend.webp"
+imageAlt: "Kemasan biji kopi Special Blend KHAN-Aroma"
+summary: "Biji kopi blend spesial dengan cita rasa kompleks dan seimbang."
+taste: "Kompleks dan seimbang."
+aroma: "Kopi panggang."
+servedAs:
+  - "Panas"
+usage:
+  - "Digiling sesuai metode seduh pilihan Anda."
+  - "Diseduh dengan air panas sekitar 95°C."
+  - "Disajikan hangat sebagai kopi hitam."
+cta:
+  label: "Pesan Special Blend"
+  kind: "whatsapp"
+  audience: "b2c"
+  message: "Halo KHAN-Aroma, saya ingin pesan biji kopi Special Blend."
