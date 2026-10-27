@@ -7,8 +7,8 @@ pageHero:
   title: "Dua divisi untuk kebutuhan Food & Beverage Anda."
   body: "KHAN Beverage melayani menu minuman, KHAN Food melayani dapur profesional. Pilih kategori di bawah untuk melihat pilihan lengkapnya."
   photo:
-    image: "/media/trasa-beverage-making.jpeg"
-    imageAlt: "Bubuk minuman diseduh lalu dituang ke beberapa gelas"
+    image: "/media/stock/tomato-board.webp"
+    imageAlt: "Potongan tomat segar di atas talenan kayu"
   primary:
     label: "Pesan via WhatsApp"
     kind: "whatsapp"
@@ -26,6 +26,18 @@ showcase:
     - key: "food"
       label: "KHAN Food"
       body: "Omigyu, tomat olahan Paradiso, granola, dan buah beku IQF."
+
+gallery:
+  kicker: "Bahan & inspirasi"
+  title: "Bahan yang bekerja di bar dan dapur."
+  body: "Matcha, kopi, dan topping yang paling sering dipakai mitra kami — sebelum menjadi menu jadi di meja pelanggan."
+  photos:
+    - image: "/media/stock/latte-heart.webp"
+      imageAlt: "Latte dengan latte art berbentuk hati"
+    - image: "/media/stock/matcha-sieve.webp"
+      imageAlt: "Bubuk matcha di mangkuk keramik dengan ayakan"
+    - image: "/media/stock/coffee-scoop.webp"
+      imageAlt: "Sekop berisi biji kopi sangrai"
 
 closingCta:
   title: "Butuh jumlah besar, atau merek sendiri?"

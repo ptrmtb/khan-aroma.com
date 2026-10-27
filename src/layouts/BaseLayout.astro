@@ -57,6 +57,13 @@ const organizationJsonLd = {
       name="viewport"
       content="width=device-width, initial-scale=1"
     />
+
+    <!-- Marks the document as scripted before first paint. The scroll-reveal
+         styles only hide content under this class, so a no-JS visitor sees
+         every section instead of a page of invisible blocks. -->
+    <script is:inline>
+      document.documentElement.classList.add("js-reveal");
+    </script>
     <title>{title}</title>
     <meta
       name="description"

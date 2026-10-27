@@ -65,6 +65,8 @@ gallery:
       imageAlt: "Packing line: products ready for dispatch"
     - image: "/media/our-product-delivery.jpeg"
       imageAlt: "Delivery line: KHAN-Aroma products on their way to customers"
+    - image: "/media/front-office-khan.jpeg"
+      imageAlt: "The KHAN-Aroma reception area"
 
 closingCta:
   title: "Not sure which product fits your business?"

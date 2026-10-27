@@ -74,7 +74,7 @@ const asset = optionalMedia(src);
         fetchpriority={eager ? "high" : undefined}
         class:list={[
           "h-full w-full object-cover",
-          overlay && "brightness-[0.82] saturate-[1.05]",
+          overlay && "brightness-[0.95] saturate-[1.02]",
           imgClass,
         ]}
         style={focal ? `object-position: ${focal}` : undefined}
@@ -90,7 +90,7 @@ const asset = optionalMedia(src);
     overlay && (
       <div
         aria-hidden="true"
-        class="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/35 to-ink-950/10"
+        class="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-ink-950/22 to-transparent"
       />
     )
   }

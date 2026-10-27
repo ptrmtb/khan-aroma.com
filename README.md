@@ -104,6 +104,13 @@ fixes a slot ratio (21/9, 16/9, 3/2, 4/3, 1/1, 4/5), sets `sizes`, and marks
 only the first image eager. That is what keeps CLS at zero on a photo-heavy
 page.
 
+Twelve Pexels photographs supply the atmosphere and menu-inspiration slots
+(home hero slide, audience card, two galleries, the reseller band and the
+products hero). They are **not** facility or product photographs: the production
+gallery and every product card still use KHAN's own assets. Photographers,
+source URLs and the licence are recorded in `src/media/CREDITS.md`, and
+`docs/MEDIA_BRIEF.md` is the shot list that replaces them.
+
 ## Deployment
 
 `wrangler.jsonc` deploys `./dist` as Workers static assets with
@@ -122,6 +129,8 @@ production behind the custom domain.
 - Client logos — names render in type until SVG/PNG files are supplied.
 - Bean and boba packshots; T'RASA booth photo; an Experience Centre session photo.
 - "Keunggulan KHAN" caption — the value themes from CONTEXT.md §7.4 stand in.
-- `base_url` in `public/admin/config.yml` must be replaced with the deployed
-  OAuth Worker URL before the client can sign in (see `docs/CMS_GUIDE.md`).
+- `base_url` is set to the deployed Worker
+  (`sveltia-cms-auth.putra-m-tampubolon.workers.dev`). Confirm its
+  `ALLOWED_DOMAINS` covers `khan-aroma.com` and `staging.khan-aroma.com`, and
+  that the GitHub OAuth app's callback is `<WORKER_URL>/callback`.
 

@@ -89,7 +89,7 @@
   --font-display: "Fraunces Variable", ui-serif, Georgia, "Times New Roman",
     serif;
 
-  --text-hero: clamp(2.4rem, 1.2rem + 4.6vw, 4.75rem);
+  --text-hero: clamp(2.3rem, 1.2rem + 4vw, 4.1rem);
   --text-hero--line-height: 1.02;
   --text-hero--letter-spacing: -0.03em;
   --text-display: clamp(1.9rem, 1.25rem + 2.1vw, 3.1rem);
@@ -149,6 +149,9 @@
     scroll-behavior: smooth;
     /* Anchor targets sit under the sticky header. */
     scroll-padding-top: 6rem;
+    /* Horizontal sliders clip their own overflow; this stops a stray
+       decorative offset from scrolling the whole document sideways. */
+    overflow-x: clip;
     @apply font-sans;
   }
 
@@ -213,7 +216,7 @@
    hidden in the first place — the content is simply there.
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal] {
+  .js-reveal [data-reveal] {
     opacity: 0;
     transform: translateY(20px);
     transition:
@@ -221,7 +224,7 @@
       transform 0.7s var(--ease-out-soft);
   }
 
-  [data-reveal].is-visible {
+  .js-reveal [data-reveal].is-visible {
     opacity: 1;
     transform: none;
   }

@@ -51,6 +51,20 @@ hero:
         label: "Lihat Alur Produksi"
         kind: "link"
         href: "/maklon/"
+    - image: "/media/stock/iced-tea-glass.webp"
+      imageAlt: "Segelas es teh di meja kafe"
+      kicker: "Inspirasi menu"
+      title: "Menu kekinian, dari bahan yang sudah teruji."
+      body: "Bubuk minuman, teh, kopi, dan topping KHAN-Aroma untuk menu harian yang konsisten — dari minuman klasik sampai varian musiman."
+      primary:
+        label: "Lihat Produk"
+        kind: "link"
+        href: "/produk/"
+      secondary:
+        label: "Konsultasi Gratis"
+        kind: "whatsapp"
+        audience: "b2b"
+        message: "Halo KHAN-Aroma, saya ingin konsultasi menu minuman untuk bisnis saya."
 
 pillars:
   kicker: "Apa yang KHAN sediakan"
@@ -60,8 +74,8 @@ pillars:
     - title: "Produk berkualitas"
       body: "Beragam pilihan bahan baku dan produk jadi dengan rasa kekinian, dikelola supaya kualitasnya tetap sama di setiap kiriman."
       icon: "package"
-      image: "/media/products/cutout/matcha-latte.webp"
-      imageAlt: "Kemasan Matcha Latte KHAN-Aroma"
+      image: "/media/products/beans/arabica.webp"
+      imageAlt: "Kemasan biji kopi Arabica KHAN-Aroma"
     - title: "Pengembangan produk & formulasi khusus"
       body: "Buat resep, pilih bahan, hitung COGS, dan tentukan harga jual di KHAN Experience Centre — termasuk formula eksklusif untuk merek Anda."
       icon: "flask"
@@ -89,8 +103,8 @@ audiencePaths:
         message: "Halo KHAN-Aroma, saya ingin konsultasi gratis soal maklon dan formula minuman untuk bisnis saya."
     - title: "Beli produk"
       body: "Bubuk minuman premium, kopi, topping, dan bahan makanan siap pakai untuk kafe, warung, maupun dapur rumahan."
-      image: "/media/trasa-beverage-making.jpeg"
-      imageAlt: "Bubuk minuman diseduh lalu dituang ke beberapa gelas"
+      image: "/media/stock/iced-tea-sun.webp"
+      imageAlt: "Es teh dalam gelas tinggi di bawah cahaya matahari"
       cta:
         label: "Lihat Katalog"
         kind: "link"
@@ -203,6 +217,24 @@ industries:
     - title: "New F&B business"
       body: "Ubah ide Anda menjadi produk yang digemari konsumen."
       icon: "lightbulb"
+
+gallery:
+  kicker: "Inspirasi penyajian"
+  title: "Dari bahan KHAN ke meja pelanggan Anda."
+  body: "Beberapa ide penyajian dari bar dan dapur — titik awal yang bisa dikembangkan bersama tim kami di Experience Centre."
+  photos:
+    - image: "/media/stock/barista-pour.webp"
+      imageAlt: "Barista menuang susu ke cangkir untuk membuat latte art"
+    - image: "/media/stock/matcha-whisk.webp"
+      imageAlt: "Tangan menyeduh matcha dengan whisk bambu"
+    - image: "/media/stock/boba-cup.webp"
+      imageAlt: "Segelas milk tea dengan boba dan sedotan"
+    - image: "/media/stock/coffee-scoop.webp"
+      imageAlt: "Sekop berisi biji kopi sangrai"
+    - image: "/media/stock/tomatoes-shadow.webp"
+      imageAlt: "Tomat merah segar di atas meja"
+    - image: "/media/stock/granola-bowl.webp"
+      imageAlt: "Mangkuk granola dengan buah beri dan yoghurt"
 
 closingCta:
   title: "Punya ide? Mari kita wujudkan."

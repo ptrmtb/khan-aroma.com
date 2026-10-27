@@ -60,7 +60,10 @@ Sveltia butuh OAuth client karena tidak ada server milik Sveltia.
    - `GITHUB_CLIENT_ID`
    - `GITHUB_CLIENT_SECRET` (encrypt)
    - `ALLOWED_DOMAINS`: `khan-aroma.com, *.khan-aroma.com, staging.khan-aroma.com`
-4. Ganti `base_url` di `public/admin/config.yml` dengan URL Worker tersebut.
+4. `base_url` di `public/admin/config.yml` sudah menunjuk ke Worker yang
+   di-deploy (`sveltia-cms-auth.putra-m-tampubolon.workers.dev`). Pastikan
+   `ALLOWED_DOMAINS` mencakup `khan-aroma.com` dan `staging.khan-aroma.com`,
+   dan callback OAuth App adalah `<WORKER_URL>/callback`.
 5. Undang editor sebagai collaborator repo dengan akses **Write**.
 
 > Alternatif tanpa Worker: **Sveltia CMS Authenticator** (layanan publik) atau

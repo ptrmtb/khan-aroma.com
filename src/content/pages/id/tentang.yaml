@@ -67,6 +67,8 @@ gallery:
       imageAlt: "Packing line: produk siap dikirim"
     - image: "/media/our-product-delivery.jpeg"
       imageAlt: "Delivery line: produk KHAN-Aroma dikirim ke pelanggan"
+    - image: "/media/front-office-khan.jpeg"
+      imageAlt: "Area penerimaan tamu KHAN-Aroma"
 
 closingCta:
   title: "Mau tahu produk mana yang cocok untuk Anda?"

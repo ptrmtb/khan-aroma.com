@@ -7,8 +7,8 @@ pageHero:
   title: "Two divisions for your Food & Beverage needs."
   body: "KHAN Beverage covers your drinks menu, KHAN Food covers professional kitchens. Pick a category below to see the full range."
   photo:
-    image: "/media/trasa-beverage-making.jpeg"
-    imageAlt: "Beverage powder being brewed and poured into several glasses"
+    image: "/media/stock/tomato-board.webp"
+    imageAlt: "Sliced fresh tomatoes on a wooden cutting board"
   primary:
     label: "Order via WhatsApp"
     kind: "whatsapp"
@@ -26,6 +26,18 @@ showcase:
     - key: "food"
       label: "KHAN Food"
       body: "Omigyu, Paradiso processed tomato, granola and IQF frozen fruit."
+
+gallery:
+  kicker: "Ingredients & inspiration"
+  title: "Ingredients that work at the bar and in the kitchen."
+  body: "Matcha, coffee and toppings our partners reach for most — before they become a finished menu item."
+  photos:
+    - image: "/media/stock/latte-heart.webp"
+      imageAlt: "A latte with heart-shaped latte art"
+    - image: "/media/stock/matcha-sieve.webp"
+      imageAlt: "Matcha powder in a ceramic bowl with a sieve"
+    - image: "/media/stock/coffee-scoop.webp"
+      imageAlt: "A scoop filled with roasted coffee beans"
 
 closingCta:
   title: "Need volume, or your own brand?"

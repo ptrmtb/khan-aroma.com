@@ -54,8 +54,8 @@ feature:
     - "Baking and beverage supply stores — complete the shelf with products customers ask for."
     - "Cafés, kiosks, agents and institutions — regular ingredient requirements."
   photo:
-    image: "/media/front-office-khan.jpeg"
-    imageAlt: "The KHAN-Aroma reception area"
+    image: "/media/stock/cafe-counter-warm.webp"
+    imageAlt: "A warm café interior with a bar counter and pendant lights"
   cta:
     label: "Contact the Reseller Team"
     kind: "whatsapp"

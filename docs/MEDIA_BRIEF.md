@@ -93,3 +93,29 @@ existing marks.
 `trasa-beverage-making`, the six pack cut-outs, two bean packs, two boba packs,
 six T'RASA drinks, and the T'RASA poster. These cover the layout today; the
 shot list above is what replaces and extends them.
+
+## 6. Stock images currently in the build
+
+Twelve Pexels photographs were added to give the layout real photography before
+the client shoot. They are atmosphere and menu inspiration only — none of them
+is presented as a KHAN facility, a KHAN product, or a KHAN customer.
+
+| Where they appear | Files |
+| --- | --- |
+| Homepage "Inspirasi penyajian" gallery | `barista-pour`, `matcha-whisk`, `boba-cup`, `coffee-scoop`, `tomatoes-shadow`, `granola-bowl` |
+| Homepage hero, slide 4 | `iced-tea-glass` |
+| Homepage audience card "Beli produk" | `iced-tea-sun` |
+| `/reseller/` ideal-partners band | `cafe-counter-warm` |
+| `/produk/` hero | `tomato-board` |
+| `/produk/` inspiration gallery | `latte-heart`, `matcha-sieve`, `coffee-scoop` |
+
+Photographer, source page and licence for each file are in
+`src/media/CREDITS.md` (Pexels License: free commercial use, attribution not
+required). Two checks were applied when selecting them: no visible third-party
+brand marks (one drinks line-up was rejected for a glass logo), and no image
+that reads as a claim about KHAN's own operation.
+
+**Replacement rule:** when a client photograph arrives for one of these slots,
+swap the content path and delete the stock file in the same commit, then remove
+its row from `CREDITS.md`. Do not leave a stock image in the production gallery,
+a product card or an "our facility" context.

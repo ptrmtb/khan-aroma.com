@@ -14,7 +14,7 @@
 - **CMS is Sveltia, not Pages CMS.** Panel at `/admin/`, config at
   `public/admin/config.yml`, `.pages.yml` deleted. `npm run cms:audit` replaces
   `pages-audit.mjs`. Login needs the OAuth Worker described in
-  `docs/CMS_GUIDE.md`; `base_url` is still a placeholder.
+  `docs/CMS_GUIDE.md`; `base_url` already points at the deployed Worker.
 - **New information architecture:** Home · Tentang · Produk (KHAN Beverage /
   KHAN Food) · Layanan (Experience Centre + Maklon/Private Label) · Kemitraan ·
   Klien (new `/klien/` ↔ `/en/clients/`) · Kontak. The customer journey
@@ -31,9 +31,11 @@
   the BSD operational address are both published, labelled separately.
 - **Taxonomy (D2):** division → line is the client's, and `Premium Powder` /
   `Premium Beans` / `Popping Boba` survive as the `range` badge.
-- **Imagery (D5):** internet-sourced imagery is allowed for this revamp;
-  licences must be recorded before publication (`docs/MEDIA_BRIEF.md`, still to
-  be written).
+- **Imagery (D5):** twelve Pexels photographs now fill the atmosphere and
+  menu-inspiration slots (home hero slide 4, audience card, two galleries, the
+  reseller band, the products hero). They are not presented as KHAN's facility
+  or products; credits and licence are in `src/media/CREDITS.md`, and the shot
+  list that replaces them is `docs/MEDIA_BRIEF.md`.
 - **Design:** warm ivory/gold/clay/leaf palette, Fraunces + Plus Jakarta Sans,
   photographic sliders, scroll reveal, fixed-ratio images, and a full
   illustration-free SVG accent set. All self-hosted; no third-party fonts.

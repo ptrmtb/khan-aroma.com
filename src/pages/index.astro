@@ -5,6 +5,7 @@ import HeroSlider from "../components/home/HeroSlider.astro";
 import AudiencePaths from "../components/sections/AudiencePaths.astro";
 import ClosingCta from "../components/sections/ClosingCta.astro";
 import ExperienceCentre from "../components/sections/ExperienceCentre.astro";
+import Gallery from "../components/sections/Gallery.astro";
 import Industries from "../components/sections/Industries.astro";
 import Journey from "../components/sections/Journey.astro";
 import Pillars from "../components/sections/Pillars.astro";
@@ -32,6 +33,7 @@ const {
   experienceCentre,
   trustSignals,
   industries,
+  gallery,
   closingCta,
 } = page.data;
 
@@ -63,6 +65,8 @@ const catalogue = await getCatalogue("id", { brand: "khan" });
       mode="featured"
     />
   )}
+
+  {gallery && <Gallery section={gallery} />}
 
   {journey && <Journey section={journey} />}
 

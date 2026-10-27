@@ -8,6 +8,17 @@ interface Props {
 }
 
 const { section } = Astro.props;
+const count = section.photos.length;
+
+/**
+ * A uniform three-column grid.
+ *
+ * The first photo used to span two columns and two rows, which looked good for
+ * exactly five or seven photos and left a hole for every other count. A uniform
+ * grid is predictable at any count — three photos fill one row, six fill two —
+ * and the fixed 3:2 ratio keeps every tile aligned.
+ */
+const columns = count === 2 ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3";
 ---
 
 <section class="section-y bg-canvas">
@@ -22,37 +33,30 @@ const { section } = Astro.props;
       )
     }
 
-    <div class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-      {
-        section.photos.map((photo, index) => (
-          <figure
-            data-reveal
-            style={`transition-delay: ${index * 60}ms`}
-            class:list={[
-              "group relative overflow-hidden rounded-card",
-              index === 0 && "col-span-2 lg:col-span-2 lg:row-span-2",
-            ]}
+    <div class:list={["mt-10 grid gap-3 sm:gap-4", columns]}>
+      {section.photos.map((photo, index) => (
+        <div
+          data-reveal
+          style={`transition-delay: ${index * 60}ms`}
+          class="relative"
+        >
+          <Figure
+            src={photo.image}
+            alt={photo.imageAlt ?? ""}
+            focal={photo.focal}
+            ratio="3/2"
+            sizes="(min-width: 640px) 33vw, 50vw"
+            rounded="rounded-card"
+            class="group"
+            imgClass="transition-transform duration-700 group-hover:scale-105"
           >
-            <Figure
-              src={photo.image}
-              alt={photo.imageAlt ?? ""}
-              focal={photo.focal}
-              ratio={index === 0 ? "4/3" : "3/2"}
-              sizes={
-                index === 0
-                  ? "(min-width: 1024px) 50vw, 100vw"
-                  : "(min-width: 1024px) 25vw, 50vw"
-              }
-              rounded="rounded-card"
-              imgClass="transition-transform duration-700 group-hover:scale-105"
-            />
-
-            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end bg-gradient-to-t from-ink-950/80 to-transparent p-3 pt-10 text-xs font-medium text-cream-50 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100">
+            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end bg-gradient-to-t from-ink-950/80 to-transparent p-3 pt-10 text-xs font-medium text-cream-50 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100">
               {photo.imageAlt}
             </figcaption>
-          </figure>
-        ))
-      }
+          </Figure>
+        </div>
+      ))}
     </div>
   </div>
 </section>
+

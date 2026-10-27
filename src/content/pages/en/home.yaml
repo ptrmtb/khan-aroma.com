@@ -51,6 +51,20 @@ hero:
         label: "See How It Works"
         kind: "link"
         href: "/en/maklon/"
+    - image: "/media/stock/iced-tea-glass.webp"
+      imageAlt: "A glass of iced tea on a café table"
+      kicker: "Menu inspiration"
+      title: "Contemporary menus, built on ingredients you can trust."
+      body: "KHAN-Aroma powders, teas, coffee and toppings for a consistent daily menu — from the classics to seasonal specials."
+      primary:
+        label: "See Products"
+        kind: "link"
+        href: "/en/products/"
+      secondary:
+        label: "Free Consultation"
+        kind: "whatsapp"
+        audience: "b2b"
+        message: "Hello KHAN-Aroma, I would like a consultation about a drinks menu for my business."
 
 pillars:
   kicker: "What KHAN provides"
@@ -60,8 +74,8 @@ pillars:
     - title: "Quality products"
       body: "A broad range of ingredients and finished products with contemporary flavours, managed so quality stays the same in every delivery."
       icon: "package"
-      image: "/media/products/cutout/matcha-latte.webp"
-      imageAlt: "KHAN-Aroma Matcha Latte pack"
+      image: "/media/products/beans/arabica.webp"
+      imageAlt: "KHAN-Aroma Arabica coffee bean pack"
     - title: "Product development & custom formulation"
       body: "Create recipes, choose ingredients, calculate COGS and set the selling price at the KHAN Experience Centre — including exclusive formulas for your brand."
       icon: "flask"
@@ -89,8 +103,8 @@ audiencePaths:
         message: "Hello KHAN-Aroma, I would like a free consultation about contract manufacturing and beverage formulas for my business."
     - title: "Buy products"
       body: "Premium beverage powders, coffee, toppings and ready-to-use food ingredients for cafés, small shops and home kitchens."
-      image: "/media/trasa-beverage-making.jpeg"
-      imageAlt: "Beverage powder being brewed and poured into several glasses"
+      image: "/media/stock/iced-tea-sun.webp"
+      imageAlt: "Iced tea in a tall glass in warm sunlight"
       cta:
         label: "Browse the Catalogue"
         kind: "link"
@@ -203,6 +217,24 @@ industries:
     - title: "New F&B business"
       body: "Turn your idea into a product customers love."
       icon: "lightbulb"
+
+gallery:
+  kicker: "Serving inspiration"
+  title: "From KHAN ingredients to your customers' tables."
+  body: "A few ideas from the bar and kitchen — a starting point to develop with our team at the Experience Centre."
+  photos:
+    - image: "/media/stock/barista-pour.webp"
+      imageAlt: "A barista pouring milk into a cup to make latte art"
+    - image: "/media/stock/matcha-whisk.webp"
+      imageAlt: "Hands whisking matcha with a bamboo whisk"
+    - image: "/media/stock/boba-cup.webp"
+      imageAlt: "A cup of milk tea with boba pearls and a straw"
+    - image: "/media/stock/coffee-scoop.webp"
+      imageAlt: "A scoop filled with roasted coffee beans"
+    - image: "/media/stock/tomatoes-shadow.webp"
+      imageAlt: "Fresh red tomatoes on a table"
+    - image: "/media/stock/granola-bowl.webp"
+      imageAlt: "A bowl of granola with berries and yoghurt"
 
 closingCta:
   title: "Have an idea? Let's make it real."

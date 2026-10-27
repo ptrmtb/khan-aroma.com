@@ -54,8 +54,8 @@ feature:
     - "Toko bahan kue & minuman — lengkapi rak dengan produk yang sering dicari."
     - "Kafe, kios, agen, dan institusi — kebutuhan bahan baku rutin."
   photo:
-    image: "/media/front-office-khan.jpeg"
-    imageAlt: "Area penerimaan tamu KHAN-Aroma"
+    image: "/media/stock/cafe-counter-warm.webp"
+    imageAlt: "Interior kafe hangat dengan meja bar dan lampu gantung"
   cta:
     label: "Hubungi Tim Reseller"
     kind: "whatsapp"

@@ -27,7 +27,9 @@ public_folder: /media
 
 site_url: https://khan-aroma.com
 display_url: https://khan-aroma.com
-logo_url: https://khan-aroma.com/favicon.png
+# Relative on purpose: the CMS is also opened on localhost, and an absolute
+# production URL is blocked by CORS there.
+logo_url: /favicon.png
 
 output:
   omit_empty_optional_fields: true
@@ -389,6 +391,21 @@ collections:
                 summary: "{{fields.title}}"
                 fields: *pointFields
 
+          - &gallery
+            name: gallery
+            label: Galeri foto
+            widget: object
+            required: false
+            fields:
+              - { name: kicker, label: Kicker, widget: string, required: false }
+              - { name: title, label: Judul, widget: string, required: false }
+              - { name: body, label: Isi, widget: text, required: false }
+              - name: photos
+                label: Foto
+                widget: list
+                summary: "{{fields.imageAlt}}"
+                fields: *photoFields
+
           - &closingCta
             name: closingCta
             label: Ajakan penutup
@@ -417,6 +434,7 @@ collections:
             *experienceCentre,
             *trustSignals,
             *industries,
+            *gallery,
             *closingCta,
           ]
 
@@ -472,20 +490,7 @@ collections:
 
           - *trustSignals
 
-          - &gallery
-            name: gallery
-            label: Galeri foto
-            widget: object
-            required: false
-            fields:
-              - { name: kicker, label: Kicker, widget: string, required: false }
-              - { name: title, label: Judul, widget: string, required: false }
-              - { name: body, label: Isi, widget: text, required: false }
-              - name: photos
-                label: Foto
-                widget: list
-                summary: "{{fields.imageAlt}}"
-                fields: *photoFields
+          - *gallery
 
           - &vision
             name: vision
@@ -519,12 +524,12 @@ collections:
       - name: produk-id
         label: Produk
         file: src/content/pages/id/produk.yaml
-        fields: [*seo, *pageHero, *showcase, *closingCta]
+        fields: [*seo, *pageHero, *showcase, *gallery, *closingCta]
 
       - name: products-en
         label: Products (English)
         file: src/content/pages/en/products.yaml
-        fields: [*seo, *pageHero, *showcase, *closingCta]
+        fields: [*seo, *pageHero, *showcase, *gallery, *closingCta]
 
       - name: experience-centre-id
         label: KHAN Experience Centre
