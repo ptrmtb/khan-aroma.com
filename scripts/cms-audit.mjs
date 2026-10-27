@@ -26,18 +26,42 @@ const CONTENT = "src/content";
 const config = parse(readFileSync(CONFIG, "utf8"), { maxAliasCount: -1 });
 
 const problems = [];
+const warnings = [];
 
-/** Every configured source: an exact file, or a folder of entries. */
+/** Locales declared by the CMS; empty when i18n is not configured. */
+const locales = config.i18n?.locales ?? [];
+
+/** Expand a `{{locale}}` path template into one path per locale. */
+function expandLocale(template) {
+  return template.includes("{{locale}}")
+    ? locales.map((locale) => template.replaceAll("{{locale}}", locale))
+    : [template];
+}
+
+/** Every configured source: an exact file (per locale), or a folder. */
 const entries = [];
 
 for (const collection of config.collections ?? []) {
   for (const file of collection.files ?? []) {
-    entries.push({ path: file.file, fields: file.fields, label: `${collection.name}/${file.name}` });
+    for (const filePath of expandLocale(file.file)) {
+      entries.push({
+        path: filePath,
+        template: file.file,
+        fields: file.fields,
+        label: `${collection.name}/${file.name}`,
+        i18n: Boolean(collection.i18n && file.i18n),
+      });
+    }
   }
 
   if (collection.folder) {
     const folder = collection.folder.replace(/^\//, "");
-    entries.push({ folder, fields: collection.fields, label: collection.name });
+    entries.push({
+      folder,
+      fields: collection.fields,
+      label: collection.name,
+      i18n: Boolean(collection.i18n),
+    });
   }
 }
 
@@ -140,7 +164,120 @@ for (const file of contentFiles) {
   walkContent(data, entry.fields, file, "");
 }
 
+// -------------------------------------------------------- translation parity
+const topKeys = (value) => Object.keys(value ?? {}).sort();
+
+/** Every object key path, with array items collapsed onto `[]`. */
+function collectKeyPaths(value, trail = "", out = new Set()) {
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      if (isObject(item)) collectKeyPaths(item, `${trail}[]`, out);
+    }
+
+    return out;
+  }
+
+  if (!isObject(value)) return out;
+
+  for (const [key, child] of Object.entries(value)) {
+    const keyPath = trail ? `${trail}.${key}` : key;
+    out.add(keyPath);
+    collectKeyPaths(child, keyPath, out);
+  }
+
+  return out;
+}
+
+for (const collection of config.collections ?? []) {
+  if (!collection.i18n) continue;
+
+  // Paired file collections: one entry per page, one file per locale.
+  for (const file of collection.files ?? []) {
+    const paths = expandLocale(file.file);
+    if (paths.length < 2) continue;
+
+    const datas = paths.map((filePath) =>
+      existsSync(filePath)
+        ? (parse(readFileSync(filePath, "utf8"), { maxAliasCount: -1 }) ?? {})
+        : null,
+    );
+
+    const [base, basePath] = [datas[0], paths[0]];
+    if (!base) continue;
+
+    datas.slice(1).forEach((data, index) => {
+      const otherPath = paths[index + 1];
+
+      if (!data) {
+        problems.push(`${otherPath}: missing translation for ${basePath} (${file.name})`);
+        return;
+      }
+
+      const baseKeys = topKeys(base);
+      const otherKeys = topKeys(data);
+      const missing = baseKeys.filter((key) => !otherKeys.includes(key));
+      const extra = otherKeys.filter((key) => !baseKeys.includes(key));
+
+      if (missing.length || extra.length) {
+        problems.push(
+          `${file.name}: block mismatch between ${basePath} and ${otherPath} — missing in ${otherPath}: [${missing.join(", ")}]; extra: [${extra.join(", ")}]`,
+        );
+      }
+
+      // Optional nested fields (focal, secondaryPhoto, …) may legitimately
+      // differ, so this is reported without failing the audit.
+      const baseTree = collectKeyPaths(base);
+      const otherTree = collectKeyPaths(data);
+      const onlyBase = [...baseTree].filter((key) => !otherTree.has(key));
+      const onlyOther = [...otherTree].filter((key) => !baseTree.has(key));
+
+      if (onlyBase.length || onlyOther.length) {
+        warnings.push(
+          `${file.name}: nested differences — only in ${basePath}: [${onlyBase.slice(0, 6).join(", ")}]; only in ${otherPath}: [${onlyOther.slice(0, 6).join(", ")}]`,
+        );
+      }
+    });
+  }
+
+  // Paired folder collections: the same entry slug must exist in every locale.
+  if (collection.folder) {
+    const folder = collection.folder.replace(/^\//, "");
+    const sets = locales.map((locale) => {
+      const dir = path.join(folder, locale);
+      const slugs = existsSync(dir)
+        ? readdirSync(dir)
+            .filter((name) => /\.ya?ml$/.test(name))
+            .map((name) => name.replace(/\.ya?ml$/, ""))
+            .sort()
+        : [];
+
+      return [locale, slugs];
+    });
+
+    const [baseLocale, baseSlugs] = sets[0] ?? [];
+
+    for (const [locale, slugs] of sets.slice(1)) {
+      const missing = baseSlugs.filter((slug) => !slugs.includes(slug));
+      const extra = slugs.filter((slug) => !baseSlugs.includes(slug));
+
+      if (missing.length || extra.length) {
+        problems.push(
+          `${collection.name}: ${locale} entries differ from ${baseLocale} — missing: [${missing.join(", ")}]; extra: [${extra.join(", ")}]`,
+        );
+      }
+    }
+  }
+}
+
 // ------------------------------------------------------------------ report
+if (warnings.length > 0) {
+  console.log(`cms-audit: ${warnings.length} notice(s)`);
+
+  for (const warning of warnings) {
+    console.log(`  · ${warning}`);
+  }
+}
+
 if (problems.length > 0) {
   console.error(`cms-audit: ${problems.length} problem(s)`);
 

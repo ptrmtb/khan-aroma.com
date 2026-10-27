@@ -33,8 +33,8 @@ src/
 ├── content/
 │   ├── schemas.ts        Zod schemas and inferred types for every block
 │   ├── site/site.yaml    Brand, contact/WhatsApp, socials, clients, nav
-│   ├── pages/{id,en}/    One file per page per locale
-│   └── products/{id,en}/ One file per SKU per locale — the filename is the slug
+│   ├── pages/{id,en}/    One file per page per locale — paired by Sveltia i18n
+│   └── products/{id,en}/ One file per SKU per locale — filename is the slug
 ├── content.config.ts     Collections: `pages`, `products` and `site`
 ├── components/
 │   ├── home/             HeroSlider
@@ -69,9 +69,15 @@ docs/
 
 ## Content conventions
 
-- **Locale files, not inline translations.** Pages live in
-  `src/content/pages/{id,en}/`; entry ids are `id/<page>` and `en/<page>`.
-  English lives under `/en/`, and hreflang pairs both directions.
+- **Locale files, paired by the CMS.** Pages live in
+  `src/content/pages/{id,en}/` with the **same slug in both locales**; the CMS
+  pairs them via `i18n` (`multiple_folders`, `locales: [id, en]`). Entry ids are
+  `id/<page>` and `en/<page>`. Visible URLs still differ per locale
+  (`/tentang/` ↔ `/en/about/`) because `src/lib/i18n.ts` owns that mapping.
+- **Fields declare whether they translate.** Text is `i18n: true`; shared values
+  (image paths, focal points, icons, order, tint, CTA type) are
+  `i18n: duplicate`. `npm run cms:audit` fails when a page block, or a product
+  slug, is missing in one locale.
 - **The catalogue is its own collection.** One file per SKU per locale, so the
   filename is the slug. Everything that shows a product — the home showcase,
   the catalogue, a product page — reads it through `getCatalogue()`, so a SKU

@@ -43,11 +43,11 @@ const { product, others } = Astro.props as {
 };
 
 const site = await getEntry("site", "site");
-const cataloguePage = await getEntry("pages", "id/produk");
+const cataloguePage = await getEntry("pages", "id/products");
 const trasaPage = await getEntry("pages", "id/trasa");
 
 if (!site || !cataloguePage) {
-  throw new Error("Missing content: site.yaml or pages/id/produk.yaml");
+  throw new Error("Missing content: site.yaml or pages/id/products.yaml");
 }
 
 const strings = ui.id;

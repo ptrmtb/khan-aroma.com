@@ -15,6 +15,13 @@
   `public/admin/config.yml`, `.pages.yml` deleted. `npm run cms:audit` replaces
   `pages-audit.mjs`. Login needs the OAuth Worker described in
   `docs/CMS_GUIDE.md`; `base_url` already points at the deployed Worker.
+- **i18n is now configured in the CMS**, not simulated with duplicate
+  collections: `i18n: { structure: multiple_folders, locales: [id, en],
+  default_locale: id }`. Pages share one slug per page across locales
+  (`about`, `products`, `clients`, `contact`, `privacy` replaced the Indonesian
+  file names; public URLs are unchanged), and products are one collection over
+  `src/content/products/{id,en}`. Fields carry `i18n: true` or `duplicate`, and
+  `npm run cms:audit` enforces block/SKU parity between locales.
 - **New information architecture:** Home · Tentang · Produk (KHAN Beverage /
   KHAN Food) · Layanan (Experience Centre + Maklon/Private Label) · Kemitraan ·
   Klien (new `/klien/` ↔ `/en/clients/`) · Kontak. The customer journey

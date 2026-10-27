@@ -5,10 +5,10 @@ import PageSections from "../components/sections/PageSections.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const site = await getEntry("site", "site");
-const page = await getEntry("pages", "id/kebijakan-privasi");
+const page = await getEntry("pages", "id/privacy");
 
 if (!site || !page) {
-  throw new Error("Missing content: src/content/pages/id/kebijakan-privasi.yaml");
+  throw new Error("Missing content: src/content/pages/id/privacy.yaml");
 }
 ---
 

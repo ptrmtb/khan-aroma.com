@@ -17,15 +17,38 @@ Situs ini memakai **Sveltia CMS**, bukan Pages CMS lagi. Panelnya ada di
 1. Buka `https://khan-aroma.com/admin/` dan masuk dengan akun GitHub yang punya
    akses tulis ke repo `ptrmtb/khan-aroma.com`.
 2. Pilih koleksi di sidebar:
-   - **Halaman — Bahasa Indonesia** dan **Halaman — Bahasa Inggris**: satu entri
-     per halaman. Setiap perubahan disimpan sebagai commit.
-   - **Produk — Indonesia / Products — English**: satu file per SKU. Nama file
-     adalah slug URL, jadi mengganti nama tampilan tidak mengubah URL.
+   - **Halaman / Pages**: satu entri per halaman, dengan dua bahasa yang
+     dipasangkan. Setiap perubahan disimpan sebagai commit.
+   - **Produk / Products**: satu entri per SKU, dua bahasa dipasangkan. Nama file
+     adalah slug URL, jadi mengganti nama tampilan tidak mengubah URL dan nama
+     file harus sama di kedua bahasa.
    - **Pengaturan situs**: merek, kontak, WhatsApp, sosial, marketplace, klien,
-     dan navigasi.
+     dan navigasi. Berkas ini sengaja tidak memakai i18n karena sebagian besar
+     isinya dipakai bersama; hanya label navigasi yang punya versi ID dan EN.
    - **T'RASA (arsip)**: halaman T'RASA tetap hidup tapi sengaja tidak muncul di
      navigasi atau beranda.
 3. Setelah **Publish**, Cloudflare membangun ulang situs (1–3 menit).
+
+### Dua bahasa (i18n)
+
+Situs memakai fitur i18n Sveltia: `structure: multiple_folders`, locale
+`[id, en]`, default `id`.
+
+- Saat membuka entri, ada **pengalih bahasa** di kanan atas. Mengganti bahasa
+  membuka berkas locale itu; teks yang belum diterjemahkan bisa dibuat dengan
+  opsi **Add translation**, yang mengisi awalnya dari bahasa default.
+- Field bertanda `duplicate` **dipakai bersama** dan tidak perlu diterjemahkan:
+  path gambar, fokus foto, ikon, urutan, warna, status, tipe tombol
+  (`kind`/`audience`/`href`), dan slug produk. Field teks (`i18n: true`)
+  diterjemahkan per bahasa, termasuk alt text.
+- Di disk: `src/content/pages/{id,en}/<slug>.yaml` dan
+  `src/content/products/{id,en}/<slug>.yaml`. **Slug harus sama di kedua
+  bahasa** — itulah yang memasangkan entri. URL publik tetap berbeda
+  (`/tentang/` vs `/en/about/`) karena dipetakan di `src/lib/i18n.ts`, bukan
+  oleh nama file.
+- Menambah bahasa ketiga bukan hanya perubahan CMS: locale harus ditambahkan di
+  `i18n.locales`, dibuatkan folder `src/content/{pages,products}/<locale>/`,
+  lalu ditambah rute Astro dan pemetaan segmen URL.
 
 ### Yang perlu diketahui editor
 
@@ -104,9 +127,12 @@ Urutannya selalu:
 
 1. Ubah `src/content/schemas.ts` (Zod) lebih dulu.
 2. Tambahkan field yang sama di `public/admin/config.yml`, termasuk `hint` bila
-   ada aturan editorial.
-3. Isi nilai di file YAML terkait.
-4. `npm run cms:audit` — gagal berarti ada key konten yang belum dikenal CMS.
+   ada aturan editorial. Tentukan juga status terjemahannya: `i18n: true` untuk
+   teks yang diterjemahkan, `i18n: duplicate` untuk nilai yang dipakai bersama
+   (gambar, urutan, warna, tipe tombol).
+3. Isi nilai di file YAML kedua bahasa.
+4. `npm run cms:audit` — gagal berarti ada key konten yang belum dikenal CMS,
+   blok yang tidak sama antar-bahasa, atau SKU yang hilang di salah satu locale.
 5. `npm run check && npm run build`.
 
 `cms-audit` tidak memeriksa tipe, hanya keberadaan key. Tipe tetap dijaga Zod

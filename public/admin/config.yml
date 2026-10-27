@@ -34,122 +34,73 @@ logo_url: /favicon.png
 output:
   omit_empty_optional_fields: true
 
+i18n:
+  structure: multiple_folders
+  locales: [ id, en ]
+  default_locale: id
+  initial_locales: all
+
 collections:
-  # =========================================================== Halaman (ID)
-  - name: pages_id
-    label: Halaman — Bahasa Indonesia
-    label_singular: Halaman
+  # ====================================================== Halaman / Pages
+  - name: pages
+    label: Halaman / Pages
+    label_singular: Halaman / Page
+    i18n: true
     extension: yaml
     format: yaml
     files:
-      - name: home-id
-        label: Beranda
-        file: src/content/pages/id/home.yaml
+      - name: home
+        label: Beranda / Home
+        file: src/content/pages/{{locale}}/home.yaml
+        i18n: true
         fields:
           - &seo
             name: seo
             label: SEO
             widget: object
             fields:
-              - { name: title, label: Judul di Google, widget: string }
-              - { name: description, label: Deskripsi di Google, widget: text }
+              - { name: title, label: Judul di Google, widget: string, i18n: true }
+              - { name: description, label: Deskripsi di Google, widget: text, i18n: true }
+            i18n: true
 
           - &hero
             name: hero
             label: Hero — slider foto
             widget: object
             fields:
-              - {
-                  name: badge,
-                  label: Label kecil di atas judul,
-                  widget: string,
-                  required: false,
-                  hint: "Tagline wajib — jangan diubah.",
-                }
-              - {
-                  name: autoAdvance,
-                  label: Putar otomatis,
-                  widget: boolean,
-                  default: true,
-                  required: false,
-                }
-              - {
-                  name: intervalMs,
-                  label: Durasi per slide (ms),
-                  widget: number,
-                  default: 7000,
-                  required: false,
-                }
+              - { name: badge, label: Label kecil di atas judul, widget: string, required: false, hint: "Tagline wajib — jangan diubah.", i18n: true }
+              - { name: autoAdvance, label: Putar otomatis, widget: boolean, default: true, required: false, i18n: duplicate }
+              - { name: intervalMs, label: Durasi per slide (ms), widget: number, default: 7000, required: false, i18n: duplicate }
               - name: slides
                 label: Slide
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
-                  - {
-                      name: image,
-                      label: Foto,
-                      widget: image,
-                      hint: "Gunakan foto lanskap; teks judul dibaca di atasnya.",
-                    }
-                  - {
-                      name: imageAlt,
-                      label: Teks alternatif foto,
-                      widget: string,
-                      required: false,
-                      hint: "Jelaskan isi foto untuk pembaca layar.",
-                    }
-                  - {
-                      name: focal,
-                      label: Fokus foto,
-                      widget: string,
-                      required: false,
-                      hint: "Contoh: center 62% — untuk foto yang subjeknya tidak di tengah.",
-                    }
-                  - { name: kicker, label: Kicker, widget: string }
-                  - { name: title, label: Judul, widget: string }
-                  - { name: body, label: Isi, widget: text, required: false }
+                  - { name: image, label: Foto, widget: image, hint: "Gunakan foto lanskap; teks judul dibaca di atasnya.", i18n: duplicate }
+                  - { name: imageAlt, label: Teks alternatif foto, widget: string, required: false, hint: "Jelaskan isi foto untuk pembaca layar.", i18n: true }
+                  - { name: focal, label: Fokus foto, widget: string, required: false, hint: "Contoh: center 62% — untuk foto yang subjeknya tidak di tengah.", i18n: duplicate }
+                  - { name: kicker, label: Kicker, widget: string, i18n: true }
+                  - { name: title, label: Judul, widget: string, i18n: true }
+                  - { name: body, label: Isi, widget: text, required: false, i18n: true }
                   - name: primary
                     label: Tombol utama
                     widget: object
                     fields: &ctaFields
-                      - { name: label, label: Teks tombol, widget: string }
-                      - {
-                          name: kind,
-                          label: Jenis,
-                          widget: select,
-                          options: [whatsapp, link, placeholder],
-                          default: link,
-                        }
-                      - {
-                          name: audience,
-                          label: Nomor WhatsApp,
-                          widget: select,
-                          options: [general, b2b, b2c, reseller],
-                          required: false,
-                        }
-                      - {
-                          name: message,
-                          label: Pesan WhatsApp,
-                          widget: text,
-                          required: false,
-                        }
-                      - {
-                          name: href,
-                          label: URL (untuk jenis link),
-                          widget: string,
-                          required: false,
-                        }
-                      - {
-                          name: note,
-                          label: Catatan (untuk placeholder),
-                          widget: string,
-                          required: false,
-                        }
+                      - { name: label, label: Teks tombol, widget: string, i18n: true }
+                      - { name: kind, label: Jenis, widget: select, options: [ whatsapp, link, placeholder ], default: link, i18n: duplicate }
+                      - { name: audience, label: Nomor WhatsApp, widget: select, options: [ general, b2b, b2c, reseller ], required: false, i18n: duplicate }
+                      - { name: message, label: Pesan WhatsApp, widget: text, required: false, i18n: true }
+                      - { name: href, label: URL (untuk jenis link), widget: string, required: false, i18n: duplicate }
+                      - { name: note, label: Catatan (untuk placeholder), widget: string, required: false, i18n: true }
+                    i18n: true
                   - name: secondary
                     label: Tombol kedua
                     widget: object
                     required: false
                     fields: *ctaFields
+                    i18n: true
+                i18n: true
+            i18n: true
 
           - &pillars
             name: pillars
@@ -157,63 +108,21 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: kicker, label: Kicker, widget: string }
-              - { name: title, label: Judul, widget: string }
-              - { name: body, label: Isi, widget: text, required: false }
+              - { name: kicker, label: Kicker, widget: string, i18n: true }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - { name: body, label: Isi, widget: text, required: false, i18n: true }
               - name: items
                 label: Kartu
                 widget: list
                 summary: "{{fields.title}}"
                 fields: &pointFields
-                  - { name: title, label: Judul, widget: string }
-                  - { name: body, label: Isi, widget: text }
-                  - {
-                      name: icon,
-                      label: Ikon,
-                      widget: select,
-                      required: false,
-                      options:
-                        [
-                          package,
-                          flask,
-                          handshake,
-                          coffee,
-                          factory,
-                          layers,
-                          sparkles,
-                          search,
-                          leaf,
-                          badge-check,
-                          heart-handshake,
-                          trending-up,
-                          users,
-                          target,
-                          truck,
-                          wheat,
-                          snowflake,
-                          utensils,
-                          lightbulb,
-                          store,
-                          building,
-                          beaker,
-                          cup-soda,
-                          droplets,
-                          award,
-                          shield,
-                        ],
-                    }
-                  - {
-                      name: image,
-                      label: Foto (opsional),
-                      widget: image,
-                      required: false,
-                    }
-                  - {
-                      name: imageAlt,
-                      label: Teks alternatif foto,
-                      widget: string,
-                      required: false,
-                    }
+                  - { name: title, label: Judul, widget: string, i18n: true }
+                  - { name: body, label: Isi, widget: text, i18n: true }
+                  - { name: icon, label: Ikon, widget: select, required: false, options: [ package, flask, handshake, coffee, factory, layers, sparkles, search, leaf, badge-check, heart-handshake, trending-up, users, target, truck, wheat, snowflake, utensils, lightbulb, store, building, beaker, cup-soda, droplets, award, shield ], i18n: duplicate }
+                  - { name: image, label: Foto (opsional), widget: image, required: false, i18n: duplicate }
+                  - { name: imageAlt, label: Teks alternatif foto, widget: string, required: false, i18n: true }
+                i18n: true
+            i18n: true
 
           - &audiencePaths
             name: audiencePaths
@@ -221,27 +130,25 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: kicker, label: Kicker, widget: string }
-              - { name: title, label: Judul, widget: string }
-              - { name: body, label: Isi, widget: text, required: false }
+              - { name: kicker, label: Kicker, widget: string, i18n: true }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - { name: body, label: Isi, widget: text, required: false, i18n: true }
               - name: items
                 label: Kartu jalur
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
-                  - { name: title, label: Judul, widget: string }
-                  - { name: body, label: Isi, widget: text }
-                  - { name: image, label: Foto, widget: image, required: false }
-                  - {
-                      name: imageAlt,
-                      label: Teks alternatif foto,
-                      widget: string,
-                      required: false,
-                    }
+                  - { name: title, label: Judul, widget: string, i18n: true }
+                  - { name: body, label: Isi, widget: text, i18n: true }
+                  - { name: image, label: Foto, widget: image, required: false, i18n: duplicate }
+                  - { name: imageAlt, label: Teks alternatif foto, widget: string, required: false, i18n: true }
                   - name: cta
                     label: Tombol
                     widget: object
                     fields: *ctaFields
+                    i18n: true
+                i18n: true
+            i18n: true
 
           - &showcase
             name: showcase
@@ -249,32 +156,25 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: kicker, label: Kicker, widget: string }
-              - { name: title, label: Judul, widget: string }
-              - { name: body, label: Isi, widget: text, required: false }
+              - { name: kicker, label: Kicker, widget: string, i18n: true }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - { name: body, label: Isi, widget: text, required: false, i18n: true }
               - name: divisions
                 label: Divisi
                 widget: list
                 summary: "{{fields.label}}"
                 fields:
-                  - {
-                      name: key,
-                      label: Divisi,
-                      widget: select,
-                      options: [beverage, food],
-                    }
-                  - { name: label, label: Nama divisi, widget: string }
-                  - {
-                      name: body,
-                      label: Keterangan,
-                      widget: text,
-                      required: false,
-                    }
+                  - { name: key, label: Divisi, widget: select, options: [ beverage, food ], i18n: duplicate }
+                  - { name: label, label: Nama divisi, widget: string, i18n: true }
+                  - { name: body, label: Keterangan, widget: text, required: false, i18n: true }
+                i18n: true
               - name: cta
                 label: Tombol
                 widget: object
                 required: false
                 fields: *ctaFields
+                i18n: true
+            i18n: true
 
           - &journey
             name: journey
@@ -282,34 +182,19 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: kicker, label: Kicker, widget: string }
-              - { name: title, label: Judul, widget: string }
-              - { name: body, label: Isi, widget: text, required: false }
+              - { name: kicker, label: Kicker, widget: string, i18n: true }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - { name: body, label: Isi, widget: text, required: false, i18n: true }
               - name: steps
                 label: Langkah
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
-                  - { name: title, label: Judul, widget: string }
-                  - { name: body, label: Isi, widget: text }
-                  - {
-                      name: icon,
-                      label: Ikon,
-                      widget: select,
-                      required: false,
-                      options:
-                        [
-                          search,
-                          coffee,
-                          flask,
-                          factory,
-                          trending-up,
-                          leaf,
-                          users,
-                          target,
-                          handshake,
-                        ],
-                    }
+                  - { name: title, label: Judul, widget: string, i18n: true }
+                  - { name: body, label: Isi, widget: text, i18n: true }
+                  - { name: icon, label: Ikon, widget: select, required: false, options: [ search, coffee, flask, factory, trending-up, leaf, users, target, handshake ], i18n: duplicate }
+                i18n: true
+            i18n: true
 
           - &experienceCentre
             name: experienceCentre
@@ -317,41 +202,29 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: kicker, label: Kicker, widget: string }
-              - { name: title, label: Judul, widget: string }
-              - {
-                  name: body,
-                  label: Isi,
-                  widget: text,
-                  hint: "Teks dari klien — jangan diubah tanpa persetujuan.",
-                }
+              - { name: kicker, label: Kicker, widget: string, i18n: true }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - { name: body, label: Isi, widget: text, hint: "Teks dari klien — jangan diubah tanpa persetujuan.", i18n: true }
               - name: steps
                 label: Langkah sesi
                 widget: list
-                field: { name: step, label: Langkah, widget: string }
+                field: { name: step, label: Langkah, widget: string, i18n: true }
+                i18n: true
               - name: photo
                 label: Foto
                 widget: object
                 required: false
                 fields: &photoFields
-                  - { name: image, label: Foto, widget: image }
-                  - {
-                      name: imageAlt,
-                      label: Teks alternatif foto,
-                      widget: string,
-                      required: false,
-                    }
-                  - {
-                      name: focal,
-                      label: Fokus foto,
-                      widget: string,
-                      required: false,
-                      hint: "Contoh: center 62%",
-                    }
+                  - { name: image, label: Foto, widget: image, i18n: duplicate }
+                  - { name: imageAlt, label: Teks alternatif foto, widget: string, required: false, i18n: true }
+                  - { name: focal, label: Fokus foto, widget: string, required: false, hint: "Contoh: center 62%", i18n: duplicate }
+                i18n: true
               - name: primary
                 label: Tombol
                 widget: object
                 fields: *ctaFields
+                i18n: true
+            i18n: true
 
           - &trustSignals
             name: trustSignals
@@ -359,22 +232,17 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: kicker, label: Kicker, widget: string, required: false }
-              - { name: title, label: Judul, widget: string }
-              - { name: body, label: Isi, widget: text, required: false }
-              - {
-                  name: style,
-                  label: Gaya tampilan,
-                  widget: select,
-                  options: [cards, rules],
-                  default: cards,
-                  required: false,
-                }
+              - { name: kicker, label: Kicker, widget: string, required: false, i18n: true }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - { name: body, label: Isi, widget: text, required: false, i18n: true }
+              - { name: style, label: Gaya tampilan, widget: select, options: [ cards, rules ], default: cards, required: false, i18n: duplicate }
               - name: items
                 label: Poin
                 widget: list
                 summary: "{{fields.title}}"
                 fields: *pointFields
+                i18n: true
+            i18n: true
 
           - &industries
             name: industries
@@ -382,14 +250,16 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: kicker, label: Kicker, widget: string }
-              - { name: title, label: Judul, widget: string }
-              - { name: body, label: Isi, widget: text, required: false }
+              - { name: kicker, label: Kicker, widget: string, i18n: true }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - { name: body, label: Isi, widget: text, required: false, i18n: true }
               - name: items
                 label: Sektor
                 widget: list
                 summary: "{{fields.title}}"
                 fields: *pointFields
+                i18n: true
+            i18n: true
 
           - &gallery
             name: gallery
@@ -397,14 +267,16 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: kicker, label: Kicker, widget: string, required: false }
-              - { name: title, label: Judul, widget: string, required: false }
-              - { name: body, label: Isi, widget: text, required: false }
+              - { name: kicker, label: Kicker, widget: string, required: false, i18n: true }
+              - { name: title, label: Judul, widget: string, required: false, i18n: true }
+              - { name: body, label: Isi, widget: text, required: false, i18n: true }
               - name: photos
                 label: Foto
                 widget: list
                 summary: "{{fields.imageAlt}}"
                 fields: *photoFields
+                i18n: true
+            i18n: true
 
           - &closingCta
             name: closingCta
@@ -412,35 +284,20 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: title, label: Judul, widget: string }
-              - { name: body, label: Isi, widget: text }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - { name: body, label: Isi, widget: text, i18n: true }
               - name: actions
                 label: Tombol
                 widget: list
                 summary: "{{fields.label}}"
                 fields: *ctaFields
+                i18n: true
+            i18n: true
 
-      - name: home-en
-        label: Home (English)
-        file: src/content/pages/en/home.yaml
-        fields:
-          [
-            *seo,
-            *hero,
-            *pillars,
-            *audiencePaths,
-            *showcase,
-            *journey,
-            *experienceCentre,
-            *trustSignals,
-            *industries,
-            *gallery,
-            *closingCta,
-          ]
-
-      - name: tentang-id
-        label: Tentang KHAN
-        file: src/content/pages/id/tentang.yaml
+      - name: about
+        label: Tentang KHAN / About KHAN
+        file: src/content/pages/{{locale}}/about.yaml
+        i18n: true
         fields:
           - *seo
 
@@ -449,31 +306,29 @@ collections:
             label: Banner halaman
             widget: object
             fields:
-              - {
-                  name: style,
-                  label: Gaya banner,
-                  widget: select,
-                  options: [photo, plain],
-                  default: photo,
-                }
-              - { name: kicker, label: Kicker, widget: string, required: false }
-              - { name: title, label: Judul, widget: string }
-              - { name: body, label: Isi, widget: text, required: false }
+              - { name: style, label: Gaya banner, widget: select, options: [ photo, plain ], default: photo, i18n: duplicate }
+              - { name: kicker, label: Kicker, widget: string, required: false, i18n: true }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - { name: body, label: Isi, widget: text, required: false, i18n: true }
               - name: photo
                 label: Foto
                 widget: object
                 required: false
                 fields: *photoFields
+                i18n: true
               - name: primary
                 label: Tombol utama
                 widget: object
                 required: false
                 fields: *ctaFields
+                i18n: true
               - name: secondary
                 label: Tombol kedua
                 widget: object
                 required: false
                 fields: *ctaFields
+                i18n: true
+            i18n: true
 
           - &prose
             name: prose
@@ -481,12 +336,14 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: kicker, label: Kicker, widget: string, required: false }
-              - { name: title, label: Judul, widget: string, required: false }
+              - { name: kicker, label: Kicker, widget: string, required: false, i18n: true }
+              - { name: title, label: Judul, widget: string, required: false, i18n: true }
               - name: paragraphs
                 label: Paragraf
                 widget: list
-                field: { name: paragraph, label: Paragraf, widget: text }
+                field: { name: paragraph, label: Paragraf, widget: text, i18n: true }
+                i18n: true
+            i18n: true
 
           - *trustSignals
 
@@ -498,42 +355,27 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: kicker, label: Kicker, widget: string, required: false }
-              - { name: title, label: Judul, widget: string, required: false }
+              - { name: kicker, label: Kicker, widget: string, required: false, i18n: true }
+              - { name: title, label: Judul, widget: string, required: false, i18n: true }
               - name: paragraphs
                 label: Paragraf
                 widget: list
-                field: { name: paragraph, label: Paragraf, widget: text }
+                field: { name: paragraph, label: Paragraf, widget: text, i18n: true }
+                i18n: true
+            i18n: true
 
           - *closingCta
 
-      - name: about-en
-        label: About (English)
-        file: src/content/pages/en/about.yaml
-        fields:
-          [
-            *seo,
-            *pageHero,
-            *prose,
-            *trustSignals,
-            *gallery,
-            *vision,
-            *closingCta,
-          ]
+      - name: products
+        label: Produk / Products
+        file: src/content/pages/{{locale}}/products.yaml
+        i18n: true
+        fields: [ *seo, *pageHero, *showcase, *gallery, *closingCta ]
 
-      - name: produk-id
-        label: Produk
-        file: src/content/pages/id/produk.yaml
-        fields: [*seo, *pageHero, *showcase, *gallery, *closingCta]
-
-      - name: products-en
-        label: Products (English)
-        file: src/content/pages/en/products.yaml
-        fields: [*seo, *pageHero, *showcase, *gallery, *closingCta]
-
-      - name: experience-centre-id
-        label: KHAN Experience Centre
-        file: src/content/pages/id/experience-centre.yaml
+      - name: experience-centre
+        label: Experience Centre / Experience Centre
+        file: src/content/pages/{{locale}}/experience-centre.yaml
+        i18n: true
         fields:
           - *seo
           - *pageHero
@@ -545,16 +387,18 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: kicker, label: Kicker, widget: string }
-              - { name: title, label: Judul, widget: string }
-              - { name: body, label: Isi, widget: text, required: false }
+              - { name: kicker, label: Kicker, widget: string, i18n: true }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - { name: body, label: Isi, widget: text, required: false, i18n: true }
               - name: steps
                 label: Langkah
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
-                  - { name: title, label: Judul, widget: string }
-                  - { name: body, label: Isi, widget: text }
+                  - { name: title, label: Judul, widget: string, i18n: true }
+                  - { name: body, label: Isi, widget: text, i18n: true }
+                i18n: true
+            i18n: true
 
           - &feature
             name: feature
@@ -562,42 +406,35 @@ collections:
             widget: object
             required: false
             fields:
-              - {
-                  name: anchor,
-                  label: Anchor URL (opsional),
-                  widget: string,
-                  required: false,
-                  hint: "Contoh: distributor — dipakai untuk tautan /reseller/#distributor.",
-                }
-              - { name: kicker, label: Kicker, widget: string, required: false }
-              - { name: title, label: Judul, widget: string }
-              - { name: body, label: Isi, widget: text }
+              - { name: anchor, label: Anchor URL (opsional), widget: string, required: false, hint: "Contoh: distributor — dipakai untuk tautan /reseller/#distributor.", i18n: duplicate }
+              - { name: kicker, label: Kicker, widget: string, required: false, i18n: true }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - { name: body, label: Isi, widget: text, i18n: true }
               - name: bullets
                 label: Poin
                 widget: list
                 required: false
-                field: { name: bullet, label: Poin, widget: text }
+                field: { name: bullet, label: Poin, widget: text, i18n: true }
+                i18n: true
               - name: photo
                 label: Foto utama
                 widget: object
                 fields: *photoFields
+                i18n: true
               - name: secondaryPhoto
                 label: Foto kecil (opsional)
                 widget: object
                 required: false
                 fields: *photoFields
+                i18n: true
               - name: cta
                 label: Tombol
                 widget: object
                 required: false
                 fields: *ctaFields
-              - {
-                  name: reverse,
-                  label: Foto di kanan,
-                  widget: boolean,
-                  default: false,
-                  required: false,
-                }
+                i18n: true
+              - { name: reverse, label: Foto di kanan, widget: boolean, default: false, required: false, i18n: duplicate }
+            i18n: true
 
           - &faq
             name: faq
@@ -605,36 +442,25 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: kicker, label: Kicker, widget: string }
-              - { name: title, label: Judul, widget: string }
-              - { name: body, label: Isi, widget: text, required: false }
+              - { name: kicker, label: Kicker, widget: string, i18n: true }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - { name: body, label: Isi, widget: text, required: false, i18n: true }
               - name: items
                 label: Pertanyaan
                 widget: list
                 summary: "{{fields.question}}"
                 fields:
-                  - { name: question, label: Pertanyaan, widget: string }
-                  - { name: answer, label: Jawaban, widget: text }
+                  - { name: question, label: Pertanyaan, widget: string, i18n: true }
+                  - { name: answer, label: Jawaban, widget: text, i18n: true }
+                i18n: true
+            i18n: true
 
           - *closingCta
 
-      - name: experience-centre-en
-        label: Experience Centre (English)
-        file: src/content/pages/en/experience-centre.yaml
-        fields:
-          [
-            *seo,
-            *pageHero,
-            *experienceCentre,
-            *process,
-            *feature,
-            *faq,
-            *closingCta,
-          ]
-
-      - name: maklon-id
-        label: Maklon & Private Label
-        file: src/content/pages/id/maklon.yaml
+      - name: maklon
+        label: Maklon & Private Label / Contract Manufacturing
+        file: src/content/pages/{{locale}}/maklon.yaml
+        i18n: true
         fields:
           - *seo
           - *pageHero
@@ -646,53 +472,30 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: kicker, label: Kicker, widget: string }
-              - { name: title, label: Judul, widget: string }
-              - { name: body, label: Isi, widget: text, required: false }
+              - { name: kicker, label: Kicker, widget: string, i18n: true }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - { name: body, label: Isi, widget: text, required: false, i18n: true }
               - name: tiers
                 label: Tingkatan
                 widget: list
                 summary: "{{fields.name}}"
                 fields:
-                  - { name: name, label: Nama, widget: string }
-                  - {
-                      name: range,
-                      label: Rentang produksi,
-                      widget: string,
-                      hint: "Contoh: 70–150 kg",
-                    }
-                  - { name: body, label: Keterangan, widget: text }
-                  - {
-                      name: icon,
-                      label: Ikon,
-                      widget: select,
-                      required: false,
-                      options: [beaker, package, factory, truck],
-                    }
+                  - { name: name, label: Nama, widget: string, i18n: true }
+                  - { name: range, label: Rentang produksi, widget: string, hint: "Contoh: 70–150 kg", i18n: true }
+                  - { name: body, label: Keterangan, widget: text, i18n: true }
+                  - { name: icon, label: Ikon, widget: select, required: false, options: [ beaker, package, factory, truck ], i18n: duplicate }
+                i18n: true
+            i18n: true
 
           - *process
           - *experienceCentre
           - *faq
           - *closingCta
 
-      - name: maklon-en
-        label: Contract Manufacturing (English)
-        file: src/content/pages/en/maklon.yaml
-        fields:
-          [
-            *seo,
-            *pageHero,
-            *feature,
-            *productionTiers,
-            *process,
-            *experienceCentre,
-            *faq,
-            *closingCta,
-          ]
-
-      - name: reseller-id
-        label: Reseller & Distributor
-        file: src/content/pages/id/reseller.yaml
+      - name: reseller
+        label: Reseller & Distributor / Reseller & Distributor
+        file: src/content/pages/{{locale}}/reseller.yaml
+        i18n: true
         fields:
           - *seo
           - *pageHero
@@ -703,46 +506,33 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: kicker, label: Kicker, widget: string }
-              - { name: title, label: Judul, widget: string }
-              - { name: body, label: Isi, widget: text, required: false }
-              - {
-                  name: style,
-                  label: Gaya tampilan,
-                  widget: select,
-                  options: [cards, rules],
-                  default: cards,
-                  required: false,
-                }
+              - { name: kicker, label: Kicker, widget: string, i18n: true }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - { name: body, label: Isi, widget: text, required: false, i18n: true }
+              - { name: style, label: Gaya tampilan, widget: select, options: [ cards, rules ], default: cards, required: false, i18n: duplicate }
               - name: items
                 label: Poin
                 widget: list
                 summary: "{{fields.title}}"
                 fields: *pointFields
+                i18n: true
+            i18n: true
 
           - *feature
           - *process
           - *faq
           - *closingCta
 
-      - name: reseller-en
-        label: Reseller (English)
-        file: src/content/pages/en/reseller.yaml
-        fields: [*seo, *pageHero, *offer, *feature, *process, *faq, *closingCta]
+      - name: clients
+        label: Klien Kami / Our Clients
+        file: src/content/pages/{{locale}}/clients.yaml
+        i18n: true
+        fields: [ *seo, *pageHero, *industries, *closingCta ]
 
-      - name: klien-id
-        label: Klien Kami
-        file: src/content/pages/id/klien.yaml
-        fields: [*seo, *pageHero, *industries, *closingCta]
-
-      - name: clients-en
-        label: Our Clients (English)
-        file: src/content/pages/en/clients.yaml
-        fields: [*seo, *pageHero, *industries, *closingCta]
-
-      - name: kontak-id
-        label: Kontak
-        file: src/content/pages/id/kontak.yaml
+      - name: contact
+        label: Kontak / Contact
+        file: src/content/pages/{{locale}}/contact.yaml
+        i18n: true
         fields:
           - *seo
           - *pageHero
@@ -752,41 +542,30 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: kicker, label: Kicker, widget: string }
-              - { name: title, label: Judul, widget: string }
-              - { name: body, label: Isi, widget: text, required: false }
-              - {
-                  name: note,
-                  label: Catatan penutup,
-                  widget: text,
-                  required: false,
-                }
+              - { name: kicker, label: Kicker, widget: string, i18n: true }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - { name: body, label: Isi, widget: text, required: false, i18n: true }
+              - { name: note, label: Catatan penutup, widget: text, required: false, i18n: true }
+            i18n: true
 
-      - name: contact-en
-        label: Contact (English)
-        file: src/content/pages/en/contact.yaml
-        fields: [*seo, *pageHero, *contact]
-
-      - name: privacy-id
-        label: Kebijakan Privasi
-        file: src/content/pages/id/kebijakan-privasi.yaml
-        fields: [*seo, *pageHero, *prose, *closingCta]
-
-      - name: privacy-en
-        label: Privacy Policy (English)
-        file: src/content/pages/en/privacy.yaml
-        fields: [*seo, *pageHero, *prose, *closingCta]
+      - name: privacy
+        label: Kebijakan Privasi / Privacy Policy
+        file: src/content/pages/{{locale}}/privacy.yaml
+        i18n: true
+        fields: [ *seo, *pageHero, *prose, *closingCta ]
 
   # ============================================== T'RASA (arsip, tidak di nav)
   - name: trasa_archive
     label: T'RASA (arsip)
     description: "Halaman T'RASA tetap hidup, tetapi sengaja tidak tampil di navigasi atau beranda (keputusan D1). Simpan untuk rilis berikutnya."
+    i18n: true
     extension: yaml
     format: yaml
     files:
-      - name: trasa-id
-        label: T'RASA — Bahasa Indonesia
-        file: src/content/pages/id/trasa.yaml
+      - name: trasa
+        label: T'RASA — Bahasa Indonesia / English
+        file: src/content/pages/{{locale}}/trasa.yaml
+        i18n: true
         fields:
           - *seo
           - *pageHero
@@ -797,20 +576,16 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: kicker, label: Kicker, widget: string }
-              - { name: title, label: Judul, widget: string }
-              - { name: body, label: Isi, widget: text, required: false }
-              - {
-                  name: detailBase,
-                  label: Base URL detail,
-                  widget: string,
-                  required: false,
-                  hint: "Default: /produk/ atau /en/products/.",
-                }
+              - { name: kicker, label: Kicker, widget: string, i18n: true }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - { name: body, label: Isi, widget: text, required: false, i18n: true }
+              - { name: detailBase, label: Base URL detail, widget: string, required: false, hint: "Default: /produk/ atau /en/products/.", i18n: duplicate }
               - name: flavourSlugs
                 label: Slug produk
                 widget: list
-                field: { name: slug, label: Slug, widget: string }
+                field: { name: slug, label: Slug, widget: string, i18n: true }
+                i18n: duplicate
+            i18n: true
 
           - &franchise
             name: franchise
@@ -818,35 +593,29 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: kicker, label: Kicker, widget: string }
-              - { name: title, label: Judul, widget: string }
-              - { name: amount, label: Nilai investasi, widget: string }
-              - {
-                  name: amountNote,
-                  label: Catatan nilai,
-                  widget: string,
-                  required: false,
-                }
+              - { name: kicker, label: Kicker, widget: string, i18n: true }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - { name: amount, label: Nilai investasi, widget: string, i18n: true }
+              - { name: amountNote, label: Catatan nilai, widget: string, required: false, i18n: true }
               - name: points
                 label: Poin pendukung
                 widget: list
-                field: { name: point, label: Poin, widget: text }
+                field: { name: point, label: Poin, widget: text, i18n: true }
+                i18n: true
               - name: photo
                 label: Foto
                 widget: object
                 required: false
                 fields: *photoFields
+                i18n: true
               - name: primary
                 label: Tombol
                 widget: object
                 fields: *ctaFields
+                i18n: true
+            i18n: true
 
           - *closingCta
-
-      - name: trasa-en
-        label: T'RASA — English
-        file: src/content/pages/en/trasa.yaml
-        fields: [*seo, *pageHero, *flavours, *franchise, *closingCta]
 
   # ============================================================== Pengaturan
   - name: settings
@@ -865,11 +634,7 @@ collections:
               - { name: legalName, label: Nama legal, widget: string }
               - { name: shortName, label: Nama pendek, widget: string }
               - { name: trasaName, label: Nama T'RASA, widget: string }
-              - {
-                  name: tagline,
-                  label: Tagline (wajib — jangan diubah),
-                  widget: string,
-                }
+              - { name: tagline, label: Tagline (wajib — jangan diubah), widget: string }
               - name: logoLockup
                 label: Logo KHAN
                 widget: image
@@ -888,30 +653,10 @@ collections:
             fields:
               - { name: email, label: Email, widget: string }
               - { name: address, label: Alamat kantor, widget: text }
-              - {
-                  name: facilityAddress,
-                  label: Alamat pabrik & operasional,
-                  widget: text,
-                  required: false,
-                }
-              - {
-                  name: openingHours,
-                  label: Jam buka,
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: mapsUrl,
-                  label: URL peta kantor,
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: facilityMapsUrl,
-                  label: URL peta pabrik,
-                  widget: string,
-                  required: false,
-                }
+              - { name: facilityAddress, label: Alamat pabrik & operasional, widget: text, required: false }
+              - { name: openingHours, label: Jam buka, widget: string, required: false }
+              - { name: mapsUrl, label: URL peta kantor, widget: string, required: false }
+              - { name: facilityMapsUrl, label: URL peta pabrik, widget: string, required: false }
               - name: whatsapp
                 label: Nomor WhatsApp
                 widget: object
@@ -921,11 +666,7 @@ collections:
                     widget: object
                     fields: &waFields
                       - { name: display, label: Nomor tampil, widget: string }
-                      - {
-                          name: number,
-                          label: Nomor (digit saja),
-                          widget: string,
-                        }
+                      - { name: number, label: Nomor (digit saja), widget: string }
                   - name: b2b
                     label: B2B / Maklon
                     widget: object
@@ -950,18 +691,8 @@ collections:
             label: Marketplace
             widget: object
             fields:
-              - {
-                  name: shopee,
-                  label: Shopee (kosongkan bila belum ada),
-                  widget: string,
-                  required: false,
-                }
-              - {
-                  name: tokopedia,
-                  label: Tokopedia (kosongkan bila belum ada),
-                  widget: string,
-                  required: false,
-                }
+              - { name: shopee, label: Shopee (kosongkan bila belum ada), widget: string, required: false }
+              - { name: tokopedia, label: Tokopedia (kosongkan bila belum ada), widget: string, required: false }
 
           - name: clients
             label: Klien & logo
@@ -989,14 +720,7 @@ collections:
                 fields: &navFields
                   - { name: label, label: Label, widget: string }
                   - { name: href, label: Link, widget: string }
-                  - {
-                      name: panel,
-                      label: Sumber dropdown,
-                      widget: select,
-                      options: [products, drinks],
-                      required: false,
-                      hint: "Isi hanya untuk dropdown produk.",
-                    }
+                  - { name: panel, label: Sumber dropdown, widget: select, options: [ products, drinks ], required: false, hint: "Isi hanya untuk dropdown produk." }
                   - name: children
                     label: Link dropdown
                     widget: list
@@ -1012,158 +736,70 @@ collections:
                 fields: *navFields
 
   # ================================================== Produk (satu file per SKU)
-  - name: products_id
-    label: Produk — Indonesia
-    label_singular: Produk
-    folder: src/content/products/id
+  - name: products
+    label: Produk / Products
+    label_singular: Produk / Product
+    i18n: true
+    folder: src/content/products
+    # The filename is the Astro slug, so it must be identical in both locales.
+    # `duplicate` keeps the default locale's slug for every translation.
+    slug:
+      i18n: duplicate
     create: true
     extension: yaml
     format: yaml
     identifier_field: name
     summary: "{{fields.name}} — {{fields.line}}"
-    sortable_fields: [order, name, line]
+    sortable_fields: [ order, name, line ]
     view_groups:
       - { label: Divisi, field: division }
       - { label: Kategori, field: line }
     fields: &productFields
-      - {
-          name: name,
-          label: Nama produk,
-          widget: string,
-          hint: "Nama file menjadi slug URL — ubah nama produk tidak mengubah URL.",
-        }
-      - { name: note, label: Catatan rasa singkat, widget: string }
-      - {
-          name: division,
-          label: Divisi,
-          widget: select,
-          options: [beverage, food],
-          default: beverage,
-        }
+      - { name: name, label: Nama produk, widget: string, hint: "Nama file menjadi slug URL — ubah nama produk tidak mengubah URL.", i18n: true }
+      - { name: note, label: Catatan rasa singkat, widget: string, i18n: true }
+      - { name: division, label: Divisi, widget: select, options: [ beverage, food ], default: beverage, i18n: duplicate }
       - name: line
         label: Kategori
         widget: select
-        options:
-          [
-            "Blended Powder",
-            "Tea-Based Powder",
-            "Toppings",
-            "Coffee",
-            "Fruit-Based",
-            "Syrup",
-            "Omigyu",
-            "Paradiso Tomato",
-            "Granola & Muesli",
-            "IQF Fruits",
-            "Ready to Drink",
-          ]
+        options: [ "Blended Powder", "Tea-Based Powder", "Toppings", "Coffee", "Fruit-Based", "Syrup", "Omigyu", "Paradiso Tomato", "Granola & Muesli", "IQF Fruits", "Ready to Drink" ]
         hint: "Gunakan nama kategori persis seperti daftar ini."
-      - {
-          name: range,
-          label: Range retail (opsional),
-          widget: select,
-          options: ["Premium Powder", "Premium Beans", "Popping Boba"],
-          required: false,
-        }
-      - {
-          name: status,
-          label: Status,
-          widget: select,
-          options: [available, coming-soon],
-          default: available,
-        }
-      - {
-          name: brand,
-          label: Merek,
-          widget: select,
-          options: [khan, trasa],
-          default: khan,
-          hint: "trasa hanya untuk minuman siap saji T'RASA (arsip).",
-        }
-      - {
-          name: presentation,
-          label: Gaya foto,
-          widget: select,
-          options: [cutout, photo],
-          default: cutout,
-        }
-      - {
-          name: image,
-          label: Foto produk,
-          widget: image,
-          required: false,
-          hint: "Kosongkan bila belum ada foto — kartu memakai bidang warna.",
-        }
-      - {
-          name: imageAlt,
-          label: Teks alternatif foto,
-          widget: string,
-          required: false,
-        }
-      - {
-          name: tint,
-          label: Warna rasa (hex),
-          widget: color,
-          hint: "Dipakai untuk bloom di belakang kemasan.",
-        }
-      - {
-          name: featured,
-          label: Tampilkan di beranda,
-          widget: boolean,
-          default: false,
-          required: false,
-        }
-      - {
-          name: order,
-          label: Urutan,
-          widget: number,
-          default: 0,
-          value_type: int,
-        }
+        i18n: duplicate
+      - { name: range, label: Range retail (opsional), widget: select, options: [ "Premium Powder", "Premium Beans", "Popping Boba" ], required: false, i18n: duplicate }
+      - { name: status, label: Status, widget: select, options: [ available, coming-soon ], default: available, i18n: duplicate }
+      - { name: brand, label: Merek, widget: select, options: [ khan, trasa ], default: khan, hint: "trasa hanya untuk minuman siap saji T'RASA (arsip).", i18n: duplicate }
+      - { name: presentation, label: Gaya foto, widget: select, options: [ cutout, photo ], default: cutout, i18n: duplicate }
+      - { name: image, label: Foto produk, widget: image, required: false, hint: "Kosongkan bila belum ada foto — kartu memakai bidang warna.", i18n: duplicate }
+      - { name: imageAlt, label: Teks alternatif foto, widget: string, required: false, i18n: true }
+      - { name: tint, label: Warna rasa (hex), widget: color, hint: "Dipakai untuk bloom di belakang kemasan.", i18n: duplicate }
+      - { name: featured, label: Tampilkan di beranda, widget: boolean, default: false, required: false, i18n: duplicate }
+      - { name: order, label: Urutan, widget: number, default: 0, value_type: int, i18n: duplicate }
       - name: cta
         label: Tombol pesan
         widget: object
         required: false
         fields: *ctaFields
-      - {
-          name: summary,
-          label: Ringkasan (mengisi halaman detail),
-          widget: text,
-          required: false,
-          hint: "Halaman detail hanya dibuat bila ringkasan ini terisi.",
-        }
-      - { name: taste, label: Rasa, widget: text, required: false }
-      - { name: aroma, label: Aroma, widget: text, required: false }
+        i18n: true
+      - { name: summary, label: Ringkasan (mengisi halaman detail), widget: text, required: false, hint: "Halaman detail hanya dibuat bila ringkasan ini terisi.", i18n: true }
+      - { name: taste, label: Rasa, widget: text, required: false, i18n: true }
+      - { name: aroma, label: Aroma, widget: text, required: false, i18n: true }
       - name: servedAs
         label: Disajikan sebagai
         widget: list
         required: false
-        field: { name: style, label: Penyajian, widget: string }
+        field: { name: style, label: Penyajian, widget: string, i18n: duplicate }
+        i18n: true
       - name: usage
         label: Ide penyajian
         widget: list
         required: false
-        field: { name: idea, label: Ide, widget: text }
+        field: { name: idea, label: Ide, widget: text, i18n: true }
+        i18n: true
       - name: specs
         label: Spesifikasi
         widget: list
         required: false
         summary: "{{fields.label}}: {{fields.value}}"
         fields:
-          - { name: label, label: Label, widget: string }
-          - { name: value, label: Nilai, widget: string }
-
-  - name: products_en
-    label: Products — English
-    label_singular: Product
-    folder: src/content/products/en
-    create: true
-    extension: yaml
-    format: yaml
-    identifier_field: name
-    summary: "{{fields.name}} — {{fields.line}}"
-    sortable_fields: [order, name, line]
-    view_groups:
-      - { label: Division, field: division }
-      - { label: Category, field: line }
-    fields: *productFields
+          - { name: label, label: Label, widget: string, i18n: true }
+          - { name: value, label: Nilai, widget: string, i18n: true }
+        i18n: true
