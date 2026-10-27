@@ -260,13 +260,19 @@
 }
 
 [data-carousel-ring] [data-ring-track] {
-  stroke: rgb(255 255 255 / 0.55);
+  stroke: rgb(255 255 255 / 0.32);
+  transition: stroke 0.2s ease;
 }
 
 [data-carousel-ring] [data-ring-fill] {
   stroke: var(--color-gold-400);
   stroke-linecap: round;
   stroke-dasharray: var(--progress, 0) 1;
+}
+
+[data-hero-pause]:hover [data-ring-track],
+[data-hero-pause]:focus-visible [data-ring-track] {
+  stroke: rgb(255 255 255 / 0.65);
 }
 
 /* ==========================================================================
