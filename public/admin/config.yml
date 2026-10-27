@@ -16,7 +16,7 @@ backend:
   branch: master
   # OAuth: Cloudflare Worker dari https://github.com/sveltia/sveltia-cms-auth.
   # Ganti dengan URL Worker Anda setelah deploy — lihat docs/CMS_GUIDE.md.
-  base_url: https://khan-aroma-cms-auth.example.workers.dev
+  base_url: https://sveltia-cms-auth.putra-m-tampubolon.workers.dev
   commit_messages:
     create: "content: tambah {{collection}} — {{slug}}"
     update: "content: perbarui {{collection}} — {{slug}}"
@@ -57,17 +57,52 @@ collections:
             label: Hero — slider foto
             widget: object
             fields:
-              - { name: badge, label: Label kecil di atas judul, widget: string, required: false, hint: "Tagline wajib — jangan diubah." }
-              - { name: autoAdvance, label: Putar otomatis, widget: boolean, default: true, required: false }
-              - { name: intervalMs, label: Durasi per slide (ms), widget: number, default: 7000, required: false }
+              - {
+                  name: badge,
+                  label: Label kecil di atas judul,
+                  widget: string,
+                  required: false,
+                  hint: "Tagline wajib — jangan diubah.",
+                }
+              - {
+                  name: autoAdvance,
+                  label: Putar otomatis,
+                  widget: boolean,
+                  default: true,
+                  required: false,
+                }
+              - {
+                  name: intervalMs,
+                  label: Durasi per slide (ms),
+                  widget: number,
+                  default: 7000,
+                  required: false,
+                }
               - name: slides
                 label: Slide
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
-                  - { name: image, label: Foto, widget: image, hint: "Gunakan foto lanskap; teks judul dibaca di atasnya." }
-                  - { name: imageAlt, label: Teks alternatif foto, widget: string, required: false, hint: "Jelaskan isi foto untuk pembaca layar." }
-                  - { name: focal, label: Fokus foto, widget: string, required: false, hint: "Contoh: center 62% — untuk foto yang subjeknya tidak di tengah." }
+                  - {
+                      name: image,
+                      label: Foto,
+                      widget: image,
+                      hint: "Gunakan foto lanskap; teks judul dibaca di atasnya.",
+                    }
+                  - {
+                      name: imageAlt,
+                      label: Teks alternatif foto,
+                      widget: string,
+                      required: false,
+                      hint: "Jelaskan isi foto untuk pembaca layar.",
+                    }
+                  - {
+                      name: focal,
+                      label: Fokus foto,
+                      widget: string,
+                      required: false,
+                      hint: "Contoh: center 62% — untuk foto yang subjeknya tidak di tengah.",
+                    }
                   - { name: kicker, label: Kicker, widget: string }
                   - { name: title, label: Judul, widget: string }
                   - { name: body, label: Isi, widget: text, required: false }
@@ -76,11 +111,38 @@ collections:
                     widget: object
                     fields: &ctaFields
                       - { name: label, label: Teks tombol, widget: string }
-                      - { name: kind, label: Jenis, widget: select, options: [whatsapp, link, placeholder], default: link }
-                      - { name: audience, label: Nomor WhatsApp, widget: select, options: [general, b2b, b2c, reseller], required: false }
-                      - { name: message, label: Pesan WhatsApp, widget: text, required: false }
-                      - { name: href, label: URL (untuk jenis link), widget: string, required: false }
-                      - { name: note, label: Catatan (untuk placeholder), widget: string, required: false }
+                      - {
+                          name: kind,
+                          label: Jenis,
+                          widget: select,
+                          options: [whatsapp, link, placeholder],
+                          default: link,
+                        }
+                      - {
+                          name: audience,
+                          label: Nomor WhatsApp,
+                          widget: select,
+                          options: [general, b2b, b2c, reseller],
+                          required: false,
+                        }
+                      - {
+                          name: message,
+                          label: Pesan WhatsApp,
+                          widget: text,
+                          required: false,
+                        }
+                      - {
+                          name: href,
+                          label: URL (untuk jenis link),
+                          widget: string,
+                          required: false,
+                        }
+                      - {
+                          name: note,
+                          label: Catatan (untuk placeholder),
+                          widget: string,
+                          required: false,
+                        }
                   - name: secondary
                     label: Tombol kedua
                     widget: object
@@ -103,9 +165,53 @@ collections:
                 fields: &pointFields
                   - { name: title, label: Judul, widget: string }
                   - { name: body, label: Isi, widget: text }
-                  - { name: icon, label: Ikon, widget: select, required: false, options: [package, flask, handshake, coffee, factory, layers, sparkles, search, leaf, badge-check, heart-handshake, trending-up, users, target, truck, wheat, snowflake, utensils, lightbulb, store, building, beaker, cup-soda, droplets, award, shield] }
-                  - { name: image, label: Foto (opsional), widget: image, required: false }
-                  - { name: imageAlt, label: Teks alternatif foto, widget: string, required: false }
+                  - {
+                      name: icon,
+                      label: Ikon,
+                      widget: select,
+                      required: false,
+                      options:
+                        [
+                          package,
+                          flask,
+                          handshake,
+                          coffee,
+                          factory,
+                          layers,
+                          sparkles,
+                          search,
+                          leaf,
+                          badge-check,
+                          heart-handshake,
+                          trending-up,
+                          users,
+                          target,
+                          truck,
+                          wheat,
+                          snowflake,
+                          utensils,
+                          lightbulb,
+                          store,
+                          building,
+                          beaker,
+                          cup-soda,
+                          droplets,
+                          award,
+                          shield,
+                        ],
+                    }
+                  - {
+                      name: image,
+                      label: Foto (opsional),
+                      widget: image,
+                      required: false,
+                    }
+                  - {
+                      name: imageAlt,
+                      label: Teks alternatif foto,
+                      widget: string,
+                      required: false,
+                    }
 
           - &audiencePaths
             name: audiencePaths
@@ -124,7 +230,12 @@ collections:
                   - { name: title, label: Judul, widget: string }
                   - { name: body, label: Isi, widget: text }
                   - { name: image, label: Foto, widget: image, required: false }
-                  - { name: imageAlt, label: Teks alternatif foto, widget: string, required: false }
+                  - {
+                      name: imageAlt,
+                      label: Teks alternatif foto,
+                      widget: string,
+                      required: false,
+                    }
                   - name: cta
                     label: Tombol
                     widget: object
@@ -144,9 +255,19 @@ collections:
                 widget: list
                 summary: "{{fields.label}}"
                 fields:
-                  - { name: key, label: Divisi, widget: select, options: [beverage, food] }
+                  - {
+                      name: key,
+                      label: Divisi,
+                      widget: select,
+                      options: [beverage, food],
+                    }
                   - { name: label, label: Nama divisi, widget: string }
-                  - { name: body, label: Keterangan, widget: text, required: false }
+                  - {
+                      name: body,
+                      label: Keterangan,
+                      widget: text,
+                      required: false,
+                    }
               - name: cta
                 label: Tombol
                 widget: object
@@ -169,7 +290,24 @@ collections:
                 fields:
                   - { name: title, label: Judul, widget: string }
                   - { name: body, label: Isi, widget: text }
-                  - { name: icon, label: Ikon, widget: select, required: false, options: [search, coffee, flask, factory, trending-up, leaf, users, target, handshake] }
+                  - {
+                      name: icon,
+                      label: Ikon,
+                      widget: select,
+                      required: false,
+                      options:
+                        [
+                          search,
+                          coffee,
+                          flask,
+                          factory,
+                          trending-up,
+                          leaf,
+                          users,
+                          target,
+                          handshake,
+                        ],
+                    }
 
           - &experienceCentre
             name: experienceCentre
@@ -179,7 +317,12 @@ collections:
             fields:
               - { name: kicker, label: Kicker, widget: string }
               - { name: title, label: Judul, widget: string }
-              - { name: body, label: Isi, widget: text, hint: "Teks dari klien — jangan diubah tanpa persetujuan." }
+              - {
+                  name: body,
+                  label: Isi,
+                  widget: text,
+                  hint: "Teks dari klien — jangan diubah tanpa persetujuan.",
+                }
               - name: steps
                 label: Langkah sesi
                 widget: list
@@ -190,8 +333,19 @@ collections:
                 required: false
                 fields: &photoFields
                   - { name: image, label: Foto, widget: image }
-                  - { name: imageAlt, label: Teks alternatif foto, widget: string, required: false }
-                  - { name: focal, label: Fokus foto, widget: string, required: false, hint: "Contoh: center 62%" }
+                  - {
+                      name: imageAlt,
+                      label: Teks alternatif foto,
+                      widget: string,
+                      required: false,
+                    }
+                  - {
+                      name: focal,
+                      label: Fokus foto,
+                      widget: string,
+                      required: false,
+                      hint: "Contoh: center 62%",
+                    }
               - name: primary
                 label: Tombol
                 widget: object
@@ -206,7 +360,14 @@ collections:
               - { name: kicker, label: Kicker, widget: string, required: false }
               - { name: title, label: Judul, widget: string }
               - { name: body, label: Isi, widget: text, required: false }
-              - { name: style, label: Gaya tampilan, widget: select, options: [cards, rules], default: cards, required: false }
+              - {
+                  name: style,
+                  label: Gaya tampilan,
+                  widget: select,
+                  options: [cards, rules],
+                  default: cards,
+                  required: false,
+                }
               - name: items
                 label: Poin
                 widget: list
@@ -245,7 +406,19 @@ collections:
       - name: home-en
         label: Home (English)
         file: src/content/pages/en/home.yaml
-        fields: [*seo, *hero, *pillars, *audiencePaths, *showcase, *journey, *experienceCentre, *trustSignals, *industries, *closingCta]
+        fields:
+          [
+            *seo,
+            *hero,
+            *pillars,
+            *audiencePaths,
+            *showcase,
+            *journey,
+            *experienceCentre,
+            *trustSignals,
+            *industries,
+            *closingCta,
+          ]
 
       - name: tentang-id
         label: Tentang KHAN
@@ -258,7 +431,13 @@ collections:
             label: Banner halaman
             widget: object
             fields:
-              - { name: style, label: Gaya banner, widget: select, options: [photo, plain], default: photo }
+              - {
+                  name: style,
+                  label: Gaya banner,
+                  widget: select,
+                  options: [photo, plain],
+                  default: photo,
+                }
               - { name: kicker, label: Kicker, widget: string, required: false }
               - { name: title, label: Judul, widget: string }
               - { name: body, label: Isi, widget: text, required: false }
@@ -326,7 +505,16 @@ collections:
       - name: about-en
         label: About (English)
         file: src/content/pages/en/about.yaml
-        fields: [*seo, *pageHero, *prose, *trustSignals, *gallery, *vision, *closingCta]
+        fields:
+          [
+            *seo,
+            *pageHero,
+            *prose,
+            *trustSignals,
+            *gallery,
+            *vision,
+            *closingCta,
+          ]
 
       - name: produk-id
         label: Produk
@@ -369,7 +557,13 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: anchor, label: Anchor URL (opsional), widget: string, required: false, hint: "Contoh: distributor — dipakai untuk tautan /reseller/#distributor." }
+              - {
+                  name: anchor,
+                  label: Anchor URL (opsional),
+                  widget: string,
+                  required: false,
+                  hint: "Contoh: distributor — dipakai untuk tautan /reseller/#distributor.",
+                }
               - { name: kicker, label: Kicker, widget: string, required: false }
               - { name: title, label: Judul, widget: string }
               - { name: body, label: Isi, widget: text }
@@ -392,7 +586,13 @@ collections:
                 widget: object
                 required: false
                 fields: *ctaFields
-              - { name: reverse, label: Foto di kanan, widget: boolean, default: false, required: false }
+              - {
+                  name: reverse,
+                  label: Foto di kanan,
+                  widget: boolean,
+                  default: false,
+                  required: false,
+                }
 
           - &faq
             name: faq
@@ -416,7 +616,16 @@ collections:
       - name: experience-centre-en
         label: Experience Centre (English)
         file: src/content/pages/en/experience-centre.yaml
-        fields: [*seo, *pageHero, *experienceCentre, *process, *feature, *faq, *closingCta]
+        fields:
+          [
+            *seo,
+            *pageHero,
+            *experienceCentre,
+            *process,
+            *feature,
+            *faq,
+            *closingCta,
+          ]
 
       - name: maklon-id
         label: Maklon & Private Label
@@ -441,9 +650,20 @@ collections:
                 summary: "{{fields.name}}"
                 fields:
                   - { name: name, label: Nama, widget: string }
-                  - { name: range, label: Rentang produksi, widget: string, hint: "Contoh: 70–150 kg" }
+                  - {
+                      name: range,
+                      label: Rentang produksi,
+                      widget: string,
+                      hint: "Contoh: 70–150 kg",
+                    }
                   - { name: body, label: Keterangan, widget: text }
-                  - { name: icon, label: Ikon, widget: select, required: false, options: [beaker, package, factory, truck] }
+                  - {
+                      name: icon,
+                      label: Ikon,
+                      widget: select,
+                      required: false,
+                      options: [beaker, package, factory, truck],
+                    }
 
           - *process
           - *experienceCentre
@@ -453,7 +673,17 @@ collections:
       - name: maklon-en
         label: Contract Manufacturing (English)
         file: src/content/pages/en/maklon.yaml
-        fields: [*seo, *pageHero, *feature, *productionTiers, *process, *experienceCentre, *faq, *closingCta]
+        fields:
+          [
+            *seo,
+            *pageHero,
+            *feature,
+            *productionTiers,
+            *process,
+            *experienceCentre,
+            *faq,
+            *closingCta,
+          ]
 
       - name: reseller-id
         label: Reseller & Distributor
@@ -471,7 +701,14 @@ collections:
               - { name: kicker, label: Kicker, widget: string }
               - { name: title, label: Judul, widget: string }
               - { name: body, label: Isi, widget: text, required: false }
-              - { name: style, label: Gaya tampilan, widget: select, options: [cards, rules], default: cards, required: false }
+              - {
+                  name: style,
+                  label: Gaya tampilan,
+                  widget: select,
+                  options: [cards, rules],
+                  default: cards,
+                  required: false,
+                }
               - name: items
                 label: Poin
                 widget: list
@@ -513,7 +750,12 @@ collections:
               - { name: kicker, label: Kicker, widget: string }
               - { name: title, label: Judul, widget: string }
               - { name: body, label: Isi, widget: text, required: false }
-              - { name: note, label: Catatan penutup, widget: text, required: false }
+              - {
+                  name: note,
+                  label: Catatan penutup,
+                  widget: text,
+                  required: false,
+                }
 
       - name: contact-en
         label: Contact (English)
@@ -553,7 +795,13 @@ collections:
               - { name: kicker, label: Kicker, widget: string }
               - { name: title, label: Judul, widget: string }
               - { name: body, label: Isi, widget: text, required: false }
-              - { name: detailBase, label: Base URL detail, widget: string, required: false, hint: "Default: /produk/ atau /en/products/." }
+              - {
+                  name: detailBase,
+                  label: Base URL detail,
+                  widget: string,
+                  required: false,
+                  hint: "Default: /produk/ atau /en/products/.",
+                }
               - name: flavourSlugs
                 label: Slug produk
                 widget: list
@@ -568,7 +816,12 @@ collections:
               - { name: kicker, label: Kicker, widget: string }
               - { name: title, label: Judul, widget: string }
               - { name: amount, label: Nilai investasi, widget: string }
-              - { name: amountNote, label: Catatan nilai, widget: string, required: false }
+              - {
+                  name: amountNote,
+                  label: Catatan nilai,
+                  widget: string,
+                  required: false,
+                }
               - name: points
                 label: Poin pendukung
                 widget: list
@@ -607,7 +860,11 @@ collections:
               - { name: legalName, label: Nama legal, widget: string }
               - { name: shortName, label: Nama pendek, widget: string }
               - { name: trasaName, label: Nama T'RASA, widget: string }
-              - { name: tagline, label: Tagline (wajib — jangan diubah), widget: string }
+              - {
+                  name: tagline,
+                  label: Tagline (wajib — jangan diubah),
+                  widget: string,
+                }
               - name: logoLockup
                 label: Logo KHAN
                 widget: image
@@ -626,10 +883,30 @@ collections:
             fields:
               - { name: email, label: Email, widget: string }
               - { name: address, label: Alamat kantor, widget: text }
-              - { name: facilityAddress, label: Alamat pabrik & operasional, widget: text, required: false }
-              - { name: openingHours, label: Jam buka, widget: string, required: false }
-              - { name: mapsUrl, label: URL peta kantor, widget: string, required: false }
-              - { name: facilityMapsUrl, label: URL peta pabrik, widget: string, required: false }
+              - {
+                  name: facilityAddress,
+                  label: Alamat pabrik & operasional,
+                  widget: text,
+                  required: false,
+                }
+              - {
+                  name: openingHours,
+                  label: Jam buka,
+                  widget: string,
+                  required: false,
+                }
+              - {
+                  name: mapsUrl,
+                  label: URL peta kantor,
+                  widget: string,
+                  required: false,
+                }
+              - {
+                  name: facilityMapsUrl,
+                  label: URL peta pabrik,
+                  widget: string,
+                  required: false,
+                }
               - name: whatsapp
                 label: Nomor WhatsApp
                 widget: object
@@ -639,7 +916,11 @@ collections:
                     widget: object
                     fields: &waFields
                       - { name: display, label: Nomor tampil, widget: string }
-                      - { name: number, label: Nomor (digit saja), widget: string }
+                      - {
+                          name: number,
+                          label: Nomor (digit saja),
+                          widget: string,
+                        }
                   - name: b2b
                     label: B2B / Maklon
                     widget: object
@@ -664,8 +945,18 @@ collections:
             label: Marketplace
             widget: object
             fields:
-              - { name: shopee, label: Shopee (kosongkan bila belum ada), widget: string, required: false }
-              - { name: tokopedia, label: Tokopedia (kosongkan bila belum ada), widget: string, required: false }
+              - {
+                  name: shopee,
+                  label: Shopee (kosongkan bila belum ada),
+                  widget: string,
+                  required: false,
+                }
+              - {
+                  name: tokopedia,
+                  label: Tokopedia (kosongkan bila belum ada),
+                  widget: string,
+                  required: false,
+                }
 
           - name: clients
             label: Klien & logo
@@ -693,7 +984,14 @@ collections:
                 fields: &navFields
                   - { name: label, label: Label, widget: string }
                   - { name: href, label: Link, widget: string }
-                  - { name: panel, label: Sumber dropdown, widget: select, options: [products, drinks], required: false, hint: "Isi hanya untuk dropdown produk." }
+                  - {
+                      name: panel,
+                      label: Sumber dropdown,
+                      widget: select,
+                      options: [products, drinks],
+                      required: false,
+                      hint: "Isi hanya untuk dropdown produk.",
+                    }
                   - name: children
                     label: Link dropdown
                     widget: list
@@ -723,30 +1021,112 @@ collections:
       - { label: Divisi, field: division }
       - { label: Kategori, field: line }
     fields: &productFields
-      - { name: name, label: Nama produk, widget: string, hint: "Nama file menjadi slug URL — ubah nama produk tidak mengubah URL." }
+      - {
+          name: name,
+          label: Nama produk,
+          widget: string,
+          hint: "Nama file menjadi slug URL — ubah nama produk tidak mengubah URL.",
+        }
       - { name: note, label: Catatan rasa singkat, widget: string }
-      - { name: division, label: Divisi, widget: select, options: [beverage, food], default: beverage }
+      - {
+          name: division,
+          label: Divisi,
+          widget: select,
+          options: [beverage, food],
+          default: beverage,
+        }
       - name: line
         label: Kategori
         widget: select
         options:
-          ["Blended Powder", "Tea-Based Powder", "Toppings", "Coffee", "Fruit-Based", "Syrup", "Omigyu", "Paradiso Tomato", "Granola & Muesli", "IQF Fruits", "Ready to Drink"]
+          [
+            "Blended Powder",
+            "Tea-Based Powder",
+            "Toppings",
+            "Coffee",
+            "Fruit-Based",
+            "Syrup",
+            "Omigyu",
+            "Paradiso Tomato",
+            "Granola & Muesli",
+            "IQF Fruits",
+            "Ready to Drink",
+          ]
         hint: "Gunakan nama kategori persis seperti daftar ini."
-      - { name: range, label: Range retail (opsional), widget: select, options: ["Premium Powder", "Premium Beans", "Popping Boba"], required: false }
-      - { name: status, label: Status, widget: select, options: [available, coming-soon], default: available }
-      - { name: brand, label: Merek, widget: select, options: [khan, trasa], default: khan, hint: "trasa hanya untuk minuman siap saji T'RASA (arsip)." }
-      - { name: presentation, label: Gaya foto, widget: select, options: [cutout, photo], default: cutout }
-      - { name: image, label: Foto produk, widget: image, required: false, hint: "Kosongkan bila belum ada foto — kartu memakai bidang warna." }
-      - { name: imageAlt, label: Teks alternatif foto, widget: string, required: false }
-      - { name: tint, label: Warna rasa (hex), widget: color, hint: "Dipakai untuk bloom di belakang kemasan." }
-      - { name: featured, label: Tampilkan di beranda, widget: boolean, default: false, required: false }
-      - { name: order, label: Urutan, widget: number, default: 0, value_type: int }
+      - {
+          name: range,
+          label: Range retail (opsional),
+          widget: select,
+          options: ["Premium Powder", "Premium Beans", "Popping Boba"],
+          required: false,
+        }
+      - {
+          name: status,
+          label: Status,
+          widget: select,
+          options: [available, coming-soon],
+          default: available,
+        }
+      - {
+          name: brand,
+          label: Merek,
+          widget: select,
+          options: [khan, trasa],
+          default: khan,
+          hint: "trasa hanya untuk minuman siap saji T'RASA (arsip).",
+        }
+      - {
+          name: presentation,
+          label: Gaya foto,
+          widget: select,
+          options: [cutout, photo],
+          default: cutout,
+        }
+      - {
+          name: image,
+          label: Foto produk,
+          widget: image,
+          required: false,
+          hint: "Kosongkan bila belum ada foto — kartu memakai bidang warna.",
+        }
+      - {
+          name: imageAlt,
+          label: Teks alternatif foto,
+          widget: string,
+          required: false,
+        }
+      - {
+          name: tint,
+          label: Warna rasa (hex),
+          widget: color,
+          hint: "Dipakai untuk bloom di belakang kemasan.",
+        }
+      - {
+          name: featured,
+          label: Tampilkan di beranda,
+          widget: boolean,
+          default: false,
+          required: false,
+        }
+      - {
+          name: order,
+          label: Urutan,
+          widget: number,
+          default: 0,
+          value_type: int,
+        }
       - name: cta
         label: Tombol pesan
         widget: object
         required: false
         fields: *ctaFields
-      - { name: summary, label: Ringkasan (mengisi halaman detail), widget: text, required: false, hint: "Halaman detail hanya dibuat bila ringkasan ini terisi." }
+      - {
+          name: summary,
+          label: Ringkasan (mengisi halaman detail),
+          widget: text,
+          required: false,
+          hint: "Halaman detail hanya dibuat bila ringkasan ini terisi.",
+        }
       - { name: taste, label: Rasa, widget: text, required: false }
       - { name: aroma, label: Aroma, widget: text, required: false }
       - name: servedAs
