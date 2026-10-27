@@ -1,0 +1,60 @@
+---
+import type { SiteContent } from "../../content/schemas";
+import type { Locale } from "../../lib/i18n";
+import { waLink } from "../../lib/whatsapp";
+import Icon from "../ui/Icon.astro";
+
+interface Props {
+  locale: Locale;
+  site: SiteContent;
+}
+
+const { locale, site } = Astro.props;
+const whatsapp = waLink(
+  site.contact.whatsapp.general.number,
+  locale === "id"
+    ? "Halo KHAN-Aroma, saya ingin bertanya."
+    : "Hello KHAN-Aroma, I have a question.",
+);
+---
+
+<!-- The utility bar is the corporate touch the old site lacked: the details a
+     B2B visitor looks for before they read anything else. It is hidden on
+     phones, where the header already carries the WhatsApp action. -->
+<div class="hidden bg-ink-950 text-cream-100/70 lg:block">
+  <div class="container-page flex h-10 items-center justify-between gap-6 text-xs">
+    <p class="flex items-center gap-2">
+      <Icon name="map-pin" class="h-3.5 w-3.5 text-gold-400" />
+      <span>{site.contact.address}</span>
+    </p>
+
+    <div class="flex items-center gap-6">
+      <a
+        href={`mailto:${site.contact.email}`}
+        class="flex items-center gap-1.5 transition-colors hover:text-gold-300"
+      >
+        <Icon name="mail" class="h-3.5 w-3.5 text-gold-400" />
+        {site.contact.email}
+      </a>
+
+      <a
+        href={whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center gap-1.5 transition-colors hover:text-gold-300"
+      >
+        <Icon name="phone" class="h-3.5 w-3.5 text-gold-400" />
+        {site.contact.whatsapp.general.display}
+      </a>
+
+      {
+        site.contact.openingHours && (
+          <span class="flex items-center gap-1.5">
+            <Icon name="clock" class="h-3.5 w-3.5 text-gold-400" />
+            {site.contact.openingHours}
+          </span>
+        )
+      }
+    </div>
+  </div>
+</div>

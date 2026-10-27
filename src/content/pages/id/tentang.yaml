@@ -1,20 +1,24 @@
 seo:
   title: "Tentang KHAN-Aroma — PT Kharisma Aroma Nusantara"
-  description: "PT Kharisma Aroma Nusantara (KHAN-Aroma) adalah mitra kreatif industri bahan baku makanan dan minuman: bubuk premix, bahan baku premium, dan pendampingan resep sampai harga jual."
+  description: "PT Kharisma Aroma Nusantara (KHAN) adalah mitra terpercaya industri bahan baku makanan dan minuman: bubuk premix, bahan baku premium, riset, dan pendampingan sampai harga jual."
 
-intro:
-  kicker: "Tentang kami"
-  title: "Mitra kreatif untuk industri bahan baku minuman."
-  body: "Berawal dari seni menciptakan bubuk minuman dengan rasa autentik, kami menggabungkan imajinasi, inovasi, dan pengalaman untuk memberi solusi bagi pelanggan F&B."
+pageHero:
+  kicker: "Tentang KHAN"
+  title: "Lebih dari sekadar supplier. Kami adalah partner Anda."
+  body: "PT Kharisma Aroma Nusantara (KHAN) menyediakan bahan baku makanan dan minuman, sekaligus mendampingi bisnis F&B dari formulasi sampai produksi."
+  photo:
+    image: "/media/facility/about-hero.webp"
+    imageAlt: "Area produksi KHAN-Aroma di Tangerang"
   primary:
     label: "Konsultasi Gratis"
     kind: "whatsapp"
     audience: "b2b"
-    message: "Halo KHAN-Aroma, saya ingin konsultasi soal bahan baku minuman untuk bisnis saya."
+    message: "Halo KHAN-Aroma, saya ingin konsultasi soal bahan baku makanan dan minuman untuk bisnis saya."
 
 # Teks wajib dari klien (§7.2) — jangan diubah.
 prose:
-  title: "Kisah kami"
+  kicker: "Kisah kami"
+  title: "Berawal dari seni menciptakan rasa."
   paragraphs:
     - "PT Kharisma Aroma Nusantara (KHAN) adalah mitra terpercaya dalam perjalanan bisnis F&B Anda. Sebagai “One Stop Solution” untuk menciptakan kreatifitas dalam industri bahan baku makanan dan minuman. Berawal dari seni menciptakan bubuk minuman dengan rasa autentik, kami menggabungkan imajinasi, inovasi, dan pengalaman untuk memberikan solusi bagi pelanggan."
     - "Nama KHAN mencerminkan filosofi kami: Kharisma (keunikan), Aroma (kekayaan rasa), dan Nusantara (cita rasa lokal). KHAN berkomitmen menghadirkan produk premix minuman yang adaptif dengan perkembangan pasar, sekaligus memenuhi cita rasa masyarakat Indonesia."
@@ -26,23 +30,43 @@ vision:
   paragraphs:
     - "Menjadi mitra terpercaya dalam menciptakan kreativitas tanpa batas di industri F&B, mewujudkan imajinasi hingga menjadi pengalaman rasa yang unik, dan relevan."
 
-# TODO(konfirmasi): samakan isinya dengan caption "Keunggulan KHAN" yang ada di
-# situs lama begitu teksnya diberikan. Klaim halal sengaja belum ditulis.
 trustSignals:
-  kicker: "Kenapa KHAN-Aroma"
-  title: "Keunggulan KHAN"
-  body: "Kami bukan sekadar supplier. Kami ikut merancang, menghitung, dan mengawal produk Anda sampai siap dijual."
-  points:
-    - title: "Konsistensi rasa"
-      body: "Rasa yang sama dari cangkir pertama sampai cangkir keseribu."
-    - title: "Inovasi & autentisitas"
-      body: "Cita rasa Nusantara yang dikembangkan mengikuti perkembangan pasar."
-    - title: "Kemitraan jangka panjang"
-      body: "Kami mendampingi, bukan hanya mengirim barang."
-    - title: "Kualitas premium & praktis"
-      body: "Produk siap pakai yang menghemat waktu operasional dapur Anda."
-    - title: "Dukungan riset & teknologi"
-      body: "Riset presisi dan teknologi mutakhir, ditangani tim yang kompeten."
+  kicker: "Mengapa KHAN"
+  title: "Lima hal yang membuat kami berbeda."
+  body: "Bukan hanya daftar produk — yang kami jual adalah kepastian bahwa produk Anda bisa dibuat, dihitung, dan dikirim ulang."
+  style: "cards"
+  items:
+    - title: "Beragam variasi produk"
+      body: "Solusi bagi kebutuhan bisnis F&B Anda, dari bubuk minuman sampai bahan makanan."
+      icon: "layers"
+    - title: "Kualitas terbaik"
+      body: "Proses terpercaya dan konsistensi produk di setiap batch."
+      icon: "badge-check"
+    - title: "Fleksibilitas tinggi"
+      body: "Mudah beradaptasi sesuai dengan kebutuhan pelanggan."
+      icon: "sparkles"
+    - title: "Dukungan pengembangan produk"
+      body: "Pengembangan produk dengan formulasi dan harga khusus sesuai kebutuhan."
+      icon: "flask"
+    - title: "Berorientasi kepada kepuasan pelanggan"
+      body: "Kami mendampingi setelah produk Anda berjalan, bukan hanya saat transaksi."
+      icon: "heart-handshake"
+
+gallery:
+  kicker: "Tempat produksi"
+  title: "Dari mixing sampai pengiriman."
+  body: "Ruko Campton Blok A No. 8, Sampora, Cisauk, Tangerang. Lima tahap yang sama untuk setiap batch."
+  photos:
+    - image: "/media/facility/pabrik-1.webp"
+      imageAlt: "Lini produksi: operator memeriksa proses pencampuran"
+    - image: "/media/facility/pabrik-2.webp"
+      imageAlt: "Mixing line: bahan baku dicampur sesuai formula"
+    - image: "/media/facility/pabrik-3.webp"
+      imageAlt: "QC line: pengujian mutu sebelum pengemasan"
+    - image: "/media/our-product-ready-to-be-shipped.jpeg"
+      imageAlt: "Packing line: produk siap dikirim"
+    - image: "/media/our-product-delivery.jpeg"
+      imageAlt: "Delivery line: produk KHAN-Aroma dikirim ke pelanggan"
 
 closingCta:
   title: "Mau tahu produk mana yang cocok untuk Anda?"
@@ -51,7 +75,7 @@ closingCta:
     - label: "Konsultasi Gratis"
       kind: "whatsapp"
       audience: "b2b"
-      message: "Halo KHAN-Aroma, saya ingin konsultasi soal bahan baku minuman untuk bisnis saya."
+      message: "Halo KHAN-Aroma, saya ingin konsultasi soal bahan baku untuk bisnis saya."
     - label: "Lihat Produk"
       kind: "link"
       href: "/produk/"

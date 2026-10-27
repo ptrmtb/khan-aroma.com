@@ -1,120 +1,167 @@
 ---
-import visionBg from "src/media/about-hero-2.jpg";
-import type { PageContent, SiteContent } from "../../content/schemas";
+import type {
+  PageContent,
+  Product,
+  SiteContent,
+} from "../../content/schemas";
 import type { Locale } from "../../lib/i18n";
+import AudiencePaths from "./AudiencePaths.astro";
 import ClosingCta from "./ClosingCta.astro";
 import ContactDetails from "./ContactDetails.astro";
 import ExperienceCentre from "./ExperienceCentre.astro";
 import FaqList from "./FaqList.astro";
+import FeatureSplit from "./FeatureSplit.astro";
+import FlavourGrid from "./FlavourGrid.astro";
 import FranchiseBand from "./FranchiseBand.astro";
-import PageIntro from "./PageIntro.astro";
+import Gallery from "./Gallery.astro";
+import Industries from "./Industries.astro";
+import Journey from "./Journey.astro";
+import PageHero from "./PageHero.astro";
+import Pillars from "./Pillars.astro";
 import PointGrid from "./PointGrid.astro";
 import ProcessSteps from "./ProcessSteps.astro";
+import ProductShowcase from "./ProductShowcase.astro";
+import ProductionTiers from "./ProductionTiers.astro";
 import ProseSection from "./ProseSection.astro";
 
 interface Props {
-    content: PageContent;
-    locale: Locale;
-    site: SiteContent;
+  content: PageContent;
+  locale: Locale;
+  site: SiteContent;
+  /** The catalogue for this locale, when the page shows products. */
+  products?: Product[];
+  detailBase?: string;
+  /** Shown as the parent crumb, e.g. Services → Experience Centre. */
+  parent?: { label: string; href: string };
 }
 
-const { content, locale, site } = Astro.props;
+const { content, locale, site, products = [], detailBase = "/produk/", parent } =
+  Astro.props;
 ---
 
 <!--
-  Renders whichever blocks a page declares, in one canonical order. Every inner
-  page is assembled from the same handful of shapes, so the routes stay thin and
-  a block cannot end up in a different place on different pages.
+  Renders whichever blocks a page declares, in one canonical order. Inner pages
+  are assembled from the same handful of shapes, so the routes stay thin and a
+  block cannot end up in a different place on different pages.
 
-  Tone alternates on purpose: white for prose and cards, canvas for statements
-  and the Experience Centre, cream for point grids, so a long page reads as
-  bands rather than one continuous wall.
+  Tone alternates on purpose — ivory canvas, white, cream — so a long page
+  reads as bands rather than one continuous wall.
 -->
 <>
-    {
-        content.intro && (
-            <PageIntro
-                section={content.intro}
-                site={site}
-            />
-        )
-    }
+  {
+    content.pageHero && (
+      <PageHero
+        pageHero={content.pageHero}
+        locale={locale}
+        site={site}
+        parent={parent}
+      />
+    )
+  }
 
-    {content.prose && <ProseSection section={content.prose} />}
+  {content.prose && <ProseSection section={content.prose} />}
 
-    {
-        content.vision && (
-            <ProseSection
-                section={content.vision}
-                tone="canvas"
-                background={visionBg.src}
-            />
-        )
-    }
+  {content.offer && <PointGrid section={content.offer} tone="cream" />}
 
-    {
-        content.offer && (
-            <PointGrid
-                section={content.offer}
-                tone="cream"
-            />
-        )
-    }
+  {content.pillars && <Pillars section={content.pillars} />}
 
-    {
-        content.process && (
-            <ProcessSteps
-                section={content.process}
-                tone="surface"
-            />
-        )
-    }
+  {
+    content.audiencePaths && (
+      <AudiencePaths
+        section={content.audiencePaths}
+        site={site}
+        locale={locale}
+      />
+    )
+  }
 
-    {
-        content.experienceCentre && (
-            <ExperienceCentre
-                section={content.experienceCentre}
-                site={site}
-            />
-        )
-    }
+  {content.feature && <FeatureSplit section={content.feature} site={site} />}
 
-    {
-        content.franchise && (
-            <FranchiseBand
-                section={content.franchise}
-                site={site}
-            />
-        )
-    }
+  {
+    content.feature2 && (
+      <FeatureSplit section={content.feature2} site={site} tone="cream" />
+    )
+  }
 
-    {
-        content.trustSignals && (
-            <PointGrid
-                section={content.trustSignals}
-                tone="cream"
-            />
-        )
-    }
+  {
+    content.showcase && products.length > 0 && (
+      <ProductShowcase
+        section={content.showcase}
+        products={products}
+        site={site}
+        locale={locale}
+        detailBase={detailBase}
+        mode="full"
+      />
+    )
+  }
 
-    {
-        content.contact && (
-            <ContactDetails
-                section={content.contact}
-                locale={locale}
-                site={site}
-            />
-        )
-    }
+  {content.journey && <Journey section={content.journey} />}
 
-    {content.faq && <FaqList section={content.faq} />}
+  {
+    content.experienceCentre && (
+      <ExperienceCentre section={content.experienceCentre} site={site} />
+    )
+  }
 
-    {
-        content.closingCta && (
-            <ClosingCta
-                section={content.closingCta}
-                site={site}
-            />
-        )
-    }
+  {content.productionTiers && <ProductionTiers section={content.productionTiers} />}
+
+  {content.gallery && <Gallery section={content.gallery} />}
+
+  {content.process && <ProcessSteps section={content.process} />}
+
+  {
+    content.trustSignals && (
+      <PointGrid section={content.trustSignals} tone="canvas" />
+    )
+  }
+
+  {
+    content.vision && (
+      <ProseSection section={content.vision} tone="ink" quote />
+    )
+  }
+
+  {
+    content.flavours && (
+      <FlavourGrid
+        section={content.flavours}
+        products={products}
+        site={site}
+        locale={locale}
+        detailBase={detailBase}
+      />
+    )
+  }
+
+  {
+    content.franchise && (
+      <FranchiseBand section={content.franchise} site={site} />
+    )
+  }
+
+  {
+    content.industries && (
+      <Industries
+        section={content.industries}
+        clients={site.clients}
+        locale={locale}
+      />
+    )
+  }
+
+  {
+    content.contact && (
+      <ContactDetails section={content.contact} site={site} locale={locale} />
+    )
+  }
+
+  {content.faq && <FaqList section={content.faq} />}
+
+  {
+    content.closingCta && (
+      <ClosingCta section={content.closingCta} site={site} locale={locale} />
+    )
+  }
 </>
+

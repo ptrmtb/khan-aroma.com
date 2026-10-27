@@ -1,22 +1,28 @@
-name: "Lemon Tea"
-note: "Fresh, lightly tart"
-category: "Premium Powder"
-order: 30
+brand: khan
+division: beverage
+name: Lemon Tea
+note: Fresh lemon tea
+line: Tea-Based Powder
+range: Premium Powder
+status: available
+presentation: cutout
+image: /media/products/cutout/lemon-tea.webp
+imageAlt: Lemon Tea 1 kg pack by KHAN-Aroma
 tint: "#8fb339"
-image: "/media/products/cutout/lemon-tea.webp"
-imageAlt: "Lemon Tea 1 kg pack by KHAN-Aroma"
-summary: "A fresh lemon tea with a light tartness. Easy to drink every day, which is what a house pour needs to be."
-taste: "Fresh, lightly tart, gently sweet."
-aroma: "Lemon and tea."
-servedAs:
-  - "Iced"
-  - "Hot"
-usage:
-  - "An iced lemon tea for the everyday menu."
-  - "A hot lemon tea as an alternative to plain tea."
-  - "The base for a fruit drink with fresh lemon slices."
 cta:
-  label: "Order Lemon Tea"
-  kind: "whatsapp"
-  audience: "b2c"
-  message: "Hello KHAN-Aroma, I would like to order Lemon Tea in a 1 kg pack."
+  label: Order Lemon Tea
+  kind: whatsapp
+  audience: b2c
+  message: Hello KHAN-Aroma, I would like to order Lemon Tea in a 1 kg pack.
+order: 30
+featured: true
+summary: A fresh lemon tea with a light tartness. Easy to drink every day, which is what a house pour needs to be.
+taste: Fresh, lightly tart, gently sweet.
+aroma: Lemon and tea.
+servedAs:
+  - Iced
+  - Hot
+usage:
+  - An iced lemon tea for the everyday menu.
+  - A hot lemon tea as an alternative to plain tea.
+  - The base for a fruit drink with fresh lemon slices.

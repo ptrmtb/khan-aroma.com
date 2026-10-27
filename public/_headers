@@ -7,3 +7,9 @@
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The CMS shell and its config must never be served from an old cache: an
+# editor would keep a stale field list after a deploy.
+/admin/*
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex, nofollow

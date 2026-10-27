@@ -2,7 +2,8 @@ seo:
   title: "Privacy Policy — KHAN-Aroma"
   description: "How PT Kharisma Aroma Nusantara handles the data you send through this site."
 
-intro:
+pageHero:
+  style: "plain"
   kicker: "Privacy policy"
   title: "The data you send us."
   body: "This page explains what we receive when you contact KHAN-Aroma, and what we do with it."

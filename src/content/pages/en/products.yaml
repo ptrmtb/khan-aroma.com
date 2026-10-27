@@ -1,27 +1,41 @@
 seo:
-  title: "KHAN-Aroma Products — Drink Powder, Coffee Beans & Popping Boba"
-  description: "1 kg drink powders, arabica and special blend coffee beans, and popping boba for cafés, warungs, resellers and home kitchens."
+  title: "KHAN-Aroma Products — KHAN Beverage & KHAN Food"
+  description: "The KHAN-Aroma catalogue: beverage powders, teas, toppings, coffee and fruit-based ingredients for KHAN Beverage; meat, processed tomato, granola and frozen fruit for KHAN Food."
 
-# The list itself is read from the `products` collection, not written here.
-intro:
+pageHero:
   kicker: "Product catalogue"
-  title: "Six flavours, one 1 kg pack."
-  body: "Every flavour below can be ordered straight through WhatsApp, or taken in larger quantities to resell."
+  title: "Two divisions for your Food & Beverage needs."
+  body: "KHAN Beverage covers your drinks menu, KHAN Food covers professional kitchens. Pick a category below to see the full range."
+  photo:
+    image: "/media/trasa-beverage-making.jpeg"
+    imageAlt: "Beverage powder being brewed and poured into several glasses"
   primary:
-    label: "Order on WhatsApp"
+    label: "Order via WhatsApp"
     kind: "whatsapp"
     audience: "b2c"
-    message: "Hello KHAN-Aroma, I would like to order drink powder in 1 kg packs."
+    message: "Hello KHAN-Aroma, I would like to order KHAN-Aroma products."
+
+showcase:
+  kicker: "KHAN products"
+  title: "Choose a division, then a category."
+  body: "Products marked “Coming soon” are on our release plan. Contact us for availability dates."
+  divisions:
+    - key: "beverage"
+      label: "KHAN Beverage"
+      body: "Beverage powders, teas, toppings, coffee, fruit-based ingredients and syrups."
+    - key: "food"
+      label: "KHAN Food"
+      body: "Omigyu, Paradiso processed tomato, granola and IQF frozen fruit."
 
 closingCta:
   title: "Need volume, or your own brand?"
   body: "For wholesale, reselling, or contract manufacturing under your own brand — talk to our team."
   actions:
-    - label: "Contact the reseller team"
+    - label: "Contact the Reseller Team"
       kind: "whatsapp"
       audience: "reseller"
-      message: "Hello KHAN-Aroma, I would like to ask about wholesale buying and the reseller programme."
-    - label: "Start contract manufacturing"
+      message: "Hello KHAN-Aroma, I would like to ask about wholesale purchases and the reseller programme."
+    - label: "Start Manufacturing"
       kind: "whatsapp"
       audience: "b2b"
-      message: "Hello KHAN-Aroma, I would like to start contract manufacturing under my own brand."
+      message: "Hello KHAN-Aroma, I would like to start manufacturing beverages under my own brand."

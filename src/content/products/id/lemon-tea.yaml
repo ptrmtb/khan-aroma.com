@@ -1,22 +1,28 @@
-name: "Lemon Tea"
-note: "Segar sedikit asam"
-category: "Premium Powder"
-order: 30
+brand: khan
+division: beverage
+name: Lemon Tea
+note: Teh lemon segar
+line: Tea-Based Powder
+range: Premium Powder
+status: available
+presentation: cutout
+image: /media/products/cutout/lemon-tea.webp
+imageAlt: Kemasan 1 kg Lemon Tea KHAN-Aroma
 tint: "#8fb339"
-image: "/media/products/cutout/lemon-tea.webp"
-imageAlt: "Kemasan 1 kg Lemon Tea KHAN-Aroma"
-summary: "Teh lemon yang segar dengan asam yang ringan. Cocok untuk menu harian yang diminum berulang."
-taste: "Segar, sedikit asam, manisnya ringan."
-aroma: "Lemon dan teh."
-servedAs:
-  - "Dingin dengan es"
-  - "Panas"
-usage:
-  - "Es teh lemon untuk menu sehari-hari."
-  - "Lemon tea hangat sebagai alternatif teh biasa."
-  - "Dasar minuman buah dengan potongan lemon segar."
 cta:
-  label: "Pesan Lemon Tea"
-  kind: "whatsapp"
-  audience: "b2c"
-  message: "Halo KHAN-Aroma, saya ingin pesan Lemon Tea kemasan 1 kg."
+  label: Pesan Lemon Tea
+  kind: whatsapp
+  audience: b2c
+  message: Halo KHAN-Aroma, saya ingin pesan Lemon Tea kemasan 1 kg.
+order: 30
+featured: true
+summary: Teh lemon yang segar dengan asam yang ringan. Cocok untuk menu harian yang diminum berulang.
+taste: Segar, sedikit asam, manisnya ringan.
+aroma: Lemon dan teh.
+servedAs:
+  - Dingin dengan es
+  - Panas
+usage:
+  - Es teh lemon untuk menu sehari-hari.
+  - Lemon tea hangat sebagai alternatif teh biasa.
+  - Dasar minuman buah dengan potongan lemon segar.

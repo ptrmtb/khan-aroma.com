@@ -3,173 +3,177 @@ import type { ContactContent, SiteContent } from "../../content/schemas";
 import { ui } from "../../i18n/ui";
 import type { Locale } from "../../lib/i18n";
 import { waLink } from "../../lib/whatsapp";
+import Icon from "../ui/Icon.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
 
 interface Props {
-    section: ContactContent;
-    locale: Locale;
-    site: SiteContent;
+  section: ContactContent;
+  site: SiteContent;
+  locale: Locale;
 }
 
-const { section, locale, site } = Astro.props;
+const { section, site, locale } = Astro.props;
 const strings = ui[locale];
+const { contact } = site;
 
-/**
- * The details come from `site.yaml`, never from this block's content, so a new
- * phone number is a one-line change. Four numbers, one per audience, because
- * each segment has its own inbox and routing them apart is the whole point of
- * the per-segment WhatsApp config.
- */
-const segments = [
-    { key: "general" as const, label: strings.contactGeneral },
-    { key: "b2b" as const, label: strings.contactB2b },
-    { key: "b2c" as const, label: strings.contactB2c },
-    { key: "reseller" as const, label: strings.contactReseller },
-];
+const channels = [
+  { key: "b2b", label: strings.contactB2b, target: contact.whatsapp.b2b },
+  { key: "b2c", label: strings.contactB2c, target: contact.whatsapp.b2c },
+  { key: "reseller", label: strings.contactReseller, target: contact.whatsapp.reseller },
+  { key: "general", label: strings.contactGeneral, target: contact.whatsapp.general },
+] as const;
 
-const intro =
-    locale === "id"
-        ? "Halo KHAN-Aroma, saya ingin bertanya."
-        : "Hello KHAN-Aroma, I have a question.";
-
-const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    site.contact.address,
-)}`;
+const message =
+  locale === "id"
+    ? "Halo KHAN-Aroma, saya ingin bertanya."
+    : "Hello KHAN-Aroma, I have a question.";
 ---
 
-<section class="bg-surface">
-    <div
-        class="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:py-20"
-    >
-        <div>
-            <p
-                class="text-[0.7rem] font-semibold tracking-[0.24em] text-gold-700 uppercase"
-            >
-                {section.kicker}
-            </p>
+<section class="section-y bg-surface">
+  <div class="container-page">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
+      <div>
+        <SectionHeading
+          kicker={section.kicker}
+          title={section.title}
+          body={section.body}
+        />
 
-            <h2
-                class="mt-3 font-display text-3xl leading-[1.06] text-balance text-ink-950 sm:text-4xl"
-            >
-                {section.title}
-            </h2>
+        {section.note && (
+          <p class="mt-5 max-w-sm rounded-card border border-line bg-canvas p-4 text-sm leading-relaxed text-ink-600">
+            {section.note}
+          </p>
+        )}
 
-            {
-                section.body && (
-                    <p class="mt-4 max-w-prose text-base leading-relaxed text-ink-600">
-                        {section.body}
-                    </p>
-                )
-            }
+        <div class="mt-7 flex gap-3">
+          <a
+            href={site.social.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="grid h-10 w-10 place-items-center rounded-full border border-ink-200 text-ink-600 transition-colors hover:border-ink-950 hover:text-ink-950"
+            aria-label="Instagram"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-none stroke-current stroke-[1.8]">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </a>
+          <a
+            href={site.social.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="grid h-10 w-10 place-items-center rounded-full border border-ink-200 text-ink-600 transition-colors hover:border-ink-950 hover:text-ink-950"
+            aria-label="LinkedIn"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current">
+              <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.02-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21h-4V9Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
 
-            <ul class="mt-8 space-y-2">
-                {
-                    segments.map((segment) => {
-                        const target = site.contact.whatsapp[segment.key];
+      <div class="space-y-4">
+        <div class="grid gap-3 sm:grid-cols-2">
+          {
+            channels.map((channel) => (
+              <a
+                href={waLink(channel.target.number, message)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group rounded-card border border-line bg-canvas p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-leaf-400 hover:bg-surface hover:shadow-card"
+              >
+                <span class="flex items-center justify-between">
+                  <span class="grid h-9 w-9 place-items-center rounded-full bg-leaf-100 text-leaf-700">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current">
+                      <path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2Zm0 18.02c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.14.82.84-3.06-.2-.32a8.13 8.13 0 0 1-1.25-4.32c0-4.49 3.66-8.14 8.15-8.14 4.49 0 8.14 3.65 8.14 8.14 0 4.49-3.65 8.22-8.14 8.22Z" />
+                    </svg>
+                  </span>
+                  <Icon
+                    name="arrow-right"
+                    class="h-4 w-4 text-ink-300 transition-all group-hover:translate-x-0.5 group-hover:text-ink-900"
+                  />
+                </span>
 
-                        return (
-                            <li>
-                                <a
-                                    href={waLink(target.number, intro)}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="flex items-baseline justify-between gap-4 rounded-card border border-line px-4 py-3 transition-colors duration-200 hover:border-ink-950"
-                                >
-                                    <span class="text-sm font-semibold text-ink-950">
-                                        {segment.label}
-                                    </span>
-                                    <span class="text-sm text-ink-500">
-                                        {target.display}
-                                    </span>
-                                </a>
-                            </li>
-                        );
-                    })
-                }
-            </ul>
+                <span class="mt-4 block text-[0.65rem] font-semibold tracking-[0.16em] text-ink-400 uppercase">
+                  {channel.label}
+                </span>
+                <span class="mt-1 block font-semibold text-ink-950">
+                  {channel.target.display}
+                </span>
+              </a>
+            ))
+          }
         </div>
 
-        <dl class="text-sm lg:pt-4">
-            <div class="border-t border-line py-5">
-                <dt
-                    class="text-[0.65rem] font-semibold tracking-[0.2em] text-gold-700 uppercase"
-                >
-                    {strings.contactAddress}
-                </dt>
-                <dd class="mt-2 leading-relaxed text-ink-600">
-                    {site.contact.address}
-                    <a
-                        href={mapHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="mt-2 block w-max font-semibold text-ink-800 underline decoration-gold-500 decoration-2 underline-offset-4 transition-colors duration-200 hover:text-ink-950"
-                    >
-                        {strings.contactMap}
-                    </a>
-                </dd>
-            </div>
-
-            <div class="border-t border-line py-5">
-                <dt
-                    class="text-[0.65rem] font-semibold tracking-[0.2em] text-gold-700 uppercase"
-                >
-                    {strings.contactEmail}
-                </dt>
-                <dd class="mt-2">
-                    <a
-                        href={`mailto:${site.contact.email}`}
-                        class="text-ink-600 transition-colors duration-200 hover:text-ink-950"
-                    >
-                        {site.contact.email}
-                    </a>
-                </dd>
-            </div>
-
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div class="rounded-card border border-line p-5">
+            <p class="text-[0.65rem] font-semibold tracking-[0.16em] text-ink-400 uppercase">
+              {strings.contactOffice}
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-ink-700">{contact.address}</p>
             {
-                site.contact.openingHours && (
-                    <div class="border-t border-line py-5">
-                        <dt class="text-[0.65rem] font-semibold tracking-[0.2em] text-gold-700 uppercase">
-                            {strings.contactHours}
-                        </dt>
-                        <dd class="mt-2 text-ink-600">
-                            {site.contact.openingHours}
-                        </dd>
-                    </div>
-                )
-            }
-
-            <div class="border-y border-line py-5">
-                <dt
-                    class="text-[0.65rem] font-semibold tracking-[0.2em] text-gold-700 uppercase"
+              contact.mapsUrl && (
+                <a
+                  href={contact.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-clay-600 hover:text-clay-700"
                 >
-                    {strings.contactSocial}
-                </dt>
-                <dd class="mt-2 flex gap-6">
-                    <a
-                        href={site.social.instagram}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-ink-600 transition-colors duration-200 hover:text-ink-950"
-                    >
-                        Instagram
-                    </a>
-                    <a
-                        href={site.social.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-ink-600 transition-colors duration-200 hover:text-ink-950"
-                    >
-                        LinkedIn
-                    </a>
-                </dd>
-            </div>
-
-            {
-                section.note && (
-                    <p class="pt-5 text-sm leading-relaxed text-ink-500">
-                        {section.note}
-                    </p>
-                )
+                  <Icon name="map-pin" class="h-3.5 w-3.5" />
+                  {strings.contactMap}
+                </a>
+              )
             }
-        </dl>
+          </div>
+
+          {
+            contact.facilityAddress && (
+              <div class="rounded-card border border-line p-5">
+                <p class="text-[0.65rem] font-semibold tracking-[0.16em] text-ink-400 uppercase">
+                  {strings.contactFacility}
+                </p>
+                <p class="mt-2 text-sm leading-relaxed text-ink-700">
+                  {contact.facilityAddress}
+                </p>
+                {contact.facilityMapsUrl && (
+                  <a
+                    href={contact.facilityMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-clay-600 hover:text-clay-700"
+                  >
+                    <Icon name="map-pin" class="h-3.5 w-3.5" />
+                    {strings.contactMap}
+                  </a>
+                )}
+              </div>
+            )
+          }
+
+          <div class="rounded-card border border-line p-5">
+            <p class="text-[0.65rem] font-semibold tracking-[0.16em] text-ink-400 uppercase">
+              {strings.contactEmail}
+            </p>
+            <a
+              href={`mailto:${contact.email}`}
+              class="mt-2 block text-sm font-semibold text-ink-950 hover:text-clay-600"
+            >
+              {contact.email}
+            </a>
+
+            {contact.openingHours && (
+              <>
+                <p class="mt-4 text-[0.65rem] font-semibold tracking-[0.16em] text-ink-400 uppercase">
+                  {strings.contactHours}
+                </p>
+                <p class="mt-1 text-sm text-ink-700">{contact.openingHours}</p>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
 </section>
+

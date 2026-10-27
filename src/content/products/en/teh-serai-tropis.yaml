@@ -1,23 +1,26 @@
-brand: "trasa"
-name: "Teh Serai Tropis"
-note: "Lemongrass tea"
-category: "Ready to drink"
-presentation: "photo"
-order: 160
-tint: "#2f7a4a"
-image: "/media/trasa/drinks/teh-serai-tropis.webp"
-imageAlt: "A glass of Teh Serai Tropis over ice"
-summary: "A lemongrass tea with a tropical aroma, served iced or hot."
-taste: "Light and refreshing, with lemongrass clearly up front."
-aroma: "Tropical lemongrass."
-servedAs:
-  - "Iced"
-  - "Hot"
-usage:
-  - "A warm tea for the evening."
-  - "An iced lemongrass tea for the afternoon."
+brand: trasa
+division: beverage
+name: Teh Serai Tropis
+note: Ready to drink
+line: Ready to Drink
+status: available
+presentation: photo
+image: /media/trasa/drinks/teh-serai-tropis.webp
+imageAlt: A glass of Teh Serai Tropis over ice
+tint: "#1f5e3a"
 cta:
-  label: "Order Teh Serai Tropis"
-  kind: "whatsapp"
-  audience: "b2c"
-  message: "Hello KHAN-Aroma, I would like to order Teh Serai Tropis."
+  label: Order Teh Serai Tropis
+  kind: whatsapp
+  audience: b2c
+  message: Hello KHAN-Aroma, I would like to order Teh Serai Tropis.
+order: 112
+featured: false
+summary: A lemongrass tea with a tropical aroma, served iced or hot.
+taste: Light and refreshing, with lemongrass clearly up front.
+aroma: Tropical lemongrass.
+servedAs:
+  - Iced
+  - Hot
+usage:
+  - A warm tea for the evening.
+  - An iced lemongrass tea for the afternoon.

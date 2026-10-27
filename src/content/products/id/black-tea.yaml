@@ -1,0 +1,10 @@
+brand: khan
+division: beverage
+name: Black Tea
+note: Teh hitam pekat
+line: Tea-Based Powder
+status: available
+presentation: cutout
+tint: "#7a3b2e"
+order: 40
+featured: false

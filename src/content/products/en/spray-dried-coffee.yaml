@@ -1,0 +1,10 @@
+brand: khan
+division: beverage
+name: Spray-Dried Coffee
+note: Instant coffee
+line: Coffee
+status: available
+presentation: cutout
+tint: "#7a5a3a"
+order: 64
+featured: false

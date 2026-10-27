@@ -1,0 +1,59 @@
+---
+import type { ProductionTiersContent } from "../../content/schemas";
+import Icon from "../ui/Icon.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+interface Props {
+  section: ProductionTiersContent;
+}
+
+const { section } = Astro.props;
+---
+
+<section class="section-y bg-surface">
+  <div class="container-page">
+    <SectionHeading
+      kicker={section.kicker}
+      title={section.title}
+      body={section.body}
+    />
+
+    <ol class="mt-12 grid gap-5 md:grid-cols-3">
+      {
+        section.tiers.map((tier, index) => (
+          <li
+            data-reveal
+            style={`transition-delay: ${index * 90}ms`}
+            class="group relative flex flex-col overflow-hidden rounded-card-lg border border-line bg-canvas p-7 transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-lift"
+          >
+            <span
+              aria-hidden="true"
+              class="absolute -top-10 -right-10 h-28 w-28 rounded-full bg-gold-300/25 transition-transform duration-500 group-hover:scale-125"
+            >
+            </span>
+
+            <span class="relative grid h-12 w-12 place-items-center rounded-2xl bg-surface text-clay-600 shadow-sm">
+              <Icon name={tier.icon} class="h-5 w-5" />
+            </span>
+
+            <p class="relative mt-6 font-display text-[2rem] leading-none text-ink-950">
+              {tier.range}
+            </p>
+
+            <h3 class="relative mt-2 text-sm font-semibold tracking-[0.16em] text-clay-600 uppercase">
+              {tier.name}
+            </h3>
+
+            <p class="relative mt-3 text-sm leading-relaxed text-ink-600">
+              {tier.body}
+            </p>
+
+            <span class="relative mt-6 text-[0.65rem] font-semibold tracking-[0.24em] text-ink-300 uppercase">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

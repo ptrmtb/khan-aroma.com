@@ -1,0 +1,71 @@
+---
+import type { AudiencePathsContent, SiteContent } from "../../content/schemas";
+import type { Locale } from "../../lib/i18n";
+import CtaLink from "../ui/CtaLink.astro";
+import Figure from "../ui/Figure.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+interface Props {
+  section: AudiencePathsContent;
+  site: SiteContent;
+  locale: Locale;
+}
+
+const { section, site } = Astro.props;
+---
+
+<section class="section-y bg-surface">
+  <div class="container-page">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <SectionHeading
+        kicker={section.kicker}
+        title={section.title}
+        body={section.body}
+      />
+      <div aria-hidden="true" class="hidden h-px flex-1 bg-line md:block" />
+    </div>
+
+    <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        section.items.map((item, index) => (
+          <li data-reveal style={`transition-delay: ${index * 80}ms`}>
+            <article class="group relative isolate flex h-full min-h-[24rem] flex-col justify-end overflow-hidden rounded-card-lg bg-ink-950 shadow-card sm:min-h-[26rem]">
+              {item.image && (
+                <Figure
+                  src={item.image}
+                  alt={item.imageAlt ?? item.title}
+                  ratio="4/5"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  rounded="rounded-none"
+                  class="absolute inset-0 h-full w-full"
+                  imgClass="transition-transform duration-700 group-hover:scale-105"
+                  overlay
+                />
+              )}
+
+              <div class="relative z-10 flex flex-col p-6 sm:p-7">
+                <span class="mb-3 h-px w-10 bg-gold-400" aria-hidden="true" />
+
+                <h3 class="font-display text-2xl text-white">{item.title}</h3>
+
+                <p class="mt-2.5 max-w-sm text-sm leading-relaxed text-cream-100/85">
+                  {item.body}
+                </p>
+
+                <div class="mt-5">
+                  <CtaLink
+                    cta={item.cta}
+                    site={site}
+                    variant="gold"
+                    size="sm"
+                    arrow
+                  />
+                </div>
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

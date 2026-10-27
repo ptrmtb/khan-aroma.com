@@ -1,0 +1,105 @@
+---
+import type { FeatureSplitContent, SiteContent } from "../../content/schemas";
+import CtaLink from "../ui/CtaLink.astro";
+import Figure from "../ui/Figure.astro";
+import Icon from "../ui/Icon.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+interface Props {
+  section: FeatureSplitContent;
+  site: SiteContent;
+  /** Cream band instead of white, to alternate with the band above. */
+  tone?: "surface" | "cream";
+}
+
+const { section, site, tone = "surface" } = Astro.props;
+---
+
+<section
+  id={section.anchor}
+  class:list={[
+    "section-y scroll-mt-24",
+    tone === "cream" ? "bg-cream-100/70" : "bg-surface",
+  ]}
+>
+  <div class="container-page">
+    <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <!-- Photograph collage. The offset frame behind the image is the warm,
+           non-corporate gesture that keeps the band from reading as a stock
+           two-column block. -->
+      <div class:list={["relative mb-6 lg:mb-0", section.reverse && "lg:order-2"]}>
+        <div
+          aria-hidden="true"
+          class="absolute -top-4 -left-4 h-full w-full rounded-card-lg border border-gold-300/60 sm:-top-5 sm:-left-5"
+        >
+        </div>
+
+        <Figure
+          src={section.photo.image}
+          alt={section.photo.imageAlt ?? section.title}
+          focal={section.photo.focal}
+          ratio="4/5"
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          class="relative"
+        />
+
+        {
+          section.secondaryPhoto && (
+            <div class="absolute -right-2 -bottom-8 w-40 overflow-hidden rounded-card border-4 border-surface shadow-lift sm:-right-6 sm:w-52">
+              <Figure
+                src={section.secondaryPhoto.image}
+                alt={section.secondaryPhoto.imageAlt ?? ""}
+                focal={section.secondaryPhoto.focal}
+                ratio="1/1"
+                sizes="13rem"
+                rounded="rounded-none"
+              />
+            </div>
+          )
+        }
+
+        <span
+          aria-hidden="true"
+          class="absolute -top-3 right-6 h-16 w-16 rounded-full bg-clay-300/40 blur-xl"
+        >
+        </span>
+      </div>
+
+      <div class:list={[section.secondaryPhoto && "pb-8 lg:pb-0"]}>
+        <SectionHeading
+          kicker={section.kicker}
+          title={section.title}
+          body={section.body}
+        />
+
+        {
+          section.bullets && (
+            <ul class="mt-7 space-y-3.5">
+              {section.bullets.map((bullet) => (
+                <li class="flex gap-3">
+                  <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-leaf-100 text-leaf-700">
+                    <Icon name="check" class="h-3.5 w-3.5" strokeWidth={2.4} />
+                  </span>
+                  <span class="text-sm leading-relaxed text-ink-700">{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+
+        {
+          section.cta && (
+            <div class="mt-8">
+              <CtaLink
+                cta={section.cta}
+                site={site}
+                variant="primary"
+                arrow
+              />
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

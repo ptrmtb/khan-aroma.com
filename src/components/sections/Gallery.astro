@@ -1,0 +1,58 @@
+---
+import type { GalleryContent } from "../../content/schemas";
+import Figure from "../ui/Figure.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+interface Props {
+  section: GalleryContent;
+}
+
+const { section } = Astro.props;
+---
+
+<section class="section-y bg-canvas">
+  <div class="container-page">
+    {
+      (section.kicker || section.title) && (
+        <SectionHeading
+          kicker={section.kicker}
+          title={section.title ?? ""}
+          body={section.body}
+        />
+      )
+    }
+
+    <div class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {
+        section.photos.map((photo, index) => (
+          <figure
+            data-reveal
+            style={`transition-delay: ${index * 60}ms`}
+            class:list={[
+              "group relative overflow-hidden rounded-card",
+              index === 0 && "col-span-2 lg:col-span-2 lg:row-span-2",
+            ]}
+          >
+            <Figure
+              src={photo.image}
+              alt={photo.imageAlt ?? ""}
+              focal={photo.focal}
+              ratio={index === 0 ? "4/3" : "3/2"}
+              sizes={
+                index === 0
+                  ? "(min-width: 1024px) 50vw, 100vw"
+                  : "(min-width: 1024px) 25vw, 50vw"
+              }
+              rounded="rounded-card"
+              imgClass="transition-transform duration-700 group-hover:scale-105"
+            />
+
+            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end bg-gradient-to-t from-ink-950/80 to-transparent p-3 pt-10 text-xs font-medium text-cream-50 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100">
+              {photo.imageAlt}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

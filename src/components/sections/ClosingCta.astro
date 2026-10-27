@@ -1,55 +1,153 @@
 ---
 import type { ClosingCtaContent, SiteContent } from "../../content/schemas";
-import { resolveCta } from "../../lib/cta";
-import Button from "../ui/Button.astro";
+import { ui } from "../../i18n/ui";
+import type { Locale } from "../../lib/i18n";
+import CtaLink from "../ui/CtaLink.astro";
+import Doodle from "../ui/Doodle.astro";
+import Icon from "../ui/Icon.astro";
 
 interface Props {
   section: ClosingCtaContent;
   site: SiteContent;
+  locale: Locale;
 }
 
-const { section, site } = Astro.props;
+const { section, site, locale } = Astro.props;
+const strings = ui[locale];
+const wa = site.contact.whatsapp.general;
 ---
 
-<!--
-  The bookend: the hero opens on a short gold rule, so the page closes on one,
-  centred. The actions are the same three audiences the router above routes to,
-  reduced to one button each — a last exit, not a second router. The first is
-  solid and the rest outlined so the primary funnel still reads as primary.
--->
-<section class="bg-surface">
+<section class="relative overflow-hidden bg-ink-950 section-y">
   <div
-    class="mx-auto max-w-3xl px-5 py-16 text-center sm:px-8 sm:py-20 lg:py-24"
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-32 -right-24 h-96 w-96 rounded-full bg-gold-500/15 blur-3xl"
   >
-    <span
-      aria-hidden="true"
-      class="mx-auto mb-6 block h-px w-14 bg-gold-500"
-    ></span>
+  </div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-clay-500/15 blur-3xl"
+  >
+  </div>
 
-    <h2
-      class="font-display text-3xl leading-[1.06] text-balance text-ink-950 sm:text-4xl"
-    >
-      {section.title}
-    </h2>
+  <!-- A dotted arc, drawn once and reused: the one piece of ornament that
+       makes the closing band feel hand-made rather than a plain CTA slab. -->
+  <Doodle
+    name="steam"
+    class="pointer-events-none absolute bottom-6 left-6 hidden h-24 w-24 text-gold-400/35 lg:block"
+  />
+  <Doodle
+    name="beans"
+    class="pointer-events-none absolute top-8 right-[38%] hidden h-20 w-20 rotate-12 text-clay-300/30 sm:block"
+  />
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 400 400"
+    class="pointer-events-none absolute top-1/2 right-[-8rem] hidden h-[30rem] w-[30rem] -translate-y-1/2 text-gold-400/25 lg:block"
+    fill="none"
+    stroke="currentColor"
+  >
+    <circle
+      cx="200"
+      cy="200"
+      r="150"
+      stroke-width="1"
+      stroke-dasharray="2 10"
+      stroke-linecap="round"
+    ></circle>
+    <circle
+      cx="200"
+      cy="200"
+      r="110"
+      stroke-width="1"
+      stroke-dasharray="2 8"
+      stroke-linecap="round"
+    ></circle>
+  </svg>
 
-    {
-      section.body && (
-        <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-600">
+  <div class="container-page relative">
+    <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+      <div>
+        <p class="flex items-center gap-3 text-[0.7rem] font-semibold tracking-[0.22em] text-gold-300 uppercase">
+          <Icon name="sparkles" class="h-4 w-4" />
+          KHAN-Aroma
+        </p>
+
+        <h2 class="mt-4 max-w-xl font-display text-hero text-balance text-cream-50">
+          {section.title}
+        </h2>
+
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-cream-100/80 sm:text-lg">
           {section.body}
         </p>
-      )
-    }
 
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      {
-        section.actions.map((action, index) => (
-          <Button
-            cta={resolveCta(action, site)}
-            variant={index === 0 ? "primary" : "outline"}
-            size="lg"
-          />
-        ))
-      }
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          {
+            section.actions.map((action, index) => (
+              <CtaLink
+                cta={action}
+                site={site}
+                variant={index === 0 ? "gold" : "outlineLight"}
+                size="lg"
+              />
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="rounded-card-lg border border-white/10 bg-white/[0.06] p-6 backdrop-blur-sm sm:p-8">
+        <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-gold-300 uppercase">
+          {site.brand.tagline}
+        </p>
+
+        <dl class="mt-6 space-y-5 text-sm">
+          <div class="flex gap-3">
+            <Icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-gold-300" />
+            <div>
+              <dt class="text-cream-100/50">WhatsApp</dt>
+              <dd class="mt-0.5">
+                <a
+                  href={`https://wa.me/${wa.number}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-semibold text-cream-50 hover:text-gold-300"
+                >
+                  {wa.display}
+                </a>
+              </dd>
+            </div>
+          </div>
+
+          <div class="flex gap-3">
+            <Icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-gold-300" />
+            <div>
+              <dt class="text-cream-100/50">Email</dt>
+              <dd class="mt-0.5">
+                <a
+                  href={`mailto:${site.contact.email}`}
+                  class="font-semibold text-cream-50 hover:text-gold-300"
+                >
+                  {site.contact.email}
+                </a>
+              </dd>
+            </div>
+          </div>
+
+          {
+            site.contact.openingHours && (
+              <div class="flex gap-3">
+                <Icon name="clock" class="mt-0.5 h-4 w-4 shrink-0 text-gold-300" />
+                <div>
+                  <dt class="text-cream-100/50">{strings.contactHours}</dt>
+                  <dd class="mt-0.5 font-medium text-cream-100/85">
+                    {site.contact.openingHours}
+                  </dd>
+                </div>
+              </div>
+            )
+          }
+        </dl>
+      </div>
     </div>
   </div>
 </section>
+

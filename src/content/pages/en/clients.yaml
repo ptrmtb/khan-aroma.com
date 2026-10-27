@@ -1,0 +1,49 @@
+seo:
+  title: "KHAN-Aroma Clients — Cafés, Restaurants, Hotels & F&B Brands"
+  description: "KHAN-Aroma serves cafés, coffee shops, restaurants, hotels, private-label brands, distributors, resellers and new F&B businesses across Indonesia."
+
+pageHero:
+  kicker: "Our clients"
+  title: "KHAN serves a wide range of sectors and clients."
+  body: "Every sector needs something different. What stays the same is our ingredient standard, flavour consistency and dependable supply."
+  photo:
+    image: "/media/front-office-khan.jpeg"
+    imageAlt: "The KHAN-Aroma reception area"
+  primary:
+    label: "Discuss Your Needs"
+    kind: "whatsapp"
+    audience: "b2b"
+    message: "Hello KHAN-Aroma, I would like to discuss my business's ingredient needs."
+
+industries:
+  kicker: "Sectors we serve"
+  title: "From a first café to a hospitality group."
+  body: "We adapt our support to the size and type of your business."
+  items:
+    - title: "Café & coffee shop"
+      body: "Consistent ingredient supply for your business — from powders to coffee beans."
+      icon: "coffee"
+    - title: "Restaurant & hospitality"
+      body: "Reliable ingredients for daily operations, including processed tomato and meat."
+      icon: "utensils"
+    - title: "Custom production & private label"
+      body: "Create your own beverage powder product with an exclusive formula."
+      icon: "factory"
+    - title: "Distributor & reseller"
+      body: "Start your business journey as a KHAN partner."
+      icon: "truck"
+    - title: "New F&B business"
+      body: "Turn your idea into a product customers love."
+      icon: "lightbulb"
+
+closingCta:
+  title: "Become part of the story."
+  body: "Tell us about your business — we will help you find the right ingredients, formula or partnership route."
+  actions:
+    - label: "Contact KHAN"
+      kind: "whatsapp"
+      audience: "general"
+      message: "Hello KHAN-Aroma, I would like to discuss my business's product needs."
+    - label: "See Products"
+      kind: "link"
+      href: "/en/products/"

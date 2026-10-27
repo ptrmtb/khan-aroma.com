@@ -1,14 +1,17 @@
 seo:
   title: "T’RASA by KHAN-Aroma — Minuman Siap Saji"
-  description: "Enam minuman siap saji T’RASA: Coklat Klasik, Kopi Susu Aren, Matcha Strawberry, Taro Senja Ungu, Teh Segar Hijau, dan Teh Serai Tropis. Bisa dipesan satuan, atau jadi mitra booth T’RASA."
+  description: "Enam minuman siap saji T’RASA: Coklat Klasik, Kopi Susu Aren, Matcha Strawberry, Taro Senja Ungu, Teh Segar Hijau, dan Teh Serai Tropis."
 
 # Merek terpisah di bawah KHAN-Aroma, dan hanya untuk minuman siap saji.
-# Bubuk 1 kg, biji kopi, dan popping boba adalah produk KHAN-Aroma — jangan
-# dicampur ke halaman ini.
-intro:
+# Halaman ini sengaja tidak tampil di navigasi (keputusan D1) — tetap hidup
+# untuk pelanggan yang sudah mengenal merek ini, dan ditautkan dari footer.
+pageHero:
   kicker: "Produk siap minum dari KHAN-Aroma"
   title: "Minuman siap saji, tinggal disajikan."
   body: "T’RASA adalah merek minuman siap saji dari KHAN-Aroma. Enam rasa yang sudah dipakai di kafe dan booth mitra, dibuat dengan standar bahan baku yang sama."
+  photo:
+    image: "/media/trasa/hero-poster.webp"
+    imageAlt: "Poster minuman T’RASA by KHAN-Aroma"
   primary:
     label: "Pesan via WhatsApp"
     kind: "whatsapp"
@@ -19,6 +22,7 @@ flavours:
   kicker: "Pilihan rasa"
   title: "Enam minuman T’RASA."
   body: "Semuanya disajikan dingin dengan es, dan bisa dipesan satuan maupun untuk kebutuhan booth."
+  detailBase: "/produk/"
   flavourSlugs:
     - "coklat-klasik"
     - "kopi-susu-aren"
@@ -27,9 +31,8 @@ flavours:
     - "teh-segar-hijau"
     - "teh-serai-tropis"
 
-# Teks dari klien. Klaim penghasilan sudah disetujui pemilik bisnis.
 franchise:
-  kicker: "Peluang Kemitraan T’RASA"
+  kicker: "Kemitraan T’RASA"
   title: "Mulai bisnis minuman dengan modal kecil?"
   amount: "Rp15.000.000"
   amountNote: "Cukup dengan angka ini untuk memulai usaha Anda."
@@ -42,31 +45,15 @@ franchise:
     audience: "reseller"
     message: "Halo KHAN-Aroma, saya tertarik menjadi mitra booth T’RASA dengan modal Rp15.000.000. Mohon informasi lengkapnya."
 
-trustSignals:
-  kicker: "Kenapa T’RASA"
-  title: "Dibuat oleh produsen bahan baku, bukan sekadar merek."
-  points:
-    - title: "Siap disajikan"
-      body: "Minuman sudah diracik, tinggal ditambahkan es dan langsung dijual."
-    - title: "Rasa konsisten"
-      body: "Formula yang sama di setiap penyajian, jadi pelanggan Anda tidak kecewa."
-    - title: "Diproduksi KHAN-Aroma"
-      body: "Standar bahan bakunya sama dengan yang kami pasok ke kafe dan restoran."
-    - title: "Bisa dijual lagi"
-      body: "Terbuka untuk reseller yang ingin menjual T’RASA di kotanya."
-
 closingCta:
-  title: "Mau beli, atau buka booth sendiri?"
-  body: "Pesan langsung lewat WhatsApp, atau tanyakan paket kemitraan booth T’RASA."
+  title: "Coba T’RASA di booth mitra terdekat."
+  body: "Atau tanyakan langsung ke tim kami untuk pemesanan dan peluang kemitraan."
   actions:
-    - label: "Pesan via WhatsApp"
+    - label: "Pesan T’RASA"
       kind: "whatsapp"
       audience: "b2c"
       message: "Halo KHAN-Aroma, saya ingin pesan minuman T’RASA."
-    # TODO(konfirmasi): jadikan kind "link" dan isi href-nya begitu URL toko Shopee sudah ada.
-    - label: "Belanja di Shopee"
-      kind: "placeholder"
-    - label: "Konsultasi Kemitraan"
+    - label: "Jadi Mitra T’RASA"
       kind: "whatsapp"
       audience: "reseller"
-      message: "Halo KHAN-Aroma, saya ingin konsultasi soal kemitraan booth T’RASA."
+      message: "Halo KHAN-Aroma, saya tertarik menjadi mitra booth T’RASA."

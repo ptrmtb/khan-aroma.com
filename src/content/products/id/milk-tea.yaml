@@ -1,0 +1,10 @@
+brand: khan
+division: beverage
+name: Milk Tea
+note: Teh susu
+line: Blended Powder
+status: available
+presentation: cutout
+tint: "#a97142"
+order: 24
+featured: false

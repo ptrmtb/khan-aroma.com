@@ -5,6 +5,12 @@ import { z } from "astro/zod";
  *
  * Kept in their own module so components and pages can import the inferred
  * types without importing the collection config.
+ *
+ * The page model is block-based: every block below `seo` is optional, so a
+ * page declares only the bands it actually has. The blocks were shaped by the
+ * client's positioning deck (docs/KHAN_Website_Positioning_and_Content_
+ * Direction.pptx), so the wording an editor sees in the CMS matches the
+ * wording the client used.
  */
 
 export const ctaSchema = z.object({
@@ -21,136 +27,239 @@ export const ctaSchema = z.object({
 });
 
 /**
- * A flavour in the catalogue: one T'RASA 1 kg pack.
+ * One image, with the alt text and focal point the components need.
  *
- * There is no `slug` field — the slug *is* the filename, e.g.
- * `src/content/products/id/dark-chocolate.yaml` → `dark-chocolate`, which
- * `getCatalogue()` attaches when it reads the collection. The packs are shown
- * as cut-out physical objects rather than flat mockups, so `image` points at a
- * cut-out.
+ * `focal` is a CSS `object-position` for photographs whose subject sits off
+ * centre once a fixed slot crops them, e.g. `center 62%`.
  */
-export const productSchema = z.object({
-  /**
-   * Which brand the product belongs to. This is a real distinction, not a tag:
-   * the 1 kg powders, the beans and the boba are KHAN-Aroma ingredients, while
-   * the ready-to-drink line is T'RASA. It drives which page a product appears
-   * on, and the two brands are art-directed differently (see `presentation`).
-   */
-  brand: z.enum(["khan", "trasa"]).default("khan"),
-  name: z.string(),
-  /** Short flavour note, e.g. "Cokelat pekat". Used on the shelf and on cards. */
-  note: z.string(),
-  /** Groups the list page, e.g. "Tea series". */
-  category: z.string(),
-  /**
-   * How the product's art is shot, which decides how it is framed.
-   *
-   * `cutout` is a pack whose background has been removed — it is treated as a
-   * physical object standing on a shelf, and gets a tint bloom behind it.
-   * `photo` is a photograph or a product shot with its own background, so it
-   * fills a fixed frame instead of floating.
-   */
-  presentation: z.enum(["cutout", "photo"]).default("cutout"),
-  /** Cut-out packshot or product photograph, `/media/products/...`. */
+export const photoSchema = z.object({
   image: z.string(),
   imageAlt: z.string().optional(),
-  /** Flavour colour: drives the bloom behind the pack and the active tab rule. */
-  tint: z.string(),
-  /** Contextual order CTA, shown wherever this flavour appears. */
-  cta: ctaSchema,
-  /** Sort order on the list page; lower first. */
-  order: z.number().default(0),
-  /**
-   * Detail-page copy. Every field is optional, so a flavour can be listed
-   * before its long-form copy has been written.
-   */
-  summary: z.string().optional(),
-  taste: z.string().optional(),
-  aroma: z.string().optional(),
-  /** How it is usually served, e.g. "Panas", "Dingin". */
-  servedAs: z.array(z.string()).optional(),
-  /** Menu ideas for the detail page. */
-  usage: z.array(z.string()).optional(),
-});
-
-/**
- * One shot in a market slide. A market shows up to four, cross-fading through
- * them as its run goes on, so the photography carries the pitch instead of a
- * single still.
- */
-export const marketPhotoSchema = z.object({
-  image: z.string(),
-  imageAlt: z.string().optional(),
-  /**
-   * CSS `object-position` for shots whose subject sits off-centre once the
-   * frame crops them, e.g. `center 62%`. Defaults to `center`.
-   */
   focal: z.string().optional(),
 });
 
 /**
- * One market the home hero routes to, rendered as a full-bleed slide.
+ * A product: one SKU in the catalogue.
  *
- * The slide carries the whole pitch for that audience — kicker, promise, art
- * and its own CTAs — so the old buried audience row is no longer needed.
+ * The taxonomy is the client's, from the deck: a **division** (KHAN Beverage /
+ * KHAN Food), then a **line** inside it (Blended Powder, Tea-Based Powder,
+ * Toppings, Coffee, Fruit-Based, Syrup / Omigyu, Paradiso Tomato, Granola &
+ * Muesli, IQF Fruits). `range` keeps the older retail grouping — Premium
+ * Powder, Premium Beans, Popping Boba — as a badge on the cards, because those
+ * names are product-line names and are not translated.
+ *
+ * `image` is optional on purpose: the deck lists roughly forty SKUs and only a
+ * handful have photography. A product without a picture renders as a tinted
+ * typographic tile rather than blocking the catalogue.
  */
-export const marketSchema = z.object({
-  /** Anchor slug: the slide gets `id="hero-panel-<slug>"`, which the nav links to. */
-  slug: z.string(),
-  /** Short label for the selector above the slides, e.g. "Maklon". */
-  tabLabel: z.string(),
-  /** Eyebrow that names the audience. */
+export const productSchema = z.object({
+  brand: z.enum(["khan", "trasa"]).default("khan"),
+  division: z.enum(["beverage", "food"]).default("beverage"),
+  name: z.string(),
+  /** Short flavour note, e.g. "Cokelat pekat". */
+  note: z.string(),
+  /** Category inside the division, e.g. "Tea-Based Powder". */
+  line: z.string(),
+  /** Retail grouping badge, e.g. "Premium Powder". Not translated. */
+  range: z.string().optional(),
+  /** `coming-soon` renders a "Segera hadir" badge and no order CTA. */
+  status: z.enum(["available", "coming-soon"]).default("available"),
+  /**
+   * How the product's art is shot, which decides how it is framed.
+   * `cutout` is a pack whose background has been removed — a physical object
+   * that gets a tint bloom behind it. `photo` is a photograph or a product shot
+   * with its own background, so it fills a fixed frame instead of floating.
+   */
+  presentation: z.enum(["cutout", "photo"]).default("cutout"),
+  /** Cut-out packshot or product photograph, `/media/products/...`. */
+  image: z.string().optional(),
+  imageAlt: z.string().optional(),
+  /** Flavour colour: drives the bloom behind the pack and the card accent. */
+  tint: z.string().default("#c8891b"),
+  /** Contextual order CTA. Falls back to the sitewide WhatsApp CTA. */
+  cta: ctaSchema.optional(),
+  /** Sort order inside its line; lower first. */
+  order: z.number().default(0),
+  /** Shown on the home featured shelf. */
+  featured: z.boolean().default(false),
+  /**
+   * Detail-page copy. A product gets a detail page when `summary` exists;
+   * without it the card sends the visitor straight to WhatsApp, which is
+   * better than shipping forty thin pages.
+   */
+  summary: z.string().optional(),
+  taste: z.string().optional(),
+  aroma: z.string().optional(),
+  servedAs: z.array(z.string()).optional(),
+  usage: z.array(z.string()).optional(),
+  /** Short spec rows, e.g. pack size, origin, storage. */
+  specs: z
+    .array(z.object({ label: z.string(), value: z.string() }))
+    .optional(),
+});
+
+/* -------------------------------------------------------------------------
+   Page blocks
+   ------------------------------------------------------------------------- */
+
+/** One slide of the home hero. A full-bleed photograph with the pitch on it. */
+export const heroSlideSchema = z.object({
+  image: z.string(),
+  imageAlt: z.string().optional(),
+  /** CSS object-position for shots whose subject is off centre once cropped. */
+  focal: z.string().optional(),
   kicker: z.string(),
   title: z.string(),
-  body: z.string(),
-  /** One to four shots. The first is the one that loads eagerly. */
-  photos: z.array(marketPhotoSchema).min(1).max(4),
+  body: z.string().optional(),
   primary: ctaSchema,
   secondary: ctaSchema.optional(),
 });
 
 export const heroSchema = z.object({
-  /** Small brand label above the product stage, e.g. "T'RASA by KHAN-Aroma". */
-  stageLabel: z.string(),
-  headline: z.string(),
-  subheadline: z.string(),
-  /**
-   * The audience router: one slide per market, in the order they should be
-   * seen. This order also drives the selector and the header nav.
-   */
-  markets: z.array(marketSchema).min(1),
-  marketCarousel: z.object({
-    autoAdvance: z.boolean().default(true),
-    /**
-     * The whole run for one market. A market showing three photos divides it
-     * evenly, so 9000 ms is about three seconds a shot.
-     */
-    intervalMs: z.number().default(9000),
-  }),
-  /**
-   * The pack shelf below the router. It advances too, but only where it has to
-   * — a phone, where the row does not fit — and it holds while the router is
-   * still on screen, so the two never animate over each other.
-   *
-   * The packs themselves are not listed here: they are the `products`
-   * collection, read through `getCatalogue()`, so the shelf, the T'RASA band
-   * and the product pages all show one list.
-   */
-  carousel: z.object({
-    autoAdvance: z.boolean().default(true),
-    intervalMs: z.number().default(3500),
-  }),
-});
-
-export const seoSchema = z.object({
-  title: z.string(),
-  description: z.string(),
+  /** Small line above the headline, e.g. the mandatory tagline. */
+  badge: z.string().optional(),
+  slides: z.array(heroSlideSchema).min(1),
+  autoAdvance: z.boolean().default(true),
+  /** Run length per slide. */
+  intervalMs: z.number().default(7000),
 });
 
 /**
- * The Experience Centre band: the B2B differentiator, carried by the copy the
- * client supplied and by the order a session actually runs in.
+ * One card in the three-path router under the hero: B2B, B2C, Reseller.
+ * The deck calls these the three ways a visitor can work with KHAN.
  */
+export const audienceCardSchema = z.object({
+  title: z.string(),
+  body: z.string(),
+  image: z.string().optional(),
+  imageAlt: z.string().optional(),
+  cta: ctaSchema,
+});
+
+export const audiencePathsSchema = z.object({
+  kicker: z.string(),
+  title: z.string(),
+  body: z.string().optional(),
+  items: z.array(audienceCardSchema).min(1).max(4),
+});
+
+/** One titled point. Used by pillars, point grids and industry lists. */
+export const pointSchema = z.object({
+  title: z.string(),
+  body: z.string(),
+  /** Icon key from src/components/ui/Icon.astro. */
+  icon: z.string().optional(),
+  /** Optional photograph, for cards that lead with an image. */
+  image: z.string().optional(),
+  imageAlt: z.string().optional(),
+});
+
+/** "Apa yang KHAN Sediakan" — three image cards. */
+export const pillarsSchema = z.object({
+  kicker: z.string(),
+  title: z.string(),
+  body: z.string().optional(),
+  items: z.array(pointSchema).min(1).max(4),
+});
+
+/**
+ * The customer journey from the deck: Discover → Explore → Develop → Produce →
+ * Grow. Rendered as a track with a drawn path, so the number of steps is
+ * content, not layout.
+ */
+export const journeyStepSchema = z.object({
+  title: z.string(),
+  body: z.string(),
+  icon: z.string().optional(),
+});
+
+export const journeySchema = z.object({
+  kicker: z.string(),
+  title: z.string(),
+  body: z.string().optional(),
+  steps: z.array(journeyStepSchema).min(3).max(6),
+});
+
+/**
+ * The KHAN Beverage / KHAN Food showcase. The products themselves come from
+ * the collection, so this block only supplies the framing copy and the two
+ * division labels the client uses.
+ */
+export const showcaseDivisionSchema = z.object({
+  key: z.enum(["beverage", "food"]),
+  label: z.string(),
+  body: z.string().optional(),
+});
+
+export const showcaseSchema = z.object({
+  kicker: z.string(),
+  title: z.string(),
+  body: z.string().optional(),
+  divisions: z.array(showcaseDivisionSchema).min(1).max(2),
+  cta: ctaSchema.optional(),
+});
+
+/** One grade on the private-label page: pilot, standard, mass. */
+export const productionTierSchema = z.object({
+  name: z.string(),
+  range: z.string(),
+  body: z.string(),
+  icon: z.string().optional(),
+});
+
+export const productionTiersSchema = z.object({
+  kicker: z.string(),
+  title: z.string(),
+  body: z.string().optional(),
+  tiers: z.array(productionTierSchema).min(1),
+});
+
+/**
+ * A large photograph beside a run of copy, with an optional second, smaller
+ * photograph overlapping it. The workhorse band of the new design.
+ */
+export const featureSplitSchema = z.object({
+  kicker: z.string().optional(),
+  title: z.string(),
+  body: z.string(),
+  bullets: z.array(z.string()).optional(),
+  photo: photoSchema,
+  /** Smaller overlapping shot, e.g. a detail of the room above. */
+  secondaryPhoto: photoSchema.optional(),
+  cta: ctaSchema.optional(),
+  /** Put the photograph on the right instead of the left. */
+  reverse: z.boolean().default(false),
+  /** Optional `id` so navigation can deep-link to this band. */
+  anchor: z.string().optional(),
+});
+
+/** "Industries served" — the five sectors from the clients slide. */
+export const industriesSchema = z.object({
+  kicker: z.string(),
+  title: z.string(),
+  body: z.string().optional(),
+  items: z.array(pointSchema).min(1),
+});
+
+/** A photo gallery with captions, used for the production facility. */
+export const gallerySchema = z.object({
+  kicker: z.string().optional(),
+  title: z.string().optional(),
+  body: z.string().optional(),
+  photos: z.array(photoSchema).min(1),
+});
+
+/** A run of short, titled points with an icon each. */
+export const pointGridSchema = z.object({
+  kicker: z.string().optional(),
+  title: z.string(),
+  body: z.string().optional(),
+  items: z.array(pointSchema).min(1),
+  /** `cards` draws surfaces, `rules` uses the hairline treatment. */
+  style: z.enum(["cards", "rules"]).default("cards"),
+});
+
+/** The Experience Centre band: the B2B differentiator. */
 export const experienceCentreSchema = z.object({
   kicker: z.string(),
   title: z.string(),
@@ -158,93 +267,11 @@ export const experienceCentreSchema = z.object({
   body: z.string(),
   /** What a session covers, in the order it happens. */
   steps: z.array(z.string()).min(1),
-  /** `marketPhotoSchema` is the same shape: image path, alt, optional focal. */
-  photo: marketPhotoSchema.optional(),
+  photo: photoSchema.optional(),
   primary: ctaSchema,
 });
 
-/**
- * The T'RASA band. It refers to the hero's flavours by slug instead of
- * restating them, so the pack art, the tint and the order CTA are declared
- * exactly once — in `hero.products`.
- */
-export const trasaSpotlightSchema = z.object({
-  kicker: z.string(),
-  title: z.string(),
-  body: z.string(),
-  /** Slugs drawn from `hero.products`. Unknown slugs are skipped. */
-  flavourSlugs: z.array(z.string()).min(1),
-  primary: ctaSchema,
-  /** The marketplace link, still a placeholder until the store URL exists. */
-  secondary: ctaSchema.optional(),
-});
-
-/** One titled point in a `pointGrid`. */
-export const pointSchema = z.object({
-  title: z.string(),
-  body: z.string(),
-});
-
-/**
- * A grid of short, titled points. The "Keunggulan KHAN" credibility row on the
- * home page and the "what you get" grid on the Maklon page are the same shape,
- * so they share one schema and one component, differing only by tone.
- *
- * Deliberately claim-free: no halal statement may appear in one of these until
- * a certificate number and issuing body are confirmed, because the live site
- * still says "on proses".
- */
-export const pointGridSchema = z.object({
-  kicker: z.string(),
-  title: z.string(),
-  body: z.string().optional(),
-  points: z.array(pointSchema).min(1),
-});
-
-/** The bottom-of-page exit: the same three audiences, one button each. */
-export const closingCtaSchema = z.object({
-  title: z.string(),
-  body: z.string().optional(),
-  actions: z.array(ctaSchema).min(1),
-});
-
-/**
- * The opener for an inner page: eyebrow, `h1`, promise and the two calls to
- * action. Deliberately typographic — the photography we own is portrait and
- * the home hero already spends it, so an inner page opens on type instead of
- * on a second crop of the same photo.
- */
-export const pageIntroSchema = z.object({
-  kicker: z.string(),
-  title: z.string(),
-  body: z.string(),
-  primary: ctaSchema.optional(),
-  secondary: ctaSchema.optional(),
-});
-
-/**
- * The T'RASA partnership offer: a booth, an investment figure and the support
- * that comes with it. It is the same block on `/trasa/` and on `/reseller/`,
- * so the figure and the supporting lines are written down once.
- */
-export const franchiseSchema = z.object({
-  kicker: z.string(),
-  title: z.string(),
-  /** The investment figure, kept as its own field so it can be set large. */
-  amount: z.string(),
-  amountNote: z.string().optional(),
-  /** Supporting lines, in the order they should be read. */
-  points: z.array(z.string()).min(1),
-  /** The booth photograph. Still to be supplied — the block renders without it. */
-  photo: marketPhotoSchema.optional(),
-  primary: ctaSchema,
-});
-
-/**
- * Straight body copy: an optional eyebrow and heading over a run of
- * paragraphs. Used for the company story, the vision statement and the privacy
- * policy — pages whose whole content is prose rather than cards or a grid.
- */
+/** Straight body copy: an eyebrow, a heading and paragraphs. */
 export const proseSchema = z.object({
   kicker: z.string().optional(),
   title: z.string().optional(),
@@ -252,15 +279,25 @@ export const proseSchema = z.object({
 });
 
 /**
- * The contact band's copy. The details themselves — address, email, the four
- * WhatsApp numbers, the socials — are read from `site.yaml` rather than being
- * repeated here, so there is one place to change a phone number.
+ * The band at the top of every inner page: breadcrumb, heading, intro and —
+ * where there is a photograph — a full-width image with the copy over it.
  */
+export const pageHeroSchema = z.object({
+  kicker: z.string().optional(),
+  title: z.string(),
+  body: z.string().optional(),
+  photo: photoSchema.optional(),
+  primary: ctaSchema.optional(),
+  secondary: ctaSchema.optional(),
+  /** `photo` puts the copy over the image; `plain` is a cream band. */
+  style: z.enum(["photo", "plain"]).default("photo"),
+});
+
+/** The contact band's copy. Details come from `site.yaml`. */
 export const contactSchema = z.object({
   kicker: z.string(),
   title: z.string(),
   body: z.string().optional(),
-  /** Closes the block, e.g. "We reply during working hours". */
   note: z.string().optional(),
 });
 
@@ -272,18 +309,13 @@ export const processSchema = z.object({
   steps: z.array(z.object({ title: z.string(), body: z.string() })).min(1),
 });
 
-/**
- * The flavour catalogue as cards. It refers to `hero.products` by slug for the
- * same reason the home spotlight band does: the pack art, the flavour note and
- * the order CTA are declared once, and a new flavour appears everywhere by
- * being added to that one list.
- */
+/** The catalogue as cards, referring to products by slug. */
 export const flavourGridSchema = z.object({
   kicker: z.string(),
   title: z.string(),
   body: z.string().optional(),
-  /** Slugs drawn from `hero.products`. Unknown slugs are skipped. */
   flavourSlugs: z.array(z.string()).min(1),
+  detailBase: z.string().optional(),
 });
 
 /** The questions the sales team is asked most often. */
@@ -291,61 +323,85 @@ export const faqSchema = z.object({
   kicker: z.string(),
   title: z.string(),
   body: z.string().optional(),
-  items: z.array(z.object({ question: z.string(), answer: z.string() })).min(1),
+  items: z
+    .array(z.object({ question: z.string(), answer: z.string() }))
+    .min(1),
+});
+
+/** The closing call to action, above the footer. */
+export const closingCtaSchema = z.object({
+  title: z.string(),
+  body: z.string(),
+  actions: z.array(ctaSchema).min(1),
+});
+
+/** The T'RASA booth offer, kept for the archived brand page. */
+export const franchiseSchema = z.object({
+  kicker: z.string(),
+  title: z.string(),
+  amount: z.string(),
+  amountNote: z.string().optional(),
+  points: z.array(z.string()).min(1),
+  photo: photoSchema.optional(),
+  primary: ctaSchema,
 });
 
 /**
- * Page singletons, one file per locale: `src/content/pages/{locale}/{slug}.yaml`
+ * Page singletons, one file per locale:
+ * `src/content/pages/{locale}/{slug}.yaml`
  *
  * Every block below the SEO pair is optional, so a page declares only the
- * sections it actually has. The blocks are shared between pages on purpose:
- * the home page's router, the Maklon page and later routes are built from the
- * same handful of shapes.
+ * sections it actually has.
  */
 export const pageSchema = z.object({
-  seo: seoSchema,
+  seo: z.object({ title: z.string(), description: z.string() }),
   hero: heroSchema.optional(),
-  intro: pageIntroSchema.optional(),
-  prose: proseSchema.optional(),
-  /** The vision statement, set apart from the story that precedes it. */
-  vision: proseSchema.optional(),
+  /** The photo band an inner page opens with. */
+  pageHero: pageHeroSchema.optional(),
+  pillars: pillarsSchema.optional(),
+  audiencePaths: audiencePathsSchema.optional(),
+  showcase: showcaseSchema.optional(),
+  journey: journeySchema.optional(),
+  feature: featureSplitSchema.optional(),
+  /** A second split band, because About and Maklon both need two. */
+  feature2: featureSplitSchema.optional(),
+  industries: industriesSchema.optional(),
+  gallery: gallerySchema.optional(),
+  productionTiers: productionTiersSchema.optional(),
   offer: pointGridSchema.optional(),
   process: processSchema.optional(),
   experienceCentre: experienceCentreSchema.optional(),
-  trasaSpotlight: trasaSpotlightSchema.optional(),
   flavours: flavourGridSchema.optional(),
   franchise: franchiseSchema.optional(),
   trustSignals: pointGridSchema.optional(),
+  prose: proseSchema.optional(),
+  vision: proseSchema.optional(),
   contact: contactSchema.optional(),
   faq: faqSchema.optional(),
   closingCta: closingCtaSchema.optional(),
 });
 
 /**
- * One customer logo for the hero marquee.
- *
- * The logo is optional on purpose: until the real marks arrive the marquee
- * sets the name in type, so no invented logo ever ships and the build never
- * breaks on a missing file.
+ * One customer logo. The logo is optional on purpose: until the real marks
+ * arrive the wall sets the name in type, so no invented logo ever ships.
  */
 export const clientSchema = z.object({
   name: z.string(),
   logo: z.string().optional(),
+  /** Optional one-line descriptor, e.g. "Café & coffee shop". */
+  note: z.string().optional(),
 });
 
 /**
  * A top-level navigation item.
  *
- * `panel` turns the item into a dropdown and names which slice of the catalogue
- * fills it. The products themselves are read from the collection rather than
- * listed here, so adding a product never means editing the navigation.
+ * `panel` turns the item into a dropdown filled from the catalogue.
+ * `children` lists explicit links, for a section that is not a product line.
  */
 export const navItemSchema = z.object({
   label: z.string(),
   href: z.string(),
-  /** Fills the dropdown from the catalogue rather than from this file. */
   panel: z.enum(["products", "drinks"]).optional(),
-  /** Explicit dropdown links, for a section that is not a product line. */
   children: z
     .array(z.object({ label: z.string(), href: z.string() }))
     .optional(),
@@ -368,8 +424,13 @@ export const siteSchema = z.object({
   }),
   contact: z.object({
     email: z.string(),
+    /** Registered office. */
     address: z.string(),
+    /** Factory / operations address, published per client instruction. */
+    facilityAddress: z.string().optional(),
     openingHours: z.string().optional(),
+    mapsUrl: z.string().optional(),
+    facilityMapsUrl: z.string().optional(),
     whatsapp: z.object({
       general: whatsappTargetSchema,
       b2b: whatsappTargetSchema,
@@ -382,14 +443,9 @@ export const siteSchema = z.object({
     linkedin: z.string(),
   }),
   marketplace: z.object({
-    /** Empty string means "not published yet". */
     shopee: z.string(),
     tokopedia: z.string(),
   }),
-  /**
-   * The customer logos in the hero marquee. Defaulted to empty so the hero
-   * still renders if the list is cleared.
-   */
   clients: z.array(clientSchema).default([]),
   nav: z.object({
     id: z.array(navItemSchema),
@@ -398,19 +454,26 @@ export const siteSchema = z.object({
 });
 
 export type Cta = z.infer<typeof ctaSchema>;
+export type Photo = z.infer<typeof photoSchema>;
 export type ProductData = z.infer<typeof productSchema>;
-/** A catalogue entry: the flavour plus the slug taken from its filename. */
+/** A catalogue entry: the SKU plus the slug taken from its filename. */
 export type Product = ProductData & { slug: string };
-export type Market = z.infer<typeof marketSchema>;
-export type MarketPhoto = z.infer<typeof marketPhotoSchema>;
 export type HeroContent = z.infer<typeof heroSchema>;
-export type PageIntroContent = z.infer<typeof pageIntroSchema>;
+export type HeroSlide = z.infer<typeof heroSlideSchema>;
+export type Pillar = z.infer<typeof pointSchema>;
+export type PillarsContent = z.infer<typeof pillarsSchema>;
+export type AudiencePathsContent = z.infer<typeof audiencePathsSchema>;
+export type ShowcaseContent = z.infer<typeof showcaseSchema>;
+export type JourneyContent = z.infer<typeof journeySchema>;
+export type FeatureSplitContent = z.infer<typeof featureSplitSchema>;
+export type IndustriesContent = z.infer<typeof industriesSchema>;
+export type GalleryContent = z.infer<typeof gallerySchema>;
+export type ProductionTiersContent = z.infer<typeof productionTiersSchema>;
 export type ProseContent = z.infer<typeof proseSchema>;
 export type ContactContent = z.infer<typeof contactSchema>;
 export type PointGridContent = z.infer<typeof pointGridSchema>;
 export type ProcessContent = z.infer<typeof processSchema>;
 export type ExperienceCentreContent = z.infer<typeof experienceCentreSchema>;
-export type TrasaSpotlightContent = z.infer<typeof trasaSpotlightSchema>;
 export type FlavourGridContent = z.infer<typeof flavourGridSchema>;
 export type FranchiseContent = z.infer<typeof franchiseSchema>;
 export type FaqContent = z.infer<typeof faqSchema>;
@@ -418,3 +481,4 @@ export type ClosingCtaContent = z.infer<typeof closingCtaSchema>;
 export type ClientLogo = z.infer<typeof clientSchema>;
 export type SiteContent = z.infer<typeof siteSchema>;
 export type PageContent = z.infer<typeof pageSchema>;
+

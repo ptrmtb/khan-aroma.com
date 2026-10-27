@@ -1,86 +1,101 @@
 seo:
-  title: "Reseller & Partnership — KHAN-Aroma Drink Powder & T’RASA Booths"
-  description: "Become a reseller for KHAN-Aroma drink powder, coffee beans and popping boba — or open a T’RASA booth with the Rp15.000.000 partnership package."
+  title: "Reseller & Distributor Programme — KHAN-Aroma"
+  description: "Grow your business with KHAN-Aroma: a broad portfolio, consistent quality, partner pricing and product support for resellers and distributors."
 
-intro:
-  kicker: "Reseller & partnership"
-  title: "Sell a product whose taste is already proven."
-  body: "There are two routes: reselling KHAN-Aroma products in your city, or opening a T’RASA booth with a small-budget package. Both start with one conversation."
+pageHero:
+  kicker: "Distributor & reseller"
+  title: "Grow your business with KHAN products."
+  body: "Become a KHAN partner with partner pricing, a portfolio that is ready to sell, and a team that knows the products."
+  photo:
+    image: "/media/partners/kemitraan-1.webp"
+    imageAlt: "A KHAN-Aroma partner serving customers in their shop"
   primary:
-    label: "Become a reseller"
+    label: "Become a Reseller"
     kind: "whatsapp"
     audience: "reseller"
-    message: "Hello KHAN-Aroma, I am interested in becoming a reseller. Please share the minimum order and partnership details."
+    message: "Hello KHAN-Aroma, I am interested in becoming a reseller. Please share the partnership details."
   secondary:
-    label: "Ask about the programme"
+    label: "Talk to the Reseller Team"
     kind: "whatsapp"
     audience: "reseller"
-    message: "Hello KHAN-Aroma, I would like to ask about the reseller programme."
+    message: "Hello KHAN-Aroma, I would like to consult about the reseller programme."
 
 offer:
-  kicker: "Route one"
-  title: "Reselling KHAN-Aroma products."
-  body: "1 kg drink powders, coffee beans and popping boba that cafés and warungs already use."
-  points:
-    - title: "Partner pricing"
-      body: "Reseller pricing, separate from the single-unit price."
-    - title: "A proven product"
-      body: "Already pouring in cafés, warungs and other partner booths."
-    - title: "Regular supply"
-      body: "Restocking before you run out, so you never turn a customer away."
-    - title: "Three product lines"
-      body: "Premium Powder, Premium Beans and Popping Boba on one account."
+  kicker: "Why partner with KHAN"
+  title: "Five reasons partners choose us."
+  body: "We do more than ship goods. Partners get products they can explain to their customers, and a team they can call with questions."
+  style: "cards"
+  items:
+    - title: "A broad product portfolio"
+      body: "Beverage powders, teas, coffee, toppings and food ingredients in one account."
+      icon: "layers"
+    - title: "Consistent product quality"
+      body: "The same taste in every batch, so your customers are never disappointed."
+      icon: "badge-check"
+    - title: "A competitive business opportunity"
+      body: "Partner pricing and terms designed to keep your margin healthy."
+      icon: "trending-up"
+    - title: "Product knowledge & support"
+      body: "Preparation methods, dosage and menu ideas — we help you explain them."
+      icon: "lightbulb"
+    - title: "Flexible business solutions"
+      body: "From a single carton for market testing to regular supply."
+      icon: "sparkles"
+
+feature:
+  anchor: "distributor"
+  kicker: "Who it is for"
+  title: "Ideal partners."
+  body: "The programme is open to individuals and institutions alike. Each route has its own terms — our reseller team will explain which one fits."
+  bullets:
+    - "Distributors — supply for your region or store network."
+    - "Resellers — resell KHAN products to your own customers."
+    - "Dropshippers — ship directly to the buyer without holding stock."
+    - "Baking and beverage supply stores — complete the shelf with products customers ask for."
+    - "Cafés, kiosks, agents and institutions — regular ingredient requirements."
+  photo:
+    image: "/media/front-office-khan.jpeg"
+    imageAlt: "The KHAN-Aroma reception area"
+  cta:
+    label: "Contact the Reseller Team"
+    kind: "whatsapp"
+    audience: "reseller"
+    message: "Hello KHAN-Aroma, I would like to know which partnership route suits me."
 
 process:
   kicker: "How to join"
   title: "Four steps to becoming a partner."
   steps:
-    - title: "Talk to our team"
-      body: "Tell us your city and what you plan to sell."
-    - title: "Pick the route"
-      body: "Product reseller, a T’RASA booth — or both."
+    - title: "Contact our team"
+      body: "Tell us your city, your type of business and your sales plan."
+    - title: "Choose your route"
+      body: "Distributor, reseller or dropshipper — or a combination that fits."
     - title: "First shipment"
-      body: "We help you put together the product mix for the first order."
+      body: "We help you put together the product mix for your first order."
     - title: "Start selling"
-      body: "You look after customers; we keep the supply coming."
-
-# Client-supplied copy. The earnings claim has the owner's approval.
-franchise:
-  kicker: "Route two"
-  title: "Start a drinks business with a small budget?"
-  amount: "Rp15.000.000"
-  amountNote: "That is enough to get your business started."
-  points:
-    - "Become a T’RASA partner and earn millions a month."
-    - "Guaranteed product quality, affordable pricing, and full support from a professional team."
-  primary:
-    label: "Become a T’RASA partner"
-    kind: "whatsapp"
-    audience: "reseller"
-    message: "Hello KHAN-Aroma, I am interested in becoming a T’RASA booth partner with a Rp15.000.000 investment. Please send the details."
+      body: "You focus on customers; we keep the supply coming."
 
 faq:
   kicker: "FAQ"
-  title: "Questions we are asked most."
+  title: "Questions we are asked most often."
   items:
-    # TODO(konfirmasi): replace the placeholder once the minimum order is agreed.
     - question: "What is the minimum order to become a reseller?"
-      answer: "PLACEHOLDER — the reseller minimum order is not yet set. This figure must be confirmed by the team before the page is published."
-    - question: "Is there a fee to become a product reseller?"
-      answer: "Product reselling has no membership fee — you buy at partner pricing. The T’RASA booth package is a separate route with a Rp15.000.000 investment."
+      answer: "PLACEHOLDER — the reseller MOQ is not yet confirmed. This figure must be approved by the team before publication."
+    - question: "Is there a fee to become a reseller?"
+      answer: "There is no membership fee for product resellers — you buy products at partner pricing."
     - question: "Do I get an exclusive territory?"
-      answer: "PLACEHOLDER — the territory scheme is not yet set. Ask the reseller team for the current terms."
-    - question: "Does the T’RASA booth package include the equipment?"
-      answer: "PLACEHOLDER — the booth package contents are not yet set. Contact the team for what is included."
+      answer: "PLACEHOLDER — the territory scheme is not yet confirmed. Ask the reseller team for the latest terms."
+    - question: "Can I start with a small quantity?"
+      answer: "Yes. Many partners start with a small shipment to test the market before increasing volume."
 
 closingCta:
-  title: "Take the opportunity."
-  body: "Talk to our reseller team — we will tell you which route suits you."
+  title: "Interested in becoming a KHAN partner?"
+  body: "Contact our reseller team — we will explain which route fits you best."
   actions:
-    - label: "Become a reseller"
+    - label: "Become a Reseller"
       kind: "whatsapp"
       audience: "reseller"
-      message: "Hello KHAN-Aroma, I am interested in becoming a reseller. Please share the minimum order and partnership details."
-    - label: "See products"
+      message: "Hello KHAN-Aroma, I am interested in becoming a reseller. Please share the MOQ and partnership details."
+    - label: "See Products"
       kind: "link"
       href: "/en/products/"

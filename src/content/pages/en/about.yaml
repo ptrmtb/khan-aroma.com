@@ -1,57 +1,79 @@
 seo:
   title: "About KHAN-Aroma — PT Kharisma Aroma Nusantara"
-  description: "PT Kharisma Aroma Nusantara (KHAN-Aroma) is a creative partner to the food and beverage ingredient industry: premix powders, premium ingredients, and support from recipe to selling price."
+  description: "PT Kharisma Aroma Nusantara (KHAN) is a trusted partner to the food and beverage ingredient industry: premix powders, premium ingredients, R&D and support through to pricing."
 
-intro:
-  kicker: "About us"
-  title: "A creative partner to the beverage ingredient industry."
-  body: "It began with the craft of making drink powder with an authentic taste. We combine imagination, innovation and experience to solve problems for F&B customers."
+pageHero:
+  kicker: "About KHAN"
+  title: "More than a supplier. Your partner."
+  body: "PT Kharisma Aroma Nusantara (KHAN) supplies food and beverage ingredients and supports F&B businesses from formulation through to production."
+  photo:
+    image: "/media/facility/about-hero.webp"
+    imageAlt: "The KHAN-Aroma production area in Tangerang"
   primary:
-    label: "Free consultation"
+    label: "Free Consultation"
     kind: "whatsapp"
     audience: "b2b"
-    message: "Hello KHAN-Aroma, I would like a consultation about beverage ingredients for my business."
+    message: "Hello KHAN-Aroma, I would like a consultation about food and beverage ingredients for my business."
 
-# Client-supplied copy (§7.2), translated for the English locale.
 prose:
-  title: "Our story"
+  kicker: "Our story"
+  title: "It started with the art of creating flavour."
   paragraphs:
-    - "PT Kharisma Aroma Nusantara (KHAN) is a trusted partner on your F&B journey, and a one-stop solution for creativity in the food and beverage ingredient industry. It began with the craft of making drink powder with an authentic taste; we combine imagination, innovation and experience to give our customers a solution."
-    - "The name KHAN reflects our philosophy: Kharisma (uniqueness), Aroma (richness of taste) and Nusantara (local flavour). KHAN is committed to premix drinks that keep pace with the market while meeting Indonesian taste."
-    - "With precise research, modern technology and a competent team, KHAN helps customers create without limits."
+    - "PT Kharisma Aroma Nusantara (KHAN) is a trusted partner in your F&B business journey. As a “One Stop Solution” for creativity in the food and beverage ingredient industry, we began with the art of creating beverage powders with authentic flavour — combining imagination, innovation and experience to give our customers real solutions."
+    - "The name KHAN reflects our philosophy: Kharisma (uniqueness), Aroma (richness of flavour) and Nusantara (local taste). KHAN is committed to beverage premix products that adapt to the market while meeting Indonesian palates."
+    - "With precise research, current technology and a capable team, KHAN helps customers create without limits."
 
-# The vision (§7.3), translated.
 vision:
   kicker: "Our vision"
   paragraphs:
-    - "To be a trusted partner in creating limitless creativity in the F&B industry, turning imagination into a taste experience that is unique and relevant."
+    - "To be the trusted partner in creating limitless creativity in the F&B industry — turning imagination into a unique and relevant taste experience."
 
-# TODO(konfirmasi): match this to the existing "Keunggulan KHAN" caption once
-# the text is supplied. No halal claim is made here on purpose.
 trustSignals:
-  kicker: "Why KHAN-Aroma"
-  title: "The KHAN advantage"
-  body: "We are more than a supplier. We help design, cost and shepherd your product until it is ready to sell."
-  points:
-    - title: "Consistent taste"
-      body: "The same taste from the first cup to the thousandth."
-    - title: "Innovation & authenticity"
-      body: "Indonesian flavour, developed to keep pace with the market."
-    - title: "A long-term partnership"
-      body: "We stay alongside you, rather than just shipping boxes."
-    - title: "Premium & practical"
-      body: "Ready-to-use product that saves your kitchen time."
-    - title: "Research & technology"
-      body: "Precise R&D and modern technology, handled by a competent team."
+  kicker: "Why KHAN"
+  title: "Five things that set us apart."
+  body: "We do not just sell a product list. What we offer is the certainty that your product can be made, costed and supplied again."
+  style: "cards"
+  items:
+    - title: "A broad product range"
+      body: "Solutions for your F&B business, from beverage powders to food ingredients."
+      icon: "layers"
+    - title: "Proven quality"
+      body: "A dependable process and consistent products in every batch."
+      icon: "badge-check"
+    - title: "High flexibility"
+      body: "Easily adapted to each customer's requirements."
+      icon: "sparkles"
+    - title: "Product development support"
+      body: "Custom formulas and pricing built around your needs."
+      icon: "flask"
+    - title: "Focused on customer satisfaction"
+      body: "We stay involved after your product launches, not only at the point of sale."
+      icon: "heart-handshake"
+
+gallery:
+  kicker: "Where we produce"
+  title: "From mixing to delivery."
+  body: "Ruko Campton Block A No. 8, Sampora, Cisauk, Tangerang. The same five stages for every batch."
+  photos:
+    - image: "/media/facility/pabrik-1.webp"
+      imageAlt: "Production line: operators checking the mixing process"
+    - image: "/media/facility/pabrik-2.webp"
+      imageAlt: "Mixing line: ingredients blended to the formula"
+    - image: "/media/facility/pabrik-3.webp"
+      imageAlt: "QC line: quality testing before packing"
+    - image: "/media/our-product-ready-to-be-shipped.jpeg"
+      imageAlt: "Packing line: products ready for dispatch"
+    - image: "/media/our-product-delivery.jpeg"
+      imageAlt: "Delivery line: KHAN-Aroma products on their way to customers"
 
 closingCta:
-  title: "Not sure which product fits you?"
-  body: "Tell us your target market and target price — we will help you pick the route."
+  title: "Not sure which product fits your business?"
+  body: "Tell us your target market and price target — we will help you find the right path."
   actions:
-    - label: "Free consultation"
+    - label: "Free Consultation"
       kind: "whatsapp"
       audience: "b2b"
-      message: "Hello KHAN-Aroma, I would like a consultation about beverage ingredients for my business."
-    - label: "See products"
+      message: "Hello KHAN-Aroma, I would like a consultation about ingredients for my business."
+    - label: "See Products"
       kind: "link"
       href: "/en/products/"

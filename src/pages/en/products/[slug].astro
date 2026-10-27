@@ -1,7 +1,6 @@
 ---
 import { getEntry } from "astro:content";
 
-import CatalogueGrid from "../../../components/sections/CatalogueGrid.astro";
 import ClosingCta from "../../../components/sections/ClosingCta.astro";
 import ProductDetail from "../../../components/sections/ProductDetail.astro";
 import type { Product } from "../../../content/schemas";
@@ -9,37 +8,29 @@ import { ui } from "../../../i18n/ui";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getCatalogue } from "../../../lib/catalogue";
 
-/**
- * One page per product, for both brands.
- *
- * KHAN-Aroma ingredients and the T'RASA ready-to-drink line share this route
- * because they share a collection and a detail layout. Only the back link, the
- * sibling row and the closing band differ, and those are chosen from
- * `product.brand` below.
- *
- * The drinks deliberately live under `/en/products/` rather than `/en/trasa/`
- * so the legacy `/product/<slug>/` redirects all land somewhere real.
- */
+/** Mirrors /produk/[slug]/: only products with detail copy get a page. */
 export async function getStaticPaths() {
-    const products = await getCatalogue("en");
+  const products = await getCatalogue("en");
 
-    return products.map((product) => ({
-        params: { slug: product.slug },
-        props: {
-            product,
-            // Siblings of the same brand only: a chocolate powder is not an
-            // alternative to a strawberry drink.
-            others: products.filter(
-                (item) =>
-                    item.slug !== product.slug && item.brand === product.brand,
-            ),
-        },
+  return products
+    .filter((product) => Boolean(product.summary))
+    .map((product) => ({
+      params: { slug: product.slug },
+      props: {
+        product,
+        others: products.filter(
+          (item) =>
+            item.slug !== product.slug &&
+            item.brand === product.brand &&
+            Boolean(item.summary),
+        ),
+      },
     }));
 }
 
 const { product, others } = Astro.props as {
-    product: Product;
-    others: Product[];
+  product: Product;
+  others: Product[];
 };
 
 const site = await getEntry("site", "site");
@@ -47,56 +38,34 @@ const cataloguePage = await getEntry("pages", "en/products");
 const trasaPage = await getEntry("pages", "en/trasa");
 
 if (!site || !cataloguePage) {
-    throw new Error(
-        "Missing content: src/content/site/site.yaml or src/content/pages/en/products.yaml",
-    );
+  throw new Error("Missing content: site.yaml or pages/en/products.yaml");
 }
 
 const strings = ui.en;
 const isDrink = product.brand === "trasa";
-
-/** A drink belongs to T'RASA, which the catalogue page does not list. */
 const backHref = isDrink ? "/en/trasa/" : "/en/products/";
 const backLabel = isDrink ? strings.productAllDrinks : strings.productAll;
 const closingCta = isDrink
-    ? (trasaPage?.data.closingCta ?? cataloguePage.data.closingCta)
-    : cataloguePage.data.closingCta;
+  ? (trasaPage?.data.closingCta ?? cataloguePage.data.closingCta)
+  : cataloguePage.data.closingCta;
+const related = others.filter((item) => item.line === product.line);
 ---
 
 <BaseLayout
+  locale="en"
+  site={site.data}
+  title={isDrink ? `${product.name} — T’RASA | KHAN-Aroma` : `${product.name} — KHAN-Aroma`}
+  description={product.summary ?? product.note}
+>
+  <ProductDetail
+    product={product}
     locale="en"
     site={site.data}
-    title={isDrink
-        ? `${product.name} — T’RASA | KHAN-Aroma`
-        : `${product.name} — KHAN-Aroma`}
-    description={product.summary ?? product.note}
->
-    <ProductDetail
-        product={product}
-        locale="en"
-        site={site.data}
-        backHref={backHref}
-        backLabel={backLabel}
-    />
+    backHref={backHref}
+    backLabel={backLabel}
+    related={related}
+    detailBase="/en/products/"
+  />
 
-    {
-        others.length > 0 && (
-            <CatalogueGrid
-                products={others}
-                site={site.data}
-                locale="en"
-                detailBase="/en/products/"
-                title={strings.productOtherFlavours}
-            />
-        )
-    }
-
-    {
-        closingCta && (
-            <ClosingCta
-                section={closingCta}
-                site={site.data}
-            />
-        )
-    }
+  {closingCta && <ClosingCta section={closingCta} site={site.data} locale="en" />}
 </BaseLayout>

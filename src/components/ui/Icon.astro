@@ -1,0 +1,118 @@
+---
+import {
+  ArrowRight,
+  Award,
+  BadgeCheck,
+  Beaker,
+  Building,
+  Check,
+  ChefHat,
+  ChevronRight,
+  Clock,
+  Coffee,
+  CupSoda,
+  Droplets,
+  Factory,
+  FlaskConical,
+  Handshake,
+  HeartHandshake,
+  Layers,
+  Leaf,
+  Lightbulb,
+  Mail,
+  MapPin,
+  Menu,
+  Package,
+  Pause,
+  Phone,
+  Play,
+  Quote,
+  Search,
+  ShieldCheck,
+  Snowflake,
+  Sparkles,
+  Star,
+  Store,
+  Target,
+  TrendingUp,
+  Truck,
+  Users,
+  Utensils,
+  Wheat,
+  X,
+} from "@lucide/astro";
+
+/**
+ * Icon registry.
+ *
+ * Content refers to icons by short key (`icon: "flask"`), so an editor never
+ * types a component name and a typo cannot break the build — an unknown key
+ * falls back to a neutral mark. Keys are the ones used in the content files.
+ */
+const icons = {
+  "arrow-right": ArrowRight,
+  award: Award,
+  "badge-check": BadgeCheck,
+  beaker: Beaker,
+  building: Building,
+  check: Check,
+  "chef-hat": ChefHat,
+  "chevron-right": ChevronRight,
+  clock: Clock,
+  coffee: Coffee,
+  "cup-soda": CupSoda,
+  droplets: Droplets,
+  factory: Factory,
+  flask: FlaskConical,
+  handshake: Handshake,
+  "heart-handshake": HeartHandshake,
+  layers: Layers,
+  leaf: Leaf,
+  lightbulb: Lightbulb,
+  mail: Mail,
+  "map-pin": MapPin,
+  menu: Menu,
+  package: Package,
+  pause: Pause,
+  phone: Phone,
+  play: Play,
+  quote: Quote,
+  search: Search,
+  shield: ShieldCheck,
+  snowflake: Snowflake,
+  sparkles: Sparkles,
+  star: Star,
+  store: Store,
+  target: Target,
+  "trending-up": TrendingUp,
+  truck: Truck,
+  users: Users,
+  utensils: Utensils,
+  wheat: Wheat,
+  x: X,
+} as const;
+
+interface Props {
+  name?: string;
+  class?: string;
+  size?: number;
+  strokeWidth?: number;
+}
+
+const {
+  name,
+  class: className = "h-5 w-5",
+  size,
+  strokeWidth = 1.6,
+} = Astro.props;
+
+const Component =
+  (name && icons[name as keyof typeof icons]) || Sparkles;
+---
+
+<Component
+  class={className}
+  size={size}
+  stroke-width={strokeWidth}
+  aria-hidden="true"
+/>

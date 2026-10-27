@@ -1,23 +1,26 @@
-brand: "trasa"
-name: "Kopi Susu Aren T’Rasa"
-note: "Palm sugar milk coffee"
-category: "Ready to drink"
-presentation: "photo"
-order: 120
-tint: "#8a5a2b"
-image: "/media/trasa/drinks/kopi-susu-aren.webp"
-imageAlt: "A glass of Kopi Susu Aren T’Rasa over ice"
-summary: "Milk coffee with palm sugar, served iced."
-taste: "Sweet milk coffee with a clear palm-sugar note."
-aroma: "Coffee and palm sugar."
-servedAs:
-  - "Iced"
-usage:
-  - "The milk coffee at a partner booth."
-  - "A morning staple."
-  - "A companion to snacks."
+brand: trasa
+division: beverage
+name: Kopi Susu Aren T’Rasa
+note: Ready to drink
+line: Ready to Drink
+status: available
+presentation: photo
+image: /media/trasa/drinks/kopi-susu-aren.webp
+imageAlt: A glass of Kopi Susu Aren T’Rasa over ice
+tint: "#6b4a2f"
 cta:
-  label: "Order Kopi Susu Aren"
-  kind: "whatsapp"
-  audience: "b2c"
-  message: "Hello KHAN-Aroma, I would like to order Kopi Susu Aren T’Rasa."
+  label: Order Kopi Susu Aren
+  kind: whatsapp
+  audience: b2c
+  message: Hello KHAN-Aroma, I would like to order Kopi Susu Aren T’Rasa.
+order: 104
+featured: false
+summary: Milk coffee with palm sugar, served iced.
+taste: Sweet milk coffee with a clear palm-sugar note.
+aroma: Coffee and palm sugar.
+servedAs:
+  - Iced
+usage:
+  - The milk coffee at a partner booth.
+  - A morning staple.
+  - A companion to snacks.

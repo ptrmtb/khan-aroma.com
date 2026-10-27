@@ -1,0 +1,60 @@
+---
+import type { PillarsContent } from "../../content/schemas";
+import Figure from "../ui/Figure.astro";
+import Icon from "../ui/Icon.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+interface Props {
+  section: PillarsContent;
+}
+
+const { section } = Astro.props;
+---
+
+<section class="section-y bg-canvas">
+  <div class="container-page">
+    <SectionHeading
+      kicker={section.kicker}
+      title={section.title}
+      body={section.body}
+      align="center"
+    />
+
+    <ul class="mt-12 grid gap-6 md:grid-cols-3">
+      {
+        section.items.map((item, index) => (
+          <li
+            data-reveal
+            style={`transition-delay: ${index * 70}ms`}
+            class="group flex flex-col overflow-hidden rounded-card-lg border border-line bg-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+          >
+            {item.image && (
+              <Figure
+                src={item.image}
+                alt={item.imageAlt ?? item.title}
+                ratio="3/2"
+                sizes="(min-width: 768px) 33vw, 100vw"
+                rounded="rounded-none"
+                class="border-b border-line"
+              />
+            )}
+
+            <div class="relative flex flex-1 flex-col p-6 pt-8 sm:p-7">
+              <span class="absolute -top-7 left-6 grid h-14 w-14 place-items-center rounded-2xl border border-line bg-cream-50 text-clay-600 shadow-sm sm:left-7">
+                <Icon name={item.icon} class="h-6 w-6" />
+              </span>
+
+              <h3 class="mt-2 font-display text-2xl leading-snug text-ink-950">
+                {item.title}
+              </h3>
+
+              <p class="mt-3 text-sm leading-relaxed text-ink-600">
+                {item.body}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

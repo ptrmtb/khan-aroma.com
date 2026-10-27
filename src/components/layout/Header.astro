@@ -21,8 +21,8 @@ const logo = optionalMedia(site.brand.logoLockup);
 const whatsapp = waLink(
   site.contact.whatsapp.general.number,
   locale === "id"
-    ? "Halo KHAN-Aroma, saya ingin bertanya."
-    : "Hello KHAN-Aroma, I have a question.",
+    ? "Halo KHAN-Aroma, saya ingin berkonsultasi."
+    : "Hello KHAN-Aroma, I would like a consultation.",
 );
 
 const otherLocale: Locale = locale === "id" ? "en" : "id";
@@ -34,12 +34,19 @@ const languageHref = switchLocalePath(
 ---
 
 <header
-  class="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur-md"
+  class="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-md transition-shadow duration-300 data-[scrolled]:shadow-[0_18px_40px_-32px_rgba(32,26,20,0.45)]"
   style="padding-top: env(safe-area-inset-top)"
+  data-header
 >
+  <!-- A three-stop brand rule: the one place gold, clay and leaf appear
+       together, at three pixels tall. -->
   <div
-    class="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8"
+    aria-hidden="true"
+    class="h-0.5 bg-gradient-to-r from-gold-400 via-clay-500 to-leaf-500"
   >
+  </div>
+
+  <div class="container-page grid h-16 grid-cols-[auto_1fr_auto] items-center gap-4 lg:h-[4.75rem]">
     <a
       href={localePath(locale, "/")}
       class="flex shrink-0 items-center gap-3"
@@ -50,17 +57,18 @@ const languageHref = switchLocalePath(
           <Image
             src={logo}
             alt={site.brand.legalName}
-            width={240}
-            class="h-9 w-auto sm:h-10"
+            width={260}
+            class="h-8 w-auto sm:h-9 lg:h-10"
           />
         ) : (
-          <span class="text-lg font-semibold tracking-tight text-ink-950">
+          <span class="font-display text-xl tracking-tight text-ink-950">
             {site.brand.shortName}
           </span>
         )
       }
     </a>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+
+    <div class="flex justify-center">
       <MainNav
         locale={locale}
         site={site}
@@ -69,14 +77,10 @@ const languageHref = switchLocalePath(
 
     <div class="flex shrink-0 items-center gap-2">
       <!-- Language picker: the trigger names the language being read, the panel
-           lists the one it can be switched to. A <details> rather than a hover
-           panel, because this site is read on phones — a hover-only control
-           cannot be opened with a thumb, and there is no JavaScript here that
-           could close it again either. -->
+           lists the one it can switch to. A <details> rather than a hover
+           panel, because this site is read on phones. -->
       <details class="group relative">
-        <summary
-          class="flex cursor-pointer list-none items-center gap-1.5 rounded-pill border border-line py-1.5 pr-2 pl-2 text-xs font-semibold tracking-wider text-ink-600 uppercase transition-colors duration-200 hover:border-ink-950 hover:text-ink-950 [&::-webkit-details-marker]:hidden"
-        >
+        <summary class="flex cursor-pointer list-none items-center gap-1.5 rounded-pill border border-line py-1.5 pr-2 pl-2 text-[0.7rem] font-semibold tracking-wider text-ink-600 uppercase transition-colors duration-200 hover:border-ink-950 hover:text-ink-950 [&::-webkit-details-marker]:hidden">
           <Flag locale={locale} />
           {strings.langName}
           <svg
@@ -84,11 +88,7 @@ const languageHref = switchLocalePath(
             aria-hidden="true"
             class="h-3 w-3 fill-none stroke-current stroke-[2.5] transition-transform duration-200 group-open:rotate-180"
           >
-            <path
-              d="m6 9 6 6 6-6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
+            <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </summary>
 
@@ -97,7 +97,7 @@ const languageHref = switchLocalePath(
           hreflang={otherLocale}
           lang={otherLocale}
           aria-label={strings.langSwitchLabel}
-          class="absolute top-full right-0 z-40 mt-2 flex w-max items-center gap-2 rounded-card border border-line bg-surface px-3 py-2 text-xs font-semibold tracking-wider text-ink-600 uppercase shadow-sm transition-colors duration-200 hover:border-ink-950 hover:text-ink-950"
+          class="absolute top-full right-0 z-50 mt-2 flex w-max items-center gap-2 rounded-card border border-line bg-surface px-3 py-2 text-[0.7rem] font-semibold tracking-wider text-ink-600 uppercase shadow-lift transition-colors duration-200 hover:border-ink-950 hover:text-ink-950"
         >
           <Flag locale={otherLocale} />
           {ui[otherLocale].langName}
@@ -108,11 +108,15 @@ const languageHref = switchLocalePath(
         href={whatsapp}
         target="_blank"
         rel="noopener noreferrer"
-        class="rounded-pill bg-ink-950 px-4 py-2 text-sm font-semibold text-surface transition-colors duration-200 hover:bg-ink-800"
+        class="hidden items-center gap-2 rounded-pill bg-gold-500 px-4 py-2.5 text-sm font-semibold text-ink-950 shadow-card transition-colors duration-200 hover:bg-gold-400 sm:inline-flex"
       >
-        <span class="hidden sm:inline">{strings.whatsappCta}</span>
-        <span class="sm:hidden">{strings.whatsappShort}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current">
+          <path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2Zm0 18.02c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.14.82.84-3.06-.2-.32a8.13 8.13 0 0 1-1.25-4.32c0-4.49 3.66-8.14 8.15-8.14 4.49 0 8.14 3.65 8.14 8.14 0 4.49-3.65 8.22-8.14 8.22Z" />
+        </svg>
+        <span class="hidden lg:inline">{strings.whatsappCta}</span>
+        <span class="lg:hidden">{strings.whatsappShort}</span>
       </a>
+
       <MainNav
         locale={locale}
         site={site}
@@ -121,3 +125,17 @@ const languageHref = switchLocalePath(
     </div>
   </div>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+
+  if (header) {
+    const paint = () => {
+      header.toggleAttribute("data-scrolled", window.scrollY > 8);
+    };
+
+    paint();
+    window.addEventListener("scroll", paint, { passive: true });
+  }
+</script>
+

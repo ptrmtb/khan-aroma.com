@@ -1,0 +1,99 @@
+---
+import { Image } from "astro:assets";
+
+import { optionalMedia } from "../../lib/media";
+
+export type Ratio = "21/9" | "16/9" | "3/2" | "4/3" | "1/1" | "4/5" | "3/4";
+
+interface Props {
+  /** CMS path, e.g. `/media/facility/pabrik-1.webp`. */
+  src: string;
+  alt?: string;
+  /** Fixed slot ratio. CLS stays at zero because the frame never resizes. */
+  ratio?: Ratio;
+  /** Responsive `sizes` for this slot. */
+  sizes?: string;
+  /** Above-the-fold images load eagerly and get high fetch priority. */
+  eager?: boolean;
+  /** CSS object-position for off-centre subjects, e.g. `center 62%`. */
+  focal?: string;
+  class?: string;
+  /** Extra classes for the image itself (object-fit, hover transforms). */
+  imgClass?: string;
+  /** Warm tint bloom behind the image, used for pack cut-outs. */
+  tint?: string;
+  /** Overlay gradient for copy set on top of the image. */
+  overlay?: boolean;
+  rounded?: string;
+}
+
+const {
+  src,
+  alt = "",
+  ratio = "4/3",
+  sizes = "100vw",
+  eager = false,
+  focal,
+  class: className = "",
+  imgClass = "",
+  tint,
+  overlay = false,
+  rounded = "rounded-card-lg",
+} = Astro.props;
+
+const ratios: Record<Ratio, string> = {
+  "21/9": "aspect-[21/9]",
+  "16/9": "aspect-[16/9]",
+  "3/2": "aspect-[3/2]",
+  "4/3": "aspect-[4/3]",
+  "1/1": "aspect-square",
+  "4/5": "aspect-[4/5]",
+  "3/4": "aspect-[3/4]",
+};
+
+const asset = optionalMedia(src);
+---
+
+<figure
+  class:list={[
+    "relative isolate overflow-hidden bg-cream-100",
+    ratios[ratio],
+    rounded,
+    className,
+  ]}
+  style={tint ? `background: radial-gradient(120% 100% at 50% 100%, ${tint}33, #fbf2e4 72%)` : undefined}
+>
+  {
+    asset ? (
+      <Image
+        src={asset}
+        alt={alt}
+        widths={[480, 800, 1200, 1600, 2000]}
+        sizes={sizes}
+        loading={eager ? "eager" : "lazy"}
+        fetchpriority={eager ? "high" : undefined}
+        class:list={[
+          "h-full w-full object-cover",
+          overlay && "brightness-[0.82] saturate-[1.05]",
+          imgClass,
+        ]}
+        style={focal ? `object-position: ${focal}` : undefined}
+      />
+    ) : (
+      <div class="grid h-full w-full place-items-center p-6 text-center text-sm text-ink-400">
+        {alt}
+      </div>
+    )
+  }
+
+  {
+    overlay && (
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/35 to-ink-950/10"
+      />
+    )
+  }
+
+  <slot />
+</figure>

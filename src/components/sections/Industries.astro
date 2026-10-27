@@ -1,0 +1,94 @@
+---
+import { Image } from "astro:assets";
+
+import type {
+  ClientLogo,
+  IndustriesContent,
+} from "../../content/schemas";
+import { ui } from "../../i18n/ui";
+import type { Locale } from "../../lib/i18n";
+import { optionalMedia } from "../../lib/media";
+import Icon from "../ui/Icon.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+interface Props {
+  section: IndustriesContent;
+  clients: ClientLogo[];
+  locale: Locale;
+}
+
+const { section, clients, locale } = Astro.props;
+const strings = ui[locale];
+
+const marks = clients.map((client) => ({
+  name: client.name,
+  note: client.note,
+  logo: optionalMedia(client.logo),
+}));
+---
+
+<section class="section-y bg-cream-100/70">
+  <div class="container-page">
+    <SectionHeading
+      kicker={section.kicker}
+      title={section.title}
+      body={section.body}
+    />
+
+    <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        section.items.map((item, index) => (
+          <li
+            data-reveal
+            style={`transition-delay: ${index * 60}ms`}
+            class="group flex gap-4 rounded-card border border-line bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-300 hover:shadow-card"
+          >
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-cream-100 text-clay-600 transition-colors group-hover:bg-gold-200/60 group-hover:text-ink-900">
+              <Icon name={item.icon} class="h-5 w-5" />
+            </span>
+
+            <div>
+              <h3 class="font-display text-lg leading-snug text-ink-950">
+                {item.title}
+              </h3>
+              <p class="mt-1 text-sm leading-relaxed text-ink-600">{item.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      marks.length > 0 && (
+        <div class="mt-14 rounded-card-lg border border-line bg-surface p-6 sm:p-8">
+          <p class="text-center text-[0.65rem] font-semibold tracking-[0.24em] text-ink-400 uppercase">
+            {strings.clientsWall}
+          </p>
+
+          <ul class="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-4">
+            {marks.map((mark) => (
+              <li class="flex flex-col items-center justify-center gap-1.5 rounded-card border border-line/70 bg-canvas px-3 py-5 text-center">
+                {mark.logo ? (
+                  <Image
+                    src={mark.logo}
+                    alt={mark.name}
+                    widths={[160, 240, 320]}
+                    sizes="160px"
+                    class="h-8 w-auto object-contain"
+                  />
+                ) : (
+                  <span class="font-display text-lg text-ink-900">{mark.name}</span>
+                )}
+                {mark.note && (
+                  <span class="text-[0.6rem] font-medium tracking-[0.12em] text-ink-400 uppercase">
+                    {mark.note}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>

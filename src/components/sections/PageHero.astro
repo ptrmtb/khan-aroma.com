@@ -1,0 +1,197 @@
+---
+import type { PageContent } from "../../content/schemas";
+import type { SiteContent } from "../../content/schemas";
+import { ui } from "../../i18n/ui";
+import { localePath, type Locale } from "../../lib/i18n";
+import CtaLink from "../ui/CtaLink.astro";
+import Doodle from "../ui/Doodle.astro";
+import Figure from "../ui/Figure.astro";
+
+interface Props {
+  pageHero: NonNullable<PageContent["pageHero"]>;
+  locale: Locale;
+  site: SiteContent;
+  /** Breadcrumb label, e.g. "Produk". Defaults to the hero title. */
+  crumb?: string;
+  parent?: { label: string; href: string };
+}
+
+const { pageHero, locale, site, crumb, parent } = Astro.props;
+const strings = ui[locale];
+const isPhoto = pageHero.style === "photo" && pageHero.photo;
+
+const homeHref = localePath(locale, "/");
+---
+
+{
+  isPhoto ? (
+    <section class="relative">
+      <Figure
+        src={pageHero.photo!.image}
+        alt={pageHero.photo!.imageAlt}
+        focal={pageHero.photo!.focal}
+        ratio="21/9"
+        sizes="100vw"
+        eager
+        overlay
+        rounded="rounded-none"
+        class="min-h-[26rem] sm:min-h-[30rem] lg:min-h-[34rem]"
+      />
+
+      <div class="absolute inset-0">
+        <div class="container-page flex h-full flex-col justify-end pt-24 pb-10 sm:pb-14">
+          <nav
+            aria-label="Breadcrumb"
+            class="mb-6 flex items-center gap-2 text-xs font-medium text-cream-100/80"
+          >
+            <a
+              href={homeHref}
+              class="transition-colors hover:text-white"
+            >
+              {strings.breadcrumbHome}
+            </a>
+            <span aria-hidden="true">/</span>
+            {
+              parent ? (
+                <>
+                  <a
+                    href={parent.href}
+                    class="transition-colors hover:text-white"
+                  >
+                    {parent.label}
+                  </a>
+                  <span aria-hidden="true">/</span>
+                </>
+              ) : null
+            }
+            <span class="text-gold-300">{crumb ?? pageHero.title}</span>
+          </nav>
+
+          <div class="max-w-2xl">
+            {
+              pageHero.kicker && (
+                <p class="eyebrow !text-gold-300">{pageHero.kicker}</p>
+              )
+            }
+
+            <h1 class="mt-3 font-display text-hero text-balance text-white">
+              {pageHero.title}
+            </h1>
+
+            {
+              pageHero.body && (
+                <p class="mt-4 max-w-xl text-base leading-relaxed text-cream-100/90 sm:text-lg">
+                  {pageHero.body}
+                </p>
+              )
+            }
+
+            {
+              (pageHero.primary || pageHero.secondary) && (
+                <div class="mt-7 flex flex-wrap items-center gap-3">
+                  {pageHero.primary && (
+                    <CtaLink
+                      cta={pageHero.primary}
+                      site={site}
+                      variant="gold"
+                      size="lg"
+                    />
+                  )}
+                  {pageHero.secondary && (
+                    <CtaLink
+                      cta={pageHero.secondary}
+                      site={site}
+                      variant="outlineLight"
+                      size="lg"
+                    />
+                  )}
+                </div>
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section class="relative overflow-hidden bg-cream-100">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-gold-300/35 blur-2xl"
+      >
+      </div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-clay-300/30 blur-3xl"
+      >
+      </div>
+
+      <Doodle
+        name="citrus"
+        class="pointer-events-none absolute right-8 bottom-8 hidden h-28 w-28 rotate-12 text-clay-400/50 md:block"
+      />
+      <Doodle
+        name="dots"
+        class="pointer-events-none absolute top-10 right-1/4 hidden h-24 w-24 text-gold-600/20 lg:block"
+      />
+
+      <div class="container-page relative py-14 sm:py-16 lg:py-20">
+        <nav
+          aria-label="Breadcrumb"
+          class="mb-8 flex items-center gap-2 text-xs font-medium text-ink-500"
+        >
+          <a
+            href={homeHref}
+            class="transition-colors hover:text-ink-950"
+          >
+            {strings.breadcrumbHome}
+          </a>
+          <span aria-hidden="true">/</span>
+          <span class="text-ink-900">{crumb ?? pageHero.title}</span>
+        </nav>
+
+        <div class="max-w-3xl">
+          {
+            pageHero.kicker && (
+              <p class="eyebrow">{pageHero.kicker}</p>
+            )
+          }
+
+          <h1 class="mt-3 font-display text-hero text-balance text-ink-950">
+            {pageHero.title}
+          </h1>
+
+          {
+            pageHero.body && (
+              <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg">
+                {pageHero.body}
+              </p>
+            )
+          }
+
+          {
+            (pageHero.primary || pageHero.secondary) && (
+              <div class="mt-7 flex flex-wrap items-center gap-3">
+                {pageHero.primary && (
+                  <CtaLink
+                    cta={pageHero.primary}
+                    site={site}
+                    variant="primary"
+                    size="lg"
+                  />
+                )}
+                {pageHero.secondary && (
+                  <CtaLink
+                    cta={pageHero.secondary}
+                    site={site}
+                    variant="outline"
+                    size="lg"
+                  />
+                )}
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,58 +1,90 @@
 import type { Product } from "../content/schemas";
 
 /**
- * The KHAN-Aroma product lines, in the order they are shown everywhere: the
- * navigation panels, the catalogue page and the hero shelf.
+ * The KHAN catalogue taxonomy, in display order.
  *
- * A product's own `category` field decides which line it belongs to — this list
- * only fixes the order, so a new line is added here as well as in content.
+ * Two divisions, each with its own lines — the client's wording from the
+ * positioning deck. `Premium Powder`, `Premium Beans` and `Popping Boba` are
+ * not lines any more: they are the retail grouping shown as a badge on the
+ * cards, which is why they live on each product's `range` field instead.
  *
- * The names are product-line names rather than descriptions, so they are kept
- * verbatim in both locales, the same way the tagline is.
+ * Product-line names are names, not descriptions, so they are kept verbatim in
+ * both locales — the same rule as the tagline.
  */
-export const PRODUCT_LINES = [
-    "Premium Powder",
-    "Premium Beans",
-    "Popping Boba",
+export const DIVISIONS = [
+  {
+    key: "beverage",
+    label: "KHAN Beverage",
+    lines: [
+      "Blended Powder",
+      "Tea-Based Powder",
+      "Toppings",
+      "Coffee",
+      "Fruit-Based",
+      "Syrup",
+    ],
+  },
+  {
+    key: "food",
+    label: "KHAN Food",
+    lines: [
+      "Omigyu",
+      "Paradiso Tomato",
+      "Granola & Muesli",
+      "IQF Fruits",
+    ],
+  },
 ] as const;
 
-/**
- * The line the home shelf shows. It is the spearhead range — the six 1 kg packs
- * — and the only line shot as cut-outs, which is what lets a shelf of them read
- * as a row of objects rather than a mix of packs and photographs.
- */
-export const FEATURED_LINE = "Premium Powder";
+/** Every line, in the order they are shown across the site. */
+export const PRODUCT_LINES: string[] = DIVISIONS.flatMap((division) => [
+  ...division.lines,
+]);
 
-/** The single line the T'RASA drinks sit in. */
-export const DRINKS_LINE = "Ready to Drink";
+/** The archived T'RASA ready-to-drink line. */
+export const TRASA_LINE = "Ready to Drink";
+
+/** Lines that are announced but not yet orderable. */
+export const COMING_SOON_LINES = ["Fruit-Based", "Syrup"];
 
 export interface ProductLine {
-    line: string;
-    products: Product[];
+  line: string;
+  products: Product[];
+}
+
+/** The lines belonging to one division, in display order. */
+export function linesForDivision(
+  division: (typeof DIVISIONS)[number]["key"],
+): readonly string[] {
+  return DIVISIONS.find((entry) => entry.key === division)?.lines ?? [];
 }
 
 /**
  * Groups a catalogue into its lines, in `PRODUCT_LINES` order. Empty lines are
- * dropped, and a category that is not in `PRODUCT_LINES` still appears — with
- * its own name, at the end — so a new category can never make products vanish
- * from the catalogue page.
+ * dropped, and a line that is not in the taxonomy still appears — with its own
+ * name, at the end — so a new category can never make products vanish.
  */
-export function groupByLine(products: Product[]): ProductLine[] {
-    const listed = new Set<string>(PRODUCT_LINES);
+export function groupByLine(
+  products: Product[],
+  lines: readonly string[] = PRODUCT_LINES,
+): ProductLine[] {
+  const listed = new Set<string>(lines);
 
-    const known = PRODUCT_LINES.map((line) => ({
-        line,
-        products: products.filter((product) => product.category === line),
-    })).filter((group) => group.products.length > 0);
+  const known = lines
+    .map((line) => ({
+      line,
+      products: products.filter((product) => product.line === line),
+    }))
+    .filter((group) => group.products.length > 0);
 
-    const unlisted = products.filter((product) => !listed.has(product.category));
-    const unlistedNames = [...new Set(unlisted.map((product) => product.category))].sort();
+  const unlisted = products.filter((product) => !listed.has(product.line));
+  const unlistedNames = [...new Set(unlisted.map((product) => product.line))].sort();
 
-    return [
-        ...known,
-        ...unlistedNames.map((line) => ({
-            line,
-            products: unlisted.filter((product) => product.category === line),
-        })),
-    ];
+  return [
+    ...known,
+    ...unlistedNames.map((line) => ({
+      line,
+      products: unlisted.filter((product) => product.line === line),
+    })),
+  ];
 }

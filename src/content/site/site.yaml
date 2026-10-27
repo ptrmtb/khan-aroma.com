@@ -2,17 +2,24 @@ brand:
   legalName: "PT Kharisma Aroma Nusantara"
   shortName: "KHAN-Aroma"
   trasaName: "T’RASA by KHAN-Aroma"
+  # Tagline wajib dari arahan klien — jangan diterjemahkan.
   tagline: "“Beverage Ingredient Solution” untuk bisnis F&B Anda!"
   logoLockup: "/media/brand/logo-khan-horizontal.png"
   trasaLockup: "/media/brand/logo-trasa.png"
 
 contact:
   email: "order@khan-aroma.com"
-  address: "Ruko Campton blok A no 8, Sampora, Kec. Cisauk, Kab. Tangerang, Banten 15345"
+  # Kantor terdaftar (slide 11 deck).
+  address: "Ruko Campton Blok A No. 8, Sampora, Kec. Cisauk, Kab. Tangerang, Banten 15345"
+  # Alamat operasional/pabrik — dipublikasikan atas instruksi klien (D3).
+  # TODO(konfirmasi): verifikasi ulang sebelum cutover; data berasal dari
+  # profil perusahaan, bukan dari deck.
+  facilityAddress: "Ruko Ice Business Park, Jl. BSD Grand Boulevard No. F-29, Pagedangan, Kab. Tangerang, Banten 15339"
   openingHours: "Senin–Jumat, 09.00–17.00 WIB"
+  mapsUrl: "https://maps.google.com/?q=Ruko+Campton+Blok+A+No.+8+Sampora+Cisauk+Tangerang"
+  facilityMapsUrl: "https://maps.google.com/?q=Ruko+Ice+Business+Park+BSD+Grand+Boulevard+F-29+Pagedangan"
   whatsapp:
-    # TODO(konfirmasi): routing nomor per segmen. Saat ini B2B & reseller
-    # memakai nomor utama, B2C memakai nomor produk (sesuai situs lama).
+    # Routing nomor per segmen dipertahankan dari situs sebelumnya.
     general:
       display: "+62 811-2801-3122"
       number: "6281128013122"
@@ -35,65 +42,84 @@ marketplace:
   shopee: ""
   tokopedia: ""
 
-# Logo klien untuk marquee di hero.
-# TODO(konfirmasi): ganti dengan logo asli. Selama `logo` kosong, marquee
-# menampilkan namanya sebagai teks — jadi tidak ada logo palsu yang tayang dan
-# build tidak pernah gagal karena berkas yang belum ada.
+# Klien dari slide 10. Selama `logo` kosong, dinding logo menampilkan nama
+# dalam tipografi — tidak ada logo palsu yang tayang.
 clients:
-  - name: "Klien A"
-  - name: "Klien B"
-  - name: "Klien C"
-  - name: "Klien D"
-  - name: "Klien E"
-  - name: "Klien F"
+  - name: "Fore"
+    note: "Café & coffee shop"
+  - name: "Di Bawah Tangga"
+    note: "Restaurant & hospitality"
+  - name: "Interaksi Space"
+    note: "Café & workspace"
+  - name: "One Piece Café"
+    note: "Café & coffee shop"
+  - name: "Halaman Dining"
+    note: "Restaurant & hospitality"
+  - name: "Hotel Dharmain"
+    note: "Hotel & food service"
+  - name: "Tiga Pillar"
+    note: "F&B business"
 
-# Urutan tiga entri pertama mengikuti urutan slide di hero.markets supaya
-# keduanya konsisten; T'RASA ditambahkan setelahnya karena merek itu tidak punya
-# slide di router (router menjual tiga jalur audiens, bukan tiga merek).
+# Enam entri, mengikuti arsitektur deck: Tentang, Produk, Layanan, Kemitraan,
+# Klien, Kontak. Panel produk diisi otomatis dari koleksi `products`.
+# T'RASA sengaja tidak ada di navigasi (keputusan D1): halaman tetap hidup dan
+# ditautkan dari footer.
 nav:
   id:
-    - label: "Maklon"
-      href: "/maklon/"
-    - label: "Beli Produk"
-      href: "/produk/"
-      # Panelnya diisi otomatis dari koleksi `products` (brand khan).
-      panel: "products"
-    - label: "Reseller"
-      href: "/reseller/"
     - label: "Tentang"
       href: "/tentang/"
       children:
         - label: "Tentang KHAN"
           href: "/tentang/"
+        - label: "Klien Kami"
+          href: "/klien/"
+    - label: "Produk"
+      href: "/produk/"
+      panel: "products"
+    - label: "Layanan"
+      href: "/experience-centre/"
+      children:
         - label: "KHAN Experience Centre"
           href: "/experience-centre/"
-        - label: "Kontak"
-          href: "/kontak/"
-        - label: "Kebijakan Privasi"
-          href: "/kebijakan-privasi/"
-    - label: "T’RASA"
-      href: "/trasa/"
-      # Panelnya diisi otomatis dari koleksi `products` (brand trasa).
-      panel: "drinks"
+        - label: "Maklon & Private Label"
+          href: "/maklon/"
+    - label: "Kemitraan"
+      href: "/reseller/"
+      children:
+        - label: "Jadi Reseller"
+          href: "/reseller/"
+        - label: "Distributor"
+          href: "/reseller/#distributor"
+    - label: "Klien"
+      href: "/klien/"
+    - label: "Kontak"
+      href: "/kontak/"
   en:
-    - label: "Contract manufacturing"
-      href: "/en/maklon/"
-    - label: "Buy products"
-      href: "/en/products/"
-      panel: "products"
-    - label: "Reseller"
-      href: "/en/reseller/"
     - label: "About"
       href: "/en/about/"
       children:
         - label: "About KHAN"
           href: "/en/about/"
+        - label: "Our Clients"
+          href: "/en/clients/"
+    - label: "Products"
+      href: "/en/products/"
+      panel: "products"
+    - label: "Services"
+      href: "/en/experience-centre/"
+      children:
         - label: "KHAN Experience Centre"
           href: "/en/experience-centre/"
-        - label: "Contact"
-          href: "/en/contact/"
-        - label: "Privacy policy"
-          href: "/en/privacy/"
-    - label: "T’RASA"
-      href: "/en/trasa/"
-      panel: "drinks"
+        - label: "Contract Manufacturing"
+          href: "/en/maklon/"
+    - label: "Partnership"
+      href: "/en/reseller/"
+      children:
+        - label: "Become a Reseller"
+          href: "/en/reseller/"
+        - label: "Distributor"
+          href: "/en/reseller/#distributor"
+    - label: "Clients"
+      href: "/en/clients/"
+    - label: "Contact"
+      href: "/en/contact/"

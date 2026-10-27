@@ -1,0 +1,293 @@
+---
+import { Image } from "astro:assets";
+
+import type { HeroContent, SiteContent } from "../../content/schemas";
+import { ui } from "../../i18n/ui";
+import { resolveCta } from "../../lib/cta";
+import type { Locale } from "../../lib/i18n";
+import { optionalMedia } from "../../lib/media";
+import Button from "../ui/Button.astro";
+import Icon from "../ui/Icon.astro";
+
+interface Props {
+  hero: HeroContent;
+  site: SiteContent;
+  locale: Locale;
+}
+
+const { hero, site, locale } = Astro.props;
+const strings = ui[locale];
+const slides = hero.slides;
+---
+
+<!--
+  Full-bleed photographic slider. The first slide is the LCP image, so it is
+  eager and high priority; later slides stay lazy. Without JavaScript the rail
+  still scrolls and snaps natively — the controls are an enhancement.
+-->
+<section
+  class="relative isolate bg-ink-950"
+  data-hero
+  data-interval={hero.intervalMs}
+  data-auto={hero.autoAdvance ? "true" : "false"}
+  role="region"
+  aria-roledescription="carousel"
+  aria-label={hero.badge ?? site.brand.shortName}
+>
+  <div
+    class="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    data-hero-rail
+  >
+    {
+      slides.map((slide, index) => {
+        const asset = optionalMedia(slide.image);
+        const primary = resolveCta(slide.primary, site);
+        const secondary = slide.secondary
+          ? resolveCta(slide.secondary, site)
+          : undefined;
+
+        return (
+          <article
+            class="relative w-full shrink-0 snap-center"
+            data-hero-slide
+            aria-roledescription="slide"
+            aria-label={`${index + 1} / ${slides.length}`}
+          >
+            <div class="relative h-[clamp(32rem,82vh,46rem)] w-full overflow-hidden">
+              {asset && (
+                <Image
+                  src={asset}
+                  alt={slide.imageAlt ?? ""}
+                  widths={[640, 960, 1280, 1600, 2000, 2400]}
+                  sizes="100vw"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchpriority={index === 0 ? "high" : undefined}
+                  class="absolute inset-0 h-full w-full object-cover"
+                  style={slide.focal ? `object-position: ${slide.focal}` : undefined}
+                />
+              )}
+
+              <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-ink-950/92 via-ink-950/62 to-ink-950/15" />
+              <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-ink-950/25" />
+
+              <div class="container-page relative flex h-full items-end pt-28 pb-20">
+                <div class="max-w-2xl">
+                  {index === 0 && hero.badge && (
+                    <p class="mb-5 inline-flex items-center gap-2 rounded-pill border border-gold-300/40 bg-ink-950/35 px-4 py-1.5 text-[0.7rem] font-semibold tracking-[0.12em] text-gold-300 uppercase backdrop-blur-sm">
+                      <Icon name="sparkles" class="h-3.5 w-3.5" />
+                      {hero.badge}
+                    </p>
+                  )}
+
+                  <p class="flex items-center gap-3 text-[0.7rem] font-semibold tracking-[0.22em] text-gold-300 uppercase">
+                    <span aria-hidden="true" class="h-px w-8 bg-gold-400/80" />
+                    {slide.kicker}
+                  </p>
+
+                  {index === 0 ? (
+                    <h1 class="mt-4 font-display text-hero text-balance text-white">{slide.title}</h1>
+                  ) : (
+                    <h2 class="mt-4 font-display text-hero text-balance text-white">{slide.title}</h2>
+                  )}
+
+                  {slide.body && (
+                    <p class="mt-5 max-w-xl text-base leading-relaxed text-cream-100/90 sm:text-lg">{slide.body}</p>
+                  )}
+
+                  <div class="mt-8 flex flex-wrap items-center gap-3">
+                    <Button cta={primary} variant="gold" size="lg" />
+                    {secondary && <Button cta={secondary} variant="outlineLight" size="lg" />}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+
+  <!-- Controls sit over the photo band, so they carry a light border and a
+       scrim behind them to stay legible on any image. -->
+  <div class="pointer-events-none absolute inset-x-0 bottom-0">
+    <div class="container-page flex items-end justify-between gap-6 pb-6 sm:pb-8">
+      <div class="pointer-events-auto flex items-center gap-3">
+        <span class="font-display text-lg text-white/90" data-hero-counter>01</span>
+        <span class="text-sm text-white/50">/ {String(slides.length).padStart(2, "0")}</span>
+        <div class="ml-2 flex items-center gap-1.5" role="tablist" aria-label={strings.heroSlide}>
+          {slides.map((slide, index) => (
+            <button
+              type="button"
+              class="h-1.5 rounded-pill bg-white/35 transition-all duration-300 hover:bg-white/60"
+              class:list={[index === 0 ? "w-8 !bg-gold-400" : "w-3.5"]}
+              data-hero-dot
+              data-index={index}
+              role="tab"
+              aria-label={slide.kicker}
+              aria-current={index === 0 ? "true" : "false"}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div class="pointer-events-auto flex items-center gap-2">
+        <button type="button" class="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-white transition-colors hover:bg-white/15" data-hero-prev aria-label={strings.heroPrev}>
+          <Icon name="chevron-right" class="h-4 w-4 rotate-180" />
+        </button>
+        <button type="button" class="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-white transition-colors hover:bg-white/15" data-hero-next aria-label={strings.heroNext}>
+          <Icon name="chevron-right" class="h-4 w-4" />
+        </button>
+        {
+          slides.length > 1 && (
+            <button type="button" class="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-white transition-colors hover:bg-white/15" data-hero-pause aria-pressed="false" aria-label={strings.heroPause} data-label-pause={strings.heroPause} data-label-play={strings.heroPlay}>
+              <span data-hero-icon-pause><Icon name="pause" class="h-3.5 w-3.5" /></span>
+              <span data-hero-icon-play class="hidden"><Icon name="play" class="h-3.5 w-3.5" /></span>
+            </button>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-hero]");
+
+  if (root) {
+    const rail = root.querySelector<HTMLElement>("[data-hero-rail]");
+    const slides = [...root.querySelectorAll<HTMLElement>("[data-hero-slide]")];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>("[data-hero-dot]")];
+    const prev = root.querySelector<HTMLButtonElement>("[data-hero-prev]");
+    const next = root.querySelector<HTMLButtonElement>("[data-hero-next]");
+    const pause = root.querySelector<HTMLButtonElement>("[data-hero-pause]");
+    const counter = root.querySelector<HTMLElement>("[data-hero-counter]");
+    const pauseIcon = root.querySelector<HTMLElement>("[data-hero-icon-pause]");
+    const playIcon = root.querySelector<HTMLElement>("[data-hero-icon-play]");
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const interval = Number(root.dataset.interval ?? 7000);
+    const auto = root.dataset.auto !== "false" && !reduced && slides.length > 1;
+
+    let index = 0;
+    let paused = !auto;
+    let inView = true;
+    let timer: number | null = null;
+
+    const paint = () => {
+      dots.forEach((dot, i) => {
+        const active = i === index;
+
+        dot.setAttribute("aria-current", active ? "true" : "false");
+        dot.classList.toggle("w-8", active);
+        dot.classList.toggle("!bg-gold-400", active);
+        dot.classList.toggle("w-3.5", !active);
+        slides[i]?.setAttribute("aria-hidden", active ? "false" : "true");
+      });
+
+      if (counter) counter.textContent = String(index + 1).padStart(2, "0");
+
+      if (pause) {
+        pause.setAttribute("aria-pressed", paused ? "true" : "false");
+        pause.setAttribute(
+          "aria-label",
+          paused
+            ? (pause.dataset.labelPlay ?? "Play")
+            : (pause.dataset.labelPause ?? "Pause"),
+        );
+      }
+
+      pauseIcon?.classList.toggle("hidden", paused);
+      playIcon?.classList.toggle("hidden", !paused);
+    };
+
+    const moveTo = (target: number) => {
+      index = (target + slides.length) % slides.length;
+
+      const slide = slides[index];
+      if (!rail || !slide) return;
+
+      rail.scrollTo({
+        left: slide.offsetLeft - rail.offsetLeft,
+        behavior: reduced ? "auto" : "smooth",
+      });
+
+      paint();
+    };
+
+    const stop = () => {
+      if (timer !== null) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    const start = () => {
+      stop();
+      if (!auto || paused || !inView) return;
+
+      timer = window.setInterval(() => moveTo(index + 1), interval);
+    };
+
+    // Any explicit choice is also a decision to stop rotating: the control
+    // then offers to resume, which is the only honest way to show "paused".
+    const interact = (target: number) => {
+      paused = true;
+      moveTo(target);
+      stop();
+    };
+
+    prev?.addEventListener("click", () => interact(index - 1));
+    next?.addEventListener("click", () => interact(index + 1));
+
+    dots.forEach((dot) =>
+      dot.addEventListener("click", () => interact(Number(dot.dataset.index ?? 0))),
+    );
+
+    pause?.addEventListener("click", () => {
+      paused = !paused;
+      paint();
+      start();
+    });
+
+    // Keep the index in step with a native swipe.
+    let frame = 0;
+
+    rail?.addEventListener(
+      "scroll",
+      () => {
+        if (frame) return;
+
+        frame = window.requestAnimationFrame(() => {
+          frame = 0;
+          if (!rail) return;
+
+          const current = Math.round(rail.scrollLeft / (rail.clientWidth || 1));
+
+          if (current !== index) {
+            index = Math.min(Math.max(current, 0), slides.length - 1);
+            paint();
+          }
+        });
+      },
+      { passive: true },
+    );
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = Boolean(entry?.isIntersecting);
+        start();
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(root);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    paint();
+    start();
+  }
+</script>

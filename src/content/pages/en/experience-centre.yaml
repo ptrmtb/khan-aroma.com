@@ -1,75 +1,90 @@
 seo:
-  title: "KHAN Experience Centre — Beverage R&D Hub | KHAN-Aroma"
-  description: "The KHAN Experience Centre is the research and development hub for your F&B business: the recipe, the ingredients, the cost of goods and a selling price recommendation."
+  title: "KHAN Experience Centre — Beverage R&D Centre"
+  description: "The KHAN Experience Centre is a Research & Development centre for F&B businesses: recipes are built, ingredients prepared, COGS calculated and selling prices recommended."
 
-intro:
+pageHero:
   kicker: "KHAN Experience Centre"
-  title: "Try it here before it goes into production."
-  body: "Before anything goes into production, we build the recipe and taste it together at the Experience Centre. Bring your target market and target price — we work out the rest at the same table."
+  title: "Bring your beverage concept, leave with a recipe ready to sell."
+  body: "A collaborative R&D space where you explore KHAN products, create and test drink recipes, calculate cost of goods sold, and set a selling price that fits your target market."
+  photo:
+    image: "/media/khan-experience-center-01.jpeg"
+    imageAlt: "The KHAN-Aroma Experience Centre bar where recipes are developed with customers"
+    focal: "center 62%"
   primary:
-    label: "Book a session"
+    label: "Book a Session"
     kind: "whatsapp"
     audience: "b2b"
     message: "Hello KHAN-Aroma, I would like to book a session at the KHAN Experience Centre."
-  secondary:
-    label: "Discuss your formula"
-    kind: "whatsapp"
-    audience: "b2b"
-    message: "Hello KHAN-Aroma, I would like to discuss a beverage formula for my product."
 
-# Client-supplied copy (§7.5), translated.
 experienceCentre:
-  kicker: "Research & development"
-  title: "An R&D hub for your beverage products."
-  body: "The KHAN Experience Center is the research and development hub that produces the best drinks for your F&B business. We help you create the best recipe, supply the ingredients you need, work out your cost of goods, and recommend a selling price that fits your target market. Talk to KHAN for a consultation."
+  kicker: "Research & Development"
+  title: "An R&D centre for your beverage business."
+  body: "KHAN Experience Center menjadi pusat Research & Development untuk menghasilkan produk minuman terbaik bagi usaha F&B Anda! Kami akan membantu Anda menciptakan resep terbaik, menyediakan bahan baku yang dibutuhkan, menghitung Harga Pokok Penjualan, hingga rekomendasi harga jual sesuai dengan target market bisnis Anda. Hubungi KHAN untuk konsultasi lebih lanjut!"
   steps:
     - "Build the best recipe with our R&D team."
-    - "Prepare the ingredients you need."
-    - "Work out your cost of goods."
+    - "Prepare the ingredients it needs."
+    - "Calculate the cost of goods sold."
     - "Recommend a selling price for your target market."
   photo:
     image: "/media/khan-experience-center-01.jpeg"
-    imageAlt: "The KHAN-Aroma Experience Centre bar where recipes are built with customers"
+    imageAlt: "The KHAN-Aroma Experience Centre bar where recipes are developed with customers"
     focal: "center 62%"
   primary:
-    label: "Book an Experience Centre session"
+    label: "Book a Session at the Experience Centre"
     kind: "whatsapp"
     audience: "b2b"
     message: "Hello KHAN-Aroma, I would like to book a session at the KHAN Experience Centre."
 
 process:
   kicker: "How a session runs"
-  title: "What happens when you come in."
+  title: "What happens when you visit."
   steps:
     - title: "Tell us the plan"
-      body: "Your target market, your target price, and the menu you have in mind."
-    - title: "Taste the sample"
-      body: "A sample is prepared on the spot, then adjusted until it is right."
-    - title: "Work out the cost"
-      body: "We calculate your cost of goods from the composition and the packaging you choose."
-    - title: "Leave with the plan"
-      body: "The recipe, a selling price recommendation, and the next production steps."
+      body: "Your target market, price target and the kind of menu you have in mind."
+    - title: "Taste the samples"
+      body: "Samples are prepared on site, then adjusted until the balance is right."
+    - title: "Work out the COGS"
+      body: "Cost of goods sold is calculated from the composition and packaging you choose."
+    - title: "Take the plan home"
+      body: "The recipe, pricing recommendation and next production steps."
+
+feature:
+  kicker: "After the session"
+  title: "The session ends, production can begin."
+  body: "You leave with more than tasting notes: a formula that can be produced, a cost calculation, and a selling price recommendation for your target market."
+  bullets:
+    - "A documented recipe and composition."
+    - "A list of ingredients available from KHAN."
+    - "COGS calculation and selling-price recommendation."
+    - "A production-scale plan: pilot run, standard batch or mass scale."
+  photo:
+    image: "/media/markets/b2b-lab.webp"
+    imageAlt: "The R&D team tasting beverage samples before production"
+  reverse: true
+  cta:
+    label: "Start Manufacturing"
+    kind: "link"
+    href: "/en/maklon/"
 
 faq:
   kicker: "FAQ"
-  title: "Questions we are asked most."
+  title: "Questions we are asked most often."
   items:
-    - question: "Do I need a recipe before I come in?"
-      answer: "No. Most customers arrive with nothing more than a taste in mind and a target market — the recipe is built together on the day."
-    - question: "Does the session cost anything?"
-      answer: "Consultation and booking a session are free of charge. Message us on WhatsApp to arrange a time."
-    # TODO(konfirmasi): confirm session length and capacity, then replace this.
+    - question: "Do I need a recipe before I come?"
+      answer: "No. Most customers arrive with only a rough idea of flavour and target market — the recipe is built together on site."
+    - question: "Is there a fee for the session?"
+      answer: "Consultation and booking a session are free of charge. Contact us on WhatsApp to arrange a time."
     - question: "How long is a session, and how many people can join?"
-      answer: "PLACEHOLDER — the session length and capacity are not yet set. Confirm with the team before the page is published."
+      answer: "PLACEHOLDER — session length and capacity are not yet confirmed. Please check with the team before publication."
 
 closingCta:
-  title: "One session, then production is ready to run."
-  body: "Book a time, or ask what you should bring first."
+  title: "One session, then production is ready to go."
+  body: "Book your time, or ask us first what you need to bring."
   actions:
-    - label: "Book a session"
+    - label: "Book a Session"
       kind: "whatsapp"
       audience: "b2b"
       message: "Hello KHAN-Aroma, I would like to book a session at the KHAN Experience Centre."
-    - label: "Start contract manufacturing"
+    - label: "Start Manufacturing"
       kind: "link"
       href: "/en/maklon/"

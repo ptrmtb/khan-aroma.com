@@ -1,56 +1,32 @@
 ---
 import { getEntry } from "astro:content";
 
-import CatalogueGrid from "../../components/sections/CatalogueGrid.astro";
-import ClosingCta from "../../components/sections/ClosingCta.astro";
-import PageIntro from "../../components/sections/PageIntro.astro";
+import PageSections from "../../components/sections/PageSections.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCatalogue } from "../../lib/catalogue";
-import { groupByLine } from "../../lib/product-lines";
 
 const site = await getEntry("site", "site");
 const page = await getEntry("pages", "id/produk");
 
 if (!site || !page) {
-    throw new Error(
-        "Missing content: src/content/site/site.yaml or src/content/pages/id/produk.yaml",
-    );
+  throw new Error("Missing content: src/content/pages/id/produk.yaml");
 }
 
-const { seo, intro, closingCta } = page.data;
-/** The catalogue lists KHAN-Aroma ingredients; the T'RASA drinks live on /trasa/. */
-const products = await getCatalogue("id", { brand: "khan" });
-const groups = groupByLine(products);
+/** The catalogue lists KHAN-Aroma ingredients; T'RASA drinks live on /trasa/. */
+const catalogue = await getCatalogue("id", { brand: "khan" });
 ---
 
 <BaseLayout
+  locale="id"
+  site={site.data}
+  title={page.data.seo.title}
+  description={page.data.seo.description}
+>
+  <PageSections
+    content={page.data}
     locale="id"
     site={site.data}
-    title={seo.title}
-    description={seo.description}
->
-    {
-        intro && (
-            <PageIntro
-                section={intro}
-                site={site.data}
-            />
-        )
-    }
-
-    <CatalogueGrid
-        groups={groups}
-        site={site.data}
-        locale="id"
-        detailBase="/produk/"
-    />
-
-    {
-        closingCta && (
-            <ClosingCta
-                section={closingCta}
-                site={site.data}
-            />
-        )
-    }
+    products={catalogue}
+    detailBase="/produk/"
+  />
 </BaseLayout>

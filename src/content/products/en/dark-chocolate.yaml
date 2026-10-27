@@ -1,22 +1,28 @@
-name: "Dark Chocolate"
-note: "Deep cocoa"
-category: "Premium Powder"
-order: 10
+brand: khan
+division: beverage
+name: Dark Chocolate
+note: Rich dark chocolate
+line: Blended Powder
+range: Premium Powder
+status: available
+presentation: cutout
+image: /media/products/cutout/dark-chocolate.webp
+imageAlt: Dark Chocolate 1 kg pack by KHAN-Aroma
 tint: "#4a2c1a"
-image: "/media/products/cutout/dark-chocolate.webp"
-imageAlt: "Dark Chocolate 1 kg pack by KHAN-Aroma"
-summary: "Deep cocoa for hot and cold drinks. The chocolate still reads after milk or ice goes in."
-taste: "Deep, moderately sweet, lightly bitter on the finish."
-aroma: "Strong cocoa powder."
-servedAs:
-  - "Hot"
-  - "Iced"
-usage:
-  - "A classic hot chocolate for cafés."
-  - "An iced chocolate for warmer months."
-  - "The base for a topped chocolate drink."
 cta:
-  label: "Order Dark Chocolate"
-  kind: "whatsapp"
-  audience: "b2c"
-  message: "Hello KHAN-Aroma, I would like to order Dark Chocolate in a 1 kg pack."
+  label: Order Dark Chocolate
+  kind: whatsapp
+  audience: b2c
+  message: Hello KHAN-Aroma, I would like to order Dark Chocolate in a 1 kg pack.
+order: 10
+featured: true
+summary: Deep cocoa for hot and cold drinks. The chocolate still reads after milk or ice goes in.
+taste: Deep, moderately sweet, lightly bitter on the finish.
+aroma: Strong cocoa powder.
+servedAs:
+  - Hot
+  - Iced
+usage:
+  - A classic hot chocolate for cafés.
+  - An iced chocolate for warmer months.
+  - The base for a topped chocolate drink.

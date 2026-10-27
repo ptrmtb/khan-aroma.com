@@ -1,69 +1,80 @@
 ---
 import type { ProseContent } from "../../content/schemas";
+import Icon from "../ui/Icon.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
 
 interface Props {
-    section: ProseContent;
-    /** Reading measure: `narrow` for policy copy, `wide` for the story. */
-    width?: "narrow" | "wide";
-    tone?: "surface" | "canvas";
-    background?: string;
+  section: ProseContent;
+  tone?: "surface" | "canvas" | "cream" | "ink";
+  /** Vision statements are set as a large quote, not as body copy. */
+  quote?: boolean;
 }
 
-const { section, width = "narrow", tone = "surface", background } = Astro.props;
+const { section, tone = "surface", quote = false } = Astro.props;
+
+const tones = {
+  surface: "bg-surface",
+  canvas: "bg-canvas",
+  cream: "bg-cream-100/70",
+  ink: "bg-ink-950",
+}[tone];
 ---
 
-<!--
-  The plainest band on the site: a heading and a run of paragraphs. Kept
-  deliberately unadorned so the story and the privacy policy read as documents
-  rather than as marketing.
--->
-<section
-    class:list={[
-        tone === "canvas" ? "bg-canvas" : "bg-surface",
-        background && "bg-cover bg-fixed",
-    ]}
-    style={background ? `background-image: url('${background}')` : undefined}
->
-    <div
-        class:list={[
-            "mx-auto px-5 py-14 sm:px-8 sm:py-16 lg:py-20",
-            width === "narrow" ? "max-w-3xl" : "max-w-4xl",
-        ]}
-    >
-        {
-            section.kicker && (
-                <p class="text-[0.7rem] font-semibold tracking-[0.24em] text-gold-300 uppercase">
-                    {section.kicker}
-                </p>
-            )
-        }
+{
+  quote ? (
+    <section class:list={[tones, "section-y relative overflow-hidden"]}>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-gold-400/15 blur-3xl"
+      />
+      <div class="container-page relative">
+        <div class="mx-auto max-w-4xl text-center">
+          <span class="mx-auto grid h-14 w-14 place-items-center rounded-full border border-gold-400/40 bg-ink-900 text-gold-300">
+            <Icon name="quote" class="h-6 w-6" />
+          </span>
 
-        {
-            section.title && (
-                <h2 class="mt-3 font-display text-3xl leading-[1.06] text-balance text-ink-950 sm:text-4xl">
-                    {section.title}
-                </h2>
-            )
-        }
+          {section.kicker && (
+            <p class="eyebrow mt-6 !text-gold-300">{section.kicker}</p>
+          )}
 
-        <div
-            class:list={[
-                "space-y-5",
-                (section.kicker || section.title) && "mt-6",
-            ]}
-        >
-            {
-                section.paragraphs.map((paragraph) => (
-                    <p
-                        class:list={[
-                            "max-w-prose text-base leading-relaxed",
-                            background ? "text-white" : "text-ink-600",
-                        ]}
-                    >
-                        {paragraph}
-                    </p>
-                ))
-            }
+          <blockquote class="mt-4 font-display text-3xl leading-[1.15] text-balance text-cream-50 sm:text-4xl lg:text-[2.9rem]">
+            “{section.paragraphs[0]}”
+          </blockquote>
+
+          {section.paragraphs.slice(1).map((paragraph) => (
+            <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-cream-100/75">
+              {paragraph}
+            </p>
+          ))}
         </div>
-    </div>
-</section>
+      </div>
+    </section>
+  ) : (
+    <section class:list={[tones, "section-y"]}>
+      <div class="container-page">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <SectionHeading
+            kicker={section.kicker}
+            title={section.title ?? ""}
+          />
+
+          <div class="max-w-prose space-y-4">
+            {section.paragraphs.map((paragraph, index) => (
+              <p
+                class:list={[
+                  "leading-relaxed",
+                  index === 0
+                    ? "text-lg text-ink-800"
+                    : "text-base text-ink-600",
+                ]}
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+

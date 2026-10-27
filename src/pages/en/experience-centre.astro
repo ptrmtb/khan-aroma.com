@@ -7,24 +7,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 const site = await getEntry("site", "site");
 const page = await getEntry("pages", "en/experience-centre");
 
-if (!site || !page) {
-    throw new Error(
-        "Missing content: src/content/site/site.yaml or src/content/pages/en/experience-centre.yaml",
-    );
-}
-
-const { seo } = page.data;
+if (!site || !page) throw new Error("Missing content: src/content/pages/en/experience-centre.yaml");
 ---
 
-<BaseLayout
-    locale="en"
-    site={site.data}
-    title={seo.title}
-    description={seo.description}
->
-    <PageSections
-        content={page.data}
-        locale="en"
-        site={site.data}
-    />
+<BaseLayout locale="en" site={site.data} title={page.data.seo.title} description={page.data.seo.description}>
+  <PageSections content={page.data} locale="en" site={site.data} />
 </BaseLayout>

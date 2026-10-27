@@ -1,21 +1,27 @@
-name: "Mango Tea"
-note: "Mangga tropis"
-category: "Premium Powder"
-order: 60
+brand: khan
+division: beverage
+name: Mango Tea
+note: Mangga matang
+line: Tea-Based Powder
+range: Premium Powder
+status: available
+presentation: cutout
+image: /media/products/cutout/mango-tea.webp
+imageAlt: Kemasan 1 kg Mango Tea KHAN-Aroma
 tint: "#e8912b"
-image: "/media/products/cutout/mango-tea.webp"
-imageAlt: "Kemasan 1 kg Mango Tea KHAN-Aroma"
-summary: "Teh mangga dengan rasa tropis yang manis dan segar. Warnanya menarik saat disajikan dengan es."
-taste: "Manis, segar, dengan mangga yang terasa jelas."
-aroma: "Mangga matang."
-servedAs:
-  - "Dingin dengan es"
-usage:
-  - "Es teh mangga untuk menu andalan."
-  - "Dasar minuman mangga dengan potongan buah."
-  - "Menu minuman untuk paket makan."
 cta:
-  label: "Pesan Mango Tea"
-  kind: "whatsapp"
-  audience: "b2c"
-  message: "Halo KHAN-Aroma, saya ingin pesan Mango Tea kemasan 1 kg."
+  label: Pesan Mango Tea
+  kind: whatsapp
+  audience: b2c
+  message: Halo KHAN-Aroma, saya ingin pesan Mango Tea kemasan 1 kg.
+order: 36
+featured: true
+summary: Teh mangga dengan rasa tropis yang manis dan segar. Warnanya menarik saat disajikan dengan es.
+taste: Manis, segar, dengan mangga yang terasa jelas.
+aroma: Mangga matang.
+servedAs:
+  - Dingin dengan es
+usage:
+  - Es teh mangga untuk menu andalan.
+  - Dasar minuman mangga dengan potongan buah.
+  - Menu minuman untuk paket makan.

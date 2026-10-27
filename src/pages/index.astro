@@ -1,14 +1,17 @@
 ---
 import { getEntry } from "astro:content";
 
-import Hero from "../components/home/Hero.astro";
-import TrasaSpotlight from "../components/home/TrasaSpotlight.astro";
+import HeroSlider from "../components/home/HeroSlider.astro";
+import AudiencePaths from "../components/sections/AudiencePaths.astro";
 import ClosingCta from "../components/sections/ClosingCta.astro";
 import ExperienceCentre from "../components/sections/ExperienceCentre.astro";
+import Industries from "../components/sections/Industries.astro";
+import Journey from "../components/sections/Journey.astro";
+import Pillars from "../components/sections/Pillars.astro";
 import PointGrid from "../components/sections/PointGrid.astro";
+import ProductShowcase from "../components/sections/ProductShowcase.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCatalogue } from "../lib/catalogue";
-import { FEATURED_LINE } from "../lib/product-lines";
 
 const site = await getEntry("site", "site");
 const page = await getEntry("pages", "id/home");
@@ -22,19 +25,18 @@ if (!site || !page?.data.hero) {
 const {
   seo,
   hero,
+  pillars,
+  audiencePaths,
+  showcase,
+  journey,
   experienceCentre,
-  trasaSpotlight,
   trustSignals,
+  industries,
   closingCta,
 } = page.data;
 
-/**
- * The shelf shows only the Premium Powder line — the spearhead cut-outs, which
- * is the one range that reads as a row of objects. The T'RASA band looks its
- * drinks up by slug, so it needs the whole catalogue rather than the shelf.
- */
-const catalogue = await getCatalogue("id");
-const shelf = catalogue.filter((product) => product.category === FEATURED_LINE);
+/** The shelf reads the catalogue, never a copy of it. */
+const catalogue = await getCatalogue("id", { brand: "khan" });
 ---
 
 <BaseLayout
@@ -43,47 +45,40 @@ const shelf = catalogue.filter((product) => product.category === FEATURED_LINE);
   title={seo.title}
   description={seo.description}
 >
-  <Hero
-    locale="id"
-    hero={hero}
-    products={shelf}
-    site={site.data}
-  />
+  <HeroSlider hero={hero} site={site.data} locale="id" />
 
-  {
-    experienceCentre && (
-      <ExperienceCentre
-        section={experienceCentre}
-        site={site.data}
-      />
-    )
-  }
+  {pillars && <Pillars section={pillars} />}
 
-  {
-    trasaSpotlight && (
-      <TrasaSpotlight
-        section={trasaSpotlight}
-        products={catalogue}
-        site={site.data}
-      />
-    )
-  }
+  {audiencePaths && (
+    <AudiencePaths section={audiencePaths} site={site.data} locale="id" />
+  )}
 
-  {
-    trustSignals && (
-      <PointGrid
-        section={trustSignals}
-        tone="cream"
-      />
-    )
-  }
+  {showcase && (
+    <ProductShowcase
+      section={showcase}
+      products={catalogue}
+      site={site.data}
+      locale="id"
+      detailBase="/produk/"
+      mode="featured"
+    />
+  )}
 
-  {
-    closingCta && (
-      <ClosingCta
-        section={closingCta}
-        site={site.data}
-      />
-    )
-  }
+  {journey && <Journey section={journey} />}
+
+  {experienceCentre && (
+    <ExperienceCentre section={experienceCentre} site={site.data} />
+  )}
+
+  {trustSignals && <PointGrid section={trustSignals} tone="canvas" />}
+
+  {industries && (
+    <Industries
+      section={industries}
+      clients={site.data.clients}
+      locale="id"
+    />
+  )}
+
+  {closingCta && <ClosingCta section={closingCta} site={site.data} locale="id" />}
 </BaseLayout>

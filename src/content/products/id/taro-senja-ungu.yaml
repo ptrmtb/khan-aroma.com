@@ -1,22 +1,25 @@
-brand: "trasa"
-name: "Taro Senja Ungu"
-note: "Taro creamy"
-category: "Minuman Siap Saji"
-presentation: "photo"
-order: 140
-tint: "#7b5ea7"
-image: "/media/trasa/drinks/taro-senja-ungu.webp"
-imageAlt: "Segelas Taro Senja Ungu dengan es"
-summary: "Minuman taro dengan warna ungu yang khas, disajikan dingin."
-taste: "Taro lembut dan creamy."
-aroma: "Taro."
-servedAs:
-  - "Dingin dengan es"
-usage:
-  - "Menu favorit pelanggan muda."
-  - "Warnanya menarik untuk konten media sosial."
+brand: trasa
+division: beverage
+name: Taro Senja Ungu
+note: Minuman siap saji
+line: Ready to Drink
+status: available
+presentation: photo
+image: /media/trasa/drinks/taro-senja-ungu.webp
+imageAlt: Segelas Taro Senja Ungu dengan es
+tint: "#8b6bb1"
 cta:
-  label: "Pesan Taro Senja Ungu"
-  kind: "whatsapp"
-  audience: "b2c"
-  message: "Halo KHAN-Aroma, saya ingin pesan Taro Senja Ungu."
+  label: Pesan Taro Senja Ungu
+  kind: whatsapp
+  audience: b2c
+  message: Halo KHAN-Aroma, saya ingin pesan Taro Senja Ungu.
+order: 108
+featured: false
+summary: Minuman taro dengan warna ungu yang khas, disajikan dingin.
+taste: Taro lembut dan creamy.
+aroma: Taro.
+servedAs:
+  - Dingin dengan es
+usage:
+  - Menu favorit pelanggan muda.
+  - Warnanya menarik untuk konten media sosial.

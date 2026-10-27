@@ -1,16 +1,15 @@
 seo:
   title: "Contact KHAN-Aroma — WhatsApp, Email & Address"
-  description: "Contact KHAN-Aroma: per-segment WhatsApp for contract manufacturing, product orders and resellers, plus email, our Tangerang address and opening hours."
+  description: "Contact KHAN-Aroma: per-segment WhatsApp for contract manufacturing, product orders and resellers, plus email, office and factory addresses in Tangerang, and opening hours."
 
-intro:
+pageHero:
+  style: "plain"
   kicker: "Contact"
   title: "Talk to our team directly."
-  body: "Pick the route that fits — your message reaches the team that handles it, rather than one shared inbox."
+  body: "Choose the route that fits — your message goes to the team that handles that need, not into one general inbox."
 
-# The details themselves (address, email, per-segment numbers, socials) are read
-# from site.yaml, not repeated here, so a phone number lives in one place only.
 contact:
   kicker: "Get in touch"
   title: "Every route is here."
-  body: "Contract manufacturing and partnership go to the B2B team. Product orders go to the T’RASA team."
+  body: "Our B2B team answers manufacturing and partnership questions. The product team handles orders."
   note: "We reply during working hours. WhatsApp is the fastest route for product orders."

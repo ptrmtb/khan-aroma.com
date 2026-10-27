@@ -1,0 +1,125 @@
+# Panduan CMS — Sveltia
+
+Situs ini memakai **Sveltia CMS**, bukan Pages CMS lagi. Panelnya ada di
+`/admin/` dan seluruh isinya adalah file di repo ini — tidak ada database.
+
+| Berkas | Isi |
+| --- | --- |
+| `public/admin/index.html` | Shell CMS; memuat Sveltia versi terkunci |
+| `public/admin/config.yml` | Model konten, koleksi, dan label editor |
+| `src/content/**` | Isi sebenarnya: halaman, produk, pengaturan situs |
+| `scripts/cms-audit.mjs` | Penjaga agar config tidak ketinggalan dari konten |
+
+---
+
+## 1. Untuk editor
+
+1. Buka `https://khan-aroma.com/admin/` dan masuk dengan akun GitHub yang punya
+   akses tulis ke repo `ptrmtb/khan-aroma.com`.
+2. Pilih koleksi di sidebar:
+   - **Halaman — Bahasa Indonesia** dan **Halaman — Bahasa Inggris**: satu entri
+     per halaman. Setiap perubahan disimpan sebagai commit.
+   - **Produk — Indonesia / Products — English**: satu file per SKU. Nama file
+     adalah slug URL, jadi mengganti nama tampilan tidak mengubah URL.
+   - **Pengaturan situs**: merek, kontak, WhatsApp, sosial, marketplace, klien,
+     dan navigasi.
+   - **T'RASA (arsip)**: halaman T'RASA tetap hidup tapi sengaja tidak muncul di
+     navigasi atau beranda.
+3. Setelah **Publish**, Cloudflare membangun ulang situs (1–3 menit).
+
+### Yang perlu diketahui editor
+
+- **Komentar tidak bertahan.** Menyimpan lewat CMS menulis ulang file YAML dan
+  menghapus komentar. Semua panduan editorial karena itu ada di `hint` pada
+  config, bukan di komentar file konten.
+- **Gambar** masuk ke `src/media/` dan dirujuk sebagai `/media/...`. Astro
+  mengoptimasi dan membuat srcset saat build. Unggah foto lanskap untuk banner,
+  foto tegak untuk kartu audiens, dan potongan latar transparan untuk kemasan.
+- **Teks alternatif wajib diisi** untuk foto yang bermakna. Ini satu-satunya
+  bagian aksesibilitas yang tidak bisa diperbaiki otomatis.
+- **Tombol WhatsApp** memakai `kind: whatsapp` + `audience` (general/b2b/b2c/
+  reseller) supaya nomornya diambil dari Pengaturan situs — jangan menulis
+  nomor di isi halaman.
+- **Placeholder** yang masih terlihat di situs (MOQ, jadwal sesi, sertifikasi
+  halal) memang belum diputuskan. Jangan menggantinya dengan angka karangan.
+
+---
+
+## 2. Setup sekali jalan: login GitHub
+
+Sveltia butuh OAuth client karena tidak ada server milik Sveltia.
+
+1. Deploy Worker autentikasi:
+   `https://github.com/sveltia/sveltia-cms-auth` (tombol *Deploy to Cloudflare
+   Workers*), beri nama misalnya `khan-aroma-cms-auth`.
+2. Buat **GitHub OAuth App** (Settings → Developer settings → OAuth Apps):
+   - Homepage: `https://khan-aroma.com`
+   - Authorization callback URL: `https://khan-aroma-cms-auth.<akun>.workers.dev/callback`
+   - Scopes: `api`
+3. Isi environment variable Worker:
+   - `GITHUB_CLIENT_ID`
+   - `GITHUB_CLIENT_SECRET` (encrypt)
+   - `ALLOWED_DOMAINS`: `khan-aroma.com, *.khan-aroma.com, staging.khan-aroma.com`
+4. Ganti `base_url` di `public/admin/config.yml` dengan URL Worker tersebut.
+5. Undang editor sebagai collaborator repo dengan akses **Write**.
+
+> Alternatif tanpa Worker: **Sveltia CMS Authenticator** (layanan publik) atau
+> OAuth app lewat Netlify. Worker lebih aman untuk domain produksi.
+
+---
+
+## 3. Kerja lokal
+
+Sveltia memakai **File System Access API** (Chrome/Edge/Brave), bukan proxy
+server. `local_backend` sengaja tidak dipakai — opsi itu diabaikan Sveltia.
+
+```bash
+astro dev --background          # http://localhost:4321
+```
+
+Buka **http://localhost:4321/admin/index.html** (bukan `/admin/`), klik
+*Work with local repository*, lalu pilih folder repo ini. Perubahan langsung
+ditulis ke `src/content/`. Jangan lupa `git diff` sendiri — CMS tidak melakukan
+pull/push.
+
+Uji sebelum deploy:
+
+```bash
+npm run cms:audit   # config vs konten, harus 0 problem
+npm run check
+npm run build
+```
+
+Halaman admin adalah file statis di `public/`, jadi Astro tidak me-reload-nya
+saat file berubah — inilah alasan ia bukan route `.astro`.
+
+---
+
+## 4. Menambah field atau koleksi
+
+Urutannya selalu:
+
+1. Ubah `src/content/schemas.ts` (Zod) lebih dulu.
+2. Tambahkan field yang sama di `public/admin/config.yml`, termasuk `hint` bila
+   ada aturan editorial.
+3. Isi nilai di file YAML terkait.
+4. `npm run cms:audit` — gagal berarti ada key konten yang belum dikenal CMS.
+5. `npm run check && npm run build`.
+
+`cms-audit` tidak memeriksa tipe, hanya keberadaan key. Tipe tetap dijaga Zod
+saat build; kesalahan tipe muncul sebagai error build, bukan error CMS.
+
+---
+
+## 5. Perawatan
+
+- **Versi Sveltia dipatok** di `public/admin/index.html`
+  (`@sveltia/cms@0.253.1`). Jangan ganti ke `latest`: proyek ini masih beta.
+  Untuk upgrade, ganti versi, lalu uji lokal: buka setiap entri, simpan satu,
+  dan pastikan `git diff` hanya berisi perubahan yang dimaksud.
+- **Jangan menghapus `public/admin/config.yml`** dari build; Cloudflare menyajikan
+  `dist/admin/` apa adanya.
+- Bila repo dipindah atau branch produksi berubah, perbarui `backend.repo` dan
+  `backend.branch`.
+- Bila suatu saat pindah ke editorial workflow, tambahkan
+  `publish_mode: editorial_workflow`; saat ini commit langsung ke `master`.

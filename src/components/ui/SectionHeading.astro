@@ -1,0 +1,77 @@
+---
+interface Props {
+  kicker?: string;
+  title: string;
+  body?: string;
+  align?: "left" | "center";
+  tone?: "dark" | "light";
+  class?: string;
+  /** Heading level, so a section inside a page keeps a sane outline. */
+  as?: "h2" | "h3";
+}
+
+const {
+  kicker,
+  title,
+  body,
+  align = "left",
+  tone = "dark",
+  class: className = "",
+  as: Tag = "h2",
+} = Astro.props;
+
+const centered = align === "center";
+---
+
+<div
+  class:list={[
+    "max-w-2xl",
+    centered && "mx-auto text-center",
+    className,
+  ]}
+>
+  {
+    kicker && (
+      <p
+        class:list={[
+          "eyebrow",
+          tone === "light" && "!text-gold-300",
+          "flex items-center gap-3",
+          centered && "justify-center",
+        ]}
+      >
+        <span
+          aria-hidden="true"
+          class:list={[
+            "h-px w-8",
+            tone === "light" ? "bg-gold-300/70" : "bg-gold-500",
+          ]}
+        />
+        {kicker}
+      </p>
+    )
+  }
+
+  <Tag
+    class:list={[
+      "mt-3 font-display text-display text-balance",
+      tone === "light" ? "text-cream-50" : "text-ink-950",
+    ]}
+  >
+    {title}
+  </Tag>
+
+  {
+    body && (
+      <p
+        class:list={[
+          "mt-4 text-base leading-relaxed",
+          tone === "light" ? "text-cream-100/85" : "text-ink-600",
+          !centered && "max-w-prose",
+        ]}
+      >
+        {body}
+      </p>
+    )
+  }
+</div>

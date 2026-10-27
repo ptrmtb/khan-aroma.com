@@ -1,22 +1,28 @@
-name: "Lemongrass Tea"
-note: "Tropical lemongrass"
-category: "Premium Powder"
-order: 40
+brand: khan
+division: beverage
+name: Lemongrass Tea
+note: Fragrant lemongrass
+line: Tea-Based Powder
+range: Premium Powder
+status: available
+presentation: cutout
+image: /media/products/cutout/lemongrass-tea.webp
+imageAlt: Lemongrass Tea 1 kg pack by KHAN-Aroma
 tint: "#1f5e3a"
-image: "/media/products/cutout/lemongrass-tea.webp"
-imageAlt: "Lemongrass Tea 1 kg pack by KHAN-Aroma"
-summary: "A lemongrass tea with a distinctly tropical aroma. Light, and not overly sweet."
-taste: "Light and refreshing, with lemongrass clearly up front."
-aroma: "Tropical lemongrass."
-servedAs:
-  - "Hot"
-  - "Iced"
-usage:
-  - "A warm lemongrass tea to go with a meal."
-  - "An iced lemongrass tea for a lighter menu."
-  - "The base for a lemongrass drink with honey."
 cta:
-  label: "Order Lemongrass Tea"
-  kind: "whatsapp"
-  audience: "b2c"
-  message: "Hello KHAN-Aroma, I would like to order Lemongrass Tea in a 1 kg pack."
+  label: Order Lemongrass Tea
+  kind: whatsapp
+  audience: b2c
+  message: Hello KHAN-Aroma, I would like to order Lemongrass Tea in a 1 kg pack.
+order: 32
+featured: true
+summary: A lemongrass tea with a distinctly tropical aroma. Light, and not overly sweet.
+taste: Light and refreshing, with lemongrass clearly up front.
+aroma: Tropical lemongrass.
+servedAs:
+  - Hot
+  - Iced
+usage:
+  - A warm lemongrass tea to go with a meal.
+  - An iced lemongrass tea for a lighter menu.
+  - The base for a lemongrass drink with honey.

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>KHAN-Aroma — Panel Konten</title>
+    <link rel="icon" href="/favicon.png" sizes="32x32" />
+    <style>
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        background: #fffaf3;
+        color: #201a14;
+      }
+
+      .fallback {
+        max-width: 34rem;
+        margin: 18vh auto 0;
+        padding: 0 1.5rem;
+      }
+
+      .fallback h1 {
+        font-size: 1.4rem;
+        margin: 0 0 0.75rem;
+      }
+
+      .fallback p {
+        line-height: 1.6;
+        color: #6b6054;
+      }
+
+      .fallback a {
+        color: #8f6414;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Sveltia CMS is loaded from a pinned version, not `latest`: the project is
+      still beta and an unpinned upgrade could change the editor under the
+      client's feet. Bump this deliberately, then test the local workflow.
+    -->
+    <div id="sveltia-cms"></div>
+
+    <noscript>
+      <div class="fallback">
+        <h1>Panel konten membutuhkan JavaScript</h1>
+        <p>
+          Aktifkan JavaScript untuk membuka editor, atau hubungi tim web KHAN-Aroma.
+          <a href="/">Kembali ke situs</a>.
+        </p>
+      </div>
+    </noscript>
+
+    <script src="https://unpkg.com/@sveltia/cms@0.253.1/dist/sveltia-cms.js" type="module"></script>
+  </body>
+</html>

@@ -6,6 +6,41 @@
 
 ---
 
+## 0a. 2026 revamp — status (supersedes §0 where they disagree)
+
+**Updated 2026-10-27.** The site was rebuilt from
+`docs/KHAN_Website_Positioning_and_Content_Direction.pptx`. What changed:
+
+- **CMS is Sveltia, not Pages CMS.** Panel at `/admin/`, config at
+  `public/admin/config.yml`, `.pages.yml` deleted. `npm run cms:audit` replaces
+  `pages-audit.mjs`. Login needs the OAuth Worker described in
+  `docs/CMS_GUIDE.md`; `base_url` is still a placeholder.
+- **New information architecture:** Home · Tentang · Produk (KHAN Beverage /
+  KHAN Food) · Layanan (Experience Centre + Maklon/Private Label) · Kemitraan ·
+  Klien (new `/klien/` ↔ `/en/clients/`) · Kontak. The customer journey
+  (Discover → Explore → Develop → Produce → Grow) is a home band and a Maklon
+  section, not a separate route.
+- **Catalogue expanded** from 10 SKUs to the deck's full portfolio: 46 KHAN
+  products (beverage + food) and the 6 archived T'RASA drinks. Detail pages
+  exist only for the 16 SKUs with copy; the rest keep a card and a WhatsApp CTA.
+- **T'RASA is archived (D1).** `/trasa/` and the six drinks still build, but
+  T'RASA is out of the navigation, the home page and the reseller offer. A
+  footer link keeps the route reachable. The booth-package block was removed
+  from `/reseller/` and now lives only on the archived T'RASA page.
+- **Contact (D3):** `order@khan-aroma.com` is canonical; the Campton office and
+  the BSD operational address are both published, labelled separately.
+- **Taxonomy (D2):** division → line is the client's, and `Premium Powder` /
+  `Premium Beans` / `Popping Boba` survive as the `range` badge.
+- **Imagery (D5):** internet-sourced imagery is allowed for this revamp;
+  licences must be recorded before publication (`docs/MEDIA_BRIEF.md`, still to
+  be written).
+- **Design:** warm ivory/gold/clay/leaf palette, Fraunces + Plus Jakarta Sans,
+  photographic sliders, scroll reveal, fixed-ratio images, and a full
+  illustration-free SVG accent set. All self-hosted; no third-party fonts.
+
+Section 0 below describes the previous release and is kept for history.
+
+
 ## 0. Project Status
 
 **Last updated:** 2026-09-22. This section tracks what is actually built, and supersedes the instruction-style sections below where the two disagree.

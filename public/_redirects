@@ -41,6 +41,13 @@
 # --- Production / contract manufacturing -------------------------------------
 /produksi-kami/            /maklon/                  301
 
+# --- About -------------------------------------------------------------------
+# The rebuild shortens the slug; legacy WordPress URLs used the longer form.
+/tentang-kami/             /tentang/                 301
+
+# --- Clients -----------------------------------------------------------------
+# New page in this release; the legacy site had no equivalent.
+
 # --- WordPress sitemap → Astro sitemap ---------------------------------------
 /sitemap_index.xml         /sitemap-index.xml        301
 

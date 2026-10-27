@@ -1,23 +1,27 @@
-brand: "khan"
-name: "Arabica"
-note: "Aroma harum, rasa halus"
-category: "Premium Beans"
-presentation: "photo"
-order: 70
+brand: khan
+division: beverage
+name: Arabica
+note: Aroma harum, rasa halus
+line: Coffee
+range: Premium Beans
+status: available
+presentation: photo
+image: /media/products/beans/arabica.webp
+imageAlt: Kemasan biji kopi Arabica KHAN-Aroma
 tint: "#6b4a2f"
-image: "/media/products/beans/arabica.webp"
-imageAlt: "Kemasan biji kopi Arabica KHAN-Aroma"
-summary: "Biji kopi arabica pilihan dengan aroma harum dan rasa halus."
-taste: "Halus, dengan keasaman yang ringan."
-aroma: "Harum, khas arabica."
-servedAs:
-  - "Panas"
-usage:
-  - "Digiling sesuai metode seduh pilihan Anda."
-  - "Diseduh dengan air panas sekitar 95°C."
-  - "Disajikan hangat sebagai kopi hitam."
 cta:
-  label: "Pesan Arabica"
-  kind: "whatsapp"
-  audience: "b2c"
-  message: "Halo KHAN-Aroma, saya ingin pesan biji kopi Arabica."
+  label: Pesan Arabica
+  kind: whatsapp
+  audience: b2c
+  message: Halo KHAN-Aroma, saya ingin pesan biji kopi Arabica.
+order: 54
+featured: true
+summary: Biji kopi arabica pilihan dengan aroma harum dan rasa halus.
+taste: Halus, dengan keasaman yang ringan.
+aroma: Harum, khas arabica.
+servedAs:
+  - Panas
+usage:
+  - Digiling sesuai metode seduh pilihan Anda.
+  - Diseduh dengan air panas sekitar 95°C.
+  - Disajikan hangat sebagai kopi hitam.

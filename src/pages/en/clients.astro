@@ -1,0 +1,20 @@
+---
+import { getEntry } from "astro:content";
+
+import PageSections from "../../components/sections/PageSections.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const site = await getEntry("site", "site");
+const page = await getEntry("pages", "en/clients");
+
+if (!site || !page) throw new Error("Missing content: src/content/pages/en/clients.yaml");
+---
+
+<BaseLayout locale="en" site={site.data} title={page.data.seo.title} description={page.data.seo.description}>
+  <PageSections
+    content={page.data}
+    locale="en"
+    site={site.data}
+    parent={{ label: "About", href: "/en/about/" }}
+  />
+</BaseLayout>

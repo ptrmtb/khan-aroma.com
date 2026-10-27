@@ -1,22 +1,25 @@
-brand: "trasa"
-name: "Teh Segar Hijau Merekah"
-note: "Green tea and lemon"
-category: "Ready to drink"
-presentation: "photo"
-order: 150
-tint: "#3f8f4f"
-image: "/media/trasa/drinks/teh-segar-hijau.webp"
-imageAlt: "A glass of Teh Segar Hijau Merekah over ice"
-summary: "Green tea with lemon, served cold and fresh."
-taste: "Fresh, with a light lemon tartness."
-aroma: "Green tea and lemon."
-servedAs:
-  - "Iced"
-usage:
-  - "The afternoon tea option."
-  - "A companion to a meal."
+brand: trasa
+division: beverage
+name: Teh Segar Hijau Merekah
+note: Ready to drink
+line: Ready to Drink
+status: available
+presentation: photo
+image: /media/trasa/drinks/teh-segar-hijau.webp
+imageAlt: A glass of Teh Segar Hijau Merekah over ice
+tint: "#3f7a45"
 cta:
-  label: "Order Teh Segar Hijau"
-  kind: "whatsapp"
-  audience: "b2c"
-  message: "Hello KHAN-Aroma, I would like to order Teh Segar Hijau Merekah."
+  label: Order Teh Segar Hijau
+  kind: whatsapp
+  audience: b2c
+  message: Hello KHAN-Aroma, I would like to order Teh Segar Hijau Merekah.
+order: 110
+featured: false
+summary: Green tea with lemon, served cold and fresh.
+taste: Fresh, with a light lemon tartness.
+aroma: Green tea and lemon.
+servedAs:
+  - Iced
+usage:
+  - The afternoon tea option.
+  - A companion to a meal.

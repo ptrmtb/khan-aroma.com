@@ -1,16 +1,19 @@
 seo:
-  title: "Reseller & Mitra KHAN-Aroma — Bubuk Minuman & Booth T’RASA"
-  description: "Jadi reseller bubuk minuman, biji kopi, dan popping boba KHAN-Aroma — atau buka booth T’RASA dengan paket kemitraan Rp15.000.000."
+  title: "Reseller & Distributor KHAN-Aroma — Jadi Mitra Kami"
+  description: "Tumbuhkan usaha Anda dengan produk KHAN-Aroma: portofolio beragam, kualitas konsisten, harga mitra, dan dukungan produk untuk reseller serta distributor."
 
-intro:
-  kicker: "Reseller & mitra"
-  title: "Jual produk yang rasanya sudah terbukti."
-  body: "Ada dua jalur: menjual produk KHAN-Aroma di kota Anda, atau membuka booth T’RASA dengan paket modal kecil. Keduanya dimulai dari satu percakapan."
+pageHero:
+  kicker: "Distributor & reseller"
+  title: "Tumbuhkan usaha Anda dengan produk-produk KHAN."
+  body: "Jadilah partner KHAN dengan harga khusus, portofolio yang siap dijual, dan dukungan tim yang memahami produknya."
+  photo:
+    image: "/media/partners/kemitraan-1.webp"
+    imageAlt: "Mitra KHAN-Aroma melayani pelanggan di tokonya"
   primary:
     label: "Daftar Reseller"
     kind: "whatsapp"
     audience: "reseller"
-    message: "Halo KHAN-Aroma, saya tertarik menjadi reseller. Mohon informasi MOQ dan skema kemitraannya."
+    message: "Halo KHAN-Aroma, saya tertarik menjadi reseller. Mohon informasi skema kemitraannya."
   secondary:
     label: "Konsultasi Program Reseller"
     kind: "whatsapp"
@@ -18,63 +21,75 @@ intro:
     message: "Halo KHAN-Aroma, saya ingin konsultasi soal program reseller."
 
 offer:
-  kicker: "Jalur pertama"
-  title: "Reseller produk KHAN-Aroma."
-  body: "Bubuk minuman 1 kg, biji kopi, dan popping boba yang sudah dipakai kafe dan warung."
-  points:
-    - title: "Harga mitra"
-      body: "Harga khusus reseller, berbeda dari harga satuan."
-    - title: "Produk terbukti"
-      body: "Rasanya sudah dipakai kafe, warung, dan booth mitra lain."
-    - title: "Pasokan rutin"
-      body: "Pengiriman ulang saat stok Anda menipis, supaya tidak kehabisan."
-    - title: "Tiga lini produk"
-      body: "Premium Powder, Premium Beans, dan Popping Boba dalam satu akun."
+  kicker: "Kenapa bermitra dengan KHAN"
+  title: "Lima alasan mitra memilih kami."
+  body: "Kami tidak hanya mengirim barang. Mitra mendapat produk yang bisa dijelaskan ke pelanggan, dan tim yang bisa dihubungi saat ada pertanyaan."
+  style: "cards"
+  items:
+    - title: "Portofolio produk beragam"
+      body: "Bubuk minuman, teh, kopi, topping, dan bahan makanan dalam satu akun."
+      icon: "layers"
+    - title: "Kualitas produk konsisten"
+      body: "Rasa yang sama di setiap batch, supaya pelanggan Anda tidak kecewa."
+      icon: "badge-check"
+    - title: "Peluang bisnis kompetitif"
+      body: "Harga mitra dan skema yang dirancang supaya margin Anda tetap sehat."
+      icon: "trending-up"
+    - title: "Pengetahuan & dukungan produk"
+      body: "Cara penyajian, takaran, dan ide menu — kami bantu jelaskan."
+      icon: "lightbulb"
+    - title: "Solusi bisnis yang fleksibel"
+      body: "Mulai dari satu karton untuk uji pasar, sampai pasokan rutin."
+      icon: "sparkles"
+
+feature:
+  anchor: "distributor"
+  kicker: "Siapa yang cocok"
+  title: "Ideal partners."
+  body: "Program kemitraan terbuka untuk perorangan maupun institusi. Setiap jalur punya skema sendiri — tim reseller kami akan menjelaskan mana yang paling sesuai."
+  bullets:
+    - "Distributor — pasokan untuk wilayah atau jaringan toko Anda."
+    - "Reseller — jual kembali produk KHAN ke pelanggan Anda."
+    - "Dropshipper — kirim langsung ke pembeli tanpa menyetok barang."
+    - "Toko bahan kue & minuman — lengkapi rak dengan produk yang sering dicari."
+    - "Kafe, kios, agen, dan institusi — kebutuhan bahan baku rutin."
+  photo:
+    image: "/media/front-office-khan.jpeg"
+    imageAlt: "Area penerimaan tamu KHAN-Aroma"
+  cta:
+    label: "Hubungi Tim Reseller"
+    kind: "whatsapp"
+    audience: "reseller"
+    message: "Halo KHAN-Aroma, saya ingin tahu jalur kemitraan mana yang cocok untuk saya."
 
 process:
   kicker: "Cara bergabung"
   title: "Empat langkah jadi mitra."
   steps:
     - title: "Hubungi tim kami"
-      body: "Ceritakan kota Anda dan rencana jualannya."
+      body: "Ceritakan kota Anda, jenis usaha, dan rencana jualannya."
     - title: "Pilih jalurnya"
-      body: "Reseller produk, atau booth T’RASA — atau keduanya."
+      body: "Distributor, reseller, atau dropshipper — atau kombinasi yang sesuai."
     - title: "Kiriman pertama"
       body: "Kami bantu susun komposisi produk untuk kiriman pertama."
     - title: "Mulai jualan"
       body: "Anda fokus melayani pelanggan, kami jaga pasokannya."
 
-# Teks dari klien. Klaim penghasilan sudah disetujui pemilik bisnis.
-franchise:
-  kicker: "Jalur kedua"
-  title: "Mulai bisnis minuman dengan modal kecil?"
-  amount: "Rp15.000.000"
-  amountNote: "Cukup dengan angka ini untuk memulai usaha Anda."
-  points:
-    - "Dengan menjadi mitra T’RASA, dapatkan income jutaan per bulan!"
-    - "Dengan kualitas produk terjamin, harga terjangkau, serta dukungan penuh tim profesional."
-  primary:
-    label: "Jadi Mitra T’RASA"
-    kind: "whatsapp"
-    audience: "reseller"
-    message: "Halo KHAN-Aroma, saya tertarik menjadi mitra booth T’RASA dengan modal Rp15.000.000. Mohon informasi lengkapnya."
-
 faq:
   kicker: "FAQ"
   title: "Pertanyaan yang sering masuk."
   items:
-    # TODO(konfirmasi): ganti jawaban placeholder begitu MOQ dan skema harga disetujui.
     - question: "Berapa minimum order untuk jadi reseller?"
       answer: "PLACEHOLDER — MOQ reseller belum ditetapkan. Angka ini wajib dikonfirmasi tim sebelum halaman dipublikasikan."
-    - question: "Apakah ada biaya untuk menjadi reseller produk?"
-      answer: "Untuk reseller produk, tidak ada biaya keanggotaan — Anda membeli produk dengan harga mitra. Paket booth T’RASA adalah jalur terpisah dengan investasi Rp15.000.000."
+    - question: "Apakah ada biaya untuk menjadi reseller?"
+      answer: "Untuk reseller produk, tidak ada biaya keanggotaan — Anda membeli produk dengan harga mitra."
     - question: "Apakah saya dapat wilayah eksklusif?"
       answer: "PLACEHOLDER — skema wilayah belum ditetapkan. Tanyakan ke tim reseller untuk kondisi terbaru."
-    - question: "Apakah booth T’RASA sudah termasuk peralatan?"
-      answer: "PLACEHOLDER — rincian paket booth belum ditetapkan. Hubungi tim untuk isi paketnya."
+    - question: "Apakah bisa mulai dari jumlah kecil dulu?"
+      answer: "Bisa. Banyak mitra memulai dengan kiriman kecil untuk menguji pasar sebelum menambah volume."
 
 closingCta:
-  title: "Ambil peluang bisnis ini."
+  title: "Tertarik untuk menjadi partner KHAN?"
   body: "Hubungi tim reseller kami — kami jelaskan jalur mana yang paling cocok untuk Anda."
   actions:
     - label: "Daftar Reseller"

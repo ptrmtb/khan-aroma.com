@@ -1,23 +1,27 @@
-brand: "khan"
-name: "Popping Boba Mango"
-note: "Bursts when bitten"
-category: "Popping Boba"
-presentation: "photo"
-order: 90
+brand: khan
+division: beverage
+name: Popping Boba Mango
+note: Mango popping boba
+line: Toppings
+range: Popping Boba
+status: available
+presentation: photo
+image: /media/products/boba/mango.webp
+imageAlt: A jar of KHAN-Aroma mango popping boba
 tint: "#e8912b"
-image: "/media/products/boba/mango.webp"
-imageAlt: "A jar of KHAN-Aroma mango popping boba"
-summary: "Fresh mango bubbles that burst when bitten."
-taste: "Sweet mango."
-aroma: "Mango."
-servedAs:
-  - "Iced"
-usage:
-  - "Added on top of a drink as a topping."
-  - "Poured with the main drink over ice."
-  - "Served straight away once topped."
 cta:
-  label: "Order Popping Boba Mango"
-  kind: "whatsapp"
-  audience: "b2c"
-  message: "Hello KHAN-Aroma, I would like to order mango popping boba."
+  label: Order Popping Boba Mango
+  kind: whatsapp
+  audience: b2c
+  message: Hello KHAN-Aroma, I would like to order mango popping boba.
+order: 46
+featured: true
+summary: Fresh mango bubbles that burst when bitten.
+taste: Sweet mango.
+aroma: Mango.
+servedAs:
+  - Iced
+usage:
+  - Added on top of a drink as a topping.
+  - Poured with the main drink over ice.
+  - Served straight away once topped.

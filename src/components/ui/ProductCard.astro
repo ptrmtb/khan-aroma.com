@@ -1,118 +1,150 @@
 ---
 import { Image } from "astro:assets";
 
-import type { Product, SiteContent } from "../../content/schemas";
+import type { Cta, Product, SiteContent } from "../../content/schemas";
 import { ui } from "../../i18n/ui";
 import { resolveCta } from "../../lib/cta";
 import type { Locale } from "../../lib/i18n";
-import { media } from "../../lib/media";
+import { optionalMedia } from "../../lib/media";
 import Button from "./Button.astro";
+import Icon from "./Icon.astro";
 
 interface Props {
-    product: Product;
-    site: SiteContent;
-    locale: Locale;
-    /** The product's detail page. Its presence is what makes the card a link. */
-    detailHref?: string;
+  product: Product;
+  site: SiteContent;
+  locale: Locale;
+  /** `/produk/` or `/en/products/` — where the detail pages live. */
+  detailBase: string;
+  class?: string;
 }
 
-const { product, site, locale, detailHref } = Astro.props;
+const { product, site, locale, detailBase, class: className } = Astro.props;
 const strings = ui[locale];
-const cta = resolveCta(product.cta, site);
+const asset = optionalMedia(product.image);
 
-/** A pack is a cut-out object; a drink or a jar is a photograph. */
-const isPhoto = product.presentation === "photo";
+/** A product gets a detail page only when it has copy; otherwise the card is
+ *  the end of the line and the CTA opens WhatsApp with the product named. */
+const detailHref = product.summary
+  ? `${detailBase}${product.slug}/`
+  : undefined;
 
-const alt = product.imageAlt ?? product.name;
-const sizes = "(min-width: 1024px) 22vw, (min-width: 640px) 44vw, 80vw";
+const fallbackCta: Cta = {
+  label: strings.productAsk,
+  kind: "whatsapp",
+  audience: "b2c",
+  message:
+    locale === "id"
+      ? `Halo KHAN-Aroma, saya ingin menanyakan produk ${product.name}.`
+      : `Hello KHAN-Aroma, I would like to ask about ${product.name}.`,
+};
+
+const resolved = resolveCta(product.cta ?? fallbackCta, site);
+const isComingSoon = product.status === "coming-soon";
 ---
 
-<!--
-  Must sit inside a `<ul>`: the card is a list item so the grid keeps its
-  semantics. Shared by the T'RASA flavour grid, the product list and the
-  "other products" row on a detail page, so a product is presented the same way
-  everywhere.
-
-  Two art directions, because the two brands shoot differently. A cut-out pack
-  floats on the card with a tint bloom behind it; a photograph fills a fixed
-  frame. Either way the button is pushed to the bottom edge, so cards with
-  different note lengths still line their buttons up.
-
-  When there is a detail page the whole card becomes one link — an overlay
-  rather than a link on the title alone, because a title-coloured link proved
-  too quiet to read as navigation. The order button sits above the overlay, so
-  the card leads to the detail page while the button still goes to WhatsApp.
--->
-<li
-    class="group relative flex flex-col overflow-hidden rounded-card border border-line bg-surface"
+<article
+  class:list={[
+    "group/card flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-lift",
+    className,
+  ]}
 >
+  <div
+    class="relative aspect-[4/3] overflow-hidden bg-cream-100"
+    style={`background: radial-gradient(120% 100% at 50% 100%, ${product.tint}2e, #fbf2e4 74%)`}
+  >
     {
-        isPhoto ? (
-            <div
-                class="relative aspect-4/5 w-full overflow-hidden"
-                style={`background: color-mix(in oklab, ${product.tint} 8%, var(--color-canvas))`}
-            >
-                <Image
-                    src={media(product.image)}
-                    alt={alt}
-                    width={720}
-                    sizes={sizes}
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    draggable={false}
-                    loading="lazy"
-                />
-            </div>
-        ) : (
-            <>
-                <span
-                    aria-hidden="true"
-                    class="pointer-events-none absolute inset-x-0 top-0 h-44"
-                    style={`background: radial-gradient(circle at 50% 40%, color-mix(in oklab, ${product.tint} 22%, transparent) 0%, transparent 70%)`}
-                />
-                <div class="relative px-6 pt-6">
-                    <Image
-                        src={media(product.image)}
-                        alt={alt}
-                        width={480}
-                        sizes={sizes}
-                        class="mx-auto h-40 w-auto object-contain [filter:drop-shadow(0_14px_12px_rgb(20_20_15/0.12))]"
-                        draggable={false}
-                        loading="lazy"
-                    />
-                </div>
-            </>
-        )
-    }
-
-    <div class="relative flex flex-1 flex-col p-6 text-center">
-        <h3
-            class:list={[
-                "font-display text-xl text-ink-950",
-                detailHref &&
-                    "transition-colors duration-200 group-hover:text-gold-700",
-            ]}
-        >
-            {product.name}
-        </h3>
-
-        <p class="mt-1 text-sm text-ink-500">{product.note}</p>
-
-        <div class="relative z-20 mt-5 flex flex-1 items-end justify-center">
-            <Button
-                cta={cta}
-                variant="outline"
-                size="sm"
-            />
+      asset ? (
+        <Image
+          src={asset}
+          alt={product.imageAlt ?? product.name}
+          widths={[320, 480, 640, 800]}
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+          loading="lazy"
+          class:list={[
+            "h-full w-full transition-transform duration-500",
+            product.presentation === "cutout"
+              ? "object-contain p-5 group-hover/card:scale-[1.04]"
+              : "object-cover group-hover/card:scale-[1.03]",
+          ]}
+        />
+      ) : (
+        <div class="grid h-full place-items-center">
+          <span
+            class="grid h-16 w-16 place-items-center rounded-full bg-white/70 shadow-sm"
+            style={`color: ${product.tint}`}
+          >
+            <span class="font-display text-2xl leading-none">
+              {product.name
+                .split(/\s+/)
+                .slice(0, 2)
+                .map((word) => word[0])
+                .join("")}
+            </span>
+          </span>
         </div>
-    </div>
+      )
+    }
 
     {
-        detailHref && (
-            <a
-                href={detailHref}
-                class="absolute inset-0 z-10 rounded-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600"
-                aria-label={`${product.name} — ${strings.productView}`}
-            />
-        )
+      product.range && (
+        <span class="absolute top-3 left-3 rounded-pill bg-surface/90 px-2.5 py-1 text-[0.6rem] font-semibold tracking-[0.14em] text-ink-700 uppercase backdrop-blur-sm">
+          {product.range}
+        </span>
+      )
     }
-</li>
+
+    {
+      isComingSoon && (
+        <span class="absolute top-3 right-3 rounded-pill bg-ink-950/85 px-2.5 py-1 text-[0.6rem] font-semibold tracking-[0.14em] text-cream-50 uppercase">
+          {strings.productComingSoon}
+        </span>
+      )
+    }
+  </div>
+
+  <div class="flex flex-1 flex-col p-5">
+    <p class="text-[0.65rem] font-semibold tracking-[0.16em] text-ink-400 uppercase">
+      {product.line}
+    </p>
+
+    <h3 class="mt-1.5 font-display text-xl leading-snug text-ink-950">
+      {product.name}
+    </h3>
+
+    <p class="mt-1.5 text-sm leading-relaxed text-ink-600">{product.note}</p>
+
+    <div class="mt-auto flex items-center justify-between gap-3 pt-5">
+      {
+        isComingSoon ? (
+          <span class="text-xs font-semibold tracking-wide text-ink-400 uppercase">
+            {strings.productComingSoon}
+          </span>
+        ) : detailHref ? (
+          <a
+            href={detailHref}
+            class="group/link inline-flex items-center gap-1.5 text-sm font-semibold text-ink-900 transition-colors hover:text-clay-600"
+          >
+            {strings.productView}
+            <Icon
+              name="arrow-right"
+              class="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5"
+            />
+          </a>
+        ) : (
+          <Button
+            cta={resolved}
+            variant="link"
+            size="sm"
+          />
+        )
+      }
+
+      <span
+        aria-hidden="true"
+        class="h-2 w-2 shrink-0 rounded-full transition-transform duration-300 group-hover/card:scale-150"
+        style={`background-color: ${product.tint}`}
+      />
+    </div>
+  </div>
+</article>
+

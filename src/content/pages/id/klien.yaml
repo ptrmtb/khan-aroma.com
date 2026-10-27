@@ -1,0 +1,49 @@
+seo:
+  title: "Klien KHAN-Aroma — Café, Restoran, Hotel & Brand F&B"
+  description: "KHAN-Aroma melayani café, coffee shop, restoran, hotel, brand private label, distributor, reseller, dan bisnis F&B baru di seluruh Indonesia."
+
+pageHero:
+  kicker: "Klien kami"
+  title: "KHAN melayani berbagai macam sektor dan klien."
+  body: "Setiap sektor punya kebutuhan yang berbeda. Yang sama adalah standar bahan baku, konsistensi rasa, dan pasokan yang bisa diandalkan."
+  photo:
+    image: "/media/front-office-khan.jpeg"
+    imageAlt: "Area penerimaan tamu KHAN-Aroma"
+  primary:
+    label: "Diskusikan Kebutuhan Anda"
+    kind: "whatsapp"
+    audience: "b2b"
+    message: "Halo KHAN-Aroma, saya ingin berdiskusi tentang kebutuhan bahan baku untuk usaha saya."
+
+industries:
+  kicker: "Sektor yang kami layani"
+  title: "Dari kafe pertama sampai grup hospitality."
+  body: "Kami menyesuaikan cara pendampingan dengan skala dan jenis usaha Anda."
+  items:
+    - title: "Café & coffee shop"
+      body: "Konsistensi dalam penyediaan bahan baku usaha Anda — dari bubuk hingga biji kopi."
+      icon: "coffee"
+    - title: "Restaurant & hospitality"
+      body: "Bahan-bahan yang andal untuk operasional usaha Anda, termasuk tomat olahan dan daging."
+      icon: "utensils"
+    - title: "Kustom produksi & private label"
+      body: "Ciptakan produk minuman bubuk Anda sendiri dengan formula eksklusif."
+      icon: "factory"
+    - title: "Distributor & reseller"
+      body: "Mulai perjalanan bisnis Anda dengan bermitra bersama KHAN."
+      icon: "truck"
+    - title: "New F&B business"
+      body: "Ubah ide Anda menjadi produk yang digemari konsumen."
+      icon: "lightbulb"
+
+closingCta:
+  title: "Mari jadi bagian dari cerita ini."
+  body: "Ceritakan bisnis Anda — kami bantu menemukan bahan baku, formula, atau jalur kemitraan yang paling tepat."
+  actions:
+    - label: "Hubungi KHAN"
+      kind: "whatsapp"
+      audience: "general"
+      message: "Halo KHAN-Aroma, saya ingin berdiskusi tentang kebutuhan produk untuk usaha saya."
+    - label: "Lihat Produk"
+      kind: "link"
+      href: "/produk/"

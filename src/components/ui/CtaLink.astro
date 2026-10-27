@@ -1,0 +1,25 @@
+---
+import type { Cta, SiteContent } from "../../content/schemas";
+import { resolveCta } from "../../lib/cta";
+import Button from "./Button.astro";
+
+interface Props {
+  cta: Cta;
+  site: SiteContent;
+  variant?: "primary" | "gold" | "clay" | "outline" | "outlineLight" | "link";
+  size?: "sm" | "md" | "lg";
+  class?: string;
+  arrow?: boolean;
+}
+
+const { cta, site, variant, size, class: className, arrow } = Astro.props;
+const resolved = resolveCta(cta, site);
+---
+
+<Button
+  cta={resolved}
+  variant={variant}
+  size={size}
+  class={className}
+  arrow={arrow}
+/>

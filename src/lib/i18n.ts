@@ -35,12 +35,14 @@ const SEGMENTS: Record<Locale, Record<string, string>> = {
     products: "produk",
     about: "tentang",
     contact: "kontak",
+    clients: "klien",
     privacy: "kebijakan-privasi",
   },
   en: {
     produk: "products",
     tentang: "about",
     kontak: "contact",
+    klien: "clients",
     "kebijakan-privasi": "privacy",
   },
 };

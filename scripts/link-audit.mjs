@@ -34,7 +34,12 @@ for (const page of pages) {
 
 let orphans = 0;
 
+/** `/admin/` is the CMS shell: deliberately unlinked and noindexed. */
+const IGNORED = new Set(["/admin/"]);
+
 for (const page of pages) {
+    if (IGNORED.has(page.url)) continue;
+
     const sources = inbound.get(page.url);
     if (!sources || sources.size === 0) {
         orphans += 1;
@@ -42,4 +47,4 @@ for (const page of pages) {
     }
 }
 
-console.log("routes: " + pages.length + ", orphans: " + orphans);
+console.log("routes: " + (pages.length - IGNORED.size) + ", orphans: " + orphans);

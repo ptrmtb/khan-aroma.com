@@ -1,108 +1,83 @@
 ---
-import { Image } from "astro:assets";
-
 import type { FranchiseContent, SiteContent } from "../../content/schemas";
-import { resolveCta } from "../../lib/cta";
-import { media } from "../../lib/media";
-import Button from "../ui/Button.astro";
+import CtaLink from "../ui/CtaLink.astro";
+import Figure from "../ui/Figure.astro";
+import Icon from "../ui/Icon.astro";
 
 interface Props {
-    section: FranchiseContent;
-    site: SiteContent;
+  section: FranchiseContent;
+  site: SiteContent;
 }
 
 const { section, site } = Astro.props;
-
-const primary = resolveCta(section.primary, site);
-const art = section.photo ? media(section.photo.image) : undefined;
 ---
 
-<!--
-  The T'RASA partnership offer. It sits on the canvas tone rather than the
-  white one so it reads as an offer rather than more body copy, and the figure
-  is set in the display face at banner scale — it is the single number the
-  whole block exists to deliver, so it gets the typographic weight.
+<section class="section-y bg-clay-100/60">
+  <div class="container-page">
+    <div class="relative overflow-hidden rounded-card-lg bg-surface shadow-card">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-clay-300/40 blur-2xl"
+      >
+      </div>
 
-  The booth photograph is still to be supplied. The block is built so it reads
-  as a deliberate single column without it, rather than as a layout with a hole
-  in it, and simply gains the second column when the photo lands.
--->
-<section class="bg-canvas">
-    <div
-        class:list={[
-            "mx-auto grid items-center gap-10 px-5 py-14 sm:px-8 sm:py-16 lg:py-20",
-            art ? "max-w-7xl lg:grid-cols-2 lg:gap-16" : "max-w-3xl",
-        ]}
-    >
+      <div class="relative grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
         <div>
-            <p
-                class="text-[0.7rem] font-semibold tracking-[0.24em] text-gold-700 uppercase"
-            >
-                {section.kicker}
-            </p>
+          <p class="eyebrow !text-clay-600">{section.kicker}</p>
 
-            <h2
-                class="mt-3 font-display text-3xl leading-[1.06] text-balance text-ink-950 sm:text-4xl lg:text-[2.75rem]"
-            >
-                {section.title}
-            </h2>
+          <h2 class="mt-3 font-display text-display text-balance text-ink-950">
+            {section.title}
+          </h2>
 
-            <p
-                class="mt-6 font-display text-4xl leading-none tracking-tight text-gold-600 sm:text-5xl lg:text-[3.5rem]"
-            >
-                {section.amount}
-            </p>
+          <p class="mt-6 font-display text-4xl text-clay-700 sm:text-5xl">
+            {section.amount}
+          </p>
 
-            {
-                section.amountNote && (
-                    <p class="mt-3 text-base font-medium text-ink-800">
-                        {section.amountNote}
-                    </p>
-                )
-            }
+          {section.amountNote && (
+            <p class="mt-2 text-sm text-ink-500">{section.amountNote}</p>
+          )}
 
-            <ul class="mt-6 space-y-3">
-                {
-                    section.points.map((point) => (
-                        <li class="flex gap-3 text-sm leading-relaxed text-ink-600 sm:text-base">
-                            <span
-                                aria-hidden="true"
-                                class="mt-2 h-1.5 w-1.5 shrink-0 rounded-pill bg-gold-500"
-                            />
-                            {point}
-                        </li>
-                    ))
-                }
-            </ul>
+          <ul class="mt-6 space-y-3">
+            {section.points.map((point) => (
+              <li class="flex gap-3">
+                <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-clay-100 text-clay-700">
+                  <Icon name="check" class="h-3.5 w-3.5" strokeWidth={2.4} />
+                </span>
+                <span class="text-sm leading-relaxed text-ink-700">{point}</span>
+              </li>
+            ))}
+          </ul>
 
-            <div class="mt-8">
-                <Button
-                    cta={primary}
-                    variant="primary"
-                    size="lg"
-                />
-            </div>
+          <div class="mt-7">
+            <CtaLink cta={section.primary} site={site} variant="clay" arrow />
+          </div>
         </div>
 
         {
-            art && section.photo && (
-                <div class="relative aspect-4/3 overflow-hidden rounded-card sm:aspect-3/2 lg:aspect-5/4">
-                    <Image
-                        src={art}
-                        alt={section.photo.imageAlt ?? ""}
-                        width={Math.min(1600, art.width)}
-                        sizes="(min-width: 1024px) 46vw, 100vw"
-                        style={
-                            section.photo.focal
-                                ? `object-position:${section.photo.focal}`
-                                : undefined
-                        }
-                        class="absolute inset-0 h-full w-full object-cover"
-                        draggable={false}
-                        loading="lazy"
-                    />
-                </div>
-            )
+          section.photo ? (
+            <Figure
+              src={section.photo.image}
+              alt={section.photo.imageAlt ?? section.title}
+              focal={section.photo.focal}
+              ratio="4/3"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+            />
+          ) : (
+            <div class="grid aspect-[4/3] place-items-center rounded-card border border-dashed border-clay-300 bg-clay-100/50 text-center">
+              <div class="px-6">
+                <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-surface text-clay-600 shadow-sm">
+                  <Icon name="store" class="h-6 w-6" />
+                </span>
+                <p class="mt-4 text-sm font-medium text-clay-700">
+                  {site.brand.trasaName}
+                </p>
+                <p class="mt-1 text-xs text-ink-500">Booth partner T’RASA</p>
+              </div>
+            </div>
+          )
         }
+      </div>
     </div>
+  </div>
 </section>
+

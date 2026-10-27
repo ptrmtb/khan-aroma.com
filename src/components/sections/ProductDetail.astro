@@ -5,179 +5,232 @@ import type { Product, SiteContent } from "../../content/schemas";
 import { ui } from "../../i18n/ui";
 import { resolveCta } from "../../lib/cta";
 import type { Locale } from "../../lib/i18n";
-import { media } from "../../lib/media";
+import { optionalMedia } from "../../lib/media";
 import Button from "../ui/Button.astro";
+import Icon from "../ui/Icon.astro";
+import ProductCard from "../ui/ProductCard.astro";
 
 interface Props {
-    product: Product;
-    locale: Locale;
-    site: SiteContent;
-    /** Back link to the list this product belongs to. */
-    backHref: string;
-    /**
-     * Label for that link. T'RASA drinks go back to the T'RASA page rather
-     * than the KHAN catalogue, which does not list them.
-     */
-    backLabel?: string;
+  product: Product;
+  site: SiteContent;
+  locale: Locale;
+  backHref: string;
+  backLabel: string;
+  /** Same-line products, shown as "other flavours". */
+  related?: Product[];
+  detailBase: string;
 }
 
-const { product, locale, site, backHref, backLabel } = Astro.props;
-const strings = ui[locale];
-const cta = resolveCta(product.cta, site);
+const {
+  product,
+  site,
+  locale,
+  backHref,
+  backLabel,
+  related = [],
+  detailBase,
+} = Astro.props;
 
-/** A pack is a cut-out object photographed as an object; a drink is a photograph. */
-const isPhoto = product.presentation === "photo";
-const art = media(product.image);
+const strings = ui[locale];
+const asset = optionalMedia(product.image);
+
+const cta = resolveCta(
+  product.cta ?? {
+    label: strings.productAsk,
+    kind: "whatsapp",
+    audience: "b2c",
+    message:
+      locale === "id"
+        ? `Halo KHAN-Aroma, saya ingin menanyakan produk ${product.name}.`
+        : `Hello KHAN-Aroma, I would like to ask about ${product.name}.`,
+  },
+  site,
+);
+
+const facts = [
+  { label: strings.productTaste, value: product.taste },
+  { label: strings.productAroma, value: product.aroma },
+  { label: strings.productServedAs, value: product.servedAs?.join(" · ") },
+].filter((fact) => Boolean(fact.value));
+
+const origin = Astro.site ?? new URL("https://khan-aroma.com");
+
+const productJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: product.name,
+  description: product.summary ?? product.note,
+  category: product.line,
+  brand: {
+    "@type": "Brand",
+    name: product.brand === "trasa" ? "T’RASA by KHAN-Aroma" : "KHAN-Aroma",
+  },
+  ...(asset ? { image: new URL(asset.src, origin).href } : {}),
+};
 ---
 
-<!--
-  The pack on one side, the facts on the other: the same split the home market
-  band uses, so a detail page reads as part of the same site. Everything below
-  the summary is optional — a flavour can be published before its long copy has
-  been written, and the block simply does not appear.
--->
-<section class="bg-surface">
-    <div class="mx-auto max-w-7xl px-5 pt-8 sm:px-8 sm:pt-10">
-        <a
-            href={backHref}
-            class="text-sm font-medium text-ink-500 transition-colors duration-200 hover:text-ink-950"
-        >
-            ← {backLabel ?? strings.productAll}
-        </a>
-    </div>
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify(productJsonLd)}
+/>
 
-    <div
-        class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-2 lg:gap-16"
-    >
+<section class="bg-canvas pt-6 pb-16 sm:pb-20">
+  <div class="container-page">
+    <nav class="flex flex-wrap items-center gap-2 py-4 text-xs font-medium text-ink-500">
+      <a href={backHref} class="inline-flex items-center gap-1.5 transition-colors hover:text-ink-950">
+        <Icon name="chevron-right" class="h-3.5 w-3.5 rotate-180" />
+        {backLabel}
+      </a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink-900">{product.name}</span>
+    </nav>
+
+    <div class="mt-4 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+      <div
+        class="relative overflow-hidden rounded-card-lg border border-line"
+        style={`background: radial-gradient(120% 100% at 50% 100%, ${product.tint}33, #fbf2e4 74%)`}
+      >
         {
-            isPhoto ? (
-                /* A photograph brings its own background, so it fills a frame
-                   rather than floating on a bloom. */
-                <div class="relative aspect-4/5 w-full overflow-hidden rounded-card bg-canvas lg:aspect-square">
-                    <Image
-                        src={art}
-                        alt={product.imageAlt ?? product.name}
-                        width={900}
-                        sizes="(min-width: 1024px) 46vw, 90vw"
-                        class="h-full w-full object-cover"
-                        draggable={false}
-                        loading="eager"
-                        fetchpriority="high"
-                    />
-                </div>
-            ) : (
-                <div class="relative grid h-64 place-items-center sm:h-80 lg:h-[26rem]">
-                    <span
-                        aria-hidden="true"
-                        class="pointer-events-none absolute inset-0"
-                        style={`background: radial-gradient(circle at 50% 50%, color-mix(in oklab, ${product.tint} 24%, transparent) 0%, transparent 68%)`}
-                    />
-
-                    <Image
-                        src={art}
-                        alt={product.imageAlt ?? product.name}
-                        width={720}
-                        sizes="(min-width: 1024px) 46vw, 80vw"
-                        class="relative h-full w-auto object-contain [filter:drop-shadow(0_20px_18px_rgb(20_20_15/0.16))]"
-                        draggable={false}
-                        loading="eager"
-                        fetchpriority="high"
-                    />
-                </div>
-            )
+          asset ? (
+            <Image
+              src={asset}
+              alt={product.imageAlt ?? product.name}
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 1024px) 48vw, 100vw"
+              loading="eager"
+              fetchpriority="high"
+              class:list={[
+                "h-full max-h-[34rem] w-full",
+                product.presentation === "cutout"
+                  ? "object-contain p-10"
+                  : "object-cover",
+              ]}
+            />
+          ) : (
+            <div class="grid aspect-square place-items-center">
+              <span class="grid h-24 w-24 place-items-center rounded-full bg-white/70 text-ink-500 shadow-sm">
+                <Icon
+                  name={product.division === "food" ? "utensils" : "cup-soda"}
+                  class="h-10 w-10"
+                />
+              </span>
+            </div>
+          )
         }
 
-        <div>
-            <p
-                class="text-[0.7rem] font-semibold tracking-[0.24em] text-gold-700 uppercase"
-            >
-                {product.category}
+        {
+          product.range && (
+            <span class="absolute top-4 left-4 rounded-pill bg-surface/90 px-3 py-1 text-[0.6rem] font-semibold tracking-[0.16em] text-ink-700 uppercase backdrop-blur-sm">
+              {product.range}
+            </span>
+          )
+        }
+      </div>
+
+      <div>
+        <p class="text-[0.7rem] font-semibold tracking-[0.2em] text-clay-600 uppercase">
+          {product.line}
+        </p>
+
+        <h1 class="mt-3 font-display text-display text-balance text-ink-950">
+          {product.name}
+        </h1>
+
+        <p class="mt-3 text-lg text-ink-600">{product.note}</p>
+
+        {
+          product.summary && (
+            <p class="mt-5 max-w-prose leading-relaxed text-ink-700">
+              {product.summary}
             </p>
+          )
+        }
 
-            <h1
-                class="mt-3 font-display text-4xl leading-[1.04] text-balance text-ink-950 sm:text-5xl"
-            >
-                {product.name}
-            </h1>
-
-            <p class="mt-3 text-base font-medium text-ink-500">
-                {product.note}
+        {
+          product.status === "coming-soon" ? (
+            <p class="mt-6 inline-flex items-center gap-2 rounded-pill bg-ink-950 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-cream-50 uppercase">
+              <Icon name="clock" class="h-3.5 w-3.5" />
+              {strings.productComingSoon}
             </p>
-
-            {
-                product.summary && (
-                    <p class="mt-5 max-w-prose text-base leading-relaxed text-ink-600">
-                        {product.summary}
-                    </p>
-                )
-            }
-
-            {
-                (product.taste ||
-                    product.aroma ||
-                    product.servedAs?.length) && (
-                    <dl class="mt-8 border-t border-line text-sm">
-                        {product.taste && (
-                            <div class="flex gap-6 border-b border-line py-3">
-                                <dt class="w-32 shrink-0 font-semibold text-ink-950">
-                                    {strings.productTaste}
-                                </dt>
-                                <dd class="text-ink-600">{product.taste}</dd>
-                            </div>
-                        )}
-
-                        {product.aroma && (
-                            <div class="flex gap-6 border-b border-line py-3">
-                                <dt class="w-32 shrink-0 font-semibold text-ink-950">
-                                    {strings.productAroma}
-                                </dt>
-                                <dd class="text-ink-600">{product.aroma}</dd>
-                            </div>
-                        )}
-
-                        {product.servedAs?.length && (
-                            <div class="flex gap-6 border-b border-line py-3">
-                                <dt class="w-32 shrink-0 font-semibold text-ink-950">
-                                    {strings.productServedAs}
-                                </dt>
-                                <dd class="text-ink-600">
-                                    {product.servedAs.join(" · ")}
-                                </dd>
-                            </div>
-                        )}
-                    </dl>
-                )
-            }
-
-            <div class="mt-8">
-                <Button
-                    cta={cta}
-                    variant="primary"
-                    size="lg"
-                />
+          ) : (
+            <div class="mt-7">
+              <Button cta={cta} variant="primary" size="lg" arrow />
             </div>
-        </div>
+          )
+        }
+
+        {
+          facts.length > 0 && (
+            <dl class="mt-8 grid gap-4 sm:grid-cols-3">
+              {facts.map((fact) => (
+                <div class="rounded-card border border-line bg-surface p-4">
+                  <dt class="text-[0.6rem] font-semibold tracking-[0.18em] text-ink-400 uppercase">
+                    {fact.label}
+                  </dt>
+                  <dd class="mt-1.5 text-sm leading-relaxed text-ink-800">
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+
+        {
+          product.specs && product.specs.length > 0 && (
+            <dl class="mt-6 divide-y divide-line border-y border-line">
+              {product.specs.map((spec) => (
+                <div class="flex justify-between gap-6 py-3 text-sm">
+                  <dt class="text-ink-500">{spec.label}</dt>
+                  <dd class="font-medium text-ink-900">{spec.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+
+        {
+          product.usage && product.usage.length > 0 && (
+            <div class="mt-8">
+              <p class="text-[0.65rem] font-semibold tracking-[0.2em] text-ink-400 uppercase">
+                {strings.productUsage}
+              </p>
+              <ul class="mt-3 space-y-2">
+                {product.usage.map((idea) => (
+                  <li class="flex gap-2.5 text-sm leading-relaxed text-ink-700">
+                    <Icon name="check" class="mt-1 h-3.5 w-3.5 shrink-0 text-leaf-600" />
+                    {idea}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </div>
     </div>
 
     {
-        product.usage?.length && (
-            <div class="mx-auto max-w-3xl px-5 pb-14 sm:px-8 sm:pb-16">
-                <h2 class="font-display text-2xl text-ink-950">
-                    {strings.productUsage}
-                </h2>
+      related.length > 0 && (
+        <div class="mt-16 border-t border-line pt-10">
+          <h2 class="font-display text-2xl text-ink-950">
+            {strings.productOtherFlavours}
+          </h2>
 
-                <ul class="mt-5">
-                    {product.usage.map((idea) => (
-                        <li class="flex gap-3 border-t border-line py-3 text-sm leading-relaxed text-ink-600">
-                            <span
-                                aria-hidden="true"
-                                class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-pill bg-gold-500"
-                            />
-                            {idea}
-                        </li>
-                    ))}
-                </ul>
-            </div>
-        )
+          <ul class="mt-6 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+            {related.slice(0, 4).map((item) => (
+              <li>
+                <ProductCard
+                  product={item}
+                  site={site}
+                  locale={locale}
+                  detailBase={detailBase}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
     }
+  </div>
 </section>
+

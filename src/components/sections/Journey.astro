@@ -1,0 +1,80 @@
+---
+import type { JourneyContent } from "../../content/schemas";
+import Icon from "../ui/Icon.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+interface Props {
+  section: JourneyContent;
+}
+
+const { section } = Astro.props;
+const total = section.steps.length;
+---
+
+<!--
+  The customer journey from the deck. On a desktop the steps sit on one line
+  with a dashed rule running behind the markers, so the five stages read as a
+  route rather than five cards; on a phone they stack and the rule becomes the
+  vertical line down the left.
+-->
+<section class="relative overflow-hidden bg-ink-950 section-y">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-gold-500/10 blur-3xl"
+  >
+  </div>
+
+  <div class="container-page relative">
+    <SectionHeading
+      kicker={section.kicker}
+      title={section.title}
+      body={section.body}
+      tone="light"
+      align="center"
+    />
+
+    <ol class="relative mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+      <!-- The route line: desktop horizontal, mobile vertical. -->
+      <span
+        aria-hidden="true"
+        class="absolute top-7 left-[1.4rem] h-[calc(100%-3.5rem)] w-px border-l border-dashed border-gold-400/35 sm:hidden"
+      >
+      </span>
+      <span
+        aria-hidden="true"
+        class="absolute top-7 right-[10%] left-[10%] hidden h-px border-t border-dashed border-gold-400/35 lg:block"
+      >
+      </span>
+
+      {
+        section.steps.map((step, index) => (
+          <li
+            data-reveal
+            style={`transition-delay: ${index * 80}ms`}
+            class="relative flex gap-5 pl-16 sm:pl-0 lg:flex-col lg:gap-0 lg:text-center"
+          >
+            <div class="absolute left-0 top-0 lg:static lg:mx-auto">
+              <span class="relative z-10 grid h-14 w-14 place-items-center rounded-full border border-gold-400/40 bg-ink-900 text-gold-300 shadow-glow">
+                <Icon name={step.icon} class="h-6 w-6" />
+              </span>
+            </div>
+
+            <div class="lg:mt-6">
+              <p class="text-[0.65rem] font-semibold tracking-[0.24em] text-gold-400 uppercase">
+                {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+              </p>
+
+              <h3 class="mt-2 font-display text-2xl text-cream-50">
+                {step.title}
+              </h3>
+
+              <p class="mt-2 text-sm leading-relaxed text-cream-100/70">
+                {step.body}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -1,119 +1,122 @@
 seo:
-  title: "Contract Manufacturing & Custom R&D — KHAN-Aroma"
-  description: "Beverage contract manufacturing, premixes and custom formulas for your F&B brand. Recipe, ingredients and cost of goods through to production — with the KHAN Experience Centre."
+  title: "Contract Manufacturing & Private Label Beverages — KHAN-Aroma"
+  description: "Custom beverage manufacturing and private label: bespoke formulas, premium ingredients, hygienic production technology and competitive pricing. Pilot runs to mass production."
 
-# The B2B page. Every question on it ends at the B2B WhatsApp number.
-intro:
-  kicker: "Contract manufacturing & custom R&D"
-  title: "Your exclusive formula, produced by us."
-  body: "You focus on the brand and its market; we handle the formula, the ingredients and the production — from the first sample to regular shipments."
+pageHero:
+  kicker: "Custom development & private label"
+  title: "From concept to finished product."
+  body: "KHAN develops and manufactures beverage powder products through tailored formulation, quality-focused production and flexible volumes."
+  photo:
+    image: "/media/facility/pabrik-2.webp"
+    imageAlt: "The KHAN-Aroma production line during mixing"
   primary:
-    label: "Free consultation"
+    label: "Start Manufacturing"
     kind: "whatsapp"
     audience: "b2b"
-    message: "Hello KHAN-Aroma, I would like a free consultation about contract manufacturing and beverage formulas for my business."
+    message: "Hello KHAN-Aroma, I would like to start contract manufacturing for my beverage product."
   secondary:
-    label: "Discuss your formula"
+    label: "Discuss Your Formula"
     kind: "whatsapp"
     audience: "b2b"
     message: "Hello KHAN-Aroma, I would like to discuss a beverage formula for my product."
 
-offer:
-  kicker: "What we can do"
-  title: "One door for your beverage ingredients."
-  body: "Five service lines that can be used on their own, or together in a single product."
-  points:
-    - title: "Drink powders & premixes"
-      body: "Authentic-tasting drink powders for cafés, restaurants and your own brand."
-    - title: "Premium beverage ingredients"
-      body: "Including creamer, which we position as the foundation of a drink's taste."
-    - title: "Coffee solutions"
-      body: "Green beans, roasted & ground, through to spray-dried coffee."
-    - title: "Fruit concentrates"
-      body: "Concentrates for fruit drinks and the menu variations built on them."
-    - title: "Custom R&D & contract manufacturing"
-      body: "An exclusive formula developed for your brand, produced by us."
+feature:
+  kicker: "Why private label"
+  title: "Your formula, our production standards."
+  body: "Private-label products are made exclusively for your brand — not a generic menu shared with others. Every stage, from ingredient selection to packing, is designed to stay consistent in the first batch and the hundredth."
+  bullets:
+    - "Custom formula — taste and formulation adjusted to your brand."
+    - "Premium ingredients — selected for quality and flavour stability."
+    - "Advanced technology — efficient, hygienic production."
+    - "Competitive pricing — built around your cost target."
+  photo:
+    image: "/media/facility/pabrik-3.webp"
+    imageAlt: "An operator carrying out quality checks on the production line"
+  secondaryPhoto:
+    image: "/media/our-product-ready-to-be-shipped.jpeg"
+    imageAlt: "Private-label products ready for dispatch"
+  cta:
+    label: "Consult on a Formula"
+    kind: "whatsapp"
+    audience: "b2b"
+    message: "Hello KHAN-Aroma, I would like to consult on a formula for my private-label product."
 
-# TODO(konfirmasi): confirm the order and wording of these production steps
-# against the real internal process before the page is published.
+productionTiers:
+  kicker: "Production tiers"
+  title: "Production scale that follows your business."
+  body: "Three tiers that can grow with your sales — without changing the formula or the quality standard."
+  tiers:
+    - name: "Pilot Run"
+      range: "70–150 kg"
+      body: "Small-scale development: market testing and recipe validation before regular production."
+      icon: "beaker"
+    - name: "Standard Batch"
+      range: "300–1,000 kg"
+      body: "Regular production for cafés, restaurants and brands that are growing."
+      icon: "package"
+    - name: "Mass Scale"
+      range: ">1,000 kg"
+      body: "Large volumes and ongoing contracts for distributors and established brands."
+      icon: "factory"
+
 process:
   kicker: "How it works"
-  title: "From the first conversation to production-ready."
+  title: "From the first conversation to production."
   steps:
-    - title: "Consultation & an Experience Centre session"
-      body: "We study your target market and target price, then build the recipe with our R&D team."
+    - title: "Consultation & Experience Centre session"
+      body: "We learn your target market and price target, then build the recipe with our R&D team."
     - title: "Samples & formula development"
-      body: "You taste the sample and we adjust the composition until it is right."
-    - title: "Cost of goods & a selling price"
-      body: "We work out your cost of goods and recommend a selling price for your market."
+      body: "You taste the samples and we adjust the composition until it is right."
+    - title: "COGS & selling price"
+      body: "Cost of goods sold is calculated, and the selling price is recommended for your market."
     - title: "Production"
       body: "The formula is produced to the same standard in every batch."
-    - title: "Delivery & restocking"
+    - title: "Delivery & repeat supply"
       body: "The first shipment, then regular supply so your customers can reorder."
 
-# Client-supplied copy, translated for the English locale.
 experienceCentre:
   kicker: "KHAN Experience Centre"
-  title: "Try it at the Experience Centre before it goes into production."
-  body: "The KHAN Experience Center is the research and development hub that produces the best drinks for your F&B business. We help you create the best recipe, supply the ingredients you need, work out your cost of goods, and recommend a selling price that fits your target market. Talk to KHAN for a consultation."
+  title: "Try it at the Experience Centre before it is produced."
+  body: "KHAN Experience Center menjadi pusat Research & Development untuk menghasilkan produk minuman terbaik bagi usaha F&B Anda! Kami akan membantu Anda menciptakan resep terbaik, menyediakan bahan baku yang dibutuhkan, menghitung Harga Pokok Penjualan, hingga rekomendasi harga jual sesuai dengan target market bisnis Anda. Hubungi KHAN untuk konsultasi lebih lanjut!"
   steps:
     - "Build the best recipe with our R&D team."
-    - "Prepare the ingredients you need."
-    - "Work out your cost of goods."
+    - "Prepare the ingredients it needs."
+    - "Calculate the cost of goods sold."
     - "Recommend a selling price for your target market."
   photo:
     image: "/media/khan-experience-center-01.jpeg"
-    imageAlt: "The KHAN-Aroma Experience Centre bar where recipes are built with customers"
+    imageAlt: "The KHAN-Aroma Experience Centre bar where recipes are developed with customers"
     focal: "center 62%"
   primary:
-    label: "Book an Experience Centre session"
+    label: "Book a Session at the Experience Centre"
     kind: "whatsapp"
     audience: "b2b"
     message: "Hello KHAN-Aroma, I would like to book a session at the KHAN Experience Centre."
 
-trustSignals:
-  kicker: "Why KHAN-Aroma"
-  title: "Why brands hand us their production."
-  points:
-    - title: "Consistent batch to batch"
-      body: "The same taste from the first production run to the thousandth."
-    - title: "A custom formula"
-      body: "A recipe developed for you, not a generic menu shared with everyone."
-    - title: "Competitive cost of goods"
-      body: "The composition is designed to leave your selling price a margin."
-    - title: "Supply that holds"
-      body: "Product ready to ship, with regular deliveries to your location."
-    - title: "Research & technology"
-      body: "Precise R&D and modern technology, handled by a competent team."
-
 faq:
   kicker: "FAQ"
-  title: "Questions we are asked most."
+  title: "Questions we are asked most often."
   items:
-    - question: "What does contract manufacturing with KHAN-Aroma include?"
-      answer: "Recipe development, ingredient supply, cost-of-goods calculation, a selling price recommendation, and then production with regular delivery."
+    - question: "What does KHAN-Aroma's contract manufacturing include?"
+      answer: "Recipe development, ingredient supply, cost-of-goods calculation, selling-price recommendations, production and scheduled delivery."
     - question: "Can I taste a sample before production?"
-      answer: "Yes. Samples are developed and tasted with you at the KHAN Experience Centre, and we adjust the composition until it is right."
+      answer: "Yes. Samples are developed and tasted together at the KHAN Experience Centre, and the composition is adjusted until it is right."
     - question: "Do I own the formula?"
-      answer: "A formula developed for you is exclusive and is not used for any other brand."
-    # TODO(konfirmasi): halal certification is still in progress on the live
-    # site ("on proses"). Do not turn this into a certification claim until the
-    # certificate number and issuing body are approved.
+      answer: "A formula developed for you is exclusive and is not used for other brands."
     - question: "Is the product halal certified?"
-      answer: "Halal certification is in progress. We will publish the certificate number and issuing body as soon as it is issued."
-    # TODO(konfirmasi): replace the PLACEHOLDER with the minimum order and lead time the team agrees.
-    - question: "What is the minimum order, and how long does it take?"
-      answer: "PLACEHOLDER — the minimum order and production lead time are not yet set. This figure must be confirmed by the team before the page is published."
+      answer: "Halal certification is in progress. The certificate number and issuing body will be published once they are issued."
+    - question: "What is the minimum order and lead time?"
+      answer: "PLACEHOLDER — the MOQ and production lead time are not yet confirmed. These figures must be approved by the team before publication."
 
 closingCta:
-  title: "Start with one session at the Experience Centre."
-  body: "Bring your target market and your target price — we work out the rest together."
+  title: "Start with a session at the Experience Centre."
+  body: "Bring your target market and price target — we will take it from there."
   actions:
-    - label: "Free consultation"
+    - label: "Free Consultation"
       kind: "whatsapp"
       audience: "b2b"
       message: "Hello KHAN-Aroma, I would like a free consultation about contract manufacturing and beverage formulas for my business."
-    - label: "Request a quote"
+    - label: "Request a Quote"
       kind: "whatsapp"
       audience: "b2b"
       message: "Hello KHAN-Aroma, I would like to request a quote for beverage production."

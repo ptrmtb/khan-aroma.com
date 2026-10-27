@@ -1,0 +1,10 @@
+brand: khan
+division: beverage
+name: Berry Tea
+note: Buah beri
+line: Tea-Based Powder
+status: available
+presentation: cutout
+tint: "#8e2b4a"
+order: 42
+featured: false

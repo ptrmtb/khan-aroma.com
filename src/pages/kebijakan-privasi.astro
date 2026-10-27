@@ -8,23 +8,15 @@ const site = await getEntry("site", "site");
 const page = await getEntry("pages", "id/kebijakan-privasi");
 
 if (!site || !page) {
-    throw new Error(
-        "Missing content: src/content/site/site.yaml or src/content/pages/id/kebijakan-privasi.yaml",
-    );
+  throw new Error("Missing content: src/content/pages/id/kebijakan-privasi.yaml");
 }
-
-const { seo } = page.data;
 ---
 
 <BaseLayout
-    locale="id"
-    site={site.data}
-    title={seo.title}
-    description={seo.description}
+  locale="id"
+  site={site.data}
+  title={page.data.seo.title}
+  description={page.data.seo.description}
 >
-    <PageSections
-        content={page.data}
-        locale="id"
-        site={site.data}
-    />
+  <PageSections content={page.data} locale="id" site={site.data} />
 </BaseLayout>

@@ -1,22 +1,28 @@
-name: "Matcha Latte"
-note: "Creamy & lembut"
-category: "Premium Powder"
-order: 20
+brand: khan
+division: beverage
+name: Matcha Latte
+note: Matcha lembut
+line: Blended Powder
+range: Premium Powder
+status: available
+presentation: cutout
+image: /media/products/cutout/matcha-latte.webp
+imageAlt: Kemasan 1 kg Matcha Latte KHAN-Aroma
 tint: "#2f6b3c"
-image: "/media/products/cutout/matcha-latte.webp"
-imageAlt: "Kemasan 1 kg Matcha Latte KHAN-Aroma"
-summary: "Matcha dengan tekstur lembut dan rasa creamy. Praktis diseduh tanpa perlu menambahkan susu."
-taste: "Creamy, lembut, dengan rasa matcha yang tidak pahit berlebihan."
-aroma: "Teh hijau segar."
-servedAs:
-  - "Panas"
-  - "Dingin dengan es"
-usage:
-  - "Matcha latte panas untuk menu pagi."
-  - "Matcha latte dingin sebagai menu andalan."
-  - "Dasar minuman matcha dengan topping."
 cta:
-  label: "Pesan Matcha Latte"
-  kind: "whatsapp"
-  audience: "b2c"
-  message: "Halo KHAN-Aroma, saya ingin pesan Matcha Latte kemasan 1 kg."
+  label: Pesan Matcha Latte
+  kind: whatsapp
+  audience: b2c
+  message: Halo KHAN-Aroma, saya ingin pesan Matcha Latte kemasan 1 kg.
+order: 12
+featured: true
+summary: Matcha dengan tekstur lembut dan rasa creamy. Praktis diseduh tanpa perlu menambahkan susu.
+taste: Creamy, lembut, dengan rasa matcha yang tidak pahit berlebihan.
+aroma: Teh hijau segar.
+servedAs:
+  - Panas
+  - Dingin dengan es
+usage:
+  - Matcha latte panas untuk menu pagi.
+  - Matcha latte dingin sebagai menu andalan.
+  - Dasar minuman matcha dengan topping.

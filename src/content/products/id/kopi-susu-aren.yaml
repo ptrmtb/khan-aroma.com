@@ -1,23 +1,26 @@
-brand: "trasa"
-name: "Kopi Susu Aren T’Rasa"
-note: "Kopi susu gula aren"
-category: "Minuman Siap Saji"
-presentation: "photo"
-order: 120
-tint: "#8a5a2b"
-image: "/media/trasa/drinks/kopi-susu-aren.webp"
-imageAlt: "Segelas Kopi Susu Aren T’Rasa dengan es"
-summary: "Kopi susu dengan gula aren, disajikan dingin dengan es."
-taste: "Kopi susu manis dengan aroma gula aren yang khas."
-aroma: "Kopi dan gula aren."
-servedAs:
-  - "Dingin dengan es"
-usage:
-  - "Menu kopi susu untuk booth mitra."
-  - "Menu pagi andalan."
-  - "Pendamping camilan."
+brand: trasa
+division: beverage
+name: Kopi Susu Aren T’Rasa
+note: Minuman siap saji
+line: Ready to Drink
+status: available
+presentation: photo
+image: /media/trasa/drinks/kopi-susu-aren.webp
+imageAlt: Segelas Kopi Susu Aren T’Rasa dengan es
+tint: "#6b4a2f"
 cta:
-  label: "Pesan Kopi Susu Aren"
-  kind: "whatsapp"
-  audience: "b2c"
-  message: "Halo KHAN-Aroma, saya ingin pesan Kopi Susu Aren T’Rasa."
+  label: Pesan Kopi Susu Aren
+  kind: whatsapp
+  audience: b2c
+  message: Halo KHAN-Aroma, saya ingin pesan Kopi Susu Aren T’Rasa.
+order: 104
+featured: false
+summary: Kopi susu dengan gula aren, disajikan dingin dengan es.
+taste: Kopi susu manis dengan aroma gula aren yang khas.
+aroma: Kopi dan gula aren.
+servedAs:
+  - Dingin dengan es
+usage:
+  - Menu kopi susu untuk booth mitra.
+  - Menu pagi andalan.
+  - Pendamping camilan.
