@@ -1,0 +1,110 @@
+---
+/**
+ * A band boundary drawn as an edge rather than a straight cut.
+ *
+ * The reference is Avada's section separators, but the library here is small —
+ * four filled shapes plus a quiet `rule` — and it is used sparingly: three
+ * boundaries on the home page, where the photo bands and the ink bands meet.
+ * On every boundary they read as a template.
+ *
+ * The shape is `currentColor`, so the only thing a caller supplies is which
+ * band it belongs to. It is meant to sit *between* two sections: the strip
+ * keeps the upper band's colour and the shape introduces the lower band's.
+ *
+ *   <Gallery />
+ *   <SectionDivider variant="scallop" from="canvas" to="ink" />
+ *   <Journey />
+ */
+interface Props {
+  variant?: "rule" | "wave" | "arch" | "scallop" | "torn";
+  /** Colour of the band above the divider. */
+  from?: "canvas" | "cream" | "cream-soft" | "surface" | "ink";
+  /** Colour of the band below — the shape is painted in it. */
+  to?: "canvas" | "cream" | "cream-soft" | "surface" | "ink";
+  class?: string;
+}
+
+const { variant = "wave", from = "canvas", to = "ink", class: className = "" } = Astro.props;
+
+const grounds = {
+  canvas: "bg-canvas",
+  cream: "bg-cream-100",
+  /* The bands that use the 70% wash; the strip has to match it exactly or the
+     boundary shows as a seam. */
+  "cream-soft": "bg-cream-100/70",
+  surface: "bg-surface",
+  ink: "bg-ink-950",
+};
+
+const fills = {
+  canvas: "text-canvas",
+  cream: "text-cream-100",
+  "cream-soft": "text-cream-100",
+  surface: "text-surface",
+  ink: "text-ink-950",
+};
+
+/** The strip is taller on wide screens; a 16px scallop looks like a mistake. */
+const heights = {
+  wave: "h-8 sm:h-12 lg:h-16",
+  arch: "h-10 sm:h-14 lg:h-20",
+  scallop: "h-6 sm:h-9 lg:h-12",
+  torn: "h-6 sm:h-8 lg:h-10",
+};
+
+/**
+ * A repeating half-circle run.
+ *
+ * Drawn from the frontmatter so the radius — not the count — is the thing a
+ * designer would change, and built from quadratic curves rather than SVG arc
+ * flags so which way a scallop bulges is readable in the source.
+ */
+const scallopPath = (() => {
+  const width = 1440;
+  const radius = 40; // half a scallop's width
+  const baseline = 60; // where two scallops meet
+  const control = -20; // pulls each curve to an apex at y = 20
+
+  let d = `M0 80 L0 ${baseline}`;
+
+  for (let x = 0; x < width; x += radius * 2) {
+    d += ` Q ${x + radius} ${control} ${x + radius * 2} ${baseline}`;
+  }
+
+  return `${d} L${width} 80 Z`;
+})();
+
+const paths = {
+  /** A soft S: the calmest of the four, for dark-to-light transitions. */
+  wave: "M0 80 L0 44 C240 4 480 4 720 44 C960 84 1200 84 1440 44 L1440 80 Z",
+  /** One wide arc: ceremony without ornament. */
+  arch: "M0 80 L0 74 Q720 -46 1440 74 L1440 80 Z",
+  scallop: scallopPath,
+  /** Hand-torn paper: irregular on purpose, and deliberately uneven. */
+  torn: "M0 80 L0 34 L48 26 L96 36 L168 22 L240 32 L312 20 L384 30 L456 18 L528 29 L600 17 L672 28 L744 16 L816 27 L888 15 L960 26 L1032 14 L1104 25 L1176 14 L1248 24 L1320 13 L1392 22 L1440 15 L1440 80 Z",
+};
+---
+
+{
+  variant === "rule" ? (
+    <div
+      aria-hidden="true"
+      class:list={["container-page flex items-center gap-4 py-6", className]}
+    >
+      <span class="h-px flex-1 bg-gradient-to-r from-transparent to-gold-400/40" />
+      <span class="h-1.5 w-1.5 rotate-45 bg-gold-400/70" />
+      <span class="h-px flex-1 bg-gradient-to-l from-transparent to-gold-400/40" />
+    </div>
+  ) : (
+    <div aria-hidden="true" class:list={["relative", grounds[from], className]}>
+      <svg
+        viewBox="0 0 1440 80"
+        preserveAspectRatio="none"
+        class:list={["block w-full", heights[variant as keyof typeof heights], fills[to]]}
+        fill="currentColor"
+      >
+        <path d={paths[variant as keyof typeof paths]} />
+      </svg>
+    </div>
+  )
+}

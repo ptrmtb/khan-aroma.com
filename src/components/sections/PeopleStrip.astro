@@ -1,0 +1,85 @@
+---
+import type { PeopleContent } from "../../content/schemas";
+import Figure from "../ui/Figure.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+/**
+ * "Orang di balik KHAN" — the band that puts faces on a site otherwise made of
+ * machinery, icons and packshots.
+ *
+ * The portraits are a uniform grid rather than a mosaic, for the same reason
+ * the gallery is (see Gallery.astro): a fixed 4:5 slot stays aligned whether
+ * the client supplies one photo, three or four, and no count leaves a hole.
+ * The heading column carries a quote when there is one, because a sentence
+ * from the team does more than another label.
+ */
+interface Props {
+  section: PeopleContent;
+}
+
+const { section } = Astro.props;
+
+/** Two portraits read better as a pair; three as a row; four as a square. */
+const columns =
+  section.items.length === 2 || section.items.length === 4
+    ? "sm:grid-cols-2"
+    : "sm:grid-cols-3";
+---
+
+<section class="section-y paper bg-surface">
+  <div class="container-page">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-16">
+      <div>
+        <SectionHeading
+          kicker={section.kicker}
+          title={section.title}
+          body={section.body}
+        />
+
+        {
+          section.quote && (
+            <figure class="mt-8 border-l-2 border-gold-400/70 pl-5">
+              <blockquote class="font-display text-lg leading-snug text-ink-900 text-balance sm:text-xl">
+                “{section.quote}”
+              </blockquote>
+
+              {section.quoteAuthor && (
+                <figcaption class="mt-2.5 text-[0.65rem] font-semibold tracking-[0.2em] text-ink-400 uppercase">
+                  {section.quoteAuthor}
+                </figcaption>
+              )}
+            </figure>
+          )
+        }
+      </div>
+
+      <ul class:list={["grid grid-cols-1 gap-4 sm:gap-5", columns]}>
+        {
+          section.items.map((person, index) => (
+            <li data-reveal style={`transition-delay: ${index * 70}ms`}>
+              <Figure
+                src={person.photo.image}
+                alt={person.photo.imageAlt ?? person.name}
+                focal={person.photo.focal}
+                ratio="4/5"
+                sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 100vw"
+                rounded="rounded-card-lg"
+                overlay
+                imgClass="transition-transform duration-700 hover:scale-[1.03]"
+              >
+                <figcaption class="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-5">
+                  <p class="font-display text-lg leading-tight text-white">
+                    {person.name}
+                  </p>
+                  <p class="mt-1 text-[0.62rem] font-semibold tracking-[0.16em] text-gold-300 uppercase">
+                    {person.role}
+                  </p>
+                </figcaption>
+              </Figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

@@ -6,6 +6,7 @@ import type {
   IndustriesContent,
 } from "../../content/schemas";
 import { ui } from "../../i18n/ui";
+import { cardSpan } from "../../lib/grid";
 import type { Locale } from "../../lib/i18n";
 import { optionalMedia } from "../../lib/media";
 import Icon from "../ui/Icon.astro";
@@ -27,7 +28,7 @@ const marks = clients.map((client) => ({
 }));
 ---
 
-<section class="section-y bg-cream-100/70">
+<section class="section-y paper bg-cream-100/70">
   <div class="container-page">
     <SectionHeading
       kicker={section.kicker}
@@ -35,13 +36,16 @@ const marks = clients.map((client) => ({
       body={section.body}
     />
 
-    <ul class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
       {
         section.items.map((item, index) => (
           <li
             data-reveal
             style={`transition-delay: ${index * 60}ms`}
-            class="group flex gap-4 rounded-card border border-line bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-300 hover:shadow-card"
+            class:list={[
+              "group flex h-full gap-4 rounded-card border border-line bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-300 hover:shadow-card",
+              cardSpan(index, section.items.length),
+            ]}
           >
             <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-cream-100 text-clay-600 transition-colors group-hover:bg-gold-200/60 group-hover:text-ink-900">
               <Icon name={item.icon} class="h-5 w-5" />

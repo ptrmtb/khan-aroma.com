@@ -7,6 +7,7 @@ import {
   Building,
   Check,
   ChefHat,
+  ChevronDown,
   ChevronRight,
   Clock,
   Coffee,
@@ -58,6 +59,7 @@ const icons = {
   check: Check,
   "chef-hat": ChefHat,
   "chevron-right": ChevronRight,
+  "chevron-down": ChevronDown,
   clock: Clock,
   coffee: Coffee,
   "cup-soda": CupSoda,
@@ -106,8 +108,7 @@ const {
   strokeWidth = 1.6,
 } = Astro.props;
 
-const Component =
-  (name && icons[name as keyof typeof icons]) || Sparkles;
+const Component = (name && icons[name as keyof typeof icons]) || Sparkles;
 ---
 
 <Component

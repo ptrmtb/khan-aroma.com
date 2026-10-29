@@ -2,9 +2,9 @@
 
 /* Self-hosted faces — the build environment cannot reach Google Fonts, and
    self-hosting also avoids a render-blocking third-party request.
-   Fraunces carries the display voice (warm, a little soft, still corporate);
-   Plus Jakarta Sans carries every piece of UI text. */
-@import "@fontsource-variable/fraunces/index.css";
+   Montserrat carries the display voice because it is the voice of the KHAN
+   wordmark itself; Plus Jakarta Sans carries every piece of UI text. */
+@import "@fontsource-variable/montserrat/wght.css";
 @import "@fontsource-variable/plus-jakarta-sans/index.css";
 /* Fulldev UI's animation utilities and theme layer, both needed by the
    navigation menu and the marquee. */
@@ -86,15 +86,19 @@
   /* Type */
   --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui,
     -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Fraunces Variable", ui-serif, Georgia, "Times New Roman",
-    serif;
+  --font-display: "Montserrat Variable", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  --text-hero: clamp(2.3rem, 1.2rem + 4vw, 4.1rem);
-  --text-hero--line-height: 1.02;
-  --text-hero--letter-spacing: -0.03em;
-  --text-display: clamp(1.9rem, 1.25rem + 2.1vw, 3.1rem);
-  --text-display--line-height: 1.08;
-  --text-display--letter-spacing: -0.02em;
+  /* Montserrat is a wide geometric sans, not a narrow serif: the same pixel
+     size sets a much longer line, so the display steps are pitched lower than
+     the Fraunces originals and the tracking is eased off. Left at the old
+     values, the hero headline ran to five lines on a laptop. */
+  --text-hero: clamp(2.1rem, 1.15rem + 3.3vw, 3.5rem);
+  --text-hero--line-height: 1.06;
+  --text-hero--letter-spacing: -0.02em;
+  --text-display: clamp(1.75rem, 1.2rem + 1.9vw, 2.7rem);
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -0.012em;
   --text-eyebrow: 0.7rem;
   --text-eyebrow--letter-spacing: 0.22em;
 
@@ -134,6 +138,62 @@
   }
 }
 
+/* Height of everything that sits above the first band: the ink utility bar
+   (lg and up only) plus the sticky header (2px rule + bar + 1px border). */
+:root {
+  --header-offset: 4.1875rem;
+}
+
+@media (width >= 64rem) {
+  :root {
+    --header-offset: 7.4375rem;
+  }
+}
+
+/* A band that owns exactly one screen below the header. `vh` is declared first
+   as the fallback; `svh` wins where it is supported, because mobile Safari's
+   `vh` includes the collapsing address bar and a hero that resizes mid-scroll
+   is worse than one that is a few pixels short. The lower bound keeps a
+   landscape phone usable; the upper bound is high enough that a 1440p monitor
+   still gets a full screen, and only a 4K portrait display is capped. */
+@utility hero-viewport {
+  min-height: clamp(34rem, calc(100vh - var(--header-offset)), 100rem);
+  min-height: clamp(34rem, calc(100svh - var(--header-offset)), 100rem);
+}
+
+/* ==========================================================================
+   Paper grain
+
+   The light bands are large, flat fields of ivory, and at full width they read
+   as empty. A 4-5% noise layer makes them read as paper instead — ink, not
+   screen — for the cost of one inline tile (no request, no layout impact).
+
+   `z-index: -1` inside an isolated element paints above that element's own
+   background but below its content, which is exactly the layer a texture needs.
+   Dark bands override the two custom properties rather than needing a second
+   utility:
+
+     <x class="paper [--paper-opacity:0.08] [--paper-blend:screen]">
+   ========================================================================== */
+@utility paper {
+  position: relative;
+  isolation: isolate;
+  --paper-opacity: 0.05;
+  --paper-blend: multiply;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--paper-opacity);
+    mix-blend-mode: var(--paper-blend);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    background-size: 140px 140px;
+  }
+}
+
 /* The eyebrow above every section heading. */
 @utility eyebrow {
   font-size: var(--text-eyebrow);
@@ -168,9 +228,11 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 500;
+    /* Montserrat at 500 reads light at display sizes; 600 holds the headline
+       without turning into a poster. */
+    font-weight: 600;
+    letter-spacing: -0.015em;
     color: var(--color-ink-950);
-    font-variation-settings: "SOFT" 30, "WONK" 0;
   }
 
   ::selection {
@@ -370,4 +432,18 @@
     transform: translateX(-100%);
   }
 }
+
+/* Same idea, for a rail that is built as two identical halves: `marquee` moves
+   a whole track off-screen, while -50% lands the second half exactly where the
+   first one started, so the loop has no seam. Used by the ingredient ribbon. */
+@keyframes marquee-half {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 

@@ -11,13 +11,14 @@ interface Props {
 const { section } = Astro.props;
 ---
 
-<section class="section-y bg-canvas">
+<section class="section-y paper bg-canvas">
   <div class="container-page">
     <SectionHeading
       kicker={section.kicker}
       title={section.title}
       body={section.body}
       align="center"
+      underline="last"
     />
 
     <ul class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">

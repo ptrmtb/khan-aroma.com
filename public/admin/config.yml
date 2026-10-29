@@ -458,6 +458,58 @@ collections:
                 i18n: true
             i18n: true
 
+          - &people
+            name: people
+            label: Orang di balik KHAN
+            widget: object
+            required: false
+            fields:
+              - {
+                  name: kicker,
+                  label: Kicker,
+                  widget: string,
+                  required: false,
+                  i18n: true,
+                }
+              - { name: title, label: Judul, widget: string, i18n: true }
+              - {
+                  name: body,
+                  label: Isi,
+                  widget: text,
+                  required: false,
+                  i18n: true,
+                }
+              - {
+                  name: quote,
+                  label: Kutipan,
+                  widget: text,
+                  required: false,
+                  i18n: true,
+                }
+              - {
+                  name: quoteAuthor,
+                  label: Sumber kutipan,
+                  widget: string,
+                  required: false,
+                  i18n: true,
+                }
+              - name: items
+                label: Foto & peran
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - {
+                      name: photo,
+                      label: Foto,
+                      widget: object,
+                      fields: *photoFields,
+                      i18n: true,
+                    }
+                  - { name: name, label: Nama / tim, widget: string, i18n: true }
+                  - { name: role, label: Peran, widget: string, i18n: true }
+                i18n: true
+            i18n: true
+
           - &trustSignals
             name: trustSignals
             label: Mengapa KHAN

@@ -1,5 +1,7 @@
 ---
 import type { PointGridContent } from "../../content/schemas";
+import { cardSpan } from "../../lib/grid";
+import Figure from "../ui/Figure.astro";
 import Icon from "../ui/Icon.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 
@@ -18,7 +20,7 @@ const tones = {
 }[tone];
 ---
 
-<section class:list={[tones, "section-y"]}>
+<section class:list={[tones, "section-y paper"]}>
   <div class="container-page">
     <SectionHeading
       kicker={section.kicker}
@@ -41,13 +43,28 @@ const tones = {
           ))}
         </ul>
       ) : (
-        <ul class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
           {section.items.map((item, index) => (
             <li
               data-reveal
               style={`transition-delay: ${index * 60}ms`}
-              class="group rounded-card-lg border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-lift"
+              class:list={[
+                "group overflow-hidden rounded-card-lg border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-lift",
+                cardSpan(index, section.items.length),
+              ]}
             >
+              {item.image && (
+                <Figure
+                  src={item.image}
+                  alt={item.imageAlt ?? item.title}
+                  ratio="16/9"
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                  rounded="rounded-none"
+                  class="-mx-6 -mt-6 mb-5 border-b border-line"
+                  imgClass="transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              )}
+
               <span class="grid h-12 w-12 place-items-center rounded-2xl bg-cream-100 text-clay-600 transition-colors group-hover:bg-gold-200/70 group-hover:text-ink-900">
                 <Icon name={item.icon} class="h-5 w-5" />
               </span>

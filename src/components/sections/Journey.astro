@@ -18,9 +18,13 @@ const total = section.steps.length;
   vertical line down the left.
 -->
 <section class="relative overflow-hidden bg-ink-950 section-y">
+  <!-- The warm bloom is kept clear of the top and bottom edges on purpose: the
+       band is entered through a flat-colour divider, and a lit edge abutting a
+       flat strip reads as a colour clash rather than as a glow. Centred, it
+       stays 150px inside both seams. -->
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-gold-500/10 blur-3xl"
+    class="pointer-events-none absolute top-1/2 right-0 h-[26rem] w-[26rem] -translate-y-1/2 rounded-full bg-gold-500/10 blur-3xl"
   >
   </div>
 

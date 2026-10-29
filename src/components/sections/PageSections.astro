@@ -17,6 +17,7 @@ import Gallery from "./Gallery.astro";
 import Industries from "./Industries.astro";
 import Journey from "./Journey.astro";
 import PageHero from "./PageHero.astro";
+import PeopleStrip from "./PeopleStrip.astro";
 import Pillars from "./Pillars.astro";
 import PointGrid from "./PointGrid.astro";
 import ProcessSteps from "./ProcessSteps.astro";
@@ -97,6 +98,8 @@ const { content, locale, site, products = [], detailBase = "/produk/", parent } 
   }
 
   {content.journey && <Journey section={content.journey} />}
+
+  {content.people && <PeopleStrip section={content.people} />}
 
   {
     content.experienceCentre && (

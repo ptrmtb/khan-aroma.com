@@ -1,4 +1,6 @@
 ---
+import Doodle from "./Doodle.astro";
+
 interface Props {
   kicker?: string;
   title: string;
@@ -8,6 +10,12 @@ interface Props {
   class?: string;
   /** Heading level, so a section inside a page keeps a sane outline. */
   as?: "h2" | "h3";
+  /**
+   * Draws a hand-drawn rule under part of the heading: `"last"` takes the
+   * final word, any other string is matched literally. Left off, the heading
+   * is set plainly — this is an accent, not the default.
+   */
+  underline?: string;
 }
 
 const {
@@ -18,9 +26,21 @@ const {
   tone = "dark",
   class: className = "",
   as: Tag = "h2",
+  underline,
 } = Astro.props;
 
 const centered = align === "center";
+
+/** The marked run, the text before it and the text after it. */
+const mark =
+  underline === "last"
+    ? (title.trim().split(/\s+/).at(-1) ?? "")
+    : (underline ?? "");
+
+const at = mark ? title.lastIndexOf(mark) : -1;
+const before = at > 0 ? title.slice(0, at) : "";
+const after = at >= 0 ? title.slice(at + mark.length) : "";
+const hasMark = at >= 0 && mark.length > 0;
 ---
 
 <div
@@ -58,7 +78,26 @@ const centered = align === "center";
       tone === "light" ? "text-cream-50" : "text-ink-950",
     ]}
   >
-    {title}
+    {
+      hasMark ? (
+        <>
+          {before}
+          <span class="relative inline-block">
+            {mark}
+            <Doodle
+              name="squiggle"
+              class:list={[
+                "absolute inset-x-0 -bottom-1 h-2.5 w-full",
+                tone === "light" ? "text-gold-300/80" : "text-gold-400/80",
+              ]}
+            />
+          </span>
+          {after}
+        </>
+      ) : (
+        title
+      )
+    }
   </Tag>
 
   {

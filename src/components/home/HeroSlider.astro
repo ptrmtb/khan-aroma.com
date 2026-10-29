@@ -26,16 +26,16 @@ const slides = hero.slides;
   still scrolls and snaps natively — the controls are an enhancement.
 -->
 <section
-  class="relative isolate bg-ink-950"
+  class="hero-viewport relative isolate flex flex-col bg-ink-950"
   data-hero
   data-interval={hero.intervalMs}
   data-auto={hero.autoAdvance ? "true" : "false"}
   role="region"
   aria-roledescription="carousel"
-  aria-label={hero.badge ?? site.brand.shortName}
+  aria-label={site.brand.shortName}
 >
   <div
-    class="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    class="flex flex-1 snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     data-hero-rail
   >
     {
@@ -48,12 +48,12 @@ const slides = hero.slides;
 
         return (
           <article
-            class="relative w-full shrink-0 snap-center"
+            class="relative flex w-full shrink-0 snap-center flex-col"
             data-hero-slide
             aria-roledescription="slide"
             aria-label={`${index + 1} / ${slides.length}`}
           >
-            <div class="relative h-[clamp(32rem,82vh,46rem)] w-full overflow-hidden">
+            <div class="relative w-full flex-1 overflow-hidden">
               {asset && (
                 <Image
                   src={asset}
@@ -70,15 +70,8 @@ const slides = hero.slides;
               <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-ink-950/92 via-ink-950/62 to-ink-950/15" />
               <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-ink-950/25" />
 
-              <div class="container-page relative flex h-full items-end pt-28 pb-20">
+              <div class="container-page relative flex h-full items-end pt-28 pb-24 sm:pb-28">
                 <div class="max-w-3xl">
-                  {index === 0 && hero.badge && (
-                    <p class="mb-5 inline-flex items-center gap-2 rounded-pill border border-gold-300/40 bg-ink-950/35 px-4 py-1.5 text-[0.7rem] font-semibold tracking-[0.12em] text-gold-300 uppercase backdrop-blur-sm">
-                      <Icon name="sparkles" class="h-3.5 w-3.5" />
-                      {hero.badge}
-                    </p>
-                  )}
-
                   <p class="flex items-center gap-3 text-[0.7rem] font-semibold tracking-[0.22em] text-gold-300 uppercase">
                     <span aria-hidden="true" class="h-px w-8 bg-gold-400/80" />
                     {slide.kicker}
@@ -107,10 +100,16 @@ const slides = hero.slides;
     }
   </div>
 
+  <!-- A band that owns the whole screen hides the fact that the page goes on,
+       so leave one quiet cue. Decorative: it only points at what scrolling
+       already does, and it sits in the control row so it can never collide
+       with the copy above it. -->
   <!-- Controls sit over the photo band, so they carry a light border and a
-       scrim behind them to stay legible on any image. -->
+       scrim behind them to stay legible on any image. The bottom padding keeps
+       them clear of a phone's home indicator now that the band is a full
+       screen tall. -->
   <div class="pointer-events-none absolute inset-x-0 bottom-0">
-    <div class="container-page flex items-end justify-between gap-6 pb-6 sm:pb-8">
+    <div class="container-page relative flex items-end justify-between gap-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-[max(2rem,env(safe-area-inset-bottom))]">
       <div class="pointer-events-auto flex items-center gap-3">
         <span class="font-display text-lg text-white/90" data-hero-counter>01</span>
         <span class="text-sm text-white/50">/ {String(slides.length).padStart(2, "0")}</span>
@@ -129,6 +128,14 @@ const slides = hero.slides;
           ))}
         </div>
       </div>
+
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute bottom-9 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-[0.6rem] font-semibold tracking-[0.24em] text-white/40 uppercase lg:flex"
+      >
+        {strings.heroScroll}
+        <Icon name="chevron-down" class="h-3 w-3 animate-bounce" />
+      </span>
 
       <div class="pointer-events-auto flex items-center gap-2">
         <button type="button" class="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-white transition-colors hover:bg-white/15" data-hero-prev aria-label={strings.heroPrev}>

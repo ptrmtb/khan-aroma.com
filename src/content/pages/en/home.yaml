@@ -156,6 +156,33 @@ journey:
       body: "Ongoing supply, new menus, and support as your business expands."
       icon: "trending-up"
 
+# PLACEHOLDER — replace `name`, `role` and `photo` with the real team data.
+# The names are team labels on purpose: no employee detail is invented here,
+# and the same structure takes a person's name verbatim once it arrives.
+people:
+  kicker: "The people behind KHAN"
+  title: "The team that works your order, from formula to delivery."
+  body: "KHAN is not a warehouse that ships boxes. R&D, quality control and dispatch follow every order — and you can meet them at the Experience Centre."
+  quote: "Every formula that reaches production is one we have tasted ourselves."
+  quoteAuthor: "KHAN-Aroma R&D team"
+  items:
+    - name: "R&D team"
+      role: "Formulation & product development"
+      photo:
+        image: "/media/khan-experience-center-01.jpeg"
+        imageAlt: "The KHAN-Aroma R&D team building a recipe at the Experience Centre bar"
+        focal: "center 62%"
+    - name: "Quality Control"
+      role: "Batch quality standards"
+      photo:
+        image: "/media/facility/pabrik-1.webp"
+        imageAlt: "Two operators checking the production process at the KHAN-Aroma factory"
+    - name: "Dispatch team"
+      role: "Orders ready to ship"
+      photo:
+        image: "/media/our-product-delivery.jpeg"
+        imageAlt: "KHAN-Aroma products handed over to a customer"
+
 experienceCentre:
   kicker: "KHAN Experience Centre"
   title: "A collaborative R&D space for your beverages."
@@ -184,18 +211,28 @@ trustSignals:
     - title: "A broad product range"
       body: "Solutions for F&B businesses, from beverage powders to food ingredients."
       icon: "layers"
+      image: "/media/our-product-ready-to-be-shipped.jpeg"
+      imageAlt: "A row of KHAN-Aroma products ready to ship"
     - title: "Proven quality"
       body: "A dependable process and consistent products in every batch."
       icon: "badge-check"
+      image: "/media/facility/pabrik-2.webp"
+      imageAlt: "The KHAN-Aroma production line during packing"
     - title: "High flexibility"
       body: "Easily adapted to each customer's needs and scale."
       icon: "sparkles"
+      image: "/media/facility/pabrik-3.webp"
+      imageAlt: "KHAN-Aroma operators handling orders of different sizes"
     - title: "Product development support"
       body: "Custom formulas and pricing built around your requirements."
       icon: "flask"
+      image: "/media/markets/b2b-lab.webp"
+      imageAlt: "The R&D team tasting a drink sample before production"
     - title: "Focused on customer satisfaction"
       body: "Support after your product launches, not only at the point of sale."
       icon: "heart-handshake"
+      image: "/media/front-office-khan.jpeg"
+      imageAlt: "The KHAN-Aroma reception where customers are welcomed"
 
 industries:
   kicker: "Our clients"

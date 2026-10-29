@@ -116,7 +116,12 @@ export const heroSlideSchema = z.object({
 });
 
 export const heroSchema = z.object({
-  /** Small line above the headline, e.g. the mandatory tagline. */
+  /**
+   * Retired from the hero: the mandatory tagline now has its own band
+   * (`TaglineBand`), because as a pill on the first slide only it duplicated
+   * the kicker and made the headline jump whenever the slider advanced. The
+   * field stays so existing content keeps validating.
+   */
   badge: z.string().optional(),
   slides: z.array(heroSlideSchema).min(1),
   autoAdvance: z.boolean().default(true),
@@ -271,6 +276,37 @@ export const experienceCentreSchema = z.object({
   primary: ctaSchema,
 });
 
+/**
+ * One person — or one team — in the people band.
+ *
+ * `name` is deliberately a plain string rather than a first/last pair: until
+ * the client supplies real staff data the field carries a team label ("Tim
+ * R&D"), and after that it carries a name. Nothing else has to change.
+ */
+export const personSchema = z.object({
+  photo: photoSchema,
+  name: z.string(),
+  role: z.string(),
+});
+
+/**
+ * "Orang di balik KHAN" — the band that puts faces on an otherwise
+ * icon-and-photograph-of-machinery site.
+ *
+ * Every employee photograph is optional content: the band renders one to four
+ * portraits and stays aligned at any count, and the whole block is optional on
+ * the page, so it can ship before the real headshots arrive.
+ */
+export const peopleSchema = z.object({
+  kicker: z.string().optional(),
+  title: z.string(),
+  body: z.string().optional(),
+  /** Optional pull-quote, set beside the portraits. */
+  quote: z.string().optional(),
+  quoteAuthor: z.string().optional(),
+  items: z.array(personSchema).min(1).max(4),
+});
+
 /** Straight body copy: an eyebrow, a heading and paragraphs. */
 export const proseSchema = z.object({
   kicker: z.string().optional(),
@@ -362,6 +398,8 @@ export const pageSchema = z.object({
   audiencePaths: audiencePathsSchema.optional(),
   showcase: showcaseSchema.optional(),
   journey: journeySchema.optional(),
+  /** The team band: faces between the process and the Experience Centre. */
+  people: peopleSchema.optional(),
   feature: featureSplitSchema.optional(),
   /** A second split band, because About and Maklon both need two. */
   feature2: featureSplitSchema.optional(),
@@ -465,6 +503,7 @@ export type PillarsContent = z.infer<typeof pillarsSchema>;
 export type AudiencePathsContent = z.infer<typeof audiencePathsSchema>;
 export type ShowcaseContent = z.infer<typeof showcaseSchema>;
 export type JourneyContent = z.infer<typeof journeySchema>;
+export type PeopleContent = z.infer<typeof peopleSchema>;
 export type FeatureSplitContent = z.infer<typeof featureSplitSchema>;
 export type IndustriesContent = z.infer<typeof industriesSchema>;
 export type GalleryContent = z.infer<typeof gallerySchema>;

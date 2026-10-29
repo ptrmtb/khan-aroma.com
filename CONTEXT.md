@@ -43,8 +43,9 @@
   reseller band, the products hero). They are not presented as KHAN's facility
   or products; credits and licence are in `src/media/CREDITS.md`, and the shot
   list that replaces them is `docs/MEDIA_BRIEF.md`.
-- **Design:** warm ivory/gold/clay/leaf palette, Fraunces + Plus Jakarta Sans,
-  photographic sliders, scroll reveal, fixed-ratio images, and a full
+- **Design:** warm ivory/gold/clay/leaf palette, Montserrat + Plus Jakarta Sans
+  (Montserrat matches the wordmark; Fraunces was retired with the full-screen
+  hero), photographic sliders, scroll reveal, fixed-ratio images, and a full
   illustration-free SVG accent set. All self-hosted; no third-party fonts.
 
 Section 0 below describes the previous release and is kept for history.

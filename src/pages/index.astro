@@ -2,15 +2,19 @@
 import { getEntry } from "astro:content";
 
 import HeroSlider from "../components/home/HeroSlider.astro";
+import IngredientRibbon from "../components/home/IngredientRibbon.astro";
 import AudiencePaths from "../components/sections/AudiencePaths.astro";
 import ClosingCta from "../components/sections/ClosingCta.astro";
 import ExperienceCentre from "../components/sections/ExperienceCentre.astro";
 import Gallery from "../components/sections/Gallery.astro";
 import Industries from "../components/sections/Industries.astro";
 import Journey from "../components/sections/Journey.astro";
+import PeopleStrip from "../components/sections/PeopleStrip.astro";
 import Pillars from "../components/sections/Pillars.astro";
 import PointGrid from "../components/sections/PointGrid.astro";
 import ProductShowcase from "../components/sections/ProductShowcase.astro";
+import SectionDivider from "../components/ui/SectionDivider.astro";
+import TaglineBand from "../components/ui/TaglineBand.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCatalogue } from "../lib/catalogue";
 
@@ -30,6 +34,7 @@ const {
   audiencePaths,
   showcase,
   journey,
+  people,
   experienceCentre,
   trustSignals,
   industries,
@@ -48,6 +53,8 @@ const catalogue = await getCatalogue("id", { brand: "khan" });
   description={seo.description}
 >
   <HeroSlider hero={hero} site={site.data} locale="id" />
+
+  <TaglineBand tagline={site.data.brand.tagline} />
 
   {pillars && <Pillars section={pillars} />}
 
@@ -68,7 +75,15 @@ const catalogue = await getCatalogue("id", { brand: "khan" });
 
   {gallery && <Gallery section={gallery} />}
 
+  <IngredientRibbon products={catalogue} />
+
+  {journey && <SectionDivider variant="scallop" from="canvas" to="ink" />}
+
   {journey && <Journey section={journey} />}
+
+  {journey && people && <SectionDivider variant="wave" from="ink" to="surface" />}
+
+  {people && <PeopleStrip section={people} />}
 
   {experienceCentre && (
     <ExperienceCentre section={experienceCentre} site={site.data} />
@@ -82,6 +97,10 @@ const catalogue = await getCatalogue("id", { brand: "khan" });
       clients={site.data.clients}
       locale="id"
     />
+  )}
+
+  {industries && closingCta && (
+    <SectionDivider variant="torn" from="cream-soft" to="ink" />
   )}
 
   {closingCta && <ClosingCta section={closingCta} site={site.data} locale="id" />}

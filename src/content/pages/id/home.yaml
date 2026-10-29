@@ -156,6 +156,33 @@ journey:
       body: "Pasokan rutin, menu baru, dan pendampingan saat bisnis Anda berkembang."
       icon: "trending-up"
 
+# PLACEHOLDER — ganti `name`, `role`, dan `photo` dengan data tim asli.
+# Nama sengaja diisi label tim, bukan nama orang, supaya tidak ada karyawan
+# fiktif yang tampil di situs. Struktur ini juga menerima nama orang apa adanya.
+people:
+  kicker: "Orang di balik KHAN"
+  title: "Yang mengerjakan pesanan Anda, dari formulasi sampai pengiriman."
+  body: "KHAN bukan gudang yang mengirim barang. Ada tim R&D, quality control, dan pengiriman yang mengawal setiap pesanan — dan mereka bisa Anda temui di Experience Centre."
+  quote: "Setiap formula yang lolos ke produksi adalah formula yang sudah kami cicipi sendiri."
+  quoteAuthor: "Tim R&D KHAN-Aroma"
+  items:
+    - name: "Tim R&D"
+      role: "Formulasi & pengembangan produk"
+      photo:
+        image: "/media/khan-experience-center-01.jpeg"
+        imageAlt: "Tim R&D KHAN-Aroma menyusun resep di bar Experience Centre"
+        focal: "center 62%"
+    - name: "Quality Control"
+      role: "Standar mutu setiap batch"
+      photo:
+        image: "/media/facility/pabrik-1.webp"
+        imageAlt: "Dua operator memeriksa proses produksi di pabrik KHAN-Aroma"
+    - name: "Tim Pengiriman"
+      role: "Pesanan siap kirim"
+      photo:
+        image: "/media/our-product-delivery.jpeg"
+        imageAlt: "Produk KHAN-Aroma diserahkan ke pelanggan"
+
 experienceCentre:
   kicker: "KHAN Experience Centre"
   title: "Ruang R&D kolaboratif untuk minuman Anda."
@@ -184,18 +211,28 @@ trustSignals:
     - title: "Beragam variasi produk"
       body: "Solusi untuk kebutuhan bisnis F&B, dari bubuk minuman sampai bahan makanan."
       icon: "layers"
+      image: "/media/our-product-ready-to-be-shipped.jpeg"
+      imageAlt: "Deretan produk KHAN-Aroma yang siap dikirim"
     - title: "Kualitas terbaik"
       body: "Proses yang terpercaya dan konsistensi produk di setiap batch."
       icon: "badge-check"
+      image: "/media/facility/pabrik-2.webp"
+      imageAlt: "Lini produksi KHAN-Aroma saat proses pengemasan berjalan"
     - title: "Fleksibilitas tinggi"
       body: "Mudah beradaptasi dengan kebutuhan dan skala pelanggan."
       icon: "sparkles"
+      image: "/media/facility/pabrik-3.webp"
+      imageAlt: "Operator KHAN-Aroma menangani pesanan dalam jumlah berbeda"
     - title: "Dukungan pengembangan produk"
       body: "Pengembangan produk dengan formulasi dan harga khusus sesuai kebutuhan."
       icon: "flask"
+      image: "/media/markets/b2b-lab.webp"
+      imageAlt: "Tim R&D mencicipi sampel minuman sebelum masuk produksi"
     - title: "Berorientasi pada kepuasan pelanggan"
       body: "Pendampingan setelah produk Anda berjalan, bukan hanya saat transaksi."
       icon: "heart-handshake"
+      image: "/media/front-office-khan.jpeg"
+      imageAlt: "Resepsionis KHAN-Aroma tempat pelanggan diterima"
 
 industries:
   kicker: "Klien kami"

@@ -102,8 +102,8 @@ docs/
 
 Warm-first tokens in `src/styles/global.css`: ivory canvas, white surfaces, a
 warm ink ramp, KHAN gold as the accent, clay for KHAN Food and leaf for growth.
-Fraunces (display) and Plus Jakarta Sans (UI) are self-hosted through
-`@fontsource`, so there is no third-party font request.
+Montserrat (display, matching the wordmark) and Plus Jakarta Sans (UI) are
+self-hosted through `@fontsource`, so there is no third-party font request.
 
 Everything photographic goes through `src/components/ui/Figure.astro`, which
 fixes a slot ratio (21/9, 16/9, 3/2, 4/3, 1/1, 4/5), sets `sizes`, and marks

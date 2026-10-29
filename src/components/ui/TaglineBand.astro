@@ -1,0 +1,40 @@
+---
+/**
+ * The client's mandatory tagline, set as a band rather than as a badge.
+ *
+ * It used to ride inside the hero as a translucent pill on the first slide
+ * only, which competed with the per-slide kicker for the same job and made the
+ * headline jump every time the slider advanced. As a band it always sits in
+ * the same place, it separates the hero from the first section, and it reads
+ * as brand chrome instead of as slide copy.
+ */
+interface Props {
+  tagline: string;
+  class?: string;
+}
+
+const { tagline, class: className = "" } = Astro.props;
+---
+
+<div class:list={["relative overflow-hidden bg-ink-950", className]}>
+  <!-- A hairline that fades out at both ends: the strip needs an edge, but a
+       solid top border would turn it into another card. -->
+  <span
+    aria-hidden="true"
+    class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/45 to-transparent"
+  ></span>
+
+  <p
+    class="container-page flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-3.5 text-center text-[0.5rem] md:text-[0.66rem] font-semibold tracking-[0.2em] text-gold-300 uppercase"
+  >
+    <span
+      aria-hidden="true"
+      class="hidden h-1 w-1 rounded-full bg-gold-400/70 sm:block"
+    ></span>
+    {tagline}
+    <span
+      aria-hidden="true"
+      class="hidden h-1 w-1 rounded-full bg-gold-400/70 sm:block"
+    ></span>
+  </p>
+</div>
