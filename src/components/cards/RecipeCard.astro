@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import { type Locale, localeHref } from '@/i18n';
+import type { Recipe } from '@/lib/content';
+
+interface Props {
+  recipe: Recipe;
+  locale: Locale;
+}
+
+const { recipe, locale } = Astro.props;
+const href = localeHref(locale, `/recipes/recipe/${recipe.data.slug}/`);
+---
+
+<li class="flex">
+  <a href={href} class="group flex w-full flex-col">
+    <Image
+      src={recipe.data.cover}
+      alt={recipe.data.coverAlt || recipe.data.title}
+      widths={[280, 420, 560]}
+      sizes="(min-width: 1024px) 23vw, (min-width: 640px) 45vw, 44vw"
+      class="aspect-square w-full rounded-[0.5rem] object-cover"
+      loading="lazy"
+    />
+    <h3 class="mt-3 text-[15px] leading-snug font-medium text-ink group-hover:text-gold-700">
+      {recipe.data.title}
+    </h3>
+    <p class="mt-1 text-xs text-ink-soft">
+      {recipe.data.category} · {recipe.data.prepTime} min
+    </p>
+  </a>
+</li>

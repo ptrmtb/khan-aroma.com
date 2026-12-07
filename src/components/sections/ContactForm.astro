@@ -1,0 +1,252 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { type Locale } from '@/i18n';
+import { getSiteCopy, getSiteSettings, whatsappLink } from '@/lib/content';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className = '' } = Astro.props;
+const [settings, { form }] = await Promise.all([getSiteSettings(locale), getSiteCopy(locale)]);
+
+const mailto = `mailto:${settings.data.email}`;
+const fallbackHref = whatsappLink(settings.data.whatsapp);
+
+const inputClass =
+  'h-11 w-full rounded-[0.375rem] border border-base-300 bg-white px-3 text-sm outline-none placeholder:text-ink-soft/60 focus:border-gold-500';
+const labelClass = 'mb-1.5 block text-[13px] font-semibold text-ink';
+---
+
+<div class:list={['rounded-[0.5rem] border border-base-300 p-5 sm:p-6', className]}>
+  <p class="body-copy">{form.description}</p>
+
+  <form
+    class="mt-5 grid gap-4"
+    data-contact-form
+    data-whatsapp={settings.data.whatsapp}
+    data-email={settings.data.email}
+    data-lang={locale}
+    data-label-greeting={locale === 'id' ? 'Halo KHAN-Aroma,' : 'Hello KHAN-Aroma,'}
+  >
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class={labelClass} for="contact-name">
+          {form.labels.name} <span class="text-error">*</span>
+        </label>
+        <input
+          id="contact-name"
+          name="name"
+          type="text"
+          required
+          minlength="2"
+          autocomplete="name"
+          class={inputClass}
+          placeholder={locale === 'id' ? 'Nama lengkap' : 'Full name'}
+        />
+      </div>
+
+      <div>
+        <label class={labelClass} for="contact-company">{form.labels.company}</label>
+        <input
+          id="contact-company"
+          name="company"
+          type="text"
+          autocomplete="organization"
+          class={inputClass}
+          placeholder={locale === 'id' ? 'Nama usaha / outlet' : 'Business / outlet name'}
+        />
+      </div>
+
+      <div>
+        <label class={labelClass} for="contact-phone">
+          {form.labels.phone} <span class="text-error">*</span>
+        </label>
+        <input
+          id="contact-phone"
+          name="phone"
+          type="tel"
+          required
+          inputmode="tel"
+          pattern="[0-9+()\-\s]{8,20}"
+          autocomplete="tel"
+          class={inputClass}
+          placeholder="0812 3456 7890"
+          title={form.invalidPhone}
+        />
+      </div>
+
+      <div>
+        <label class={labelClass} for="contact-email">{form.labels.email}</label>
+        <input
+          id="contact-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          class={inputClass}
+          placeholder="nama@perusahaan.com"
+          title={form.invalidEmail}
+        />
+      </div>
+
+      <div class="sm:col-span-2">
+        <label class={labelClass} for="contact-city">{form.labels.city}</label>
+        <input
+          id="contact-city"
+          name="city"
+          type="text"
+          autocomplete="address-level2"
+          class={inputClass}
+          placeholder="Jakarta"
+        />
+      </div>
+
+      <div class="sm:col-span-2">
+        <label class={labelClass} for="contact-message">
+          {form.labels.message} <span class="text-error">*</span>
+        </label>
+        <textarea
+          id="contact-message"
+          name="message"
+          required
+          rows="4"
+          minlength="10"
+          class="w-full rounded-[0.375rem] border border-base-300 bg-white px-3 py-2 text-sm outline-none placeholder:text-ink-soft/60 focus:border-gold-500"
+          placeholder={locale === 'id'
+            ? 'Ceritakan kebutuhan bahan baku, estimasi volume, atau rencana menu Anda.'
+            : 'Tell us about your ingredient needs, estimated volume, or menu plans.'}
+        ></textarea>
+      </div>
+    </div>
+
+    <p class="text-[11px] leading-relaxed text-ink-soft">{form.consent}</p>
+
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <button type="submit" class="btn-dark justify-center">
+        <Icon name="whatsapp" size={14} />
+        {form.submit}
+      </button>
+
+      <a
+        href={mailto}
+        class="inline-flex h-11 items-center justify-center gap-2 rounded-[0.5rem] border border-base-300 px-4 text-[13px] font-semibold text-ink hover:border-gold-500"
+      >
+        <Icon name="mail" size={14} />
+        {form.mailto}
+      </a>
+    </div>
+
+    <div class="rounded-[0.375rem] border border-base-300 bg-base-200 p-4 text-sm" data-fallback hidden>
+      <p class="text-[13px] font-semibold text-ink">{form.fallback}</p>
+      <div class="mt-2 flex flex-wrap items-center gap-2">
+        <a
+          class="inline-flex h-9 items-center gap-2 rounded-[0.375rem] bg-[#25d366] px-3 text-[12px] font-semibold text-white"
+          href={fallbackHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa-link
+        >
+          <Icon name="whatsapp" size={14} />
+          WhatsApp
+        </a>
+        <a
+          class="inline-flex h-9 items-center gap-2 rounded-[0.375rem] border border-base-300 px-3 text-[12px] font-semibold"
+          href={mailto}
+          data-mailto-link
+        >
+          <Icon name="mail" size={14} />
+          {settings.data.email}
+        </a>
+        <button
+          type="button"
+          class="inline-flex h-9 items-center gap-2 rounded-[0.375rem] px-3 text-[12px] font-semibold text-ink-soft hover:text-ink"
+          data-copy
+        >
+          <Icon name="copy" size={14} />
+          <span data-copy-label>{form.copy}</span>
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+
+
+<script>
+  import { onPageLoad } from '@/scripts/page-lifecycle';
+
+  onPageLoad(() => {
+    const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+  if (form) {
+    const { whatsapp = '', email = '', labelGreeting = '', lang = 'id' } = form.dataset;
+    const fallback = form.querySelector<HTMLElement>('[data-fallback]');
+    const copyButton = form.querySelector<HTMLButtonElement>('[data-copy]');
+    const copyLabel = form.querySelector<HTMLElement>('[data-copy-label]');
+    const mailtoLink = form.querySelector<HTMLAnchorElement>('[data-mailto-link]');
+    const waLink = form.querySelector<HTMLAnchorElement>('[data-wa-link]');
+    const copyText = copyLabel?.textContent ?? 'Copy';
+
+    const labels =
+      lang === 'en'
+        ? ['Name', 'Company', 'WhatsApp', 'Email', 'City', 'Message']
+        : ['Nama', 'Perusahaan', 'WhatsApp', 'Email', 'Kota', 'Pesan'];
+
+    const field = (name: string) => {
+      const element = form.elements.namedItem(name) as
+        | HTMLInputElement
+        | HTMLTextAreaElement
+        | null;
+
+      return element?.value.trim() ?? '';
+    };
+
+    const buildMessage = () =>
+      [
+        labelGreeting,
+        '',
+        `${labels[0]}: ${field('name')}`,
+        `${labels[1]}: ${field('company') || '-'}`,
+        `${labels[2]}: ${field('phone')}`,
+        `${labels[3]}: ${field('email') || '-'}`,
+        `${labels[4]}: ${field('city') || '-'}`,
+        '',
+        `${labels[5]}:`,
+        field('message'),
+      ].join('\n');
+
+    const normalise = (value: string) => value.replace(/[^\d]/g, '').replace(/^0/, '62');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const message = buildMessage();
+      const waUrl = `https://wa.me/${normalise(whatsapp)}?text=${encodeURIComponent(message)}`;
+      const mailUrl = `mailto:${email}?subject=${encodeURIComponent(
+        lang === 'en' ? 'Partnership enquiry — KHAN-Aroma' : 'Permintaan kerja sama — KHAN-Aroma',
+      )}&body=${encodeURIComponent(message)}`;
+
+      if (waLink) waLink.href = waUrl;
+      if (mailtoLink) mailtoLink.href = mailUrl;
+      if (fallback) fallback.hidden = false;
+
+      window.location.href = waUrl;
+    });
+
+    copyButton?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(buildMessage());
+        if (copyLabel) copyLabel.textContent = lang === 'en' ? 'Copied!' : 'Tersalin!';
+
+        window.setTimeout(() => {
+          if (copyLabel?.isConnected) copyLabel.textContent = copyText;
+        }, 2000);
+      } catch {
+        if (fallback) fallback.hidden = false;
+      }
+    });
+  }
+  });
+</script>

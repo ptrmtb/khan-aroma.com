@@ -1,0 +1,70 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { locales, type Locale } from '@/i18n';
+import { getSiteCopy } from '@/lib/content';
+import creditsFile from '@/data/image-credits.json';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const copy = await getSiteCopy(locale);
+
+const images = [...creditsFile.images].sort((a, b) => a.photographer.localeCompare(b.photographer));
+const photographers = Array.from(
+  new Map(images.map((image) => [image.photographer, image])).values(),
+);
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.ui.credits.title}
+  description={copy.ui.credits.description}
+  noindex
+>
+  <PageHeader title={copy.ui.credits.title} description={copy.ui.credits.description} />
+
+  <section class="container-page max-w-4xl section">
+    <p class="text-[11px] text-ink-soft">
+      Unsplash License —
+      <a
+        href="https://unsplash.com/license"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-gold-700 underline underline-offset-2"
+      >
+        unsplash.com/license
+      </a>
+    </p>
+
+    <ul class="mt-6 grid gap-2 sm:grid-cols-2">
+      {
+        photographers.map((image) => (
+          <li class="flex items-center justify-between gap-4 border-b border-base-300 py-2">
+            <span class="text-[13px] font-medium text-ink">{image.photographer}</span>
+            <a
+              href={image.photographerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-gold-700 hover:underline"
+            >
+              Unsplash
+              <Icon name="arrow-up-right" size={12} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-8 text-[11px] leading-relaxed text-ink-soft">
+      {
+        locale === 'id'
+          ? 'Seluruh foto pada situs ini adalah placeholder dan akan diganti dengan foto resmi KHAN-Aroma sebelum peluncuran produksi.'
+          : 'All photos on this site are placeholders and will be replaced with official KHAN-Aroma photography before the production launch.'
+      }
+    </p>
+  </section>
+</BaseLayout>

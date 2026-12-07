@@ -1,0 +1,43 @@
+{
+  "hero": {
+    "eyebrow": "Hubungi Kami",
+    "title": "Mari bicarakan kebutuhan bahan baku bisnis Anda",
+    "description": "Tim kami siap membantu dari pertanyaan produk hingga permintaan sampel dan pengiriman rutin. Hubungi kami melalui WhatsApp untuk respons tercepat.",
+    "image": "contact-hero.jpg",
+    "imageAlt": "Ruang pamer produk KHAN-Aroma"
+  },
+  "channels": [
+    {
+      "label": "Maklon & bisnis",
+      "phone": "+62 811-2801-3122"
+    },
+    {
+      "label": "Pesanan produk",
+      "phone": "+62 811-2801-3122"
+    },
+    {
+      "label": "Reseller & mitra",
+      "phone": "+62 811-2801-3122"
+    },
+    {
+      "label": "Umum",
+      "phone": "+62 811-2801-3122"
+    }
+  ],
+  "offices": [
+    {
+      "name": "Kantor",
+      "address": "Ruko Campton Blok A No. 8, Sampora, Kec. Cisauk, Kab. Tangerang, Banten 15345",
+      "phone": "+62 811-2801-3122",
+      "mapsUrl": "https://maps.google.com/?q=Ruko+Campton+Blok+A+No.+8,+Sampora,+Kec.+Cisauk,+Kab.+Tangerang,+Banten+15345"
+    },
+    {
+      "name": "Pabrik & operasional",
+      "address": "Ruko Ice Business Park, Jl. BSD Grand Boulevard No. F-29, Pagedangan, Kab. Tangerang, Banten 15339",
+      "phone": "+62 811-2801-3122",
+      "mapsUrl": "https://maps.google.com/?q=Ruko+Ice+Business+Park,+Jl.+BSD+Grand+Boulevard+No.+F-29,+Pagedangan,+Kab.+Tangerang,+Banten+15339"
+    }
+  ],
+  "formNote": "Formulir ini akan membuka WhatsApp atau email dengan pesan yang sudah terisi otomatis. Tidak ada data yang disimpan di situs ini.",
+  "locale": "id"
+}

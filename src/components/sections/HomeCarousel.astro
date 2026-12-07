@@ -1,0 +1,311 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import CarouselProgress from '@/components/ui/CarouselProgress.astro';
+import { type Locale, localeHref } from '@/i18n';
+import { getSiteCopy, type HomePage } from '@/lib/content';
+import { Image } from 'astro:assets';
+
+interface Props {
+  locale: Locale;
+  slides: HomePage['data']['slides'];
+}
+
+const { locale, slides } = Astro.props;
+const copy = await getSiteCopy(locale);
+---
+
+<section
+  class="section-tight mt-3"
+  aria-roledescription="carousel"
+  aria-label={copy.ui.nav.home}
+  data-carousel
+>
+  <div class="container-page">
+    <div class="relative overflow-hidden rounded-[0.5rem] bg-base-200">
+      <div
+        class="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        data-carousel-track
+      >
+        {
+          slides.map((slide, index) => (
+            <div
+              class="relative w-full shrink-0 snap-start"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} / ${slides.length}`}
+              data-slide
+            >
+              <div class="relative aspect-[4/5] sm:aspect-[16/9] md:aspect-[5/2]">
+                <Image
+                  src={slide.image}
+                  alt={slide.imageAlt}
+                  widths={[640, 960, 1280, 1600]}
+                  sizes="(min-width: 1232px) 1200px, 100vw"
+                  class="absolute inset-0 size-full object-cover"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={index === 0 ? 'high' : undefined}
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/45 to-ink/5"
+                  aria-hidden="true"
+                />
+                <div class="absolute inset-0 flex flex-col justify-center gap-3 p-6 sm:p-9 lg:gap-4 lg:p-14">
+                  <h2 class="max-w-[18ch] text-2xl leading-[1.15] font-bold text-white sm:text-3xl lg:text-[2.5rem]">
+                    {slide.title}
+                  </h2>
+                  {slide.subtitle && (
+                    <p class="max-w-[46ch] text-sm leading-relaxed text-white/85 lg:text-[15px]">
+                      {slide.subtitle}
+                    </p>
+                  )}
+                  <a href={localeHref(locale, slide.cta.href)} class="btn btn-primary group mt-2 w-fit">
+                    {slide.cta.label}
+                    <Icon name="arrow-right" size={13} strokeWidth={2.4} class='group-hover:translate-x-2 transition-transform' />
+                  </a>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="absolute inset-x-0 bottom-4 flex items-center justify-center gap-2">
+        {
+          slides.map((slide, index) => (
+            <button
+              type="button"
+              data-dot
+              data-index={index}
+              class:list={[
+                'h-2 rounded-full transition-all',
+                index === 0 ? 'w-6 bg-gold-500' : 'w-2 bg-white/60',
+              ]}
+              aria-label={`${index + 1}: ${slide.title}`}
+              aria-current={index === 0 ? 'true' : 'false'}
+            />
+          ))
+        }
+        {
+          slides.length > 1 && (
+            <CarouselProgress variant="light" class="ml-1">
+              <button
+                type="button"
+                data-carousel-toggle
+                data-label-pause={copy.ui.a11y.carouselPause}
+                data-label-play={copy.ui.a11y.carouselPlay}
+                class="relative z-10 grid size-6 place-items-center rounded-full bg-ink/50 text-white"
+                aria-label={copy.ui.a11y.carouselPause}
+                aria-pressed="true"
+              >
+                <span data-autoplay-icon="pause"><Icon name="pause" size={10} strokeWidth={2.4} /></span>
+                <span data-autoplay-icon="play" hidden><Icon name="play" size={10} strokeWidth={2.4} /></span>
+              </button>
+            </CarouselProgress>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { createCarouselAutoplay } from '@/scripts/carousel-autoplay';
+  import { onPageLoad } from '@/scripts/page-lifecycle';
+
+  onPageLoad(() => {
+    const root = document.querySelector<HTMLElement>('[data-carousel]');
+    if (!root) return;
+
+    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+    const slides = track ? ([...track.children] as HTMLElement[]) : [];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const toggle = root.querySelector<HTMLButtonElement>('[data-carousel-toggle]');
+    const progressEl = root.querySelector<HTMLElement>('[data-carousel-progress]');
+    const ring = progressEl?.querySelector<SVGCircleElement>('[data-progress-ring]') ?? null;
+    const pauseIcon = toggle?.querySelector<HTMLElement>('[data-autoplay-icon="pause"]');
+    const playIcon = toggle?.querySelector<HTMLElement>('[data-autoplay-icon="play"]');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!track || slides.length <= 1) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    const pauseLabel = toggle?.dataset.labelPause ?? '';
+    const playLabel = toggle?.dataset.labelPlay ?? '';
+    let index = 0;
+    let autoplayEnabled = !reduceMotion;
+    let hovered = false;
+    let focused = false;
+    let intersecting = true;
+    let observer: IntersectionObserver | undefined;
+
+    const setProgress = (value: number) => {
+      if (ring) ring.style.strokeDashoffset = String(100 - value * 100);
+    };
+
+    const sync = () => {
+      dots.forEach((dot, i) => {
+        const active = i === index;
+        dot.classList.toggle('w-6', active);
+        dot.classList.toggle('w-2', !active);
+        dot.classList.toggle('bg-gold-500', active);
+        dot.classList.toggle('bg-white/60', !active);
+        dot.setAttribute('aria-current', String(active));
+      });
+    };
+
+    const goTo = (next: number, smooth = true) => {
+      index = (next + slides.length) % slides.length;
+      track.scrollTo({
+        left: slides[index].offsetLeft,
+        behavior: smooth && !reduceMotion ? 'smooth' : 'auto',
+      });
+      sync();
+    };
+
+    const autoplay = createCarouselAutoplay({
+      duration: 6000,
+      onProgress: setProgress,
+      onAdvance: () => goTo(index + 1),
+    });
+
+    const canRun = () =>
+      autoplayEnabled && !hovered && !focused && intersecting && !document.hidden;
+
+    const updateButton = () => {
+      if (!toggle) return;
+
+      toggle.setAttribute('aria-pressed', String(autoplayEnabled));
+      toggle.setAttribute('aria-label', autoplayEnabled ? pauseLabel : playLabel);
+      pauseIcon?.toggleAttribute('hidden', !autoplayEnabled);
+      playIcon?.toggleAttribute('hidden', autoplayEnabled);
+    };
+
+    const refresh = () => {
+      updateButton();
+
+      if (canRun()) {
+        progressEl?.setAttribute('data-state', 'running');
+        autoplay.start();
+      } else {
+        autoplay.pause();
+        progressEl?.setAttribute('data-state', autoplayEnabled ? 'waiting' : 'paused');
+      }
+    };
+
+    dots.forEach((dot, i) =>
+      dot.addEventListener(
+        'click',
+        () => {
+          autoplay.reset();
+          goTo(i);
+          refresh();
+        },
+        { signal },
+      ),
+    );
+
+    track.addEventListener(
+      'scroll',
+      () => {
+        const current = Math.round(track.scrollLeft / track.clientWidth);
+        if (current !== index && slides[current]) {
+          index = current;
+          sync();
+        }
+      },
+      { passive: true, signal },
+    );
+
+    toggle?.addEventListener(
+      'click',
+      () => {
+        autoplayEnabled = !autoplayEnabled;
+        refresh();
+      },
+      { signal },
+    );
+
+    root.addEventListener(
+      'mouseenter',
+      () => {
+        hovered = true;
+        refresh();
+      },
+      { signal },
+    );
+    root.addEventListener(
+      'mouseleave',
+      () => {
+        hovered = false;
+        refresh();
+      },
+      { signal },
+    );
+    root.addEventListener(
+      'focusin',
+      (event) => {
+        if (event.target === toggle) return;
+        focused = true;
+        refresh();
+      },
+      { signal },
+    );
+    root.addEventListener(
+      'focusout',
+      () => {
+        focused = false;
+        refresh();
+      },
+      { signal },
+    );
+    root.addEventListener(
+      'pointerdown',
+      () => {
+        hovered = true;
+        refresh();
+      },
+      { signal },
+    );
+    window.addEventListener(
+      'pointerup',
+      () => {
+        hovered = false;
+        refresh();
+      },
+      { signal },
+    );
+    window.addEventListener(
+      'pointercancel',
+      () => {
+        hovered = false;
+        refresh();
+      },
+      { signal },
+    );
+
+    document.addEventListener('visibilitychange', refresh, { signal });
+    window.addEventListener('resize', sync, { signal });
+    window.addEventListener('load', sync, { signal });
+
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          intersecting = entry.isIntersecting;
+          refresh();
+        },
+        { threshold: 0.1 },
+      );
+      observer.observe(track);
+    }
+
+    sync();
+    refresh();
+
+    return () => {
+      controller.abort();
+      autoplay.destroy();
+      observer?.disconnect();
+    };
+  });
+</script>

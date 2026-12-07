@@ -1,0 +1,87 @@
+{
+  "hero": {
+    "eyebrow": "Kemitraan Bisnis",
+    "title": "Tumbuh bersama KHAN-Aroma",
+    "description": "Kami membantu kedai minuman, kafe, hotel, dan jaringan F&B membangun menu yang konsisten dan menguntungkan — dari pemilihan bahan hingga pelatihan barista.",
+    "image": "business-hero.jpg",
+    "imageAlt": "Diskusi menu bersama beverage specialist",
+    "primaryCta": {
+      "label": "Ajukan Kerja Sama",
+      "href": "/contact-us/"
+    }
+  },
+  "models": [
+    {
+      "title": "Distributor & Reseller",
+      "description": "Dukungan stok, harga khusus, dan materi promosi untuk wilayah Anda.",
+      "features": [
+        "Harga grosir bertingkat",
+        "Dukungan materi promosi",
+        "Pengiriman terjadwal"
+      ]
+    },
+    {
+      "title": "Private Label",
+      "description": "Produksi bahan baku dengan merek Anda sendiri, termasuk pengembangan formulasi.",
+      "features": [
+        "Formulasi khusus",
+        "Desain kemasan",
+        "MOQ fleksibel"
+      ]
+    },
+    {
+      "title": "Menu Development",
+      "description": "Penyusunan menu baru bersama beverage specialist kami, termasuk simulasi resep.",
+      "features": [
+        "Sesi uji resep",
+        "Kalkulasi HPP",
+        "Pelatihan barista"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "title": "Konsultasi kebutuhan",
+      "description": "Kami memetakan jenis outlet, volume, dan target menu Anda."
+    },
+    {
+      "title": "Sampel & uji rasa",
+      "description": "Kirim sampel produk untuk diuji langsung oleh tim Anda."
+    },
+    {
+      "title": "Simulasi menu",
+      "description": "Beverage specialist membantu menyusun resep dan biaya per cup."
+    },
+    {
+      "title": "Pasokan rutin",
+      "description": "Pengiriman terjadwal dengan stok penyangga di gudang regional."
+    }
+  ],
+  "specialties": [
+    {
+      "title": "Beverage Creative Centre",
+      "description": "Fasilitas uji resep dengan peralatan bar lengkap di Tangerang Selatan."
+    },
+    {
+      "title": "Pelatihan barista",
+      "description": "Pelatihan teknis untuk tim outlet baru maupun penyegaran tim lama."
+    },
+    {
+      "title": "Kalkulasi HPP",
+      "description": "Pendampingan menghitung biaya per cup agar margin tetap sehat."
+    }
+  ],
+  "cta": {
+    "title": "Siap mengembangkan menu berikutnya?",
+    "description": "Ceritakan rencana bisnis Anda, tim kami akan menyiapkan rekomendasi bahan dan sampelnya.",
+    "primaryCta": {
+      "label": "Hubungi Tim Kami",
+      "href": "/contact-us/"
+    },
+    "secondaryCta": {
+      "label": "Lihat Katalog",
+      "href": "/products/"
+    }
+  },
+  "locale": "id"
+}

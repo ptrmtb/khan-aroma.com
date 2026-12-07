@@ -1,0 +1,309 @@
+---
+import ProductCard from "@/components/cards/ProductCard.astro";
+import Breadcrumbs from "@/components/ui/Breadcrumbs.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { localeHref, locales, type Locale } from "@/i18n";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import {
+  categoryPath,
+  departmentPath,
+  getCatalogue,
+  getSiteCopy,
+  getSiteSettings,
+  productPath,
+  whatsappLink,
+} from "@/lib/content";
+import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo";
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+
+export async function getStaticPaths() {
+  const paths = [];
+
+  for (const locale of locales) {
+    const catalogue = await getCatalogue(locale);
+
+    for (const department of catalogue) {
+      for (const category of department.categories) {
+        for (const product of category.products) {
+          paths.push({
+            params: {
+              locale,
+              department: department.data.slug,
+              category: category.data.slug,
+              slug: product.data.slug,
+            },
+          });
+        }
+      }
+    }
+  }
+
+  return paths;
+}
+
+const locale = Astro.params.locale as Locale;
+const departmentSlug = Astro.params.department as string;
+const categorySlug = Astro.params.category as string;
+const slug = Astro.params.slug as string;
+
+const [catalogue, settings, copy] = await Promise.all([
+  getCatalogue(locale),
+  getSiteSettings(locale),
+  getSiteCopy(locale),
+]);
+
+const department = catalogue.find(
+  (entry) => entry.data.slug === departmentSlug,
+);
+const category = department?.categories.find(
+  (entry) => entry.data.slug === categorySlug,
+);
+const product = category?.products.find((entry) => entry.data.slug === slug);
+
+if (!department || !category || !product) {
+  throw new Error(
+    "Missing product: " + departmentSlug + "/" + categorySlug + "/" + slug,
+  );
+}
+
+const { Content } = await render(product);
+const departmentUrl = localeHref(locale, departmentPath(department.data.slug));
+const categoryUrl = localeHref(
+  locale,
+  categoryPath(department.data.slug, category.data.slug),
+);
+const productUrl = localeHref(
+  locale,
+  productPath(department.data.slug, category.data.slug, product.data.slug),
+);
+
+const relatedItems = category.products
+  .filter((entry) => entry.data.slug !== product.data.slug)
+  .slice(0, 4)
+  .map((entry) => ({ product: entry, category }));
+
+for (const other of department.categories) {
+  if (relatedItems.length >= 4) break;
+  if (other.data.slug === category.data.slug) continue;
+
+  for (const entry of other.products) {
+    if (relatedItems.length >= 4) break;
+    relatedItems.push({ product: entry, category: other });
+  }
+}
+
+const waHref = whatsappLink(
+  settings.data.whatsapp,
+  locale === "id"
+    ? "Halo KHAN-Aroma, saya ingin meminta sampel produk " +
+        product.data.title +
+        "."
+    : "Hello KHAN-Aroma, I would like to request a sample of " +
+        product.data.title +
+        ".",
+);
+
+const jsonLd = [
+  productJsonLd(
+    product,
+    Astro.site,
+    settings.data.brandName,
+    category.data.title,
+    productUrl,
+  ),
+  breadcrumbJsonLd(
+    [
+      { name: copy.ui.nav.home, url: localeHref(locale) },
+      {
+        name: copy.listings.products.title,
+        url: localeHref(locale, "/products/"),
+      },
+      { name: department.data.title, url: departmentUrl },
+      { name: category.data.title, url: categoryUrl },
+      { name: product.data.title, url: productUrl },
+    ],
+    Astro.site,
+  ),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={product.data.title}
+  description={product.data.excerpt}
+  image={product.data.cover}
+  imageAlt={product.data.coverAlt}
+  type="product"
+  jsonLd={jsonLd}
+>
+  <article>
+    <div class="container-page py-6 md:py-8">
+      <Breadcrumbs
+        label={copy.ui.a11y.breadcrumb}
+        items={[
+          { label: copy.ui.nav.home, href: localeHref(locale) },
+          {
+            label: copy.listings.products.title,
+            href: localeHref(locale, "/products/"),
+          },
+          { label: department.data.title, href: departmentUrl },
+          { label: category.data.title, href: categoryUrl },
+          { label: product.data.title },
+        ]}
+      />
+
+      <div class="mt-5 grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.1fr)_minmax(0,0.8fr)] lg:gap-10">
+        <div class="flex flex-col gap-3">
+          <div class="image-box aspect-square w-full p-6">
+            <Image
+              src={product.data.cover}
+              alt={product.data.coverAlt || product.data.title}
+              widths={[360, 540, 720]}
+              sizes="(min-width: 1024px) 30vw, 92vw"
+              class="max-h-full w-auto object-contain"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+
+          {product.data.gallery.length > 0 && (
+            <div class="flex flex-wrap gap-3">
+              {product.data.gallery.map((image, index) => (
+                <span class="image-box size-[72px] p-1.5">
+                  <Image
+                    src={image}
+                    alt={product.data.title + " " + (index + 1)}
+                    widths={[120, 200]}
+                    sizes="72px"
+                    class="max-h-full w-auto object-contain"
+                    loading="lazy"
+                  />
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div
+          class="flex flex-col gap-4"
+          data-pagefind-body
+        >
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold tracking-[0.08em] uppercase">
+            <a
+              href={departmentUrl}
+              class="text-ink-soft hover:text-gold-700"
+            >
+              {department.data.title}
+            </a>
+            <span class="text-ink-soft/50">/</span>
+            <a
+              href={categoryUrl}
+              class="text-gold-700"
+            >
+              {category.data.title}
+            </a>
+          </div>
+
+          <h1 class="text-2xl leading-[1.2] font-bold md:text-[2rem]">
+            {product.data.title}
+          </h1>
+          <p class="body-copy">{product.data.excerpt}</p>
+
+          {product.body && (
+            <div class="prose-khan">
+              <Content />
+            </div>
+          )}
+
+          {product.data.specs.length > 0 && (
+            <dl class="mt-1 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              {product.data.specs.map((spec) => (
+                <div>
+                  <dt class="text-[13px] font-bold text-ink">{spec.label}</dt>
+                  <dd class="mt-1 text-[13px] leading-relaxed text-ink-soft">
+                    {spec.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+
+        <aside class="h-fit rounded-[0.5rem] bg-base-200 p-5">
+          {product.data.applications.length > 0 && (
+            <section>
+              <h2 class="text-[13px] font-bold text-ink">
+                {copy.ui.labels.servingSuggestion}
+              </h2>
+              <ul class="mt-4 flex flex-col gap-3">
+                {product.data.applications.map((application) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-0.5 grid size-[18px] shrink-0 place-items-center rounded-full bg-ink text-white">
+                      <Icon
+                        name="check"
+                        size={10}
+                        strokeWidth={3}
+                      />
+                    </span>
+                    <span class="text-[13px] leading-snug text-ink">
+                      {application}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {product.data.composition.length > 0 && (
+            <section class="mt-5">
+              <h2 class="text-[13px] font-bold text-ink">
+                {copy.ui.labels.composition}
+              </h2>
+              <p class="mt-2 text-[13px] leading-relaxed text-ink-soft">
+                {product.data.composition.join(", ")}.
+              </p>
+            </section>
+          )}
+
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-dark mt-6 w-full justify-center"
+          >
+            <Icon
+              name="whatsapp"
+              size={14}
+            />
+            {copy.cta.requestSample}
+          </a>
+        </aside>
+      </div>
+    </div>
+
+    {relatedItems.length > 0 && (
+      <section class="section">
+        <div class="container-page">
+          <h2 class="heading-section">{copy.ui.labels.exploreMore}</h2>
+          <ul class="mt-6 grid grid-cols-2 gap-x-3.5 gap-y-10 md:grid-cols-4">
+            {relatedItems.map((item) => (
+              <ProductCard
+                product={item.product}
+                locale={locale}
+                href={localeHref(
+                  locale,
+                  productPath(
+                    department.data.slug,
+                    item.category.data.slug,
+                    item.product.data.slug,
+                  ),
+                )}
+              />
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

@@ -1,0 +1,146 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/ui/Icon.astro';
+import ArticleCard from '@/components/cards/ArticleCard.astro';
+import { locales, type Locale, localeHref, formatDate } from '@/i18n';
+import { getArticles, getSiteSettings, whatsappLink, getSiteCopy } from '@/lib/content';
+import { articleJsonLd, breadcrumbJsonLd } from '@/lib/seo';
+
+export async function getStaticPaths() {
+  const paths = [];
+
+  for (const locale of locales) {
+    const articles = await getArticles(locale);
+
+    for (const article of articles) {
+      paths.push({ params: { locale, slug: article.data.slug }, props: { article } });
+    }
+  }
+
+  return paths;
+}
+
+const locale = Astro.params.locale as Locale;
+const { article } = Astro.props;
+
+const [settings, articles, copy] = await Promise.all([
+  getSiteSettings(locale),
+  getArticles(locale),
+  getSiteCopy(locale),
+]);
+
+const related = articles.filter((entry) => entry.data.slug !== article.data.slug).slice(0, 3);
+const { Content } = await render(article);
+
+const articleUrl = localeHref(locale, `/articles/${article.data.slug}/`);
+
+const waHref = whatsappLink(
+  settings.data.whatsapp,
+  locale === 'id'
+    ? `Halo KHAN-Aroma, saya membaca artikel "${article.data.title}" dan ingin bertanya lebih lanjut.`
+    : `Hello KHAN-Aroma, I read the article "${article.data.title}" and would like to know more.`,
+);
+
+const jsonLd = [
+  articleJsonLd(article, Astro.site, settings.data.brandName),
+  breadcrumbJsonLd(
+    [
+      { name: copy.ui.nav.home, url: localeHref(locale) },
+      { name: copy.listings.articles.title, url: localeHref(locale, '/articles/') },
+      { name: article.data.title, url: articleUrl },
+    ],
+    Astro.site,
+  ),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={article.data.title}
+  description={article.data.excerpt}
+  image={article.data.cover}
+  imageAlt={article.data.coverAlt}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="border-b border-base-300">
+      <div class="container-page max-w-4xl py-8 md:py-10">
+        <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold tracking-wide text-ink-soft uppercase">
+          <span class="text-gold-700">{article.data.category}</span>
+          <span aria-hidden="true">•</span>
+          <time datetime={article.data.pubDate.toISOString()}>
+            {formatDate(article.data.pubDate, locale)}
+          </time>
+        </div>
+
+        <h1 class="mt-3 text-2xl leading-[1.2] font-bold md:text-[2rem]">{article.data.title}</h1>
+        <p class="body-copy mt-3">{article.data.excerpt}</p>
+      </div>
+    </header>
+
+    <div class="container-page max-w-4xl pt-8">
+      <Image
+        src={article.data.cover}
+        alt={article.data.coverAlt || article.data.title}
+        widths={[640, 900, 1200]}
+        sizes="(min-width: 1024px) 56rem, 92vw"
+        class="aspect-[16/9] w-full rounded-[0.5rem] object-cover"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+
+    <div class="container-page max-w-3xl py-8 md:py-10" data-pagefind-body>
+      <div class="prose-khan">
+        <Content />
+      </div>
+
+      {
+        article.data.tags.length > 0 && (
+          <ul class="mt-8 flex flex-wrap gap-2 border-t border-base-300 pt-5">
+            {article.data.tags.map((tag) => (
+              <li class="rounded-[0.375rem] bg-base-200 px-2.5 py-1 text-[11px] font-semibold text-ink-soft">
+                #{tag}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      <div class="mt-8 flex flex-col gap-4 rounded-[0.5rem] bg-tint p-5 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-[13px] leading-relaxed text-ink">
+          {locale === 'id'
+            ? 'Butuh bantuan menerapkan insight ini di outlet Anda? Tim kami siap membantu.'
+            : 'Need help applying these insights in your outlet? Our team is ready to help.'}
+        </p>
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-dark shrink-0"
+        >
+          <Icon name="whatsapp" size={14} />
+          {copy.cta.whatsapp}
+        </a>
+      </div>
+    </div>
+
+    {
+      related.length > 0 && (
+        <section class="section">
+          <div class="container-page">
+            <h2 class="heading-section">{copy.listings.articles.title}</h2>
+            <ul class="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((entry) => (
+                <ArticleCard article={entry} locale={locale} />
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>

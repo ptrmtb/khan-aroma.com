@@ -1,0 +1,102 @@
+{
+  "locale": "en",
+  "slides": [
+    {
+      "image": "banner-1.jpg",
+      "imageAlt": "KHAN-Aroma beverage ingredients arranged on a table",
+      "title": "Your Excellent Beverage Partner",
+      "subtitle": "Premium beverage powders, syrups, fruit teas, toppings, and food ingredients for drink shops, cafes, and F&B chains across Indonesia.",
+      "cta": {
+        "label": "See Our Products",
+        "href": "/products/"
+      }
+    },
+    {
+      "image": "banner-2.jpg",
+      "imageAlt": "Iced matcha latte and ready-to-serve drinks",
+      "title": "Consistent Taste in Every Batch",
+      "subtitle": "A production facility certified Halal MUI, BPOM and ISO 22000:2018 with quality control at every step.",
+      "cta": {
+        "label": "About Us",
+        "href": "/about-us/"
+      }
+    }
+  ],
+  "story": {
+    "title": "Our Story",
+    "paragraphs": [
+      "KHAN-Aroma supplies beverage ingredients for HORECA and B2B customers, covering a wide range of high-quality, internationally standardised ready-to-drink products.",
+      "Our products are certified by BPOM, Halal MUI and ISO 22000:2018, backed by a production facility and research & development laboratory in South Tangerang."
+    ],
+    "image": "story.jpg",
+    "imageAlt": "Beverages made with KHAN-Aroma powders",
+    "imageBack": "about-home.jpg",
+    "imageBackAlt": "KHAN-Aroma production facility and team",
+    "certifications": [
+      {
+        "name": "Badan POM"
+      },
+      {
+        "name": "Halal MUI"
+      },
+      {
+        "name": "ISO 22000:2018"
+      }
+    ],
+    "cta": {
+      "label": "Read More",
+      "href": "/about-us/"
+    }
+  },
+  "businessCta": {
+    "title": "Grow Your Business With Us",
+    "description": "KHAN-Aroma can be your Beverage and Food Partner, helping you bring creative innovation to every drink and dish on your menu.",
+    "image": "business.jpg",
+    "imageAlt": "Barista preparing drinks at the café bar",
+    "cta": {
+      "label": "Learn More",
+      "href": "/business/"
+    }
+  },
+  "promos": [
+    {
+      "title": "News & Article",
+      "description": "Read the latest news and articles from the beverage industry.",
+      "image": "promo-articles.jpg",
+      "href": "/articles/"
+    },
+    {
+      "title": "Recipes",
+      "description": "Find drink creations for your business.",
+      "image": "promo-recipes.jpg",
+      "href": "/recipes/"
+    },
+    {
+      "title": "Menu Development",
+      "description": "We help develop the beverage concept for your business.",
+      "image": "promo-business.jpg",
+      "href": "/business/"
+    }
+  ],
+  "stats": [
+    {
+      "value": "18+",
+      "label": "Years in F&B"
+    },
+    {
+      "value": "1,200+",
+      "label": "Active partner outlets"
+    },
+    {
+      "value": "120+",
+      "label": "Ready-to-ship SKUs"
+    },
+    {
+      "value": "24 cities",
+      "label": "Distribution network"
+    }
+  ],
+  "headings": {
+    "clients": "Our Clients"
+  }
+}

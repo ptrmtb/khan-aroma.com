@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CategoryCard from '@/components/cards/CategoryCard.astro';
+import CatalogueNav from '@/components/sections/CatalogueNav.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { locales, type Locale, localeHref } from '@/i18n';
+import { departmentPath, getCatalogue, getSiteCopy } from '@/lib/content';
+import { breadcrumbJsonLd } from '@/lib/seo';
+
+export async function getStaticPaths() {
+  const paths = [];
+
+  for (const locale of locales) {
+    const catalogue = await getCatalogue(locale);
+
+    for (const department of catalogue) {
+      paths.push({ params: { locale, department: department.data.slug } });
+    }
+  }
+
+  return paths;
+}
+
+const locale = Astro.params.locale as Locale;
+const slug = Astro.params.department as string;
+
+const [catalogue, copy] = await Promise.all([getCatalogue(locale), getSiteCopy(locale)]);
+const department = catalogue.find((entry) => entry.data.slug === slug);
+
+if (!department) {
+  throw new Error('Missing department: ' + slug);
+}
+
+const departmentUrl = localeHref(locale, departmentPath(department.data.slug));
+
+const jsonLd = [
+  breadcrumbJsonLd(
+    [
+      { name: copy.ui.nav.home, url: localeHref(locale) },
+      { name: copy.listings.products.title, url: localeHref(locale, '/products/') },
+      { name: department.data.title, url: departmentUrl },
+    ],
+    Astro.site,
+  ),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={department.data.title}
+  description={department.data.description}
+  image={department.data.cover}
+  imageAlt={department.data.coverAlt}
+  jsonLd={jsonLd}
+>
+  <div class='container-page section'>
+    <Breadcrumbs
+      label={copy.ui.a11y.breadcrumb}
+      items={[
+        { label: copy.ui.nav.home, href: localeHref(locale) },
+        { label: copy.listings.products.title, href: localeHref(locale, '/products/') },
+        { label: department.data.title },
+      ]}
+    />
+
+    <div class='mt-6 grid min-w-0 gap-8 md:grid-cols-[200px_1fr] md:gap-10'>
+      <aside class='min-w-0'>
+        <CatalogueNav locale={locale} departments={catalogue} currentDepartment={department.data.slug} />
+      </aside>
+
+      <div class='min-w-0'>
+        <div class='overflow-hidden rounded-[0.5rem] bg-base-200'>
+          <Image
+            src={department.data.cover}
+            alt={department.data.coverAlt || department.data.title}
+            widths={[720, 1080]}
+            sizes='(min-width: 768px) 70vw, 92vw'
+            class='h-48 w-full object-cover md:h-64'
+            loading='eager'
+            fetchpriority='high'
+          />
+        </div>
+
+        <h1 class='mt-6 text-2xl leading-[1.2] font-bold md:text-[2rem]'>{department.data.title}</h1>
+        <p class='body-copy mt-3 max-w-2xl'>{department.data.description}</p>
+
+        {
+          department.categories.length > 0 ? (
+            <ul class='mt-8 grid grid-cols-2 gap-x-3.5 gap-y-8 sm:grid-cols-3 lg:grid-cols-4'>
+              {department.categories.map((category) => (
+                <CategoryCard locale={locale} department={department.data.slug} category={category} />
+              ))}
+            </ul>
+          ) : (
+            <p class='body-copy mt-8'>{copy.ui.states.departmentEmpty}</p>
+          )
+        }
+
+        <a href={localeHref(locale, '/contact-us/')} class='link-more mt-10 w-fit'>
+          {copy.cta.requestSample}
+          <Icon name='arrow-right' size={13} strokeWidth={2.2} />
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

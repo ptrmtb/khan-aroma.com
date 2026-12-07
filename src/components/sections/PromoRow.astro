@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '@/components/ui/Icon.astro';
+import { type Locale, localeHref } from '@/i18n';
+import { getSiteCopy } from '@/lib/content';
+import type { HomePage } from '@/lib/content';
+
+interface Props {
+  locale: Locale;
+  promos: HomePage['data']['promos'];
+}
+
+const { locale, promos } = Astro.props;
+const copy = await getSiteCopy(locale);
+---
+
+<section class="section">
+  <div class="container-page">
+    <ul class="grid gap-6 md:grid-cols-3 md:gap-5">
+      {
+        promos.map((promo) => (
+          <li>
+            <a href={localeHref(locale, promo.href)} class="group flex flex-col">
+              <Image
+                src={promo.image}
+                alt={promo.title}
+                widths={[360, 540, 720]}
+                sizes="(min-width: 768px) 30vw, 92vw"
+                class="aspect-square w-full rounded-[0.5rem] object-cover"
+                loading="lazy"
+              />
+              <h3 class="mt-5 text-xl leading-tight font-bold group-hover:text-gold-700">
+                {promo.title}
+              </h3>
+              {promo.description && (
+                <p class="mt-2 text-[13px] leading-relaxed text-ink-soft">{promo.description}</p>
+              )}
+              <span class="link-more mt-3">
+                {copy.cta.readMore}
+                <Icon name="arrow-right" size={13} strokeWidth={2.2} />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,73 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { languages, locales, type Locale, switchHref } from '@/i18n';
+import { getSiteCopy } from '@/lib/content';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+  variant?: 'compact' | 'full';
+}
+
+const { locale, currentPath, variant = 'full' } = Astro.props;
+const copy = await getSiteCopy(locale);
+
+const options = locales.map((code) => ({
+  code,
+  label: languages[code],
+  href: switchHref(currentPath, code),
+}));
+---
+
+{
+  variant === 'compact' ? (
+    <details class="dropdown dropdown-end" data-lang-switch data-hover-dropdown aria-label={copy.ui.a11y.langSwitch}>
+      <summary class="btn btn-ghost btn-sm list-none gap-1 px-2 font-semibold uppercase [&::-webkit-details-marker]:hidden">
+        {locale}
+        <Icon name="chevron-down" size={13} />
+      </summary>
+      <ul class="dropdown-content z-[80] w-60 rounded-box border border-base-300 bg-base-100 p-2 shadow-xl">
+        {options.map((option) => (
+          <li>
+            <a
+              href={option.href}
+              hreflang={option.code}
+              aria-current={option.code === locale ? 'true' : undefined}
+              class:list={[
+                'flex w-full items-center gap-2 rounded-box px-3 py-2 transition-colors',
+                option.code === locale
+                  ? 'bg-gold-50 font-semibold text-gold-800'
+                  : 'text-ink-soft hover:bg-base-200 hover:text-ink',
+              ]}
+            >
+              <span class="w-6 font-semibold uppercase">{option.code}</span>
+              <span class="text-xs">{option.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  ) : (
+    <ul class="flex flex-col gap-1" aria-label={copy.ui.a11y.langSwitch}>
+      {options.map((option) => (
+        <li>
+          <a
+            href={option.href}
+            hreflang={option.code}
+            aria-current={option.code === locale ? 'true' : undefined}
+            class:list={[
+              'flex w-full items-center gap-2 rounded-box px-3 py-2 transition-colors',
+              option.code === locale
+                ? 'bg-gold-50 font-semibold text-gold-800'
+                : 'text-ink-soft hover:bg-base-200 hover:text-ink',
+            ]}
+          >
+            <span class="w-6 font-semibold uppercase">{option.code}</span>
+            <span class="text-xs">{option.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+

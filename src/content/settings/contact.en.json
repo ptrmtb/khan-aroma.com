@@ -1,0 +1,43 @@
+{
+  "hero": {
+    "eyebrow": "Contact Us",
+    "title": "Let's talk about your ingredient needs",
+    "description": "Our team can help with product questions, sample requests and regular deliveries. Reach us on WhatsApp for the fastest response.",
+    "image": "contact-hero.jpg",
+    "imageAlt": "KHAN-Aroma product showroom"
+  },
+  "channels": [
+    {
+      "label": "Contract manufacturing & business",
+      "phone": "+62 811-2801-3122"
+    },
+    {
+      "label": "Product orders",
+      "phone": "+62 811-2801-3122"
+    },
+    {
+      "label": "Resellers & partners",
+      "phone": "+62 811-2801-3122"
+    },
+    {
+      "label": "General",
+      "phone": "+62 811-2801-3122"
+    }
+  ],
+  "offices": [
+    {
+      "name": "Office",
+      "address": "Ruko Campton Block A No. 8, Sampora, Cisauk, Tangerang Regency, Banten 15345",
+      "phone": "+62 811-2801-3122",
+      "mapsUrl": "https://maps.google.com/?q=Ruko+Campton+Blok+A+No.+8,+Sampora,+Kec.+Cisauk,+Kab.+Tangerang,+Banten+15345"
+    },
+    {
+      "name": "Factory & operations",
+      "address": "Ruko Ice Business Park, Jl. BSD Grand Boulevard No. F-29, Pagedangan, Tangerang Regency, Banten 15339",
+      "phone": "+62 811-2801-3122",
+      "mapsUrl": "https://maps.google.com/?q=Ruko+Ice+Business+Park,+Jl.+BSD+Grand+Boulevard+No.+F-29,+Pagedangan,+Kab.+Tangerang,+Banten+15339"
+    }
+  ],
+  "formNote": "This form opens WhatsApp or email with a pre-filled message. No data is stored on this website.",
+  "locale": "en"
+}

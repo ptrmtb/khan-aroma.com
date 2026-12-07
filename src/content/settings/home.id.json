@@ -1,0 +1,102 @@
+{
+  "locale": "id",
+  "slides": [
+    {
+      "image": "banner-1.jpg",
+      "imageAlt": "Bahan baku minuman KHAN-Aroma ditata di atas meja",
+      "title": "Mitra Minuman Terbaik Anda",
+      "subtitle": "Serbuk minuman premium, sirup, fruit tea, topping, serta bahan makanan untuk kedai, kafe, dan jaringan F&B di seluruh Indonesia.",
+      "cta": {
+        "label": "Lihat Produk",
+        "href": "/products/"
+      }
+    },
+    {
+      "image": "banner-2.jpg",
+      "imageAlt": "Es matcha latte dan aneka minuman siap saji",
+      "title": "Rasa Konsisten di Setiap Batch",
+      "subtitle": "Fasilitas produksi bersertifikat Halal MUI, BPOM, dan ISO 22000:2018 dengan kontrol kualitas di setiap tahap.",
+      "cta": {
+        "label": "Kenali Kami",
+        "href": "/about-us/"
+      }
+    }
+  ],
+  "story": {
+    "title": "Kisah Kami",
+    "paragraphs": [
+      "KHAN-Aroma merupakan supplier bahan baku minuman yang melayani kebutuhan pelanggan khususnya HOREKA / B2B untuk berbagai permintaan produk minuman cepat saji yang berkualitas tinggi dan berstandar internasional.",
+      "Hingga kini, produk kami telah tersertifikasi BPOM, Halal MUI, dan ISO 22000:2018, dengan fasilitas produksi dan laboratorium research & development di Tangerang Selatan."
+    ],
+    "image": "lemon-tea.co_zmqch_1xdyue.webp",
+    "imageAlt": "Aneka minuman berbahan serbuk KHAN-Aroma",
+    "imageBack": "matcha-latte.34q7jkdu_1lkw1k.webp",
+    "imageBackAlt": "Fasilitas dan tim produksi KHAN-Aroma",
+    "certifications": [
+      {
+        "name": "Badan POM"
+      },
+      {
+        "name": "Halal MUI"
+      },
+      {
+        "name": "ISO 22000:2018"
+      }
+    ],
+    "cta": {
+      "label": "Baca Selengkapnya",
+      "href": "/about-us/"
+    }
+  },
+  "businessCta": {
+    "title": "Kembangkan Bisnis Anda Bersama Kami",
+    "description": "KHAN-Aroma dapat menjadi Beverage and Food Partner Anda, membantu menghadirkan inovasi kreatif dalam setiap minuman dan hidangan untuk bisnis Anda.",
+    "image": "business.jpg",
+    "imageAlt": "Barista menyiapkan minuman di bar kafe",
+    "cta": {
+      "label": "Pelajari Lebih Lanjut",
+      "href": "/business/"
+    }
+  },
+  "promos": [
+    {
+      "title": "Berita & Artikel",
+      "description": "Simak berita dan artikel terbaru seputar industri minuman.",
+      "image": "promo-articles.jpg",
+      "href": "/articles/"
+    },
+    {
+      "title": "Resep",
+      "description": "Temukan ide kreasi minuman untuk bisnis Anda.",
+      "image": "promo-recipes.jpg",
+      "href": "/recipes/"
+    },
+    {
+      "title": "Pengembangan Menu",
+      "description": "Kami siap membantu mengembangkan konsep minuman bisnis Anda.",
+      "image": "promo-business.jpg",
+      "href": "/business/"
+    }
+  ],
+  "stats": [
+    {
+      "value": "18+",
+      "label": "Tahun pengalaman F&B"
+    },
+    {
+      "value": "1.200+",
+      "label": "Outlet mitra aktif"
+    },
+    {
+      "value": "120+",
+      "label": "SKU siap kirim"
+    },
+    {
+      "value": "24 kota",
+      "label": "Jaringan distribusi"
+    }
+  ],
+  "headings": {
+    "clients": "Klien Kami"
+  }
+}

@@ -1,0 +1,116 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CatalogueNav from '@/components/sections/CatalogueNav.astro';
+import ProductCard from '@/components/cards/ProductCard.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { locales, type Locale, localeHref } from '@/i18n';
+import { categoryPath, departmentPath, getCatalogue, getSiteCopy, productPath } from '@/lib/content';
+import { breadcrumbJsonLd } from '@/lib/seo';
+
+export async function getStaticPaths() {
+  const paths = [];
+
+  for (const locale of locales) {
+    const catalogue = await getCatalogue(locale);
+
+    for (const department of catalogue) {
+      for (const category of department.categories) {
+        paths.push({
+          params: { locale, department: department.data.slug, category: category.data.slug },
+        });
+      }
+    }
+  }
+
+  return paths;
+}
+
+const locale = Astro.params.locale as Locale;
+const departmentSlug = Astro.params.department as string;
+const categorySlug = Astro.params.category as string;
+
+const [catalogue, copy] = await Promise.all([getCatalogue(locale), getSiteCopy(locale)]);
+const department = catalogue.find((entry) => entry.data.slug === departmentSlug);
+const category = department?.categories.find((entry) => entry.data.slug === categorySlug);
+
+if (!department || !category) {
+  throw new Error('Missing category: ' + departmentSlug + '/' + categorySlug);
+}
+
+const departmentUrl = localeHref(locale, departmentPath(department.data.slug));
+const categoryUrl = localeHref(locale, categoryPath(department.data.slug, category.data.slug));
+
+const jsonLd = [
+  breadcrumbJsonLd(
+    [
+      { name: copy.ui.nav.home, url: localeHref(locale) },
+      { name: copy.listings.products.title, url: localeHref(locale, '/products/') },
+      { name: department.data.title, url: departmentUrl },
+      { name: category.data.title, url: categoryUrl },
+    ],
+    Astro.site,
+  ),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={category.data.title}
+  description={category.data.description}
+  image={category.data.cover}
+  imageAlt={category.data.coverAlt}
+  jsonLd={jsonLd}
+>
+  <div class='container-page section'>
+    <Breadcrumbs
+      label={copy.ui.a11y.breadcrumb}
+      items={[
+        { label: copy.ui.nav.home, href: localeHref(locale) },
+        { label: copy.listings.products.title, href: localeHref(locale, '/products/') },
+        { label: department.data.title, href: departmentUrl },
+        { label: category.data.title },
+      ]}
+    />
+
+    <div class='mt-6 grid min-w-0 gap-8 md:grid-cols-[200px_1fr] md:gap-10'>
+      <aside class='min-w-0'>
+        <CatalogueNav
+          locale={locale}
+          departments={catalogue}
+          currentDepartment={department.data.slug}
+          currentCategory={category.data.slug}
+        />
+      </aside>
+
+      <div class='min-w-0'>
+        <a href={departmentUrl} class='text-[11px] font-bold tracking-[0.08em] text-gold-700 uppercase'>
+          {department.data.title}
+        </a>
+        <h1 class='mt-2 text-2xl leading-[1.2] font-bold md:text-[2rem]'>{category.data.title}</h1>
+        <p class='body-copy mt-3 max-w-2xl'>{category.data.description}</p>
+
+        {
+          category.products.length > 0 ? (
+            <ul class='mt-8 grid grid-cols-2 gap-x-3.5 gap-y-10 md:grid-cols-4'>
+              {category.products.map((product) => (
+                <ProductCard
+                  product={product}
+                  locale={locale}
+                  href={localeHref(locale, productPath(department.data.slug, category.data.slug, product.data.slug))}
+                />
+              ))}
+            </ul>
+          ) : (
+            <p class='body-copy mt-8'>{copy.ui.states.productsEmpty}</p>
+          )
+        }
+
+        <a href={localeHref(locale, '/contact-us/')} class='link-more mt-10 w-fit'>
+          {copy.cta.requestSample}
+          <Icon name='arrow-right' size={13} strokeWidth={2.2} />
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

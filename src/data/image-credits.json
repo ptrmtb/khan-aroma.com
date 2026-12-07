@@ -1,0 +1,663 @@
+{
+  "generatedAt": "2026-11-19T08:24:19.951Z",
+  "images": [
+    {
+      "file": "src/content/articles/cara-menghitung-hpp-minuman/cover.jpg",
+      "query": "calculator finance notebook",
+      "photographer": "Jakub Żerdzicki",
+      "photographerUrl": "https://unsplash.com/@jakubzerdzicki?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/office-desk-with-smartphone-and-financial-charts-heiYgqp0Tsk?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/articles/cara-menyimpan-bahan-baku/cover.jpg",
+      "query": "baking ingredients flat lay",
+      "photographer": "Sixteen Miles Out",
+      "photographerUrl": "https://unsplash.com/@sixteenmilesout?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/baking-ingredients-and-tools-arranged-on-a-white-surface-KH9iqmoE374?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/articles/menu-development-kafe/cover.jpg",
+      "query": "barista making coffee",
+      "photographer": "Choi sungwoo",
+      "photographerUrl": "https://unsplash.com/@beancurd?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/person-pouring-coffee-on-coffee-cup-XiyR0BXRIsI?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/articles/serbuk-vs-sirup/cover.jpg",
+      "query": "baking ingredients flat lay",
+      "photographer": "Madalina Zamfira",
+      "photographerUrl": "https://unsplash.com/@madalinaz?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/assorted-baking-ingredients-raspberries-chocolate-eggs-oats-and-oil-zIahEcFfSDA?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/articles/sertifikasi-halal-bpom/cover.jpg",
+      "query": "food laboratory testing",
+      "photographer": "Bee Naturalles",
+      "photographerUrl": "https://unsplash.com/@beenaturalles?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/person-holding-clear-glass-tube-0liWd-xi1v4?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/articles/strategi-promo-minuman/cover.jpg",
+      "query": "cafe interior coffee shop",
+      "photographer": "Toa Heftiba",
+      "photographerUrl": "https://unsplash.com/@heftiba?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/man-and-woman-talking-in-front-of-gray-tabletop-inside-shop-Oyf1-w0lxbE?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/articles/tips-membuka-kedai-boba/cover.jpg",
+      "query": "bubble tea boba",
+      "photographer": "Moujib Aghrout",
+      "photographerUrl": "https://unsplash.com/@mojaghrout?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/chatime-beverage-with-lid-and-straw-4_fsa1hm-iU?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/articles/tren-minuman-2026/cover.jpg",
+      "query": "colorful drinks flat lay",
+      "photographer": "Tricia Timney",
+      "photographerUrl": "https://unsplash.com/@triciamchone?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-group-of-glasses-filled-with-different-types-of-drinks-_ZXQ_0NpC2w?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/categories/beverage-powder/cover.jpg",
+      "query": "matcha latte",
+      "photographer": "Jason Leung",
+      "photographerUrl": "https://unsplash.com/@ninjason?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/white-ceramic-teacup-filled-of-matcha-tea-Z-hvocTfR_s?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/categories/blended-powder/cover.jpg",
+      "query": "matcha latte",
+      "photographer": "sentidos humanos",
+      "photographerUrl": "https://unsplash.com/@sentidoshumanos?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/person-holding-green-ceramic-bowl-VMr1LZQqTXo?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/categories/coffee-creamer/cover.jpg",
+      "query": "iced coffee milk",
+      "photographer": "Demi DeHerrera",
+      "photographerUrl": "https://unsplash.com/@demidearest?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/glass-cup-filled-with-ice-latte-on-tabletop-L-sm1B4L1Ns?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/categories/coffee/cover.jpg",
+      "query": "iced coffee milk",
+      "photographer": "Demi DeHerrera",
+      "photographerUrl": "https://unsplash.com/@demidearest?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/glass-cup-filled-with-ice-latte-on-tabletop-L-sm1B4L1Ns?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/categories/equipment/cover.jpg",
+      "query": "bubble tea shop equipment",
+      "photographer": "Rosalind Chang",
+      "photographerUrl": "https://unsplash.com/@rosalindjchang?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/two-clear-glass-jars-with-straws-P_wPicZYoPI?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/categories/fruit-tea/cover.jpg",
+      "query": "fruit tea iced drink",
+      "photographer": "Crystal Tubens",
+      "photographerUrl": "https://unsplash.com/@crystaltubens?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/clear-drinking-glass-with-brown-liquid-CCowelQ2pLw?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/categories/omigyu/cover.jpg",
+      "query": "wagyu beef",
+      "photographer": "Mike Choi",
+      "photographerUrl": "https://unsplash.com/@ore_sama?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-close-up-of-a-plate-of-food-with-meat-o9n3krP7u90?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/categories/paradiso-tomato/cover.jpg",
+      "query": "tomato sauce",
+      "photographer": "Dennis Klein",
+      "photographerUrl": "https://unsplash.com/@klein3?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/tomato-and-tomato-puree-with-parsley-in-bowl-FzB_512zvP0?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/categories/premium-syrup/cover.jpg",
+      "query": "syrup bottle honey",
+      "photographer": "Benyamin Bohlouli",
+      "photographerUrl": "https://unsplash.com/@benyamin_bohlouli?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/honey-dripping-from-wooden-dipper-Rcj302Npzis?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/categories/syrup/cover.jpg",
+      "query": "syrup bottle honey",
+      "photographer": "Benyamin Bohlouli",
+      "photographerUrl": "https://unsplash.com/@benyamin_bohlouli?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/honey-dripping-from-wooden-dipper-Rcj302Npzis?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/categories/toppings/cover.jpg",
+      "query": "bubble tea boba",
+      "photographer": "Snappr",
+      "photographerUrl": "https://unsplash.com/@snappr?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/three-different-colored-cups-sitting-on-top-of-a-wooden-table-QN66qNwc1n8?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/departments/khan-beverage/cover.jpg",
+      "query": "matcha latte",
+      "photographer": "Jason Leung",
+      "photographerUrl": "https://unsplash.com/@ninjason?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/white-ceramic-teacup-filled-of-matcha-tea-Z-hvocTfR_s?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/departments/khan-food/cover.jpg",
+      "query": "wagyu beef",
+      "photographer": "Madie Hamilton",
+      "photographerUrl": "https://unsplash.com/@mham3816?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/sliced-meat-on-brown-paper-GXehL5_crJ4?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/arabica/cover.jpg",
+      "query": "iced coffee milk",
+      "photographer": "Aneta Voborilova",
+      "photographerUrl": "https://unsplash.com/@anetvob?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-glass-filled-with-ice-cream-and-a-drink-AM5WbYLL3E4?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/berry-tea/cover.jpg",
+      "query": "fruit tea iced drink",
+      "photographer": "Chinh Le Duc",
+      "photographerUrl": "https://unsplash.com/@mero_dnt?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/top-view-photography-of-full-filled-cup-with-green-leaves-topping-FlSoMQ2dTBI?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/brown-sugar-boba-pearl/cover.jpg",
+      "query": "bubble tea boba",
+      "photographer": "Nathenia Landers",
+      "photographerUrl": "https://unsplash.com/@juicemetoo?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/four-colorful-boba-teas-with-straws-y8rjmtsq0lE?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/brown-sugar-syrup/cover.jpg",
+      "query": "syrup bottle honey",
+      "photographer": "Ionela Mat",
+      "photographerUrl": "https://unsplash.com/@ionelaaaaa?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-jar-of-honey-with-a-wooden-stick-sticking-out-of-it-IvDlKrxgMRk?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/chocolate-powder-classic/cover.jpg",
+      "query": "chocolate drink glass",
+      "photographer": "TSI",
+      "photographerUrl": "https://unsplash.com/@plate_stories_tsi?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-red-and-black-dessert-QiAVFU8WCUQ?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/coconut-candy/cover.jpg",
+      "query": "coconut drink",
+      "photographer": "Nikola Tasic",
+      "photographerUrl": "https://unsplash.com/@tasae34?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-couple-of-coconuts-sitting-on-top-of-a-wooden-table-VRw2qNJESZo?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/coconut-jelly/cover.jpg",
+      "query": "coconut jelly dessert",
+      "photographer": "Troy Mortier",
+      "photographerUrl": "https://unsplash.com/@troyscanon?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/red-and-yellow-cake-on-white-surface-pr1wxoS85GY?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/coffee-syrup/cover.jpg",
+      "query": "syrup bottle honey",
+      "photographer": "Abhishek Tiwari",
+      "photographerUrl": "https://unsplash.com/@abhi_2410?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-glass-jar-filled-with-honey-sitting-on-a-plate-LIIY1XV2xrg?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/creamer/cover.jpg",
+      "query": "iced coffee milk",
+      "photographer": "Rachel McDermott",
+      "photographerUrl": "https://unsplash.com/@mrsrachelmcdermott?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/clear-disposable-plastic-cup-DY8QdRIbpsg?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/creamy-latte-base/cover.jpg",
+      "query": "iced coffee milk",
+      "photographer": "Aneta Voborilova",
+      "photographerUrl": "https://unsplash.com/@anetvob?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-glass-filled-with-ice-cream-and-a-drink-AM5WbYLL3E4?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/cup-sealer-machine/cover.jpg",
+      "query": "bubble tea shop equipment",
+      "photographer": "Nathenia Landers",
+      "photographerUrl": "https://unsplash.com/@juicemetoo?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/four-colorful-boba-teas-with-straws-y8rjmtsq0lE?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/dark-chocolate/cover.jpg",
+      "query": "chocolate drink glass",
+      "photographer": "An Shved",
+      "photographerUrl": "https://unsplash.com/@anshved?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/hot-cocoa-with-marshmallows-on-blanket-6hHCp6TXjWo?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/espresso-powder-blend/cover.jpg",
+      "query": "iced coffee milk",
+      "photographer": "Nguyen Tong Hai Van",
+      "photographerUrl": "https://unsplash.com/@ngtghaivan?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/2-clear-drinking-glasses-with-brown-liquid-Q1ImlWMxOIM?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/frappe-base/cover.jpg",
+      "query": "iced coffee milk",
+      "photographer": "Valeriia Miller",
+      "photographerUrl": "https://unsplash.com/@valeriiamiller?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/white-plastic-cup-with-brown-liquid-dB3-p5Nr-KA?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/fructose-dispenser/cover.jpg",
+      "query": "bubble tea shop equipment",
+      "photographer": "Jason Leung",
+      "photographerUrl": "https://unsplash.com/@ninjason?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/clear-plastic-cup-with-straw--UiQXrx9qnA?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/fruit-syrup/cover.jpg",
+      "query": "syrup bottle honey",
+      "photographer": "Arwin Neil Baichoo",
+      "photographerUrl": "https://unsplash.com/@arwinneil?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/honey-jar-with-honey-comb-yQzrDgU-KAI?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/honey-syrup-gold/cover.jpg",
+      "query": "syrup bottle honey",
+      "photographer": "Arwin Neil Baichoo",
+      "photographerUrl": "https://unsplash.com/@arwinneil?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/honey-jar-with-honey-comb-yQzrDgU-KAI?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/honey-syrup-gold/gallery-1.jpg",
+      "query": "syrup bottle honey",
+      "photographer": "Abhishek Tiwari",
+      "photographerUrl": "https://unsplash.com/@abhi_2410?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-glass-jar-filled-with-honey-sitting-on-a-plate-LIIY1XV2xrg?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/jasmine-tea/cover.jpg",
+      "query": "fruit tea iced drink",
+      "photographer": "Mohammed Babikir",
+      "photographerUrl": "https://unsplash.com/@mogafar?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/clear-drinking-glass-with-red-liquid-25WodIbx90U?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/lemon-tea/cover.jpg",
+      "query": "fruit tea iced drink",
+      "photographer": "sangsang pic",
+      "photographerUrl": "https://unsplash.com/@adam24lsk?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-person-holding-a-wine-glass-in-their-hand-B90fwNS83IM?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/lemongrass-tea/cover.jpg",
+      "query": "fruit tea iced drink",
+      "photographer": "CRYSTALWEED cannabis",
+      "photographerUrl": "https://unsplash.com/@crystalweed?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/sliced-orange-fruit-on-white-table-10DTLp1jKf0?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/lychee-fruit-tea/cover.jpg",
+      "query": "fruit tea iced drink",
+      "photographer": "Alimentos Fotogénicos",
+      "photographerUrl": "https://unsplash.com/@alimentosfotogenicos?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-plastic-cup-with-a-drink-inside-of-it-B4DLPbBDwlA?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/lychee-tea/cover.jpg",
+      "query": "fruit tea iced drink",
+      "photographer": "Alimentos Fotogénicos",
+      "photographerUrl": "https://unsplash.com/@alimentosfotogenicos?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-plastic-cup-with-a-drink-inside-of-it-B4DLPbBDwlA?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/mango-tea/cover.jpg",
+      "query": "fruit tea iced drink",
+      "photographer": "Catrina Carrigan",
+      "photographerUrl": "https://unsplash.com/@catrinalouisec?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/clear-drinking-glass-with-red-liquid-on-brown-wooden-table-XCkC-DarAgE?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/matcha-latte/cover.jpg",
+      "query": "matcha latte",
+      "photographer": "Createasea",
+      "photographerUrl": "https://unsplash.com/@createasea?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-cup-of-green-tea-next-to-a-note-that-says-i-love-you-so-mitchell-b5X9v220Y8M?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/matcha-powder-premium/cover.jpg",
+      "query": "matcha latte",
+      "photographer": "sentidos humanos",
+      "photographerUrl": "https://unsplash.com/@sentidoshumanos?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/person-holding-green-ceramic-bowl-VMr1LZQqTXo?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/matcha-powder-premium/gallery-1.jpg",
+      "query": "matcha latte",
+      "photographer": "Createasea",
+      "photographerUrl": "https://unsplash.com/@createasea?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-cup-of-green-tea-next-to-a-note-that-says-i-love-you-so-mitchell-b5X9v220Y8M?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/matcha-powder-premium/gallery-2.jpg",
+      "query": "matcha latte",
+      "photographer": "MJ Tangonan",
+      "photographerUrl": "https://unsplash.com/@mjtangonan?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/latte-on-black-ceramic-mug-CAUgg2lxRk0?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/milk-tea/cover.jpg",
+      "query": "bubble tea boba",
+      "photographer": "Jason Leung",
+      "photographerUrl": "https://unsplash.com/@ninjason?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/green-and-white-tumblers-FFluGKVWUpU?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/milky-chocolate/cover.jpg",
+      "query": "chocolate drink glass",
+      "photographer": "TSI",
+      "photographerUrl": "https://unsplash.com/@plate_stories_tsi?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-red-and-black-dessert-QiAVFU8WCUQ?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/mint-syrup/cover.jpg",
+      "query": "syrup bottle honey",
+      "photographer": "Ionela Mat",
+      "photographerUrl": "https://unsplash.com/@ionelaaaaa?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-jar-of-honey-with-a-wooden-stick-sticking-out-of-it-IvDlKrxgMRk?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/omi-wagyu-heritage/cover.jpg",
+      "query": "wagyu beef",
+      "photographer": "Richard Iwaki",
+      "photographerUrl": "https://unsplash.com/@roppongi?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/cooked-food-OhQEJezb6eA?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/passion-fruit-tea-base/cover.jpg",
+      "query": "fruit tea iced drink",
+      "photographer": "sangsang pic",
+      "photographerUrl": "https://unsplash.com/@adam24lsk?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-person-holding-a-wine-glass-in-their-hand-B90fwNS83IM?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/peach-tea/cover.jpg",
+      "query": "fruit tea iced drink",
+      "photographer": "Zoshua Colah",
+      "photographerUrl": "https://unsplash.com/@zoshuacolah?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/lemon-and-peach-iced-tea-cartons-XYjqV9wTh00?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/popping-boba-mango/cover.jpg",
+      "query": "bubble tea boba",
+      "photographer": "Nathenia Landers",
+      "photographerUrl": "https://unsplash.com/@juicemetoo?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/four-colorful-boba-teas-with-straws-y8rjmtsq0lE?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/popping-boba-strawberry/cover.jpg",
+      "query": "bubble tea boba",
+      "photographer": "Brett Wharton",
+      "photographerUrl": "https://unsplash.com/@brettwharton?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/three-tiger-sugar-drinks-lined-up-s9EVOBtiYQc?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/pure-matcha/cover.jpg",
+      "query": "matcha latte",
+      "photographer": "MJ Tangonan",
+      "photographerUrl": "https://unsplash.com/@mjtangonan?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/latte-on-black-ceramic-mug-CAUgg2lxRk0?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/special-blend/cover.jpg",
+      "query": "iced coffee milk",
+      "photographer": "Nguyen Tong Hai Van",
+      "photographerUrl": "https://unsplash.com/@ngtghaivan?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/2-clear-drinking-glasses-with-brown-liquid-Q1ImlWMxOIM?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/spray-dried-coffee/cover.jpg",
+      "query": "iced coffee milk",
+      "photographer": "bady abbas",
+      "photographerUrl": "https://unsplash.com/@bady?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/clear-drinking-glass-with-brown-liquid-qJlGIllS0Zg?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/strawberry-fruit-mix/cover.jpg",
+      "query": "fruit tea iced drink",
+      "photographer": "CRYSTALWEED cannabis",
+      "photographerUrl": "https://unsplash.com/@crystalweed?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/sliced-orange-fruit-on-white-table-10DTLp1jKf0?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/taro-latte/cover.jpg",
+      "query": "matcha latte",
+      "photographer": "Liana S",
+      "photographerUrl": "https://unsplash.com/@cherstve_pechivo?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-cup-of-matcha-latte-with-latte-art-U4kneR_s7bU?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/taro-powder-deluxe/cover.jpg",
+      "query": "bubble tea boba",
+      "photographer": "Brett Wharton",
+      "photographerUrl": "https://unsplash.com/@brettwharton?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/three-tiger-sugar-drinks-lined-up-s9EVOBtiYQc?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/tomato-paste/cover.jpg",
+      "query": "tomato sauce",
+      "photographer": "Allen Rad",
+      "photographerUrl": "https://unsplash.com/@allenrad?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/3-red-tomato-on-black-table-cLDyI5J4hvU?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/tomato-puree/cover.jpg",
+      "query": "tomato sauce",
+      "photographer": "sentidos humanos",
+      "photographerUrl": "https://unsplash.com/@sentidoshumanos?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/orange-round-fruits-on-brown-wooden-table-bWjjDmWqeXM?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/tomato-sauce/cover.jpg",
+      "query": "tomato sauce",
+      "photographer": "Fidel Fernando",
+      "photographerUrl": "https://unsplash.com/@fifernando?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/tomato-soup-6eCpa9J3c_c?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/whole-peeled-tomatoes/cover.jpg",
+      "query": "tomato sauce",
+      "photographer": "stephan de MARANTHI",
+      "photographerUrl": "https://unsplash.com/@maranthi?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/tomato-sauce-being-stirred-with-a-wooden-spoon-GDn4iLAJijo?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/products/yoghurt/cover.jpg",
+      "query": "yogurt drink",
+      "photographer": "Lee Milo",
+      "photographerUrl": "https://unsplash.com/@miloleetw?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-couple-of-bowls-of-food-on-a-table-9WXjgDoKl3c?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/recipes/brown-sugar-boba-latte/cover.jpg",
+      "query": "bubble tea boba",
+      "photographer": "Zoshua Colah",
+      "photographerUrl": "https://unsplash.com/@zoshuacolah?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/juice-and-coffee-menu-board-with-bubble-tea-options-SyJwj7rMEbk?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/recipes/es-cokelat-creamy/cover.jpg",
+      "query": "chocolate drink glass",
+      "photographer": "Huy Phan",
+      "photographerUrl": "https://unsplash.com/@huyphan2602?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/two-drinks-and-water-on-a-tray-outdoors-QQQpEmYhp6c?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/recipes/es-matcha-latte/cover.jpg",
+      "query": "matcha latte",
+      "photographer": "Zoe",
+      "photographerUrl": "https://unsplash.com/@_imd?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/green-round-ceramic-bowl-on-white-paper-N4GN-4s9-rs?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/recipes/kopi-susu-gula-aren/cover.jpg",
+      "query": "iced coffee milk",
+      "photographer": "Thomas Vimare",
+      "photographerUrl": "https://unsplash.com/@vimarethomas?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/iced-juice-on-table-7ZkoxdZLrog?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/recipes/lychee-mojito-mocktail/cover.jpg",
+      "query": "fruit tea iced drink",
+      "photographer": "Đào Việt Hoàng",
+      "photographerUrl": "https://unsplash.com/@dvhoang2106?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/iced-tea-with-orange-slice-and-rosemary-garnish-AfZ5vSiB9RY?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/recipes/pandan-coconut-latte/cover.jpg",
+      "query": "iced coffee milk",
+      "photographer": "frank mckenna",
+      "photographerUrl": "https://unsplash.com/@frankiefoto?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/glass-of-iced-coffee-jODz47eM1w8?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/recipes/passion-fruit-tea/cover.jpg",
+      "query": "fruit tea iced drink",
+      "photographer": "Michael Navarro",
+      "photographerUrl": "https://unsplash.com/@mitchnavar?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/passion-fruit-juice-with-lime-garnish-mIRvxnqQe5E?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/recipes/strawberry-yogurt-fizz/cover.jpg",
+      "query": "fruit tea iced drink",
+      "photographer": "Michael Navarro",
+      "photographerUrl": "https://unsplash.com/@mitchnavar?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/passion-fruit-tea-with-lime-garnish-d-F4terXymQ?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/recipes/taro-milk-tea/cover.jpg",
+      "query": "bubble tea boba",
+      "photographer": "Moujib Aghrout",
+      "photographerUrl": "https://unsplash.com/@mojaghrout?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/person-holding-clear-disposable-cups-bDU1O8PiZUc?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/settings/about-gallery-1.jpg",
+      "query": "food factory production",
+      "photographer": "Arno Senoner",
+      "photographerUrl": "https://unsplash.com/@arnosenoner?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-group-of-people-in-a-factory-bCgsKqFzUcg?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/settings/about-gallery-2.jpg",
+      "query": "food laboratory testing",
+      "photographer": "No Revisions",
+      "photographerUrl": "https://unsplash.com/@norevisions?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/2-person-in-white-shirt-standing-by-the-table--CJcwxNAoSM?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/settings/about-gallery-3.jpg",
+      "query": "business team meeting",
+      "photographer": "Dylan Gillis",
+      "photographerUrl": "https://unsplash.com/@mainermedia?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/people-sitting-on-chair-in-front-of-table-while-holding-pens-during-daytime-KdeqA3aTnBY?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/settings/about-hero.jpg",
+      "query": "food factory production",
+      "photographer": "Arno Senoner",
+      "photographerUrl": "https://unsplash.com/@arnosenoner?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-group-of-men-in-a-factory-oLS6IxceVNs?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/settings/about-home.jpg",
+      "query": "barista making coffee",
+      "photographer": "Karl Fredrickson",
+      "photographerUrl": "https://unsplash.com/@kfred?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/person-filling-glass-container-TYIzeCiZ_60?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/settings/about-story.jpg",
+      "query": "food laboratory testing",
+      "photographer": "Trnava University",
+      "photographerUrl": "https://unsplash.com/@trnavskauni?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/person-in-white-long-sleeve-shirt-holding-blue-pen-Lr_MKzNGhUU?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/settings/banner-1.jpg",
+      "query": "colorful drinks flat lay",
+      "photographer": "Declan Sun",
+      "photographerUrl": "https://unsplash.com/@declansun?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/four-colorful-drinks-on-a-wooden-surface-1jrNzT68M6A?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/settings/banner-2.jpg",
+      "query": "matcha latte",
+      "photographer": "Zoe",
+      "photographerUrl": "https://unsplash.com/@_imd?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/green-round-ceramic-bowl-on-white-paper-N4GN-4s9-rs?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/settings/business-hero.jpg",
+      "query": "business team meeting",
+      "photographer": "Campaign Creators",
+      "photographerUrl": "https://unsplash.com/@campaign_creators?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/man-standing-in-front-of-people-sitting-beside-table-with-laptop-computers-gMsnXqILjp4?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/settings/business-home.jpg",
+      "query": "baking ingredients flat lay",
+      "photographer": "Debby Hudson",
+      "photographerUrl": "https://unsplash.com/@hudsoncrafted?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/empty-white-plate-beside-three-eggs-B2NaqGYHx7c?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/settings/business.jpg",
+      "query": "barista making coffee",
+      "photographer": "Karl Fredrickson",
+      "photographerUrl": "https://unsplash.com/@kfred?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/person-filling-glass-container-TYIzeCiZ_60?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/settings/contact-hero.jpg",
+      "query": "cafe interior coffee shop",
+      "photographer": "Aleksandra Dementeva",
+      "photographerUrl": "https://unsplash.com/@alexphotogram?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/modern-cafe-interior-with-artwork-and-seating-6lpikFFzyd4?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/settings/hero.jpg",
+      "query": "matcha latte",
+      "photographer": "Jovan Vasiljević",
+      "photographerUrl": "https://unsplash.com/@jovanvasiljevic?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-vase-of-flowers-and-a-whisk-on-a-table-ulgOGxL7mtU?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/settings/promo-articles.jpg",
+      "query": "colorful drinks flat lay",
+      "photographer": "Helena Lopes",
+      "photographerUrl": "https://unsplash.com/@helenalopesph?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/green-orange-and-yellow-plastic-cups-tJYdebYKqb4?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/settings/promo-business.jpg",
+      "query": "cafe interior coffee shop",
+      "photographer": "Yousef Hussain",
+      "photographerUrl": "https://unsplash.com/@usefieee?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/a-long-bench-in-a-large-room-with-a-plant-in-the-corner-pnD0_xkprRw?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/settings/promo-recipes.jpg",
+      "query": "iced coffee milk",
+      "photographer": "Valeriia Miller",
+      "photographerUrl": "https://unsplash.com/@valeriiamiller?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/white-plastic-cup-with-brown-liquid-dB3-p5Nr-KA?utm_source=khan_aroma&utm_medium=referral"
+    },
+    {
+      "file": "src/content/settings/story.jpg",
+      "query": "baking ingredients flat lay",
+      "photographer": "Debby Hudson",
+      "photographerUrl": "https://unsplash.com/@hudsoncrafted?utm_source=khan_aroma&utm_medium=referral",
+      "photoUrl": "https://unsplash.com/photos/empty-white-plate-beside-three-eggs-B2NaqGYHx7c?utm_source=khan_aroma&utm_medium=referral"
+    }
+  ]
+}

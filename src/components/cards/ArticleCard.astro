@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '@/components/ui/Icon.astro';
+import { type Locale, localeHref, formatDate } from '@/i18n';
+import { getSiteCopy } from '@/lib/content';
+import type { Article } from '@/lib/content';
+
+interface Props {
+  article: Article;
+  locale: Locale;
+}
+
+const { article, locale } = Astro.props;
+const copy = await getSiteCopy(locale);
+const href = localeHref(locale, `/articles/${article.data.slug}/`);
+---
+
+<li class="flex">
+  <a href={href} class="group flex w-full flex-col">
+    <Image
+      src={article.data.cover}
+      alt={article.data.coverAlt || article.data.title}
+      widths={[320, 480, 640]}
+      sizes="(min-width: 1024px) 31vw, 92vw"
+      class="aspect-[4/3] w-full rounded-[0.5rem] object-cover"
+      loading="lazy"
+    />
+    <h3 class="mt-4 text-lg leading-snug font-bold text-ink group-hover:text-gold-700">
+      {article.data.title}
+    </h3>
+    <p class="mt-2 line-clamp-2 text-[13px] leading-relaxed text-ink-soft">{article.data.excerpt}</p>
+    <span class="link-more mt-3">
+      {copy.cta.readMore}
+      <Icon name="arrow-right" size={13} strokeWidth={2.2} />
+    </span>
+    <time class="mt-2 text-[11px] text-ink-soft" datetime={article.data.pubDate.toISOString()}>
+      {formatDate(article.data.pubDate, locale)}
+    </time>
+  </a>
+</li>

@@ -1,0 +1,101 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { type Locale, localeHref } from '@/i18n';
+import { getSiteCopy, type HomePage } from '@/lib/content';
+import { Image } from 'astro:assets';
+
+interface Props {
+  locale: Locale;
+  story: HomePage['data']['story'];
+}
+
+const { locale, story } = Astro.props;
+const copy = await getSiteCopy(locale);
+const backImage = story.imageBack ?? story.image;
+---
+
+<section class="section">
+  <div class="container-page grid items-start gap-8 md:grid-cols-2 md:gap-[84px]">
+    <div class="flex flex-col gap-5">
+      <h2 class="heading-section">{story.title}</h2>
+
+      {story.paragraphs.map((paragraph) => <p class="body-copy">{paragraph}</p>)}
+
+      {
+        story.certifications.length > 0 && (
+          <ul class="mt-1 flex flex-wrap items-center gap-x-1 md:gap-x-7 gap-y-4">
+            {story.certifications.map((certification) => (
+              <li class="flex items-center">
+                {certification.logo ? (
+                  <Image
+                    src={certification.logo}
+                    alt={certification.name}
+                    widths={[120, 180]}
+                    sizes="90px"
+                    class="h-14 w-auto object-contain"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span class="rounded-[0.375rem] border border-base-300 px-3 py-2 text-[11px] font-bold tracking-wide text-ink uppercase">
+                    {certification.name}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      <a href={localeHref(locale, story.cta.href)} class="link-more mt-1 w-fit">
+        {story.cta.label}
+        <Icon name="arrow-right" size={14} strokeWidth={2} />
+      </a>
+    </div>
+
+    <div class="relative w-full">
+      <label class="swap w-full cursor-pointer">
+        <input
+          type="checkbox"
+          class="peer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-500"
+          aria-label={copy.ui.a11y.storyFlip}
+        />
+        <div class="swap-on pointer-events-none w-full peer-checked:pointer-events-auto">
+          <div class="hover-3d w-full">
+            <figure class="overflow-hidden rounded-[0.5rem]">
+              <Image
+                src={story.image}
+                alt={story.imageAlt || story.title}
+                widths={[480, 720, 960]}
+                sizes="(min-width: 768px) 560px, 92vw"
+                class="aspect-square w-full object-contain"
+                loading="lazy"
+              />
+            </figure>
+            {Array.from({ length: 8 }).map(() => <div></div>)}
+          </div>
+        </div>
+        <div class="swap-off w-full peer-checked:pointer-events-none">
+          <div class="hover-3d w-full">
+            <figure class="overflow-hidden rounded-[0.5rem]">
+              <Image
+                src={backImage}
+                alt={story.imageBackAlt || story.imageAlt || story.title}
+                widths={[480, 720, 960]}
+                sizes="(min-width: 768px) 560px, 92vw"
+                class="aspect-square w-full object-cover"
+                loading="lazy"
+              />
+            </figure>
+            {Array.from({ length: 8 }).map(() => <div></div>)}
+          </div>
+        </div>
+      </label>
+      <!-- <span
+        class="badge badge-neutral badge-sm pointer-events-none absolute bottom-3 left-3 border-0 bg-neutral/80 text-neutral-content backdrop-blur-sm"
+        aria-hidden="true"
+      >
+        {copy.ui.a11y.storyFlip}
+      </span> -->
+    </div>
+  </div>
+</section>

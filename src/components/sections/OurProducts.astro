@@ -1,0 +1,54 @@
+---
+import CategoryCard from '@/components/cards/CategoryCard.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { type Locale, localeHref } from '@/i18n';
+import { departmentPath, getSiteCopy, type CatalogueDepartment } from '@/lib/content';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  departments: CatalogueDepartment[];
+}
+
+const { locale, title, departments } = Astro.props;
+const copy = await getSiteCopy(locale);
+---
+
+{
+  departments.length > 0 && (
+    <section class='section'>
+      <div class='container-page'>
+        <div class='flex items-end justify-between gap-4'>
+          <div>
+            <h2 class='heading-section min-w-0 text-left'>{title}</h2>
+            <p class='body-copy mt-2 max-w-2xl'>{copy.listings.products.description}</p>
+          </div>
+          <a href={localeHref(locale, '/products/')} class='link-more shrink-0'>
+            {copy.cta.viewAll}
+            <Icon name='arrow-right' size={13} strokeWidth={2.2} />
+          </a>
+        </div>
+
+        {departments.map((department) => (
+          <div class='mt-10'>
+            <div class='flex items-end justify-between gap-4'>
+              <div>
+                <h3 class='text-lg font-bold text-ink'>{department.data.title}</h3>
+                <p class='mt-1 max-w-2xl text-[13px] leading-relaxed text-ink-soft'>{department.data.description}</p>
+              </div>
+              <a href={localeHref(locale, departmentPath(department.data.slug))} class='link-more shrink-0'>
+                {copy.cta.viewAll}
+                <Icon name='arrow-right' size={12} strokeWidth={2.2} />
+              </a>
+            </div>
+            <ul class='mt-5 grid grid-cols-2 gap-x-3.5 gap-y-8 sm:grid-cols-3 lg:grid-cols-5'>
+              {department.categories.map((category) => (
+                <CategoryCard locale={locale} department={department.data.slug} category={category} />
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}

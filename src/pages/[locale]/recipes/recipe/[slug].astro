@@ -1,0 +1,195 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/ui/Icon.astro';
+import RecipeCard from '@/components/cards/RecipeCard.astro';
+import { locales, type Locale, localeHref } from '@/i18n';
+import { getCatalogue, getRecipes, getSiteSettings, locateProduct, productPath, whatsappLink, getSiteCopy } from '@/lib/content';
+import { breadcrumbJsonLd, recipeJsonLd } from '@/lib/seo';
+
+export async function getStaticPaths() {
+  const paths = [];
+
+  for (const locale of locales) {
+    const recipes = await getRecipes(locale);
+
+    for (const recipe of recipes) {
+      paths.push({ params: { locale, slug: recipe.data.slug }, props: { recipe } });
+    }
+  }
+
+  return paths;
+}
+
+const locale = Astro.params.locale as Locale;
+const { recipe } = Astro.props;
+
+const [settings, recipes, copy, catalogue] = await Promise.all([
+  getSiteSettings(locale),
+  getRecipes(locale),
+  getSiteCopy(locale),
+  getCatalogue(locale),
+]);
+
+const related = recipes
+  .filter((entry) => entry.data.slug !== recipe.data.slug)
+  .slice(0, 4);
+
+const { Content } = await render(recipe);
+const usedProducts = recipe.data.products.flatMap((slug) => {
+  const found = locateProduct(catalogue, slug);
+
+  return found ? [found] : [];
+});
+const recipeUrl = localeHref(locale, `/recipes/recipe/${recipe.data.slug}/`);
+
+const waHref = whatsappLink(
+  settings.data.whatsapp,
+  locale === 'id'
+    ? `Halo KHAN-Aroma, saya ingin bertanya tentang resep ${recipe.data.title}.`
+    : `Hello KHAN-Aroma, I would like to ask about the ${recipe.data.title} recipe.`,
+);
+
+const jsonLd = [
+  recipeJsonLd(recipe, Astro.site),
+  breadcrumbJsonLd(
+    [
+      { name: copy.ui.nav.home, url: localeHref(locale) },
+      { name: copy.listings.recipes.title, url: localeHref(locale, '/recipes/') },
+      { name: recipe.data.title, url: recipeUrl },
+    ],
+    Astro.site,
+  ),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={recipe.data.title}
+  description={recipe.data.excerpt}
+  image={recipe.data.cover}
+  imageAlt={recipe.data.coverAlt}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <article>
+    <div class="container-page py-6 md:py-8">
+      <div class="grid gap-8 md:grid-cols-2 md:gap-[84px]">
+        <div class="flex flex-col gap-4">
+          <p class="text-[11px] font-bold tracking-[0.08em] text-gold-700 uppercase">
+            {recipe.data.category}
+          </p>
+          <h1 class="text-2xl leading-[1.2] font-bold md:text-[2rem]">{recipe.data.title}</h1>
+          <p class="body-copy">{recipe.data.excerpt}</p>
+
+          <Image
+            src={recipe.data.cover}
+            alt={recipe.data.coverAlt || recipe.data.title}
+            widths={[480, 720, 960]}
+            sizes="(min-width: 768px) 560px, 92vw"
+            class="mt-2 aspect-square w-full rounded-[0.5rem] object-cover"
+            loading="eager"
+            fetchpriority="high"
+          />
+
+          <div class="flex flex-wrap items-center gap-5 text-[13px] text-ink-soft">
+            <span class="inline-flex items-center gap-2">
+              <Icon name="clock" size={15} />
+              {recipe.data.prepTime} min
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <Icon name="cup" size={15} />
+              {recipe.data.servings} {locale === 'id' ? 'porsi' : 'servings'}
+            </span>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-more ml-auto"
+            >
+              {copy.cta.requestSample}
+              <Icon name="arrow-right" size={13} strokeWidth={2.2} />
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-10" data-pagefind-body>
+          <section>
+            <h2 class="heading-section">{copy.ui.labels.ingredients}</h2>
+            <ul class="mt-4 flex flex-col divide-y divide-base-300 border-t border-base-300">
+              {
+                recipe.data.ingredients.map((ingredient) => (
+                  <li class="flex items-start justify-between gap-4 py-2.5 text-[13px]">
+                    <span class="text-ink">{ingredient.item}</span>
+                    <span class="shrink-0 font-semibold text-gold-700">{ingredient.amount}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+
+                    {
+            usedProducts.length > 0 && (
+              <section class='mt-5'>
+                <h2 class='heading-section'>{copy.ui.labels.productsUsed}</h2>
+                <ul class='mt-4 flex flex-wrap gap-3'>
+                  {usedProducts.map(({ department, category, product }) => (
+                    <li>
+                      <a
+                        href={localeHref(locale, productPath(department.data.slug, category.data.slug, product.data.slug))}
+                        class='link-more'
+                      >
+                        {product.data.title}
+                        <Icon name='arrow-right' size={12} strokeWidth={2.2} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+
+<section>
+            <h2 class="heading-section">{copy.ui.labels.steps}</h2>
+            <ol class="mt-4 flex flex-col gap-3">
+              {
+                recipe.data.steps.map((step, index) => (
+                  <li class="flex gap-3">
+                    <span class="grid size-6 shrink-0 place-items-center rounded-full bg-ink text-[11px] font-bold text-white">
+                      {index + 1}
+                    </span>
+                    <p class="pt-0.5 text-[13px] leading-relaxed text-ink-soft">{step}</p>
+                  </li>
+                ))
+              }
+            </ol>
+          </section>
+
+          {
+            recipe.body && (
+              <div class="prose-khan">
+                <Content />
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+
+    {
+      related.length > 0 && (
+        <section class="section">
+          <div class="container-page">
+            <h2 class="heading-section">{copy.listings.recipes.title}</h2>
+            <ul class="mt-6 grid grid-cols-2 gap-x-3.5 gap-y-10 md:grid-cols-4">
+              {related.map((entry) => (
+                <RecipeCard recipe={entry} locale={locale} />
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>

@@ -1,0 +1,100 @@
+{
+  "hero": {
+    "eyebrow": "About Us",
+    "title": "From one production facility to thousands of glasses every day",
+    "description": "KHAN-Aroma has supplied beverage ingredients to HORECA and F&B businesses in Indonesia since 2007.",
+    "image": "about-hero.jpg",
+    "imageAlt": "Beverage ingredient production facility"
+  },
+  "story": {
+    "title": "Consistent taste, dependable supply",
+    "paragraphs": [
+      "Starting from a single production line in Tangerang, we developed powder and syrup formulations that stay stable under high-volume outlet conditions. Every batch is tested for colour, aroma and taste before shipping.",
+      "Today more than 1,200 outlets in 24 cities trust us with their ingredients — from single-store drink shops to restaurant chains with dozens of branches."
+    ],
+    "image": "about-story.jpg",
+    "imageAlt": "Research and development laboratory"
+  },
+  "milestones": [
+    {
+      "year": "2007",
+      "title": "Founded in Tangerang",
+      "description": "Starting beverage powder production for the local market."
+    },
+    {
+      "year": "2014",
+      "title": "Halal & BPOM certification",
+      "description": "The full product line receives official certification."
+    },
+    {
+      "year": "2019",
+      "title": "National distribution",
+      "description": "Distribution reaches Java, Bali and Sumatra."
+    },
+    {
+      "year": "2024",
+      "title": "Beverage Creative Centre",
+      "description": "A recipe testing and barista training facility opens for partners."
+    }
+  ],
+  "values": [
+    {
+      "title": "Consistency",
+      "description": "Every batch passes the same quality control before it ships to your outlet."
+    },
+    {
+      "title": "Collaborative",
+      "description": "We work as part of your team, not just as a supplier."
+    },
+    {
+      "title": "Transparent",
+      "description": "Specifications, certifications and shelf life are always available to partners."
+    }
+  ],
+  "whyUs": [
+    {
+      "title": "High quality products",
+      "description": "Selected ingredients produced under ISO 22000:2018 standards."
+    },
+    {
+      "title": "Fast delivery",
+      "description": "Ready stock in regional warehouses with scheduled deliveries."
+    },
+    {
+      "title": "Beverage specialist support",
+      "description": "Menu support at no extra cost for active partners."
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Halal MUI",
+      "description": "Halal certification for products and the production facility."
+    },
+    {
+      "name": "BPOM",
+      "description": "Distribution permits for every product we sell."
+    },
+    {
+      "name": "ISO 22000:2018",
+      "description": "International food safety management system."
+    }
+  ],
+  "gallery": [
+    "about-gallery-1.jpg",
+    "about-gallery-2.jpg",
+    "about-gallery-3.jpg"
+  ],
+  "cta": {
+    "title": "Would you like to see our production process?",
+    "description": "Schedule a visit or a consultation with our team for your business ingredient needs.",
+    "primaryCta": {
+      "label": "Schedule a Visit",
+      "href": "/contact-us/"
+    },
+    "secondaryCta": {
+      "label": "View Products",
+      "href": "/products/"
+    }
+  },
+  "locale": "en"
+}

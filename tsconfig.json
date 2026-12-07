@@ -2,14 +2,18 @@
   "extends": "astro/tsconfigs/strict",
   "include": [
     ".astro/types.d.ts",
-    "**/*"
+    "**/*.ts",
+    "**/*.astro",
+    "**/*.mjs"
   ],
   "exclude": [
-    "dist"
+    "dist",
+    "node_modules"
   ],
   "compilerOptions": {
-    "jsx": "preserve",
-    "baseUrl": ".",
+    "strictNullChecks": true,
+    "allowJs": true,
+    "resolveJsonModule": true,
     "paths": {
       "@/*": [
         "./src/*"

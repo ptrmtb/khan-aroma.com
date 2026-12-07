@@ -1,0 +1,49 @@
+{
+  "brandName": "KHAN-Aroma",
+  "tagline": "Beverage & Food Solutions",
+  "description": "KHAN-Aroma adalah supplier bahan baku minuman dan makanan untuk HOREKA dan bisnis F&B di Indonesia: serbuk minuman, sirup, fruit tea, topping, Omigyu, dan Paradiso Tomato.",
+  "phone": "+62 811-2801-3122",
+  "whatsapp": "6281128013122",
+  "email": "order@khan-aroma.com",
+  "address": "Ruko Campton Blok A No. 8, Sampora, Kec. Cisauk, Kab. Tangerang, Banten 15345, Indonesia",
+  "hours": "Senin – Jumat, 09.00 – 17.00 WIB",
+  "mapsUrl": "https://maps.google.com/?q=Ruko+Campton+Blok+A+No.+8,+Sampora,+Kec.+Cisauk,+Kab.+Tangerang,+Banten+15345",
+  "socials": [
+    {
+      "platform": "instagram",
+      "url": "https://instagram.com/khanaroma.id"
+    },
+    {
+      "platform": "linkedin",
+      "url": "https://id.linkedin.com/company/pt-kharisma-aroma-nusantara"
+    }
+  ],
+  "footerNote": "Beverage & Food Solutions - mitra bahan baku untuk bisnis Anda.",
+  "locale": "id",
+  "nav": [
+    {
+      "label": "Tentang Kami",
+      "href": "/about-us/"
+    },
+    {
+      "label": "Produk",
+      "href": "/products/"
+    },
+    {
+      "label": "Resep",
+      "href": "/recipes/"
+    },
+    {
+      "label": "Artikel",
+      "href": "/articles/"
+    },
+    {
+      "label": "Kemitraan",
+      "href": "/business/"
+    },
+    {
+      "label": "Kontak",
+      "href": "/contact-us/"
+    }
+  ]
+}

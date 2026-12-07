@@ -1,100 +1,337 @@
-# KHAN-Aroma website
+# KHAN-Aroma — Beverages Powder
 
-Static rebuild of khan-aroma.com: **Astro 7 + Tailwind 4**, content edited in **PagesCMS**, deployed to **Cloudflare Workers** as static assets via `wrangler`. Replaces the current WordPress + Avada + WooCommerce site.
+Bilingual (Bahasa Indonesia / English) marketing site for **KHAN-Aroma**, built as a
+fully static site with Astro, daisyUI and Sveltia CMS.
 
-## Commands
+- **Framework:** Astro 7 (static output, zero client framework)
+- **UI:** Tailwind CSS 4 + daisyUI 5 with a custom `khan` theme derived from the logo
+- **Content:** Markdown/JSON content collections, edited through Sveltia CMS (`/admin`)
+- **i18n:** `id` (default, at `/id/`) and `en` (at `/en/`)
+- **Search:** Pagefind (built per language, no runtime JS elsewhere)
+- **Deploy:** Cloudflare Workers static assets via Wrangler + GitHub Actions
 
-| Command                                                  | Action                                                                              |
-| :------------------------------------------------------- | :---------------------------------------------------------------------------------- |
-| `npm install`                                            | Install dependencies (Node >= 22.12)                                                |
-| `npm run dev`                                            | Dev server on `localhost:4321` — per AGENTS.md run it with `astro dev --background` |
-| `npm run build`                                          | Build the static site to `./dist`                                                   |
-| `npm run check`                                          | Astro + TypeScript diagnostics                                                      |
-| `npm run preview:worker`                                 | Serve `./dist` through the real Workers runtime (`wrangler dev`)                    |
-| `npm run deploy`                                         | Build and deploy to Cloudflare Workers                                              |
-| `npm run media`                                          | Fetch and normalise borrowed WordPress imagery (`-- --force` to redo)               |
-| `npm run cutout`                                         | Re-cut the hero pack cutouts (`scripts/cutout.py` + `.mjs`)                         |
-| `astro dev status` / `astro dev stop` / `astro dev logs` | Manage the background dev server                                                    |
+> **New to the codebase?** Read [`docs/codebase-guide.md`](docs/codebase-guide.md) first — a guided tour with diagrams of the data flow, routing, content model and copy rules.
 
-## Structure
+## Quick start
 
-```text
-src/
-├── content/
-│   ├── schemas.ts        Zod schemas and inferred types for all content
-│   ├── site/site.yaml    Brand, contact/WhatsApp numbers, socials, nav, marketplace links
-│   ├── pages/{id,en}/    Page singletons, one file per locale
-│   └── products/{id,en}/ One file per flavour, per locale — the filename is the slug
-├── content.config.ts     Collections: `pages`, `products` and `site`
-├── components/
-│   ├── home/             Hero, market router, product stage, flavour tabs, T'RASA band
-│   ├── sections/         Page bands reused across routes (see below)
-│   ├── layout/           Header, Footer
-│   └── ui/               Button, Flag, ProductCard
-├── i18n/ui.ts            Interface strings (non-editorial copy)
-├── layouts/BaseLayout    Head, canonical, hreflang, OG, skip link
-├── lib/                  media, whatsapp, cta, i18n, catalogue, carousel helpers
-├── media/                Optimisable imagery (see conventions below)
-├── pages/                Routes: /, /en/, /404, /maklon/, /trasa/, /produk/[slug]/, /en/products/[slug]/
-└── styles/global.css     Tailwind 4 `@theme` design tokens
+```bash
+pnpm install
+cp .env.example .env      # add your Unsplash keys + SITE_URL
+pnpm dev                  # http://localhost:4321/id/
 ```
 
-## Content and media conventions
+| Script | Purpose |
+| --- | --- |
+| `pnpm dev` | Astro dev server |
+| `pnpm build` | `check-media` → `astro build` → Pagefind index → `dist/` |
+| `pnpm preview` | Serves the built `dist/` |
+| `pnpm check` | `astro check` (TypeScript + template diagnostics) |
+| `pnpm check:links` | Verifies every internal link in `dist/` resolves |
+| `pnpm seed:images` | Downloads placeholder photos from Unsplash into the content bundles |
+| `pnpm deploy` | `pnpm build` + `wrangler deploy` |
 
-- **Locale files, not inline translations.** Pages live at `src/content/pages/id/<page>.yaml` and `src/content/pages/en/<page>.yaml`; entry ids are `id/<page>` and `en/<page>`.
-- **The catalogue is its own collection.** One file per flavour per locale, so **the filename is the slug** — `src/content/products/id/dark-chocolate.yaml` → `/produk/dark-chocolate/`. Renaming that file changes the URL. Everything that shows a pack (the home shelf, the T'RASA band, the flavour grid, the product pages) reads it through `getCatalogue()` in `src/lib/catalogue.ts`, so a flavour is declared exactly once. Bands refer to flavours by `flavourSlugs`, never by copying their copy.
-- **Page bands are shared components.** `src/components/sections/` holds the reusable blocks — `PageIntro`, `PointGrid`, `ProcessSteps`, `FaqList`, `ExperienceCentre`, `FlavourGrid`, `CatalogueGrid`, `ProductDetail`, `ClosingCta`. A page is assembled from whichever it needs, so adding a route is mostly content, not markup.
-- **Images are referenced as `/media/...` strings** — the shape PagesCMS writes, e.g. `/media/products/mango-tea.png`. `src/lib/media.ts` maps those onto Astro asset imports so images are still optimised. An unknown path **fails the build** and lists the available assets.
-- **Media folders:** `src/media/products`, `brand`, `facility`, `partners`, `trasa`, `markets`.
-- **`src/media/markets/` holds stand-in hero art**, not the brand's own photography. See `src/media/markets/CREDITS.md` for the attribution and the shots still missing; it is deleted once real photographs land. If another slot needs a placeholder before the photo shoot, extend the `MANIFEST` in `scripts/media.mjs` the same way: openly-licensed files only (Wikimedia Commons CC0/CC BY, Unsplash, Pexels), filename kept stable so the real photograph drops in without touching content, and the attribution recorded in a `CREDITS.md` beside the folder.
-- **Pack cutouts.** The hero treats each pack as a physical object, so the packaging photos have their backgrounds removed and are normalised to 900px tall WebP under `src/media/products/cutout/`. Regenerate them with `npm run cutout`; the scripts expect a Python venv with `rembg[cpu]` (see `scripts/cutout.py` header) and write QA contact sheets next to the output for a visual check on white and magenta before committing.
-- **The tagline is fixed.** The official Indonesian tagline appears verbatim in both locales.
-- **No form backend.** Every inquiry CTA resolves to a prefilled `wa.me` deep link through `src/lib/cta.ts`; per-segment numbers live in `site.yaml`. A CTA whose target does not exist yet uses `kind: "placeholder"`, which renders as a disabled chip with a note rather than a dead link.
-- **Missing facts stay as placeholders.** Unconfirmed numbers (reseller MOQ, halal certificate wording) are marked with an explicit `PLACEHOLDER` or a `TODO(konfirmasi)` comment in the content file, never invented. Halal certification must not be stated as a claim until the certificate number and issuing body are approved.
-- **The CMS mirrors the schemas.** `.pages.yml` maps every content file to editable fields. If you add a field to `src/content/schemas.ts`, add it there too or it will be invisible to editors. Note that the file has not been opened in the PagesCMS app yet.
+## Project structure
 
-## Internationalisation
+```
+astro.config.mjs          site URL, i18n routing, sitemap, Tailwind plugin
+wrangler.jsonc            Workers static-assets config (assets → ./dist)
+src/content.config.ts     Content model (Zod schemas) shared with the CMS
+src/content/
+  departments/<slug>/index.{id,en}.md + cover.jpg
+  categories/<slug>/index.{id,en}.md
+  products/<slug>/index.{id,en}.md  + cover.jpg, gallery-*.jpg
+  recipes/<slug>/index.{id,en}.md
+  articles/<slug>/index.{id,en}.md
+  clients/<slug>/index.{id,en}.json  "Our Clients" wall + <name>-logo.webp
+  pages/privacy-policy.{id,en}.md   long-form legal pages
+  settings/site.{id,en}.json        singleton: site-wide settings
+  settings/home.{id,en}.json        singleton: homepage sections
+  settings/about|business|contact.{id,en}.json
+src/i18n.ts               locales, locale-aware URLs, dates (one module)
+src/lib/                  content + copy queries, SEO/JSON-LD helpers
+src/pages/[locale]/…      all routes (locale is a static path segment)
+public/admin/             Sveltia CMS shell + config.yml (not an Astro page)
+scripts/                  image seeding, media/link checks, screenshot helper
+```
 
-Indonesian is the default locale and lives at the root; English is prefixed at `/en/` (`prefixDefaultLocale: false`). `BaseLayout` emits canonical plus `id-ID`, `en` and `x-default` hreflang tags.
+### Localisation
 
-## The home hero
+- `defaultLocale` is `id`; every page lives at `/{locale}/…` (`prefixDefaultLocale: true`).
+- Slugs are shared across languages (like the reference site), so the language
+  switcher only swaps the first path segment — no per-route translation table.
+- `/` is a real 302 redirect to `/id/` defined in `public/_redirects` (with an
+  Astro `redirects` fallback for dev/preview). Browser language detection is not
+  used; visitors switch language with the header switcher.
+- Every page emits `hreflang` alternates and a canonical URL; the sitemap includes
+  both locales.
 
-The hero ships one treatment of each rail, both judged on a real phone:
+**Code (one module, no custom framework):**
 
-- **The pack shelf** — the larger active pack with its neighbours receding, `--slide: 44% / 30% / 24%` across the three breakpoints.
-- **The market router** — copy beside the photo, the only one of the three treatments that flatters the portrait phone photography we own.
+| Module | Responsibility |
+| --- | --- |
+| `src/i18n.ts` | `LOCALE_CONFIG` (label, `htmlLang`, `ogLocale`, `dateLocale`), `localeHref()` → `getRelativeLocaleUrl`, `switchHref()` → `pathHasLocale`, `formatDate()`, `UI_COPY` |
+| `src/lib/content.ts` | Content queries plus `getSiteCopy()` → brand + nav from the CMS, all other copy from `UI_COPY` |
 
-The losing treatments were compared as real routes under `/preview/` and deleted once these two won. A comparison has to be a route rather than a query parameter, because a prerendered page cannot vary by query string.
+Routing, `hreflang` alternates, canonical URLs and the sitemap all come from Astro's
+built-in i18n. Every page also uses Astro's `<ClientRouter />`: the main content
+fades between pages while the header and footer are swapped normally so locale and
+active-nav state stay correct. Component scripts initialize on `astro:page-load` and
+clean up on `astro:before-swap`.
 
-### How the two rails move
+**Interface copy lives in code** (`UI_COPY` in `src/i18n.ts`): button labels, footer
+headings, listing titles, empty states, search text, 404 and photo-credits copy, plus
+the whole contact form including its validation messages. The `id` object defines the
+shape every locale has to match, so a missing translation is a type error instead of an
+empty button.
 
-Both rails — the market router and the pack shelf — are driven by one controller, `src/lib/carousel.ts`. Each slide declares `data-step-count` (one step per photo), which is how a market's run is split evenly: `hero.marketCarousel.intervalMs: 9000` gives a three-shot market about three seconds a shot.
+**Content stays in the CMS**: products, recipes, articles, legal pages, hero and section
+copy, contact details, socials and the main `nav` labels.
 
-- **The router** advances on its own for its whole run, and each market cross-fades through its own `photos` as the run goes on. A market with more than one photo also shows dots in its frame — inside it, so they work in every treatment — saying which shot is up; pressing one stops the rotation on that shot.
-- **The shelf** advances only where it has to: a phone, where six packs cannot fit on one screen (`canAdvance` is a scroll-width test, so a desktop shelf never rotates).
-- **Only one at a time.** While more than half a screen of the router is still showing the shelf holds; scroll past and the shelf takes its turn. Off screen, neither runs.
-- **Held, never reset.** Keyboard focus and going off screen hold the clock where it is, and it resumes from there. A pointer resting on a rail deliberately does *not* hold it: a band that stopped ticking because the mouse happened to be over it read as broken. An explicit choice — a tab, a dot, an arrow key, a real mouse drag, the pause control — stops it for good, and the control offers to resume (resuming advances one step straight away, so the press visibly lands).
-- **The control carries the progress**, as a gold arc around the pause/play button rather than a bar under a tab: `--progress` on the button, and a `pathLength="1"` circle whose dash length *is* that 0 → 1 number, so there is no arithmetic in CSS and no `stroke-dashoffset: calc(…)` to be mis-rendered. Paused, or without JavaScript, the arc is empty and the track alone reads as the button's border. Nothing else about the rails depends on script: both still swipe or scroll natively, the tabs keep their underlines, and the rotation simply never starts.
-- **Dragging is a mouse gesture** — touch and pen keep the browser's own inertia, which is better than ours. A release commits to the next slide at a quarter of a slide's width **or** on a flick (0.5 px/ms, smoothed over the last few millimetres), clamped at either end; either way it glides there on the controller's own 360 ms ease-out. Native smooth scrolling cannot do that part: the rail's mandatory snap re-engages the instant the gesture ends and cancels the scroll it was asked for, which is why a released drag used to teleport. `data-dragging` therefore stays set through the glide, which suppresses snap until the rail has landed on the snap point — and is also what swaps the cursor (`public/cursors/`, see that folder's `CREDITS.md`; the fallbacks are `grab`/`grabbing`).
-- **Reduced motion** is honoured everywhere: no rotation at all, settles that land instantly, no cross-fade between photos.
+### Images
 
-## Deployment
+Media uploaded in Sveltia is always stored **next to the entry** (`media_folder: ''`,
+`public_folder: ''`):
 
-`wrangler.jsonc` deploys `./dist` as Workers static assets with `not_found_handling: "404-page"`. `public/_headers` sets security headers and immutable caching for hashed assets; `public/_redirects` holds the legacy 301 map (still empty).
+- folder collections (`products`, `categories`, `recipes`, `articles`) and `clients`
+  keep media inside the entry bundle, e.g.
+  `src/content/products/pure-matcha/cover.jpg`;
+- singletons (`settings/*.json`) keep it beside the JSON in `src/content/settings/`.
 
-For CI, use Workers Builds or a GitHub Action with build `npm ci && npm run build` and deploy `npx wrangler deploy`. Suggested split: a `khan-aroma-staging` Worker for review and `khan-aroma` for production behind the custom domain at cutover.
+The stored value is the bare filename, so Astro's `image()` helper resolves it
+relative to the entry file and optimises it at build time (AVIF/WebP, responsive
+`srcset`, explicit dimensions).
 
-## Open items (placeholders in content)
+- CMS-side safety net: uploads are converted to WebP (max 2048 px, 5 MB limit).
+- Upload content images through the field, **not** the Asset Library: the library has
+  no entry context and writes to the repository root.
+- Nothing is served from `public/uploads`; that folder intentionally does not exist.
+- Placeholder photos come from Unsplash — see `pnpm seed:images` below.
 
-- Stand-in hero art: `src/media/markets/b2b-lab.webp` (see that folder's `CREDITS.md`, which also lists the landscape shots the router still wants)
-- Shopee / Tokopedia store URLs (`site.yaml` → `marketplace`) — rendered as disabled "Segera tersedia" chips until they exist
-- Reseller MOQ, margin and programme terms; maklon MOQ wording — `/maklon/` carries an explicit `PLACEHOLDER` answer for the minimum order question
-- Which WhatsApp number serves which segment (`site.yaml` → `contact.whatsapp`)
-- Halal certification wording — the live site says "on proses", so it must not be stated as a claim. The FAQ answers are written as "in progress" and flagged for legal sign-off; every `pointGrid` is deliberately claim-free.
-- "Keunggulan KHAN" copy — the home credibility row uses the value themes from CONTEXT.md §7.4 as a stand-in until the existing caption is supplied
-- The Maklon production steps and the product taste/aroma copy are drafted from the material supplied; both are flagged `TODO(konfirmasi)` for the team to confirm
-- The six legacy product slugs in `public/_redirects`; the remaining ~24 come from the WordPress export
+## Sveltia CMS
 
-## Not yet built
+The editor lives at `/admin/` and is served from `public/admin/index.html`
+(a static file on purpose — Astro pages reload on file change and can interrupt saves).
+That shell loads the CMS bundle from a CDN at runtime:
 
-About (`/tentang/`), KHAN Experience Centre, Reseller, Contact and Privacy pages; the remaining 24 product detail pages; the rest of the 301 redirect map; DNS cutover. The header nav points "Maklon" and "Beli Produk" at real routes now, but "Reseller" still anchors into the home hero until that page exists.
+```html
+<script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js" type="module"></script>
+```
+
+There is no local vendoring step and `@sveltia/cms` is no longer a project dependency.
+The trade-off is that the CDN URL is unpinned (it tracks the latest release) and `/admin`
+needs network access. If you need a reproducible version, pin the URL
+(`…/@sveltia/cms@0.262.1/dist/sveltia-cms.js`) or self-host the bundle in `public/admin/`.
+
+### Collections
+
+| Collection | Type | Notes |
+| --- | --- | --- |
+| Products | entry, i18n `multiple_files` | entry bundles with entry-relative media |
+| Product categories | entry, i18n `multiple_files` | drives the catalogue filter and nav dropdown |
+| Recipes | entry, i18n `multiple_files` | ingredients, steps, links to products |
+| Articles | entry, i18n `multiple_files` | Markdown body, paginated archive |
+| Clients | entry, i18n `multiple_files` | "Our Clients" wall; JSON bundles, logo named `<client-name>-logo.webp` |
+| Legal pages | file collection | privacy policy & terms |
+| **Singletons** | `singletons:` | `site`, `home`, `about`, `business`, `contact` |
+
+`output.omit_empty_optional_fields: true` is required because Astro's Zod
+`.optional()` accepts missing keys, not empty values.
+
+### Authentication (GitHub backend)
+
+1. Create a GitHub OAuth app (callback URL = your auth worker, see step 2).
+2. Deploy [`sveltia/sveltia-cms-auth`](https://github.com/sveltia/sveltia-cms-auth)
+   to Cloudflare Workers, set `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` secrets,
+   and allow the worker origin.
+3. In `public/admin/config.yml` set `backend.repo` to your `owner/repo` and
+   `backend.base_url` to the worker URL.
+4. Editors sign in with GitHub and commit straight to `main`, which triggers the
+   deploy workflow.
+
+For local editing, uncomment `local_backend: true` and run
+`npx @sveltia/cms-proxy-server` next to `pnpm dev`.
+
+## Placeholder images (Unsplash)
+
+```bash
+pnpm seed:images                 # skip files that already exist
+pnpm seed:images -- --force      # re-download everything
+pnpm seed:images -- --track-downloads   # also ping the Unsplash download endpoint
+```
+
+The script groups targets into topic pools (one search request per topic), writes
+photos into the owning content bundle and records attribution in
+`src/data/image-credits.json`, which is rendered on `/id/credits/` and `/en/credits/`.
+Demo Unsplash apps are limited to 50 API requests/hour — the script reports rate
+limits clearly and is safe to re-run.
+
+## Search
+
+`pnpm build` runs `pagefind --site dist` after the Astro build:
+
+- The index is split per `<html lang>` (Bahasa Indonesia gets stemming + UI strings).
+- Only pages tagged `data-pagefind-body` are indexed (product, recipe and article
+  detail pages), so navigation and the CMS never pollute results.
+- `/id/search/` and `/en/search/` lazy-load the generated Pagefind UI; no search
+  JavaScript ships on any other page.
+- Search pages are `noindex`.
+
+## Contact form
+
+There is no backend: the form validates client-side, composes a pre-filled message
+and hands off to **WhatsApp**, with a **mailto:** fallback and a copy-to-clipboard
+option. WhatsApp number and email come from the `site` singleton.
+
+## Deployment (Cloudflare Workers, static)
+
+```bash
+pnpm build
+pnpm exec wrangler deploy
+```
+
+> First deploy: run `pnpm exec wrangler login` once, or set `CLOUDFLARE_API_TOKEN` with Workers Scripts and Routes write access.
+
+`wrangler.jsonc` serves `./dist` as static assets with `not_found_handling: 404-page` and attaches the `staging.khan-aroma.com` custom domain via `routes`.
+`public/_headers` sets long-lived caching for `_astro/*` and `noindex` for `/admin`.
+
+CI (`.github/workflows/deploy.yml`) runs `pnpm check` → `pnpm build` →
+`pnpm check:links` → `wrangler deploy` on every push to `main`.
+
+Required repository configuration:
+
+- Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
+- Variable: `SITE_URL` (e.g. `https://khan-aroma.id`) — used for canonical URLs,
+  `hreflang`, Open Graph and the sitemap.
+
+
+## Design system
+
+The layout, grids and type scale follow a classic Indonesian beverage-brand marketing
+layout and were recreated with our brand palette. The header, footer, stats band,
+story card and product listing use daisyUI components:
+
+- **Header:** one-row `navbar` with a product mega menu, compact language dropdown and
+  a mobile menu panel.
+- **Footer:** dark daisyUI `footer` with four columns, socials and legal links.
+- **Stats:** daisyUI `stats` with responsive vertical/horizontal layout.
+- **Story card:** daisyUI `swap` card with two `hover-3d` faces (front/back),
+  keyboard-toggleable.
+- **Catalogue:** department sections with category cards; category pages use a 4-column product grid and a nested department/category rail.
+
+| Token | Value |
+| --- | --- |
+| Container | `1232px`, 16px gutters (`.container-page`) |
+| Section rhythm | `80px` desktop / `40px` mobile (`.section`) |
+| Radius | `8px` |
+| Type | Montserrat — h2 `32/48`, h3 `24/24`, body `15/26`, nav `12px` |
+| Neutrals | ink `#191F1C`, muted `#5F5F5F`, hairlines `#EAEAEA` |
+| Brand | gold `#EEBA2B` (primary), deep gold `#BC9C22`, tint `#FDF6E3` |
+
+**Homepage order (reference + our extras):** banner carousel → stats band *(extra)* →
+Our Clients logo wall → Our Story (+ certification row) → Our Products department sections →
+Grow Your Business band with floating card → three promo cards → recipes teaser
+*(extra)* → articles teaser *(extra)*.
+
+**Inner pages:** compact `h1` + paragraph header (`PageHeader`), products index with a nested department/category rail and department sections, category pages with a 4-column product grid, product detail in three columns (gallery ∥ details + spec grid ∥ serving suggestion & composition card) followed by Explore More, recipes in a 4-column grid, articles in a 3-column grid.
+
+### Routes
+
+```
+/  →  /id/ (302)                       /id/recipes/
+/id/                                  /id/recipes/recipe/<slug>/
+/id/about-us/                         /id/articles/  (+ /articles/<page>/)
+/id/products/                         /id/articles/<slug>/
+/id/products/<department>/            /id/business/  /id/contact-us/
+/id/products/<department>/<category>/
+/id/products/<department>/<category>/<slug>/
+/id/privacy-policy/  /id/terms/        /id/credits/  /id/search/  /404
+```
+
+### Screenshot harness (dev only)
+
+`scripts/screenshot.mjs` drives headless Chrome at 1440 / 768 / 390 to capture the
+local build (and optionally a reference origin you provide) at the three breakpoints:
+
+```bash
+node scripts/screenshot.mjs --url http://localhost:4321/id/ --name our-home
+REFERENCE_ORIGIN=https://your-reference.example node scripts/screenshot.mjs --reference home=/id/ --name our-home
+# screenshots land in /tmp/khan-shots
+```
+
+## Troubleshooting
+
+### `ImageNotFound: Could not find requested image …`
+
+A content file references media that is not on disk (deleted locally, or the dev
+server is holding a stale content cache). Diagnose and fix:
+
+```bash
+pnpm check:media                      # lists every missing reference + referrers
+git checkout -- src/content           # restore committed media
+pnpm seed:images                      # re-download missing placeholders (idempotent)
+pnpm seed:images -- --only banner-1.jpg   # repair specific files only
+rm -rf .astro node_modules/.astro && pnpm dev   # clear the content-layer cache
+```
+
+`pnpm check:media` also runs automatically as the first step of `pnpm build`, so a
+missing asset fails fast with this guidance instead of a raw Vite stack trace.
+
+### `LocalImageUsedWrongly: … it cannot be a string filepath`
+
+Astro received `"banner-1.jpg"` instead of transformed image metadata. In practice
+this is a **stale content-layer cache** (a long-running dev server that was alive
+while content, schemas or media changed). Reset it:
+
+```bash
+pnpm clean       # removes .astro, node_modules/.astro, dist, .wrangler
+pnpm dev         # or: pnpm dev:clean (clean + start in one step)
+```
+
+Content images are typed `ImageMetadata` by the `image()` schema helper, so a string
+reference fails the build instead of rendering a broken image.
+
+### Editing content locally (no GitHub OAuth needed)
+
+Sveltia's local workflow uses the **File System Access API** — no proxy server, and
+the `local_backend` option is ignored by Sveltia (unlike Decap CMS):
+
+1. `pnpm dev` (any Astro dev server on `http://localhost:4321`).
+2. Open **`http://localhost:4321/admin/index.html`** in Chrome, Edge or Brave.
+3. Click **Work with Local Repository** and select the repository root (the folder
+   containing `.git`).
+4. Edits are written straight to `src/content/**`; commit/push with git as usual.
+
+Firefox and Safari are not supported for the local workflow. GitHub sign-in
+(`backend.repo` + `backend.base_url`) is only needed for editing the deployed site.
+
+### CMS configuration validation
+
+Sveltia refuses to start when the config is invalid and lists every problem on the
+sign-in screen. To check it headlessly:
+
+```bash
+google-chrome --headless=new --virtual-time-budget=12000 \
+  --dump-dom http://localhost:4321/admin/index.html \
+  | grep -o "There are errors in the CMS configuration"
+```
+
+No output = config is valid.
+
+## Notes & conventions
+
+- **Adding a locale:** add one entry to `LOCALE_CONFIG` in `src/i18n.ts`, set
+  `i18n.locales` in `astro.config.mjs`, add the `{{locale}}` content files and
+  translate the `site` singleton's `ui` object (plus `nav`/`cta`/`footer`/`listings`)
+  in the CMS. Routes, hreflang, sitemap and the language switcher all derive from those.
+- **Adding a department or category:** create a bundle in `src/content/departments` or
+  `src/content/categories`; set `categories.department` to the department slug and
+  `products.category` to the category slug. `getCatalogue()` throws on broken references.
+- **Adding a legal page:** add a file entry in `public/admin/config.yml` and
+  `src/content/pages/<slug>.{id,en}.md`; it is routed by
+  `src/pages/[locale]/[slug].astro`.
+- **Why `generateId` in `src/content.config.ts`:** the glob loader would otherwise
+  derive the id from the folder name for `index.*` files, making `index.id.md` and
+  `index.en.md` collide (only one locale would survive).
+- No user login, no accounts, no order history — the only authenticated surface is
+  the CMS at `/admin/` (GitHub OAuth).
+

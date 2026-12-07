@@ -1,0 +1,100 @@
+{
+  "hero": {
+    "eyebrow": "Tentang Kami",
+    "title": "Dari satu fasilitas produksi, untuk ribuan gelas setiap hari",
+    "description": "KHAN-Aroma berdiri sejak 2007 sebagai supplier bahan baku minuman untuk HOREKA dan bisnis F&B di Indonesia.",
+    "image": "about-hero.jpg",
+    "imageAlt": "Fasilitas produksi bahan baku minuman"
+  },
+  "story": {
+    "title": "Rasa yang konsisten, pasokan yang bisa diandalkan",
+    "paragraphs": [
+      "Berawal dari satu lini produksi di Tangerang, kami mengembangkan formulasi serbuk dan sirup yang stabil untuk kebutuhan outlet dengan volume tinggi. Setiap batch diuji warna, aroma, dan rasanya sebelum dikirim.",
+      "Hari ini lebih dari 1.200 outlet di 24 kota mempercayakan kebutuhan bahan baku mereka kepada kami — dari kedai minuman satu gerai hingga jaringan restoran dengan puluhan cabang."
+    ],
+    "image": "about-story.jpg",
+    "imageAlt": "Laboratorium research and development"
+  },
+  "milestones": [
+    {
+      "year": "2007",
+      "title": "Berdiri di Tangerang",
+      "description": "Memulai produksi serbuk minuman untuk pasar lokal."
+    },
+    {
+      "year": "2014",
+      "title": "Sertifikasi Halal & BPOM",
+      "description": "Seluruh lini produk memperoleh sertifikasi resmi."
+    },
+    {
+      "year": "2019",
+      "title": "Distribusi nasional",
+      "description": "Jaringan distribusi menjangkau Jawa, Bali, dan Sumatera."
+    },
+    {
+      "year": "2024",
+      "title": "Beverage Creative Centre",
+      "description": "Fasilitas uji resep dan pelatihan barista dibuka untuk mitra."
+    }
+  ],
+  "values": [
+    {
+      "title": "Konsistensi",
+      "description": "Setiap batch melewati kontrol kualitas yang sama sebelum dikirim ke outlet Anda."
+    },
+    {
+      "title": "Kolaboratif",
+      "description": "Kami bekerja sebagai bagian dari tim Anda, bukan sekadar pemasok."
+    },
+    {
+      "title": "Transparan",
+      "description": "Spesifikasi, sertifikasi, dan masa simpan produk selalu tersedia untuk mitra."
+    }
+  ],
+  "whyUs": [
+    {
+      "title": "Produk berkualitas tinggi",
+      "description": "Bahan baku pilihan dengan standar produksi ISO 22000:2018."
+    },
+    {
+      "title": "Pengiriman cepat",
+      "description": "Stok siap kirim di gudang regional dan pengiriman terjadwal."
+    },
+    {
+      "title": "Dukungan beverage specialist",
+      "description": "Pendampingan menu tanpa biaya tambahan untuk mitra aktif."
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Halal MUI",
+      "description": "Sertifikasi halal untuk produk dan fasilitas produksi."
+    },
+    {
+      "name": "BPOM",
+      "description": "Izin edar untuk seluruh produk yang dipasarkan."
+    },
+    {
+      "name": "ISO 22000:2018",
+      "description": "Sistem manajemen keamanan pangan internasional."
+    }
+  ],
+  "gallery": [
+    "about-gallery-1.jpg",
+    "about-gallery-2.jpg",
+    "about-gallery-3.jpg"
+  ],
+  "cta": {
+    "title": "Ingin melihat proses produksi kami?",
+    "description": "Jadwalkan kunjungan atau konsultasi dengan tim kami untuk kebutuhan bahan baku bisnis Anda.",
+    "primaryCta": {
+      "label": "Jadwalkan Kunjungan",
+      "href": "/contact-us/"
+    },
+    "secondaryCta": {
+      "label": "Lihat Produk",
+      "href": "/products/"
+    }
+  },
+  "locale": "id"
+}

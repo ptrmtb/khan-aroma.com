@@ -1,0 +1,55 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import { locales, type Locale, localeHref, formatDate } from '@/i18n';
+import { getSiteCopy, getLegalPage, getLegalPages } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const paths = [];
+
+  for (const locale of locales) {
+    const pages = await getLegalPages(locale);
+
+    for (const page of pages) {
+      paths.push({ params: { locale, slug: page.data.slug } });
+    }
+  }
+
+  return paths;
+}
+
+const locale = Astro.params.locale as Locale;
+const slug = Astro.params.slug as string;
+const copy = await getSiteCopy(locale);
+
+const page = await getLegalPage(locale, slug);
+
+if (!page) {
+  return Astro.redirect(localeHref(locale, '/404/'));
+}
+
+const { Content } = await render(page);
+const updated = formatDate(page.data.updatedDate, locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={page.data.title}
+  description={page.data.description}
+>
+  <PageHeader title={page.data.title} description={page.data.description} />
+
+  <section class="container-page max-w-3xl py-8 md:py-10">
+    {
+      updated && (
+        <p class="mb-6 text-[11px] font-semibold text-ink-soft">
+          {copy.ui.labels.updated}: {updated}
+        </p>
+      )
+    }
+    <div class="prose-khan">
+      <Content />
+    </div>
+  </section>
+</BaseLayout>

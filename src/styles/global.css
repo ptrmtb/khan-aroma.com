@@ -1,125 +1,120 @@
-@import "tailwindcss";
+/* src\styles\global.css */
+@import 'tailwindcss';
 
-/* Self-hosted faces — the build environment cannot reach Google Fonts, and
-   self-hosting also avoids a render-blocking third-party request. Only the
-   subsets a visitor needs are downloaded, via fontsource's unicode-range.
+@plugin "daisyui" {
+  themes: khan --default;
+  logs: false;
+}
 
-   Only the two brand faces are imported. shadcn's init also pulls in Geist,
-   which nothing here uses, so it is deliberately not imported. */
-@import "@fontsource/instrument-serif/400.css";
-@import "@fontsource-variable/plus-jakarta-sans/index.css";
-/* Fulldev UI's animation utilities and theme layer, both needed by the
-   navigation menu and the marquee. */
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+/*
+ * Theme derived from the reference layout with the KHAN-Aroma palette:
+ * Montserrat, white surfaces, 8px radius, #EAEAEA hairlines. Reference teal
+ * (#2F7870) and green (#33A833) accents map to our brand golds.
+ */
+@plugin "daisyui/theme" {
+  name: "khan";
+  default: true;
+  color-scheme: light;
 
-@custom-variant dark (&:is(.dark *));
+  --color-base-100: #ffffff;
+  --color-base-200: #f7f6f2;
+  --color-base-300: #eaeaea;
+  --color-base-content: #191f1c;
 
-/* ==========================================================================
-   KHAN-Aroma design tokens
+  --color-primary: #eeba2b;
+  --color-primary-content: #191f1c;
+  --color-secondary: #bc9c22;
+  --color-secondary-content: #ffffff;
+  --color-accent: #3e2f17;
+  --color-accent-content: #ffffff;
+  --color-neutral: #191f1c;
+  --color-neutral-content: #ffffff;
 
-   White-first: the page is white, the ink ramp supplies text, gold is the
-   brand accent, and the T'RASA pack tints drive the product-stage blooms.
-   Dark survives only in the footer.
+  --color-info: #1d6fa5;
+  --color-info-content: #ffffff;
+  --color-success: #33a833;
+  --color-success-content: #ffffff;
+  --color-warning: #ffbd00;
+  --color-warning-content: #191f1c;
+  --color-error: #ef4624;
+  --color-error-content: #ffffff;
 
-   Fonts are self-hosted through @fontsource (the build environment cannot
-   reach Google Fonts). Two faces, few weights, font-display: swap.
-   ========================================================================== */
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.5rem;
+
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
 
 @theme {
-  /* Neutrals — near-black ink on white */
-  --color-ink-950: #14140f;
-  --color-ink-900: #1d1c17;
-  --color-ink-800: #2a2924;
-  --color-ink-700: #3d3b34;
-  --color-ink-600: #55534b;
-  --color-ink-500: #6f6c63;
-  --color-ink-400: #8a877e;
-  --color-ink-300: #b3afa5;
-  --color-ink-200: #d6d2c8;
-  --color-ink-100: #ebe7de;
+  --font-sans: 'Montserrat Variable', 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Montserrat Variable', 'Montserrat', ui-sans-serif, system-ui, sans-serif;
 
-  /* Surfaces — hairline rules are a signature element on white */
-  --color-surface: #ffffff;
-  --color-canvas: #faf8f5;
-  --color-line: #e8e3d9;
-  --color-cream-50: #fffdf9;
-  --color-cream-100: #f6f2ea;
+  --color-gold-50: #fffbef;
+  --color-gold-100: #fdf3d6;
+  --color-gold-200: #fae6ac;
+  --color-gold-300: #f5d472;
+  --color-gold-400: #f0c342;
+  --color-gold-500: #eeba2b;
+  --color-gold-600: #bc9c22;
+  --color-gold-700: #8f761a;
+  --color-gold-800: #6a5716;
+  --color-gold-900: #3e2f17;
 
-  /* Brand gold from the KHAN mark */
-  --color-gold-300: #f0dc9f;
-  --color-gold-400: #e2c063;
-  --color-gold-500: #d4a32a;
-  --color-gold-600: #b0851b;
-  /* Gold that is legible as text on white (>= 4.5:1) */
-  --color-gold-700: #8a6410;
+  --color-ink: #191f1c;
+  --color-ink-soft: #5f5f5f;
+  --color-hairline: #eaeaea;
+  --color-tint: #fdf6e3;
 
-  /* T'RASA flavour tints: blooms behind the packs and the active tab rule */
-  --color-cocoa: #4a2c1a;
-  --color-matcha: #2f6b3c;
-  --color-lemon: #8fb339;
-  --color-lemongrass: #1f5e3a;
-  --color-lychee: #9e1b22;
-  --color-mango: #e8912b;
-
-  /* Type */
-  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Roboto, sans-serif;
-  --font-display: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
-
-  --text-hero: clamp(2.25rem, 1.35rem + 3.8vw, 4.25rem);
-  --text-hero--line-height: 1.02;
-  --text-hero--letter-spacing: -0.025em;
-  --text-ghost: clamp(3rem, 1rem + 12vw, 9.5rem);
-  --text-ghost--line-height: 0.9;
-  --text-ghost--letter-spacing: -0.04em;
-  --text-tab: 0.6875rem;
-  --text-tab--letter-spacing: 0.16em;
-
-  --radius-card: 1rem;
-  --radius-pill: 999px;
-
-  --shadow-lift: 0 24px 60px -32px rgb(20 20 15 / 0.28);
-  /* Contact shadow for the cut-out packs standing on the shelf */
-  --shadow-pack: 0 26px 28px -20px rgb(20 20 15 / 0.38);
-
-  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --shadow-soft: 0 4px 20px rgb(0 0 0 / 0.04);
+  --shadow-lift: 0 8px 32px rgb(0 0 0 / 0.08);
 }
 
 @layer base {
   html {
-    -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    /* Hero panel anchors sit under the sticky header */
-    scroll-padding-top: 5rem;
-    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--color-surface);
-    color: var(--color-ink-950);
     font-family: var(--font-sans);
-    text-rendering: optimizeLegibility;
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+    font-size: 1rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    @apply bg-background text-foreground;
+    text-rendering: optimizeLegibility;
   }
 
-  ::selection {
-    background-color: var(--color-gold-300);
-    color: var(--color-ink-950);
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
   }
 
-  :where(img, picture, video) {
-    display: block;
-    max-width: 100%;
+  p {
+    text-wrap: pretty;
   }
 
   :focus-visible {
     outline: 2px solid var(--color-gold-600);
-    outline-offset: 2px;
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 
-  /* Respect the user's motion preference everywhere, including the deck snap. */
+  ::selection {
+    background-color: var(--color-gold-200);
+    color: var(--color-ink);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -131,206 +126,294 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
+    }
+  }
+}
+
+
+/* ---------------------------------------------------------------------------
+ * Layout primitives measured from the reference site
+ * ------------------------------------------------------------------------- */
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1232px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  /* Sections in the reference are separated by margins, not padding (80px / 40px). */
+  .section {
+    margin-top: 2.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .section {
+      margin-top: 5rem;
     }
   }
 
-  * {
-    @apply border-border outline-ring/50;
+  .section-tight {
+    margin-top: 1.5rem;
+  }
+
+  .hairline {
+    border: 1px solid var(--color-hairline);
+  }
+
+  /* Section headings */
+  .heading-section {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  @media (min-width: 768px) {
+    .heading-section {
+      font-size: 2rem;
+      line-height: 1.5;
+    }
+  }
+
+  .body-copy {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-ink-soft);
+  }
+
+  /* Reference "Read More →" link */
+  .link-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    transition: color 0.2s ease;
+  }
+
+  .link-more:hover {
+    color: var(--color-gold-700);
+  }
+
+  /* Reference dark CTA ("LEARN MORE →") */
+  .btn-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--color-ink);
+    color: #fff;
+    border-radius: 0.5rem;
+    padding: 0.875rem 1.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn-dark:hover {
+    background-color: #000;
+  }
+
+  /* Product tile label under the image box (11px uppercase, reference) */
+  .tile-label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-gold-700);
+  }
+
+  .eyebrow-inverse {
+    color: var(--color-gold-300);
+  }
+
+  /* Reference product image box: white/light grey, hairline border */
+  .image-box {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--color-hairline);
+    border-radius: 0.5rem;
+    background-color: #fff;
   }
 }
 
-/* ==========================================================================
-   Carousel rails
-
-   Shared by the two rails on the home page: the market router in the hero and
-   the pack shelf under it. Both are driven by src/lib/carousel.ts, which is why
-   these hooks live here rather than in either component. Unlayered on purpose:
-   they have to override Tailwind's snap and transform utilities.
-   ========================================================================== */
-
-/* A rail is grabbable with a mouse — but only once JavaScript can drag it, so
-   the cursor never promises something a no-JS page cannot do. The controller
-   only ever drags a mouse: touch and pen keep the browser's own inertia, which
-   is better than ours. The two cursors are 32 px drawings with a white halo, so
-   they read over the pale page and over dark photography alike; the keywords
-   after them are the fallback. See public/cursors/CREDITS.md. */
-[data-enhanced] [data-rail] {
-  cursor: url("/cursors/scroll-horizontal.svg") 16 16, grab;
-}
-
-/* While a drag is in flight the snap must not fight the pointer, and neither
-   must the smooth-scrolling we ask for when a slide changes. The attribute
-   stays set through the settle that follows the release, which is the only way
-   that glide can be seen at all — see `moveTo` in src/lib/carousel.ts. */
-[data-rail][data-dragging] {
-  cursor: url("/cursors/scroll-horizontal-active.svg") 16 16, grabbing;
-  scroll-snap-type: none;
-  scroll-behavior: auto;
-  user-select: none;
-}
-
-/* The ring around a rail's pause control, written once a frame by the
-   controller as a single 0 → 1 custom property on the button. `pathLength="1"`
-   on the progress circle makes its dash length equal that number, so no
-   arithmetic is needed here — `stroke-dashoffset: calc(…)` is avoided on
-   purpose, as some engines still handle it badly. Without JavaScript, or while
-   paused, `--progress` is unset: the arc is empty and the track alone reads as
-   the button's border. */
-[data-carousel-ring] [data-ring-track],
-[data-carousel-ring] [data-ring-fill] {
-  fill: none;
-  stroke-width: 1.5;
-}
-
-[data-carousel-ring] [data-ring-track] {
-  stroke: var(--color-line);
-}
-
-[data-carousel-ring] [data-ring-fill] {
-  stroke: var(--color-gold-500);
-  stroke-linecap: round;
-  stroke-dasharray: var(--progress, 0) 1;
-}
-
-[data-carousel-pause]:hover [data-ring-track],
-[data-carousel-pause]:focus-visible [data-ring-track] {
-  stroke: var(--color-ink-950);
-}
-
-@theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: 'Geist Variable', sans-serif;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
-
-/* shadcn / Fulldev tokens, mapped onto the brand palette.
-   Fulldev's components are written against these names (`bg-background`,
-   `text-foreground`, `border-border`, `ring-ring`), so pointing them at the
-   KHAN-Aroma tokens is what stops the navigation menu and marquee rendering as
-   stock shadcn. Everything here references the `@theme` values above, so the
-   palette still has exactly one source. */
-:root {
-  --background: var(--color-surface);
-  --foreground: var(--color-ink-950);
-  --card: var(--color-surface);
-  --card-foreground: var(--color-ink-950);
-  --popover: var(--color-surface);
-  --popover-foreground: var(--color-ink-950);
-  --primary: var(--color-ink-950);
-  --primary-foreground: var(--color-surface);
-  --secondary: var(--color-canvas);
-  --secondary-foreground: var(--color-ink-950);
-  --muted: var(--color-canvas);
-  --muted-foreground: var(--color-ink-600);
-  --accent: var(--color-canvas);
-  --accent-foreground: var(--color-ink-950);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: var(--color-line);
-  --input: var(--color-line);
-  --ring: var(--color-gold-600);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  /* Matches `--radius-card`, so Fulldev corners agree with the brand's. */
-  --radius: 1rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
-/* ==========================================================================
-   Fulldev marquee
-
-   The marquee component references `animation: marquee …` from a Tailwind
-   arbitrary property, while its own `@keyframes marquee` lives in a scoped
-   <style> block that Astro renames. The two names would never meet, so the
-   keyframes are pinned globally here instead.
-   ========================================================================== */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
+/* Markdown rendered through <Content /> */
+@layer components {
+  .prose-khan {
+    color: var(--color-ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.75;
   }
 
-  to {
-    transform: translateX(-100%);
+  .prose-khan > * + * {
+    margin-top: 1.1em;
+  }
+
+  .prose-khan h2 {
+    margin-top: 2em;
+    font-size: 1.375rem;
+    color: var(--color-ink);
+  }
+
+  .prose-khan h3 {
+    margin-top: 1.6em;
+    font-size: 1.0625rem;
+    color: var(--color-ink);
+  }
+
+  .prose-khan strong {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+
+  .prose-khan a {
+    color: var(--color-gold-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose-khan ul,
+  .prose-khan ol {
+    padding-left: 1.15rem;
+  }
+
+  .prose-khan ul {
+    list-style: disc;
+  }
+
+  .prose-khan ol {
+    list-style: decimal;
+  }
+
+  .prose-khan li + li {
+    margin-top: 0.35em;
+  }
+
+  .prose-khan li::marker {
+    color: var(--color-gold-600);
+  }
+
+  .prose-khan blockquote {
+    border-left: 3px solid var(--color-gold-500);
+    padding-left: 1rem;
+    font-style: italic;
+    color: var(--color-ink);
+  }
+
+  .prose-khan img {
+    border-radius: 0.5rem;
+  }
+
+  .prose-khan hr {
+    border-color: var(--color-hairline);
+    margin-block: 2em;
+  }
+}
+
+@layer components {
+  /* Circular autoplay countdown around the carousel play/pause button. */
+  [data-carousel-progress] [data-progress-ring] {
+    transition:
+      opacity 160ms ease,
+      stroke 160ms ease;
+  }
+
+  [data-carousel-progress][data-state='waiting'] [data-progress-ring] {
+    opacity: 0.45;
+  }
+
+  [data-carousel-progress][data-state='paused'] [data-progress-ring] {
+    opacity: 0.3;
+  }
+
+  [data-carousel-progress][data-state='paused'] svg {
+    opacity: 0.65;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Animated details-based dropdowns (header mega menu + language switcher)
+ *
+ * Intentionally unlayered: daisyUI 5 emits `.dropdown .dropdown-content` inside
+ * `@layer utilities → daisyui.*`, and layer order outranks selector specificity.
+ * The same rules inside `@layer components` lose silently, which is what used to
+ * translate the panel on hover-out and cut its fade short. Do not move this block
+ * into a layer.
+ * ------------------------------------------------------------------------- */
+
+/* The details box has an 8px line box below the summary. Subtract it so the
+   panel touches the trigger and the pointer never crosses a dead gap. */
+[data-hover-dropdown] > .dropdown-content {
+  top: calc(100% - 0.5rem);
+  margin-block-start: 0;
+  transform-origin: top;
+}
+
+/* daisyUI's discrete display transition can briefly re-show a closed details
+   panel. The controller closes `details` only after the exit animation, so
+   the closed state must stay completely hidden. */
+[data-hover-dropdown]:not([open]) > .dropdown-content {
+  display: none !important;
+  opacity: 0 !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* One transition drives both directions. The values below are the open state;
+     the exit is the transition back to the `closing` values. */
+  [data-hover-dropdown] > .dropdown-content {
+    transition:
+      opacity 140ms ease,
+      translate 140ms ease,
+      scale 140ms ease;
+  }
+
+  [data-hover-dropdown][open] > .dropdown-content {
+    opacity: 1;
+    translate: 0 0;
+    /* Resets daisyUI's `@starting-style { scale: 0.95 }`. */
+    scale: 1;
+    /* Stops daisyUI's `.2s dropdown` keyframe so it cannot override the exit
+       transition when the pointer leaves mid-open. */
+    animation: none;
+  }
+
+  /* Before-values for the open transition only. Re-entering while the panel is
+     closing reverses that transition instead of restarting an animation from
+     opacity 0, which removed the blink on rapid hover on/off. */
+  @starting-style {
+    [data-hover-dropdown][open] > .dropdown-content {
+      opacity: 0;
+      translate: 0 -6px;
+      scale: 0.985;
+    }
+  }
+
+  [data-hover-dropdown][data-dropdown-state='closing'] > .dropdown-content {
+    opacity: 0;
+    translate: 0 -4px;
+    scale: 0.985;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  /* Kept as a no-op so legacy markup never hides content. */
+  .reveal {
+    opacity: 1;
   }
 }

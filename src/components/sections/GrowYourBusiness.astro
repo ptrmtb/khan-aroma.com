@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '@/components/ui/Icon.astro';
+import { type Locale, localeHref } from '@/i18n';
+import type { HomePage } from '@/lib/content';
+
+interface Props {
+  locale: Locale;
+  data: HomePage['data']['businessCta'];
+}
+
+const { locale, data } = Astro.props;
+---
+
+<section class="section">
+  <div class="relative">
+    <Image
+      src={data.image}
+      alt={data.imageAlt || data.title}
+      widths={[640, 1024, 1600, 1920]}
+      sizes="100vw"
+      class="h-[240px] w-full object-cover md:h-[460px]"
+      loading="lazy"
+    />
+
+    <div class="container-page relative">
+      <div class="mx-auto -mt-20 flex max-w-[726px] flex-col items-center gap-3 rounded-[0.5rem] bg-white px-6 py-7 text-center shadow-soft md:-mt-32 md:px-8 md:py-8">
+        <h2 class="heading-section">{data.title}</h2>
+        <p class="body-copy max-w-[54ch]">{data.description}</p>
+        <a href={localeHref(locale, data.cta.href)} class="btn-dark mt-2">
+          {data.cta.label}
+          <Icon name="arrow-right" size={13} strokeWidth={2.4} />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

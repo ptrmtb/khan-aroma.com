@@ -1,119 +1,143 @@
 ---
-import type { SiteContent } from "../../content/schemas";
-import { ui } from "../../i18n/ui";
-import type { Locale } from "../../lib/i18n";
+import { Image } from 'astro:assets';
+import logo from '@/assets/brand/khan-logo.png';
+import Icon from '@/components/ui/Icon.astro';
+import { type Locale, localeHref } from '@/i18n';
+import {
+  getLegalPages,
+  getSiteCopy,
+  getSiteSettings,
+  socialIcon,
+  telLink,
+  whatsappLink,
+} from '@/lib/content';
 
 interface Props {
   locale: Locale;
-  site: SiteContent;
 }
 
-const { locale, site } = Astro.props;
-const strings = ui[locale];
+const { locale } = Astro.props;
+
+const [settings, legalPages, copy] = await Promise.all([
+  getSiteSettings(locale),
+  getLegalPages(locale),
+  getSiteCopy(locale),
+]);
+
 const year = new Date().getFullYear();
-/** The same items as the header, so every route has a crawlable link here. */
-const nav = site.nav[locale];
+const homeUrl = localeHref(locale);
+
+const navLinks = copy.nav.map((item) => ({
+  label: item.label,
+  href: localeHref(locale, item.href),
+}));
+
+const legalLinks = [
+  ...legalPages.map((page) => ({
+    label: page.data.title,
+    href: localeHref(locale, `/${page.data.slug}/`),
+  })),
+  { label: copy.footer.credits, href: localeHref(locale, '/credits/') },
+];
 ---
 
-<footer class="bg-ink-950 text-ink-200">
-  <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-4">
-    <div>
-      <p class="text-lg font-semibold tracking-tight text-cream-50">
-        {site.brand.legalName}
-      </p>
-      <p class="mt-3 max-w-xs text-sm leading-relaxed text-ink-300">
-        {site.brand.tagline}
-      </p>
-    </div>
-
-    <div>
-      <h2
-        class="text-xs font-semibold tracking-[0.22em] text-gold-400 uppercase"
-      >
-        {strings.footerExplore}
-      </h2>
-      <ul class="mt-4 space-y-2 text-sm">
-        {
-          nav.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                class="transition-colors duration-200 hover:text-cream-50"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-
-    <div>
-      <h2
-        class="text-xs font-semibold tracking-[0.22em] text-gold-400 uppercase"
-      >
-        {strings.footerContact}
-      </h2>
-      <address class="mt-4 space-y-3 text-sm not-italic">
-        <p class="text-ink-300">{site.contact.address}</p>
-        <p>
+<footer class="mt-20 rounded-t-3xl bg-neutral text-neutral-content">
+  <div class="container-page footer gap-x-8 gap-y-10 py-12 sm:footer-horizontal sm:py-16">
+    <aside class="max-w-xs">
+      <a href={homeUrl} class="inline-flex" aria-label={settings.data.brandName}>
+        <Image
+          src={logo}
+          alt={settings.data.brandName}
+          widths={[150, 220, 300]}
+          sizes="160px"
+          class="h-12 w-auto rounded-box bg-base-100 p-2"
+          loading="lazy"
+        />
+      </a>
+      <p class="font-display text-lg font-semibold">{settings.data.tagline}</p>
+      <p class="text-sm leading-relaxed text-neutral-content/60">{settings.data.footerNote}</p>
+      <div class="flex gap-1">
+        {settings.data.socials.map((social) => (
           <a
-            href={`mailto:${site.contact.email}`}
-            class="transition-colors duration-200 hover:text-cream-50"
+            href={social.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-circle btn-ghost btn-sm"
+            aria-label={social.platform}
           >
-            {site.contact.email}
+            <Icon name={socialIcon(social.platform)} size={16} />
           </a>
-        </p>
-        <p class="text-ink-300">
-          {site.contact.whatsapp.general.display}
-          {
-            site.contact.openingHours && (
-              <span class="block text-ink-400">
-                {site.contact.openingHours}
-              </span>
-            )
-          }
-        </p>
+        ))}
+      </div>
+    </aside>
+
+    <nav>
+      <h6 class="footer-title text-gold-300 opacity-100">{copy.footer.explore}</h6>
+      {navLinks.map((link) => (
+        <a href={link.href} class="link link-hover text-sm text-neutral-content/70 hover:text-neutral-content">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <nav>
+      <h6 class="footer-title text-gold-300 opacity-100">{copy.footer.contactHeading}</h6>
+      <a
+        href={telLink(settings.data.phone)}
+        class="link link-hover flex items-center gap-2 text-sm text-neutral-content/70 hover:text-neutral-content"
+      >
+        <Icon name="phone" size={15} class="text-gold-400" />
+        {settings.data.phone}
+      </a>
+      <a
+        href={whatsappLink(settings.data.whatsapp)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="link link-hover flex items-center gap-2 text-sm text-neutral-content/70 hover:text-neutral-content"
+      >
+        <Icon name="whatsapp" size={15} class="text-gold-400" />
+        WhatsApp
+      </a>
+      <a
+        href={`mailto:${settings.data.email}`}
+        class="link link-hover flex items-center gap-2 text-sm text-neutral-content/70 hover:text-neutral-content"
+      >
+        <Icon name="mail" size={15} class="text-gold-400" />
+        {settings.data.email}
+      </a>
+      <address class="mt-1 max-w-xs text-sm leading-relaxed text-neutral-content/60 not-italic">
+        {settings.data.address}
       </address>
-    </div>
+    </nav>
 
     <div>
-      <h2
-        class="text-xs font-semibold tracking-[0.22em] text-gold-400 uppercase"
+      <h6 class="footer-title text-gold-300 opacity-100">{copy.footer.legal}</h6>
+      {legalLinks.map((link) => (
+        <a href={link.href} class="link link-hover text-sm text-neutral-content/70 hover:text-neutral-content">
+          {link.label}
+        </a>
+      ))}
+
+      <h6 class="footer-title mt-5 text-gold-300 opacity-100">{copy.footer.location}</h6>
+      <p class="max-w-xs text-sm leading-relaxed text-neutral-content/60">{settings.data.hours}</p>
+      <a
+        href={settings.data.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-ghost btn-sm mt-2 w-fit border border-neutral-content/20 text-neutral-content"
       >
-        {strings.footerFollow}
-      </h2>
-      <ul class="mt-4 space-y-2 text-sm">
-        <li>
-          <a
-            href={site.social.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="transition-colors duration-200 hover:text-cream-50"
-          >
-            Instagram
-          </a>
-        </li>
-        <li>
-          <a
-            href={site.social.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="transition-colors duration-200 hover:text-cream-50"
-          >
-            LinkedIn
-          </a>
-        </li>
-      </ul>
+        {copy.footer.openMaps}
+        <Icon name="arrow-up-right" size={13} />
+      </a>
     </div>
   </div>
 
-  <div class="border-t border-white/10">
-    <div
-      class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between sm:px-8"
-    >
-      <p>© {year} {site.brand.legalName}. {strings.footerLegal}</p>
-      <p>{site.brand.trasaName}</p>
+  <div class="border-t border-neutral-content/15">
+    <div class="container-page flex flex-col gap-2 py-5 text-xs text-neutral-content/50 sm:flex-row sm:items-center sm:justify-between">
+      <span>© {year} {settings.data.brandName} — {settings.data.tagline}</span>
+      <a href={localeHref(locale, '/credits/')} class="link link-hover hover:text-neutral-content/80">
+        {copy.footer.credits}
+      </a>
     </div>
   </div>
 </footer>

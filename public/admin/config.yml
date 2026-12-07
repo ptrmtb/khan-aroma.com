@@ -1,0 +1,902 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# ---------------------------------------------------------------------------
+# Sveltia CMS configuration — KHAN-Aroma
+#
+# The content model mirrors src/content.config.ts.
+#
+# Media is always *entry-relative* (media_folder: '' + public_folder: ''), so the
+# value stored by the CMS is a bare filename next to the entry:
+#   • folder collections + clients → inside the entry bundle
+#   • singletons                   → src/content/settings/
+# Astro's image() helper resolves that path relative to the entry file and
+# optimises every upload at build time.
+# ---------------------------------------------------------------------------
+
+backend:
+  name: github
+  repo: ptrmtb/khan-aroma.com
+  branch: main
+  # OAuth helper deployed to Cloudflare Workers — see README “CMS authentication”.
+  # Remove base_url when hosting on Netlify.
+  base_url: https://sveltia-cms-auth.example.workers.dev
+
+# Local editing: Sveltia ignores `local_backend` and needs no proxy server.
+# With the dev server running, open http://localhost:4321/admin/index.html in a
+# Chromium-based browser and choose “Work with Local Repository”. See README.
+
+site_url: https://khan-aroma.example.com
+display_url: https://khan-aroma.example.com
+
+media_folder: ""
+public_folder: ""
+
+media_libraries:
+  default:
+    config:
+      # 5 MB ceiling; uploads are converted to WebP as a safety net. Astro still
+      # re-encodes to AVIF/WebP for responsive srcsets at build time.
+      max_file_size: 5242880
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2048
+        svg:
+          optimize: true
+
+# Astro's Zod `.optional()` only accepts missing keys, never empty values.
+output:
+  omit_empty_optional_fields: true
+
+i18n:
+  structure: multiple_files
+  locales: [id, en]
+  default_locale: id
+
+singletons:
+  - name: site
+    label: Site Settings
+    icon: settings
+    file: src/content/settings/site.{{locale}}.json
+    media_folder: ""
+    public_folder: ""
+    i18n:
+      omit_default_locale_from_file_path: false
+    fields:
+      - {
+          name: locale,
+          label: Locale,
+          widget: hidden,
+          default: "{{locale}}",
+          i18n: duplicate,
+        }
+      - { name: brandName, label: Brand name }
+      - { name: tagline, label: Tagline }
+      - { name: description, label: Meta description, widget: text }
+      - { name: phone, label: Phone number }
+      - {
+          name: whatsapp,
+          label: WhatsApp number (digits only),
+          hint: "Example: 6281128013122",
+        }
+      - { name: email, label: Email }
+      - { name: address, label: Address, widget: text }
+      - { name: hours, label: Opening hours }
+      - { name: mapsUrl, label: Google Maps URL, required: false }
+      - name: socials
+        label: Social profiles
+        widget: list
+        required: false
+        fields:
+          - name: platform
+            label: Platform
+            widget: select
+            options: [instagram, tiktok, facebook, youtube, linkedin]
+          - { name: url, label: URL }
+      - { name: footerNote, label: Footer note, widget: text, required: false }
+      - name: nav
+        label: Main navigation
+        widget: list
+        summary: "{{fields.label}}"
+        fields:
+          - { name: label, label: Label, i18n: true }
+          - {
+              name: href,
+              label: Path,
+              i18n: duplicate,
+              hint: "Internal path starting with a slash, e.g. /products/",
+            }
+
+  - name: home
+    label: Home Page
+    icon: home
+    file: src/content/settings/home.{{locale}}.json
+    media_folder: ""
+    public_folder: ""
+    i18n:
+      omit_default_locale_from_file_path: false
+    fields:
+      - {
+          name: locale,
+          label: Locale,
+          widget: hidden,
+          default: "{{locale}}",
+          i18n: duplicate,
+        }
+      - name: slides
+        label: Banner carousel
+        widget: list
+        summary: "{{fields.title}}"
+        fields:
+          - { name: image, label: Image (5:2 crop), widget: image }
+          - { name: imageAlt, label: Image alt text }
+          - { name: title, label: Headline }
+          - {
+              name: subtitle,
+              label: Sub-headline,
+              widget: text,
+              required: false,
+            }
+          - name: cta
+            label: Button
+            widget: object
+            fields:
+              - { name: label, label: Label }
+              - { name: href, label: Link }
+      - name: story
+        label: Our Story
+        widget: object
+        fields:
+          - { name: title, label: Title }
+          - {
+              name: paragraphs,
+              label: Paragraphs,
+              widget: list,
+              field: { name: paragraph, label: Paragraph, widget: text },
+            }
+          - { name: image, label: Image (1:1 crop), widget: image }
+          - { name: imageAlt, label: Image alt text }
+          - {
+              name: imageBack,
+              label: Back image (1:1 crop),
+              widget: image,
+              required: false,
+            }
+          - { name: imageBackAlt, label: Back image alt text, required: false }
+          - name: certifications
+            label: Certification logos
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name }
+              - { name: logo, label: Logo, widget: image, required: false }
+          - name: cta
+            label: Read more link
+            widget: object
+            fields:
+              - { name: label, label: Label }
+              - { name: href, label: Link }
+      - name: businessCta
+        label: Grow-your-business band
+        widget: object
+        fields:
+          - { name: title, label: Title }
+          - { name: description, label: Description, widget: text }
+          - { name: image, label: Background image (wide crop), widget: image }
+          - { name: imageAlt, label: Image alt text }
+          - name: cta
+            label: Button
+            widget: object
+            fields:
+              - { name: label, label: Label }
+              - { name: href, label: Link }
+      - name: promos
+        label: Three promo cards
+        widget: list
+        summary: "{{fields.title}}"
+        fields:
+          - { name: title, label: Title }
+          - {
+              name: description,
+              label: Description,
+              widget: text,
+              required: false,
+            }
+          - { name: image, label: Image (1:1 crop), widget: image }
+          - { name: href, label: Link }
+      - name: stats
+        label: Statistics band
+        widget: list
+        required: false
+        fields:
+          - { name: value, label: Value }
+          - { name: label, label: Label }
+      - name: headings
+        label: Section headings
+        widget: object
+        fields:
+          - { name: clients, label: Clients section, i18n: true }
+
+  - name: about
+    label: About Page
+    icon: info
+    file: src/content/settings/about.{{locale}}.json
+    media_folder: ""
+    public_folder: ""
+    i18n:
+      omit_default_locale_from_file_path: false
+    fields:
+      - {
+          name: locale,
+          label: Locale,
+          widget: hidden,
+          default: "{{locale}}",
+          i18n: duplicate,
+        }
+      - name: hero
+        label: Hero
+        widget: object
+        fields:
+          - { name: eyebrow, label: Eyebrow }
+          - { name: title, label: Title }
+          - { name: description, label: Description, widget: text }
+          - { name: image, label: Image, widget: image }
+          - { name: imageAlt, label: Image alt text }
+      - name: story
+        label: Story
+        widget: object
+        fields:
+          - { name: title, label: Title }
+          - name: paragraphs
+            label: Paragraphs
+            widget: list
+            field: { name: paragraph, label: Paragraph, widget: text }
+          - { name: image, label: Image, widget: image }
+          - { name: imageAlt, label: Image alt text }
+      - name: milestones
+        label: Milestones
+        widget: list
+        fields:
+          - { name: year, label: Year }
+          - { name: title, label: Title }
+          - { name: description, label: Description, widget: text }
+      - name: values
+        label: Values
+        widget: list
+        fields:
+          - { name: title, label: Title }
+          - { name: description, label: Description, widget: text }
+      - name: whyUs
+        label: Why us
+        widget: list
+        fields:
+          - { name: title, label: Title }
+          - { name: description, label: Description, widget: text }
+      - name: certifications
+        label: Certifications
+        widget: list
+        fields:
+          - { name: name, label: Name }
+          - { name: description, label: Description, required: false }
+      - name: gallery
+        label: Gallery
+        widget: list
+        required: false
+        field: { name: image, label: Image, widget: image }
+      - name: cta
+        label: Call to action
+        widget: object
+        fields:
+          - { name: title, label: Title }
+          - { name: description, label: Description, widget: text }
+          - name: primaryCta
+            label: Primary button
+            widget: object
+            fields:
+              - { name: label, label: Label }
+              - { name: href, label: Link }
+          - name: secondaryCta
+            label: Secondary button
+            widget: object
+            fields:
+              - { name: label, label: Label }
+              - { name: href, label: Link }
+
+  - name: business
+    label: Partnership Page
+    icon: handshake
+    file: src/content/settings/business.{{locale}}.json
+    media_folder: ""
+    public_folder: ""
+    i18n:
+      omit_default_locale_from_file_path: false
+    fields:
+      - {
+          name: locale,
+          label: Locale,
+          widget: hidden,
+          default: "{{locale}}",
+          i18n: duplicate,
+        }
+      - name: hero
+        label: Hero
+        widget: object
+        fields:
+          - { name: eyebrow, label: Eyebrow }
+          - { name: title, label: Title }
+          - { name: description, label: Description, widget: text }
+          - { name: image, label: Image, widget: image }
+          - { name: imageAlt, label: Image alt text }
+          - name: primaryCta
+            label: Primary button
+            widget: object
+            fields:
+              - { name: label, label: Label }
+              - { name: href, label: Link }
+      - name: models
+        label: Partnership models
+        widget: list
+        fields:
+          - { name: title, label: Title }
+          - { name: description, label: Description, widget: text }
+          - { name: features, label: Features, widget: list, required: false }
+      - name: process
+        label: Process steps
+        widget: list
+        fields:
+          - { name: title, label: Title }
+          - { name: description, label: Description, widget: text }
+      - name: specialties
+        label: Support services
+        widget: list
+        fields:
+          - { name: title, label: Title }
+          - { name: description, label: Description, widget: text }
+      - name: cta
+        label: Call to action
+        widget: object
+        fields:
+          - { name: title, label: Title }
+          - { name: description, label: Description, widget: text }
+          - name: primaryCta
+            label: Primary button
+            widget: object
+            fields:
+              - { name: label, label: Label }
+              - { name: href, label: Link }
+          - name: secondaryCta
+            label: Secondary button
+            widget: object
+            fields:
+              - { name: label, label: Label }
+              - { name: href, label: Link }
+
+  - name: contact
+    label: Contact Page
+    icon: contact_page
+    file: src/content/settings/contact.{{locale}}.json
+    media_folder: ""
+    public_folder: ""
+    i18n:
+      omit_default_locale_from_file_path: false
+    fields:
+      - {
+          name: locale,
+          label: Locale,
+          widget: hidden,
+          default: "{{locale}}",
+          i18n: duplicate,
+        }
+      - name: hero
+        label: Hero
+        widget: object
+        fields:
+          - { name: eyebrow, label: Eyebrow }
+          - { name: title, label: Title }
+          - { name: description, label: Description, widget: text }
+          - { name: image, label: Image, widget: image }
+          - { name: imageAlt, label: Image alt text }
+      - name: channels
+        label: Contact channels
+        widget: list
+        required: false
+        fields:
+          - { name: label, label: Label }
+          - { name: phone, label: Phone }
+      - name: offices
+        label: Offices
+        widget: list
+        required: false
+        fields:
+          - { name: name, label: Name }
+          - { name: address, label: Address, widget: text }
+          - { name: phone, label: Phone, required: false }
+          - { name: mapsUrl, label: Google Maps URL, required: false }
+      - { name: formNote, label: Form note, widget: text, required: false }
+
+collections:
+  - name: departments
+    label: Departments
+    label_singular: Department
+    icon: factory
+    folder: src/content/departments
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
+    create: true
+    i18n: true
+    sortable_fields: [order, title]
+    summary: "{{title}} · {{locale}}"
+    fields:
+      - { name: locale, label: Locale, widget: hidden, default: "{{locale}}", i18n: duplicate }
+      - { name: slug, label: Slug, widget: hidden, default: "{{slug}}", i18n: duplicate }
+      - { name: title, label: Title, i18n: true }
+      - { name: description, label: Description, widget: text, i18n: true }
+      - { name: cover, label: Cover image, widget: image, i18n: duplicate }
+      - { name: coverAlt, label: Cover alt text, i18n: true }
+      - { name: order, label: Sort order, widget: number, value_type: int, default: 0, i18n: duplicate }
+
+  - name: products
+    label: Products
+    label_singular: Product
+    icon: inventory_2
+    folder: src/content/products
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
+    create: true
+    i18n: true
+    sortable_fields: [order, title]
+    summary: "{{title}} · {{locale}}"
+    view_groups:
+      - { label: Category, field: category }
+    fields:
+      - {
+          name: locale,
+          label: Locale,
+          widget: hidden,
+          default: "{{locale}}",
+          i18n: duplicate,
+        }
+      - {
+          name: slug,
+          label: Slug,
+          widget: hidden,
+          default: "{{slug}}",
+          i18n: duplicate,
+        }
+      - { name: title, label: Title, i18n: true }
+      - name: category
+        label: Category
+        widget: relation
+        collection: categories
+        value_field: slug
+        display_fields: [title]
+        search_fields: [title]
+        i18n: duplicate
+        hint: "Choose the category. The department is derived from the category."
+      - { name: excerpt, label: Short description, widget: text, i18n: true }
+      - { name: cover, label: Cover image, widget: image, i18n: duplicate }
+      - { name: coverAlt, label: Cover alt text, i18n: true }
+      - name: gallery
+        label: Gallery
+        widget: list
+        required: false
+        i18n: duplicate
+        field: { name: image, label: Image, widget: image }
+      - {
+          name: highlights,
+          label: Highlights,
+          widget: list,
+          required: false,
+          i18n: true,
+        }
+      - name: specs
+        label: Specifications
+        widget: list
+        required: false
+        i18n: true
+        fields:
+          - { name: label, label: Label }
+          - { name: value, label: Value }
+      - {
+          name: applications,
+          label: Serving suggestions,
+          widget: list,
+          required: false,
+          i18n: true,
+        }
+      - {
+          name: composition,
+          label: Composition,
+          widget: list,
+          required: false,
+          i18n: true,
+          hint: "One ingredient per item; shown as a comma-separated sentence.",
+        }
+      - {
+          name: featured,
+          label: Best seller,
+          widget: boolean,
+          default: false,
+          i18n: duplicate,
+        }
+      - {
+          name: order,
+          label: Sort order,
+          widget: number,
+          value_type: int,
+          default: 0,
+          i18n: duplicate,
+        }
+      - {
+          name: body,
+          label: Description,
+          widget: markdown,
+          required: false,
+          i18n: true,
+        }
+
+  - name: categories
+    label: Product Categories
+    label_singular: Category
+    icon: category
+    folder: src/content/categories
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
+    create: true
+    i18n: true
+    summary: "{{title}} · {{locale}}"
+    view_groups:
+      - { label: Department, field: department }
+    fields:
+      - {
+          name: locale,
+          label: Locale,
+          widget: hidden,
+          default: "{{locale}}",
+          i18n: duplicate,
+        }
+      - {
+          name: slug,
+          label: Slug,
+          widget: hidden,
+          default: "{{slug}}",
+          i18n: duplicate,
+        }
+      - { name: title, label: Title, i18n: true }
+      - { name: description, label: Description, widget: text, i18n: true }
+      - { name: cover, label: Cover image, widget: image, i18n: duplicate }
+      - { name: coverAlt, label: Cover alt text, i18n: true }
+      - name: department
+        label: Department
+        widget: relation
+        collection: departments
+        value_field: slug
+        display_fields: [title]
+        search_fields: [title]
+        i18n: duplicate
+      - name: icon
+        label: Icon
+        widget: select
+        i18n: duplicate
+        options:
+          [
+            cup,
+            droplet,
+            leaf,
+            coffee,
+            layers,
+            truck,
+            box,
+            factory,
+            sparkles,
+            flask,
+          ]
+        default: sparkles
+      - {
+          name: order,
+          label: Sort order,
+          widget: number,
+          value_type: int,
+          default: 0,
+          i18n: duplicate,
+        }
+
+  - name: clients
+    label: Clients
+    label_singular: Client
+    icon: groups
+    folder: src/content/clients
+    path: "{{slug}}/index"
+    extension: json
+    format: json
+    # There is no `title` field: derive the folder slug from the client name.
+    identifier_field: name
+    media_folder: ""
+    public_folder: ""
+    create: true
+    i18n: true
+    sortable_fields: [order, name]
+    summary: "{{name}} · {{locale}}"
+    fields:
+      - {
+          name: locale,
+          label: Locale,
+          widget: hidden,
+          default: "{{locale}}",
+          i18n: duplicate,
+        }
+      - {
+          name: slug,
+          label: Slug,
+          widget: hidden,
+          default: "{{slug}}",
+          i18n: duplicate,
+        }
+      - { name: name, label: Client name, i18n: duplicate }
+      - name: logo
+        label: Logo
+        widget: image
+        required: false
+        i18n: duplicate
+        hint: "Optional — type the client name before uploading; the file is named <client-name>-logo."
+        media_libraries:
+          default:
+            config:
+              filename_template: "{{fields.name}}-logo"
+      - {
+          name: order,
+          label: Sort order,
+          widget: number,
+          value_type: int,
+          default: 0,
+          i18n: duplicate,
+        }
+
+  - name: recipes
+    label: Recipes
+    label_singular: Recipe
+    icon: local_cafe
+    folder: src/content/recipes
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
+    create: true
+    i18n: true
+    sortable_fields: [order, title]
+    summary: "{{title}} · {{locale}}"
+    fields:
+      - {
+          name: locale,
+          label: Locale,
+          widget: hidden,
+          default: "{{locale}}",
+          i18n: duplicate,
+        }
+      - {
+          name: slug,
+          label: Slug,
+          widget: hidden,
+          default: "{{slug}}",
+          i18n: duplicate,
+        }
+      - { name: title, label: Title, i18n: true }
+      - {
+          name: category,
+          label: Category,
+          hint: "Example: Coffee, Tea, Mocktail",
+          i18n: true,
+        }
+      - { name: excerpt, label: Short description, widget: text, i18n: true }
+      - { name: cover, label: Cover image, widget: image, i18n: duplicate }
+      - { name: coverAlt, label: Cover alt text, i18n: true }
+      - {
+          name: prepTime,
+          label: Prep time (minutes),
+          default: "5",
+          i18n: duplicate,
+        }
+      - { name: servings, label: Servings, default: "1", i18n: duplicate }
+      - name: difficulty
+        label: Difficulty
+        widget: select
+        options: [easy, medium, advanced]
+        default: easy
+        i18n: duplicate
+      - name: ingredients
+        label: Ingredients
+        widget: list
+        i18n: true
+        fields:
+          - { name: item, label: Ingredient }
+          - { name: amount, label: Amount, required: false }
+      - { name: steps, label: Method steps, widget: list, i18n: true }
+      - name: products
+        label: Products used
+        widget: relation
+        collection: products
+        multiple: true
+        required: false
+        value_field: slug
+        display_fields: [title]
+        search_fields: [title]
+        i18n: duplicate
+      - { name: tags, label: Tags, widget: list, required: false, i18n: true }
+      - {
+          name: featured,
+          label: Feature on home page,
+          widget: boolean,
+          default: false,
+          i18n: duplicate,
+        }
+      - {
+          name: order,
+          label: Sort order,
+          widget: number,
+          value_type: int,
+          default: 0,
+          i18n: duplicate,
+        }
+      - {
+          name: body,
+          label: Tips,
+          widget: markdown,
+          required: false,
+          i18n: true,
+        }
+
+  - name: articles
+    label: Articles
+    label_singular: Article
+    icon: article
+    folder: src/content/articles
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
+    create: true
+    i18n: true
+    sortable_fields: [pubDate, title]
+    summary: "{{title}} · {{locale}}"
+    fields:
+      - {
+          name: locale,
+          label: Locale,
+          widget: hidden,
+          default: "{{locale}}",
+          i18n: duplicate,
+        }
+      - {
+          name: slug,
+          label: Slug,
+          widget: hidden,
+          default: "{{slug}}",
+          i18n: duplicate,
+        }
+      - { name: title, label: Title, i18n: true }
+      - { name: excerpt, label: Short description, widget: text, i18n: true }
+      - { name: cover, label: Cover image, widget: image, i18n: duplicate }
+      - { name: coverAlt, label: Cover alt text, i18n: true }
+      - name: category
+        label: Category
+        widget: select
+        options: [news, tips, trends, business]
+        default: news
+        i18n: duplicate
+      - {
+          name: author,
+          label: Author,
+          default: "KHAN-Aroma Team",
+          i18n: duplicate,
+        }
+      - {
+          name: pubDate,
+          label: Publish date,
+          widget: datetime,
+          date_format: "YYYY-MM-DD",
+          time_format: false,
+          i18n: duplicate,
+        }
+      - {
+          name: updatedDate,
+          label: Updated date,
+          widget: datetime,
+          date_format: "YYYY-MM-DD",
+          time_format: false,
+          required: false,
+          i18n: duplicate,
+        }
+      - {
+          name: featured,
+          label: Featured,
+          widget: boolean,
+          default: false,
+          i18n: duplicate,
+        }
+      - { name: tags, label: Tags, widget: list, required: false, i18n: true }
+      - { name: body, label: Body, widget: markdown, i18n: true }
+
+  - name: pages
+    label: Legal Pages
+    icon: gavel
+    # Required at collection level so the {{locale}} placeholder in field
+    # defaults resolves (file-level i18n alone is not enough).
+    i18n: true
+    files:
+      - name: privacy-policy
+        label: Privacy Policy
+        file: src/content/pages/privacy-policy.{{locale}}.md
+        i18n:
+          omit_default_locale_from_file_path: false
+        fields:
+          - {
+              name: locale,
+              label: Locale,
+              widget: hidden,
+              default: "{{locale}}",
+              i18n: duplicate,
+            }
+          - {
+              name: slug,
+              label: Slug,
+              widget: hidden,
+              default: privacy-policy,
+              i18n: duplicate,
+            }
+          - { name: title, label: Title, i18n: true }
+          - {
+              name: description,
+              label: Short description,
+              widget: text,
+              i18n: true,
+            }
+          - {
+              name: updatedDate,
+              label: Last updated,
+              widget: datetime,
+              date_format: "YYYY-MM-DD",
+              time_format: false,
+              required: false,
+              i18n: duplicate,
+            }
+          - { name: body, label: Body, widget: markdown, i18n: true }
+      - name: terms
+        label: Terms & Conditions
+        file: src/content/pages/terms.{{locale}}.md
+        i18n:
+          omit_default_locale_from_file_path: false
+        fields:
+          - {
+              name: locale,
+              label: Locale,
+              widget: hidden,
+              default: "{{locale}}",
+              i18n: duplicate,
+            }
+          - {
+              name: slug,
+              label: Slug,
+              widget: hidden,
+              default: terms,
+              i18n: duplicate,
+            }
+          - { name: title, label: Title, i18n: true }
+          - {
+              name: description,
+              label: Short description,
+              widget: text,
+              i18n: true,
+            }
+          - {
+              name: updatedDate,
+              label: Last updated,
+              widget: datetime,
+              date_format: "YYYY-MM-DD",
+              time_format: false,
+              required: false,
+              i18n: duplicate,
+            }
+          - { name: body, label: Body, widget: markdown, i18n: true }

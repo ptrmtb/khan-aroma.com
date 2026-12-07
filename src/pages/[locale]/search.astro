@@ -1,0 +1,113 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import { locales, type Locale } from '@/i18n';
+import { getSiteCopy } from '@/lib/content';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const copy = await getSiteCopy(locale);
+---
+
+<BaseLayout locale={locale} title={copy.ui.search.title} description={copy.ui.search.description} noindex>
+  <PageHeader title={copy.ui.search.title} description={copy.ui.search.description} />
+
+  <section class="container-page max-w-3xl section" data-pagefind-ignore>
+    <div id="search" class="pagefind-khan" data-search-root data-empty-label={copy.ui.search.noResults}>
+      <p class="text-sm text-ink-soft" data-search-status>{copy.ui.search.loading}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .pagefind-khan {
+    --pagefind-ui-scale: 0.9;
+    --pagefind-ui-primary: #14110c;
+    --pagefind-ui-text: #14110c;
+    --pagefind-ui-background: #fffdf7;
+    --pagefind-ui-border: #e9e0cc;
+    --pagefind-ui-tag: #f6f1e4;
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 12px;
+    --pagefind-ui-font: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .pagefind-khan .pagefind-ui__search-input {
+    font-weight: 600;
+  }
+
+  .pagefind-khan .pagefind-ui__result-title a {
+    color: #14110c;
+  }
+
+  .pagefind-khan .pagefind-ui__result-excerpt mark {
+    background-color: #fdf3d6;
+    color: #14110c;
+  }
+</style>
+
+<script>
+  import { onPageLoad } from '@/scripts/page-lifecycle';
+
+  onPageLoad(() => {
+    const root = document.querySelector<HTMLElement>('[data-search-root]');
+    const status = document.querySelector<HTMLElement>('[data-search-status]');
+    const lang = document.documentElement.lang;
+
+  const loadStyles = () =>
+    new Promise<void>((resolve) => {
+      if (document.querySelector('link[data-pagefind-ui]')) return resolve();
+
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = '/pagefind/pagefind-ui.css';
+      link.dataset.pagefindUi = 'true';
+      link.onload = () => resolve();
+      link.onerror = () => resolve();
+      document.head.append(link);
+    });
+
+  // Built by `pagefind --site dist`, so it only exists in the built output.
+  const pagefindUrl = '/pagefind/pagefind-ui.js';
+
+  const init = async () => {
+    if (!root) return;
+
+    try {
+      await loadStyles();
+
+      const module = await import(/* @vite-ignore */ pagefindUrl);
+      root.replaceChildren();
+
+      new module.PagefindUI({
+        element: root,
+        showSubResults: true,
+        showImages: false,
+        resetStyles: false,
+        translations: lang.startsWith('id')
+          ? {
+              placeholder: 'Cari produk, resep, atau artikel…',
+              zero_results: 'Tidak ada hasil untuk [SEARCH_TERM]',
+              many_results: '[COUNT] hasil untuk [SEARCH_TERM]',
+              one_result: '[COUNT] hasil untuk [SEARCH_TERM]',
+              alt_search: 'Tidak ada hasil untuk [SEARCH_TERM]. Menampilkan hasil untuk [DIFFERENT_TERM]',
+              search_suggestion: 'Tidak ada hasil untuk [SEARCH_TERM]. Coba salah satu pencarian berikut:',
+              searching: 'Mencari [SEARCH_TERM]…',
+            }
+          : undefined,
+      });
+    } catch {
+      if (status) {
+        status.textContent = lang.startsWith('id')
+          ? 'Pencarian tersedia pada versi build (jalankan `pnpm build` terlebih dahulu).'
+          : 'Search is available in the built site (run `pnpm build` first).';
+      }
+    }
+  };
+
+  void init();
+  });
+</script>

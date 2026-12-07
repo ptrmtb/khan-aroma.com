@@ -1,0 +1,87 @@
+{
+  "hero": {
+    "eyebrow": "Business Partnership",
+    "title": "Grow together with KHAN-Aroma",
+    "description": "We help drink shops, cafés, hotels and F&B chains build consistent, profitable menus — from ingredient selection to barista training.",
+    "image": "business-hero.jpg",
+    "imageAlt": "Menu discussion with a beverage specialist",
+    "primaryCta": {
+      "label": "Request a Partnership",
+      "href": "/contact-us/"
+    }
+  },
+  "models": [
+    {
+      "title": "Distributor & Reseller",
+      "description": "Stock support, special pricing and promotional material for your region.",
+      "features": [
+        "Tiered wholesale pricing",
+        "Promotional material support",
+        "Scheduled deliveries"
+      ]
+    },
+    {
+      "title": "Private Label",
+      "description": "Ingredient production under your own brand, including formulation development.",
+      "features": [
+        "Custom formulation",
+        "Packaging design",
+        "Flexible MOQ"
+      ]
+    },
+    {
+      "title": "Menu Development",
+      "description": "New menu creation with our beverage specialists, including recipe simulation.",
+      "features": [
+        "Recipe testing sessions",
+        "COGS calculation",
+        "Barista training"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "title": "Needs consultation",
+      "description": "We map your outlet type, volume and menu targets."
+    },
+    {
+      "title": "Samples & tasting",
+      "description": "Samples are shipped for your team to test directly."
+    },
+    {
+      "title": "Menu simulation",
+      "description": "Our specialists help build recipes and cost per cup."
+    },
+    {
+      "title": "Regular supply",
+      "description": "Scheduled deliveries with buffer stock in regional warehouses."
+    }
+  ],
+  "specialties": [
+    {
+      "title": "Beverage Creative Centre",
+      "description": "A recipe testing facility with a full bar setup in South Tangerang."
+    },
+    {
+      "title": "Barista training",
+      "description": "Technical training for new outlet teams or refreshers for existing staff."
+    },
+    {
+      "title": "COGS calculation",
+      "description": "Guidance on cost per cup so your margins stay healthy."
+    }
+  ],
+  "cta": {
+    "title": "Ready to build your next menu?",
+    "description": "Tell us about your business plan and our team will prepare ingredient recommendations and samples.",
+    "primaryCta": {
+      "label": "Contact Our Team",
+      "href": "/contact-us/"
+    },
+    "secondaryCta": {
+      "label": "View Catalogue",
+      "href": "/products/"
+    }
+  },
+  "locale": "en"
+}

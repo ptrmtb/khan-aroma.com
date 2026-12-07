@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import RecipeCard from '@/components/cards/RecipeCard.astro';
+import { locales, type Locale } from '@/i18n';
+import { getRecipes, getSiteCopy } from '@/lib/content';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+
+const [recipes, copy] = await Promise.all([getRecipes(locale), getSiteCopy(locale)]);
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.listings.recipes.title}
+  description={copy.listings.recipes.description}
+  image={recipes[0]?.data.cover}
+>
+  <PageHeader
+    title={copy.listings.recipes.title}
+    description={copy.listings.recipes.description}
+    align="center"
+  />
+
+  <div class="container-page section">
+    <ul class="grid grid-cols-2 gap-x-3.5 gap-y-10 md:grid-cols-4 md:gap-y-[60px]">
+      {recipes.map((recipe) => <RecipeCard recipe={recipe} locale={locale} />)}
+    </ul>
+  </div>
+</BaseLayout>

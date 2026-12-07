@@ -1,0 +1,44 @@
+---
+import type { Locale } from '@/i18n';
+import type { Client } from '@/lib/content';
+import { Image } from 'astro:assets';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  clients: Client['data'][];
+}
+
+const { title, clients } = Astro.props;
+---
+
+<section class="section">
+  <div class="container-page">
+    <h2 class="heading-section text-center">{title}</h2>
+
+    <ul class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-6 md:mt-6 md:grid-cols-6 md:gap-x-24 md:gap-y-9">
+      {
+        clients.map((client) => (
+          <li class="flex w-1/6 md:w-1/12 items-center justify-center">
+            {client.logo ? (
+              <div class="tooltip" data-tip={client.name}>
+                <Image
+                  src={client.logo}
+                  alt={client.name}
+                  widths={[120, 180, 240]}
+                  sizes="(min-width: 768px) 140px, 70px"
+                  class="max-h-12 w-auto object-contain opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all hover:scale-150 duration-300 ease-in-out"
+                  loading="lazy"
+                />
+              </div>
+            ) : (
+              <span class="text-center text-[13px] leading-tight font-bold tracking-tight text-ink/45 md:text-[15px]">
+                {client.name}
+              </span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

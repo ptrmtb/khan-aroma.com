@@ -1,0 +1,126 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import ContactForm from '@/components/sections/ContactForm.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { locales, type Locale, localeHref } from '@/i18n';
+import { getBusinessPage, getSiteCopy, getSiteSettings, whatsappLink, navLabel } from '@/lib/content';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+
+const [business, settings, copy] = await Promise.all([
+  getBusinessPage(locale),
+  getSiteSettings(locale),
+  getSiteCopy(locale),
+]);
+
+const waHref = whatsappLink(
+  settings.data.whatsapp,
+  locale === 'id'
+    ? 'Halo KHAN-Aroma, saya ingin mendiskusikan kemitraan bisnis.'
+    : 'Hello KHAN-Aroma, I would like to discuss a business partnership.',
+);
+---
+
+<BaseLayout
+  locale={locale}
+  title={business.data.hero.title}
+  description={business.data.hero.description}
+  image={business.data.hero.image}
+  imageAlt={business.data.hero.imageAlt}
+>
+  <PageHeader title={business.data.hero.title} description={business.data.hero.description} />
+
+  <div class="container-page section grid gap-8 md:grid-cols-[1.05fr_0.95fr] md:items-start md:gap-[84px]">
+    <div class="flex flex-col gap-4">
+      <h2 class="heading-section">{business.data.models[0]?.title ?? navLabel(copy.nav, '/business/')}</h2>
+      <ul class="flex flex-col gap-5">
+        {
+          business.data.models.map((model) => (
+            <li class="border-t border-base-300 pt-4">
+              <h3 class="text-[15px] font-bold text-ink">{model.title}</h3>
+              <p class="body-copy mt-1">{model.description}</p>
+              <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                {model.features.map((feature) => (
+                  <li class="flex items-center gap-1.5 text-[12px] text-ink-soft">
+                    <Icon name="check" size={12} strokeWidth={2.6} class="text-gold-600" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <Image
+      src={business.data.hero.image}
+      alt={business.data.hero.imageAlt || business.data.hero.title}
+      widths={[480, 720, 960]}
+      sizes="(min-width: 768px) 540px, 92vw"
+      class="aspect-square w-full object-cover"
+      loading="lazy"
+    />
+  </div>
+
+  <section class="section">
+    <div class="container-page">
+      <h2 class="heading-section">{business.data.process[0]?.title ?? navLabel(copy.nav, '/business/')}</h2>
+      <ol class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          business.data.process.map((step, index) => (
+            <li class="border-t border-base-300 pt-4">
+              <span class="grid size-7 place-items-center rounded-full bg-ink text-[11px] font-bold text-white">
+                {index + 1}
+              </span>
+              <h3 class="mt-2 text-sm font-bold">{step.title}</h3>
+              <p class="mt-1 text-[13px] leading-relaxed text-ink-soft">{step.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <ul class="mt-10 grid gap-4 sm:grid-cols-3">
+        {
+          business.data.specialties.map((specialty) => (
+            <li class="rounded-[0.5rem] bg-base-200 p-5">
+              <h3 class="text-sm font-bold">{specialty.title}</h3>
+              <p class="mt-1 text-[13px] leading-relaxed text-ink-soft">{specialty.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+      <div>
+        <h2 class="heading-section">{business.data.cta.title}</h2>
+        <p class="body-copy mt-3">{business.data.cta.description}</p>
+        <a
+          href={localeHref(locale, business.data.cta.secondaryCta.href)}
+          class="link-more mt-4 w-fit"
+        >
+          {business.data.cta.secondaryCta.label}
+          <Icon name="arrow-right" size={13} strokeWidth={2.2} />
+        </a>
+        <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn-dark mt-5 w-fit">
+          <Icon name="whatsapp" size={14} />
+          {copy.cta.whatsapp}
+        </a>
+      </div>
+
+      <div>
+        <h2 class="heading-section mb-5">{copy.form.heading}</h2>
+        <ContactForm locale={locale} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,40 +1,43 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
+import { loadEnv } from 'vite';
 
-import sitemap from "@astrojs/sitemap";
+const site =
+  process.env.SITE_URL || loadEnv('', process.cwd(), '').SITE_URL || 'https://khan-aroma.example.com';
 
-import tailwindcss from "@tailwindcss/vite";
-
-// https://astro.build/config
 export default defineConfig({
-  site: "https://khan-aroma.com",
-
-  // Legacy WordPress URLs all end in a slash, and Cloudflare Workers static
-  // assets resolve /foo/ to /foo/index.html by default.
-  trailingSlash: "always",
-
-  build: {
-    // Real 301s come from public/_redirects, not from meta-refresh HTML pages.
-    redirects: false,
+  site,
+  trailingSlash: 'always',
+  redirects: {
+    '/': { status: 302, destination: '/id/' },
   },
-
   i18n: {
-    locales: ["id", "en"],
-    defaultLocale: "id",
+    defaultLocale: 'id',
+    locales: ['id', 'en'],
     routing: {
-      // Indonesian stays at the root; English lives under /en/.
-      prefixDefaultLocale: false,
+      prefixDefaultLocale: true,
+      redirectToDefaultLocale: false,
     },
   },
-
-  image: {
-    // Emit srcset/width/height. Responsive *styles* stay off so Tailwind
-    // controls sizing instead of Astro's global rules.
-    layout: "constrained",
-  },
-
-  integrations: [sitemap()],
-
+  integrations: [
+    sitemap({
+      i18n: {
+        defaultLocale: 'id',
+        locales: {
+          id: 'id-ID',
+          en: 'en-US',
+        },
+      },
+      filter: (page) =>
+        new URL(page).pathname !== '/' &&
+        !page.includes('/admin') &&
+        !page.includes('/search/') &&
+        !page.includes('/credits/') &&
+        !page.endsWith('/404/'),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

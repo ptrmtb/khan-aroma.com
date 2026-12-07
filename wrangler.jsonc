@@ -1,7 +1,10 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "khan-aroma",
-  "compatibility_date": "2026-09-21",
+  "compatibility_date": "2026-11-09",
+  "observability": {
+    "enabled": true
+  },
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
@@ -10,6 +13,6 @@
     {
       "pattern": "staging.khan-aroma.com",
       "custom_domain": true
-    },
-  ],
+    }
+  ]
 }

@@ -1,0 +1,28 @@
+---
+import { type Locale } from '@/i18n';
+import type { HomePage } from '@/lib/content';
+
+interface Props {
+  locale: Locale;
+  stats: HomePage['data']['stats'];
+}
+
+const { stats } = Astro.props;
+---
+
+{
+  stats.length > 0 && (
+    <section class="section-tight">
+      <div class="container-page">
+        <dl class="stats stats-vertical w-full rounded-box border border-base-300 bg-base-100 shadow-soft sm:stats-horizontal">
+          {stats.map((stat) => (
+            <div class="stat group rounded-box transition duration-200 hover:bg-base-200/70 hover:-translate-y-0.5 hover:shadow-sm motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <dt class="stat-title text-xs text-ink-soft transition-colors group-hover:text-ink">{stat.label}</dt>
+              <dd class="stat-value text-[1.75rem] leading-none font-bold text-gold-600 transition-colors group-hover:text-gold-700">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
+}

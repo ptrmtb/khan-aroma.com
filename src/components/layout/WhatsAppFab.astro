@@ -1,0 +1,30 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { type Locale } from '@/i18n';
+import { getSiteCopy, getSiteSettings, whatsappLink } from '@/lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = await getSiteCopy(locale);
+const settings = await getSiteSettings(locale);
+
+const href = whatsappLink(
+  settings.data.whatsapp,
+  locale === 'id'
+    ? 'Halo KHAN-Aroma, saya ingin konsultasi kebutuhan bahan baku minuman.'
+    : 'Hello KHAN-Aroma, I would like to consult about beverage ingredients.',
+);
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="fixed right-5 bottom-5 z-40 grid size-12 place-items-center rounded-full bg-[#25d366] text-white shadow-lift transition-transform hover:scale-105"
+  aria-label={copy.cta.whatsapp}
+>
+  <Icon name="whatsapp" size={24} strokeWidth={1.6} />
+</a>

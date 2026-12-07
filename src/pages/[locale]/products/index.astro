@@ -1,0 +1,96 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CategoryCard from '@/components/cards/CategoryCard.astro';
+import ProductCard from '@/components/cards/ProductCard.astro';
+import CatalogueNav from '@/components/sections/CatalogueNav.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { locales, type Locale, localeHref } from '@/i18n';
+import { departmentPath, getCatalogue, getFeaturedProducts, getSiteCopy, locateProduct, productPath } from '@/lib/content';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+
+const [catalogue, copy, featured] = await Promise.all([
+  getCatalogue(locale),
+  getSiteCopy(locale),
+  getFeaturedProducts(locale, 4),
+]);
+
+const featuredItems = featured.flatMap((product) => {
+  const found = locateProduct(catalogue, product.data.slug);
+
+  return found ? [found] : [];
+});
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.listings.products.title}
+  description={copy.listings.products.description}
+  image={catalogue[0]?.data.cover}
+>
+  <div class='container-page section'>
+    <div class='grid min-w-0 gap-8 md:grid-cols-[200px_1fr] md:gap-10'>
+      <aside class='min-w-0'>
+        <CatalogueNav locale={locale} departments={catalogue} />
+      </aside>
+
+      <div class='min-w-0'>
+        <h1 class='text-2xl leading-[1.2] font-bold md:text-[2rem]'>{copy.listings.products.title}</h1>
+        <p class='body-copy mt-3 max-w-2xl'>{copy.listings.products.description}</p>
+
+        {
+          featuredItems.length > 0 && (
+            <section class='mt-8'>
+              <h2 class='text-lg font-bold text-ink'>{copy.ui.labels.featured}</h2>
+              <ul class='mt-4 grid grid-cols-2 gap-x-3.5 gap-y-10 md:grid-cols-4'>
+                {featuredItems.map(({ department, category, product }) => (
+                  <ProductCard
+                    product={product}
+                    locale={locale}
+                    href={localeHref(locale, productPath(department.data.slug, category.data.slug, product.data.slug))}
+                  />
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {catalogue.map((department) => (
+          <section class='mt-10'>
+            <div class='flex items-end justify-between gap-4'>
+              <div>
+                <h2 class='text-xl font-bold text-ink'>{department.data.title}</h2>
+                <p class='body-copy mt-1 max-w-2xl'>{department.data.description}</p>
+              </div>
+              <a href={localeHref(locale, departmentPath(department.data.slug))} class='link-more shrink-0'>
+                {copy.cta.viewAll}
+                <Icon name='arrow-right' size={13} strokeWidth={2.2} />
+              </a>
+            </div>
+
+            {
+              department.categories.length > 0 ? (
+                <ul class='mt-5 grid grid-cols-2 gap-x-3.5 gap-y-8 sm:grid-cols-3 lg:grid-cols-4'>
+                  {department.categories.map((category) => (
+                    <CategoryCard locale={locale} department={department.data.slug} category={category} />
+                  ))}
+                </ul>
+              ) : (
+                <p class='body-copy mt-4'>{copy.ui.states.departmentEmpty}</p>
+              )
+            }
+          </section>
+        ))}
+
+        <a href={localeHref(locale, '/contact-us/')} class='link-more mt-10 w-fit'>
+          {copy.cta.requestSample}
+          <Icon name='arrow-right' size={13} strokeWidth={2.2} />
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

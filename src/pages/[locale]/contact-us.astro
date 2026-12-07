@@ -1,0 +1,140 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import ContactForm from '@/components/sections/ContactForm.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { locales, type Locale } from '@/i18n';
+import { getContactPage, getSiteCopy, getSiteSettings, socialIcon, telLink, whatsappLink } from '@/lib/content';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+
+const [contact, settings, copy] = await Promise.all([
+  getContactPage(locale),
+  getSiteSettings(locale),
+  getSiteCopy(locale),
+]);
+
+const waHref = whatsappLink(
+  settings.data.whatsapp,
+  locale === 'id'
+    ? 'Halo KHAN-Aroma, saya ingin bertanya tentang produk dan kerja sama.'
+    : 'Hello KHAN-Aroma, I would like to ask about your products and partnership.',
+);
+---
+
+<BaseLayout
+  locale={locale}
+  title={contact.data.hero.title}
+  description={contact.data.hero.description}
+  image={contact.data.hero.image}
+  imageAlt={contact.data.hero.imageAlt}
+>
+  <PageHeader title={contact.data.hero.title} description={contact.data.hero.description} />
+
+  <div class="container-page section grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+    <div class="flex flex-col gap-6">
+      {
+        contact.data.channels.length > 0 && (
+          <section>
+            <h2 class="text-sm font-bold text-ink">{copy.ui.labels.contactChannels}</h2>
+            <ul class="mt-4 flex flex-col">
+              {contact.data.channels.map((channel) => (
+                <li class="flex items-center justify-between gap-4 border-b border-base-300 py-2.5 text-[13px]">
+                  <span class="text-ink-soft">{channel.label}</span>
+                  <a href={telLink(channel.phone)} class="shrink-0 font-semibold text-gold-700 hover:underline">
+                    {channel.phone}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <section>
+        <h2 class="text-sm font-bold text-ink">{copy.footer.contactHeading}</h2>
+        <div class="mt-4 flex flex-col gap-1">
+          <a href={telLink(settings.data.phone)} class="flex items-center gap-3 py-1.5 text-[13px] text-gold-700 hover:underline">
+            <Icon name="phone" size={18} class="shrink-0" />
+            {settings.data.phone}
+          </a>
+          <a href={waHref} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 py-1.5 text-[13px] text-gold-700 hover:underline">
+            <Icon name="whatsapp" size={18} class="shrink-0" />
+            {settings.data.phone} (WhatsApp)
+          </a>
+          <a href={`mailto:${settings.data.email}`} class="flex items-center gap-3 py-1.5 text-[13px] text-gold-700 hover:underline">
+            <Icon name="mail" size={18} class="shrink-0" />
+            {settings.data.email}
+          </a>
+          <p class="flex items-start gap-3 py-1.5 text-[13px] text-ink-soft">
+            <Icon name="clock" size={18} class="mt-0.5 shrink-0 text-ink" />
+            {settings.data.hours}
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-sm font-bold text-ink">{copy.ui.labels.address}</h2>
+        <ul class="mt-4 flex flex-col gap-4">
+          {
+            contact.data.offices.map((office) => (
+              <li class="border-t border-base-300 pt-3">
+                <h3 class="text-[13px] font-bold text-ink">{office.name}</h3>
+                <p class="mt-1 text-[13px] leading-relaxed text-ink-soft">{office.address}</p>
+                <div class="mt-2 flex flex-wrap items-center gap-4 text-[12px] font-semibold">
+                  {office.phone && (
+                    <a href={telLink(office.phone)} class="inline-flex items-center gap-1.5 text-gold-700">
+                      <Icon name="phone" size={13} />
+                      {office.phone}
+                    </a>
+                  )}
+                  {office.mapsUrl && (
+                    <a
+                      href={office.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 text-ink-soft hover:text-ink"
+                    >
+                      <Icon name="map-pin" size={13} />
+                      {locale === 'id' ? 'Lihat peta' : 'View map'}
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <div class="flex flex-wrap items-center gap-2">
+        {
+          settings.data.socials.map((social) => (
+            <a
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="grid size-8 place-items-center rounded-full bg-ink text-white transition-opacity hover:opacity-80"
+              aria-label={social.platform}
+            >
+              <Icon name={socialIcon(social.platform)} size={15} />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <div>
+      <h2 class="heading-section mb-5">{copy.form.heading}</h2>
+      <ContactForm locale={locale} />
+      {
+        contact.data.formNote && (
+          <p class="mt-3 text-[11px] leading-relaxed text-ink-soft">{contact.data.formNote}</p>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>
