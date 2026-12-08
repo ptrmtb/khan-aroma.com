@@ -1,19 +1,27 @@
 ---
-import logo from '@/assets/brand/khan-logo.png';
-import ArticleCard from '@/components/cards/ArticleCard.astro';
-import RecipeCard from '@/components/cards/RecipeCard.astro';
-import GrowYourBusiness from '@/components/sections/GrowYourBusiness.astro';
-import HomeCarousel from '@/components/sections/HomeCarousel.astro';
-import OurClients from '@/components/sections/OurClients.astro';
-import OurProducts from '@/components/sections/OurProducts.astro';
-import OurStory from '@/components/sections/OurStory.astro';
-import PromoRow from '@/components/sections/PromoRow.astro';
-import StatsBand from '@/components/sections/StatsBand.astro';
-import Icon from '@/components/ui/Icon.astro';
-import { localeHref, locales, type Locale } from '@/i18n';
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getArticles, getCatalogue, getClients, getFeaturedRecipes, getHomePage, getSiteCopy, getSiteSettings, navLabel } from '@/lib/content';
-import { absoluteUrl, organizationJsonLd } from '@/lib/seo';
+import logo from "@/assets/brand/khan-logo.png";
+import ArticleCard from "@/components/cards/ArticleCard.astro";
+import RecipeCard from "@/components/cards/RecipeCard.astro";
+import GrowYourBusiness from "@/components/sections/GrowYourBusiness.astro";
+import HomeCarousel from "@/components/sections/HomeCarousel.astro";
+import OurClients from "@/components/sections/OurClients.astro";
+import OurProducts from "@/components/sections/OurProducts.astro";
+import OurStory from "@/components/sections/OurStory.astro";
+import PromoRow from "@/components/sections/PromoRow.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { localeHref, locales, type Locale } from "@/i18n";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import {
+  getArticles,
+  getCatalogue,
+  getClients,
+  getFeaturedRecipes,
+  getHomePage,
+  getSiteCopy,
+  getSiteSettings,
+  navLabel,
+} from "@/lib/content";
+import { absoluteUrl, organizationJsonLd } from "@/lib/seo";
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
@@ -21,19 +29,22 @@ export function getStaticPaths() {
 
 const locale = Astro.params.locale as Locale;
 
-const [home, copy, settings, departments, clients, recipes, articles] = await Promise.all([
-  getHomePage(locale),
-  getSiteCopy(locale),
-  getSiteSettings(locale),
-  getCatalogue(locale),
-  getClients(locale),
-  getFeaturedRecipes(locale, 4),
-  getArticles(locale),
-]);
+const [home, copy, settings, departments, clients, recipes, articles] =
+  await Promise.all([
+    getHomePage(locale),
+    getSiteCopy(locale),
+    getSiteSettings(locale),
+    getCatalogue(locale),
+    getClients(locale),
+    getFeaturedRecipes(locale, 4),
+    getArticles(locale),
+  ]);
 
 const latestArticles = articles.slice(0, 3);
 
-const jsonLd = [organizationJsonLd(settings, Astro.site, absoluteUrl(logo.src, Astro.site))];
+const jsonLd = [
+  organizationJsonLd(settings, Astro.site, absoluteUrl(logo.src, Astro.site)),
+];
 ---
 
 <BaseLayout
@@ -44,30 +55,58 @@ const jsonLd = [organizationJsonLd(settings, Astro.site, absoluteUrl(logo.src, A
   imageAlt={home.data.slides[0]?.imageAlt}
   jsonLd={jsonLd}
 >
-  <HomeCarousel locale={locale} slides={home.data.slides} />
-  <OurClients
-  locale={locale}
-  title={home.data.headings.clients}
-  clients={clients.map(({ data }) => data)}
+  <HomeCarousel
+    locale={locale}
+    slides={home.data.slides}
   />
-  <StatsBand locale={locale} stats={home.data.stats} />
-  <OurStory locale={locale} story={home.data.story} />
-  <OurProducts locale={locale} title={copy.listings.products.title} departments={departments} />
-  <GrowYourBusiness locale={locale} data={home.data.businessCta} />
-  <PromoRow locale={locale} promos={home.data.promos} />
+  <OurClients
+    locale={locale}
+    title={home.data.headings.clients}
+    clients={clients.map(({ data }) => data)}
+  />
+  <!-- <StatsBand locale={locale} stats={home.data.stats} /> -->
+  <OurStory
+    locale={locale}
+    story={home.data.story}
+  />
+  <OurProducts
+    locale={locale}
+    title={copy.listings.products.title}
+    departments={departments}
+  />
+  <GrowYourBusiness
+    locale={locale}
+    data={home.data.businessCta}
+  />
+  <PromoRow
+    locale={locale}
+    promos={home.data.promos}
+  />
 
   <section class="section">
     <div class="container-page">
       <div class="flex items-end justify-between gap-4">
-        <h2 class="heading-section">{navLabel(copy.nav, '/recipes/')}</h2>
-        <a href={localeHref(locale, '/recipes/')} class="link-more shrink-0">
+        <h2 class="heading-section">{navLabel(copy.nav, "/recipes/")}</h2>
+        <a
+          href={localeHref(locale, "/recipes/")}
+          class="link-more shrink-0"
+        >
           {copy.cta.viewAll}
-          <Icon name="arrow-right" size={13} strokeWidth={2.2} />
+          <Icon
+            name="arrow-right"
+            size={13}
+            strokeWidth={2.2}
+          />
         </a>
       </div>
 
       <ul class="mt-6 grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-4">
-        {recipes.map((recipe) => <RecipeCard recipe={recipe} locale={locale} />)}
+        {recipes.map((recipe) => (
+          <RecipeCard
+            recipe={recipe}
+            locale={locale}
+          />
+        ))}
       </ul>
     </div>
   </section>
@@ -75,15 +114,27 @@ const jsonLd = [organizationJsonLd(settings, Astro.site, absoluteUrl(logo.src, A
   <section class="section">
     <div class="container-page">
       <div class="flex items-end justify-between gap-4">
-        <h2 class="heading-section">{navLabel(copy.nav, '/articles/')}</h2>
-        <a href={localeHref(locale, '/articles/')} class="link-more shrink-0">
+        <h2 class="heading-section">{navLabel(copy.nav, "/articles/")}</h2>
+        <a
+          href={localeHref(locale, "/articles/")}
+          class="link-more shrink-0"
+        >
           {copy.cta.viewAll}
-          <Icon name="arrow-right" size={13} strokeWidth={2.2} />
+          <Icon
+            name="arrow-right"
+            size={13}
+            strokeWidth={2.2}
+          />
         </a>
       </div>
 
       <ul class="mt-6 grid gap-6 md:grid-cols-3">
-        {latestArticles.map((article) => <ArticleCard article={article} locale={locale} />)}
+        {latestArticles.map((article) => (
+          <ArticleCard
+            article={article}
+            locale={locale}
+          />
+        ))}
       </ul>
     </div>
   </section>

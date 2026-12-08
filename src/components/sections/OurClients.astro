@@ -1,44 +1,155 @@
 ---
-import type { Locale } from '@/i18n';
-import type { Client } from '@/lib/content';
-import { Image } from 'astro:assets';
+import type { Locale } from "@/i18n";
+import type { Client } from "@/lib/content";
+import Image from "astro/components/Image.astro";
 
 interface Props {
   locale: Locale;
   title: string;
-  clients: Client['data'][];
+  clients: Client["data"][];
 }
 
 const { title, clients } = Astro.props;
+
+const MAX_SLOTS = 6;
+
+// Logo that are not rotating
+const staticClients = clients.slice(0, MAX_SLOTS - 1);
+
+// This means from number 6 above, the logo will rotate
+const rotatingClients = clients.slice(MAX_SLOTS - 1);
+
+const hasRotatingSlot = rotatingClients.length > 0;
 ---
 
 <section class="section">
   <div class="container-page">
     <h2 class="heading-section text-center">{title}</h2>
 
-    <ul class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-6 md:mt-6 md:grid-cols-6 md:gap-x-24 md:gap-y-9">
-      {
-        clients.map((client) => (
-          <li class="flex w-1/6 md:w-1/12 items-center justify-center">
-            {client.logo ? (
-              <div class="tooltip" data-tip={client.name}>
-                <Image
-                  src={client.logo}
-                  alt={client.name}
-                  widths={[120, 180, 240]}
-                  sizes="(min-width: 768px) 140px, 70px"
-                  class="max-h-12 w-auto object-contain opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all hover:scale-150 duration-300 ease-in-out"
-                  loading="lazy"
-                />
-              </div>
-            ) : (
-              <span class="text-center text-[13px] leading-tight font-bold tracking-tight text-ink/45 md:text-[15px]">
-                {client.name}
-              </span>
-            )}
-          </li>
-        ))
-      }
+    <ul class="mt-6 grid grid-cols-3 gap-x-6 gap-y-6 md:mt-6 md:grid-cols-6 md:gap-x-12 md:gap-y-9">
+      {staticClients.map((client) => (
+        <li class="flex h-16 w-full items-center justify-center">
+          {client.logo ? (
+            <div
+              class="tooltip flex h-full w-full items-center justify-center"
+              data-tip={client.name}
+            >
+              <Image
+                src={client.logo}
+                alt={client.name}
+                widths={[160, 240, 320, 400]}
+                sizes="(min-width: 768px) 140px, 70px"
+                class="max-h-full max-w-full h-full w-full object-contain opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all hover:scale-150 duration-300 ease-in-out"
+                loading="lazy"
+              />
+            </div>
+          ) : (
+            <span class="text-center text-[13px] leading-tight font-bold tracking-tight text-ink/45 md:text-[15px]">
+              {client.name}
+            </span>
+          )}
+        </li>
+      ))}
+
+      {hasRotatingSlot && (
+        <li
+          class="grid h-16 place-items-center w-full"
+          data-rotating-slot
+          data-interval="3000"
+        >
+          {rotatingClients.map((client, i) => (
+            <div
+              class:list={[
+                "[grid-area:1/1] flex items-center justify-center transition-opacity duration-500 ease-in-out",
+                i === 0 ? "opacity-100" : "opacity-0 pointer-events-none",
+              ]}
+              data-rotating-item
+              aria-hidden={i === 0 ? undefined : "true"}
+            >
+              {client.logo ? (
+                <div
+                  class="tooltip flex h-full w-full items-center justify-center"
+                  data-tip={client.name}
+                >
+                  <Image
+                    src={client.logo}
+                    alt={client.name}
+                    widths={[160, 240, 320, 400]}
+                    sizes="(min-width: 768px) 140px, 70px"
+                    class="max-h-full max-w-full h-full w-full object-contain opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all hover:scale-150 duration-300 ease-in-out"
+                    loading="lazy"
+                  />
+                </div>
+              ) : (
+                <span class="text-center text-[13px] leading-tight font-bold tracking-tight text-ink/45 md:text-[15px]">
+                  {client.name}
+                </span>
+              )}
+            </div>
+          ))}
+        </li>
+      )}
     </ul>
   </div>
 </section>
+
+<script>
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  document
+    .querySelectorAll<HTMLElement>("[data-rotating-slot]")
+    .forEach((slot) => {
+      const items = Array.from(
+        slot.querySelectorAll<HTMLElement>("[data-rotating-item]"),
+      );
+      // If there are only two items in the [data-rotating-item] or user has prefers-reduce-motion, no rotate
+      if (items.length < 2 || reduceMotion) return;
+
+      const interval = Number(slot.dataset.interval ?? 3000);
+      let current = 0;
+      let timer: number | undefined;
+
+      items.forEach((item) => {
+        const img = item.querySelector<HTMLImageElement>("img");
+        if (img) {
+          const pre = new Image();
+          pre.src = img.currentSrc || img.src;
+        }
+      });
+
+      const show = (next: number) => {
+        const out = items[current];
+        out.classList.replace("opacity-100", "opacity-0");
+        out.classList.add("pointer-events-none");
+        out.setAttribute("aria-hidden", "true");
+
+        current = next;
+
+        const inc = items[current];
+        inc.classList.replace("opacity-0", "opacity-100");
+        inc.classList.remove("pointer-events-none");
+        inc.removeAttribute("aria-hidden");
+      };
+
+      const start = () => {
+        timer = window.setInterval(
+          () => show((current + 1) % items.length),
+          interval,
+        );
+      };
+
+      const stop = () => {
+        if (timer) window.clearInterval(timer);
+      };
+
+      // Pause while hovering / focusing the slot so the tooltip stays readable
+      slot.addEventListener("mouseenter", stop);
+      slot.addEventListener("mouseleave", start);
+      slot.addEventListener("focusin", stop);
+      slot.addEventListener("focusout", start);
+
+      start();
+    });
+</script>
