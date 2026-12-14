@@ -15,7 +15,7 @@
       "image": "banner-2.jpg",
       "imageAlt": "Iced matcha latte and ready-to-serve drinks",
       "title": "Consistent Taste in Every Batch",
-      "subtitle": "A production facility certified Halal MUI, BPOM and ISO 22000:2018 with quality control at every step.",
+      "subtitle": "A production facility certified Halal MUI and PIRT with quality control at every step.",
       "cta": {
         "label": "About Us",
         "href": "/about-us/"
@@ -26,7 +26,7 @@
     "title": "Our Story",
     "paragraphs": [
       "KHAN-Aroma supplies beverage ingredients for HORECA and B2B customers, covering a wide range of high-quality, internationally standardised ready-to-drink products.",
-      "Our products are certified by BPOM, Halal MUI and ISO 22000:2018, backed by a production facility and research & development laboratory in South Tangerang."
+      "Our products are certified by Halal MUI and PIRT, backed by a production facility and research & development laboratory in South Tangerang."
     ],
     "image": "story.jpg",
     "imageAlt": "Beverages made with KHAN-Aroma powders",
@@ -34,13 +34,10 @@
     "imageBackAlt": "KHAN-Aroma production facility and team",
     "certifications": [
       {
-        "name": "Badan POM"
-      },
-      {
         "name": "Halal MUI"
       },
       {
-        "name": "ISO 22000:2018"
+        "name": "PIRT"
       }
     ],
     "cta": {

@@ -15,7 +15,7 @@
       "image": "banner-2.jpg",
       "imageAlt": "Es matcha latte dan aneka minuman siap saji",
       "title": "Rasa Konsisten di Setiap Batch",
-      "subtitle": "Fasilitas produksi bersertifikat Halal MUI, BPOM, dan ISO 22000:2018 dengan kontrol kualitas di setiap tahap.",
+      "subtitle": "Fasilitas produksi bersertifikat Halal MUI dan PIRT dengan kontrol kualitas di setiap tahap.",
       "cta": {
         "label": "Kenali Kami",
         "href": "/about-us/"
@@ -26,7 +26,7 @@
     "title": "Kisah Kami",
     "paragraphs": [
       "KHAN-Aroma merupakan supplier bahan baku minuman yang melayani kebutuhan pelanggan khususnya HOREKA / B2B untuk berbagai permintaan produk minuman cepat saji yang berkualitas tinggi dan berstandar internasional.",
-      "Hingga kini, produk kami telah tersertifikasi BPOM, Halal MUI, dan ISO 22000:2018, dengan fasilitas produksi dan laboratorium research & development di Tangerang Selatan."
+      "Hingga kini, produk kami telah tersertifikasi Halal MUI dan PIRT, dengan fasilitas produksi dan laboratorium research & development di Tangerang Selatan."
     ],
     "image": "lemon-tea.co_zmqch_1xdyue.webp",
     "imageAlt": "Aneka minuman berbahan serbuk KHAN-Aroma",
@@ -34,13 +34,10 @@
     "imageBackAlt": "Fasilitas dan tim produksi KHAN-Aroma",
     "certifications": [
       {
-        "name": "Badan POM"
-      },
-      {
         "name": "Halal MUI"
       },
       {
-        "name": "ISO 22000:2018"
+        "name": "PIRT"
       }
     ],
     "cta": {
