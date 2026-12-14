@@ -1,9 +1,9 @@
 ---
 slug: "lychee-tea"
 title: "Lychee Tea"
-category: "fruit-tea"
+category: "tea-based"
 excerpt: "Teh leci dengan aroma buah manis dan rasa segar untuk menu dingin."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Lychee Tea"
 gallery: []
 highlights:

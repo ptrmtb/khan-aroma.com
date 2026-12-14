@@ -1,7 +1,7 @@
 ---
 slug: "jasmine-tea"
 title: "Jasmine Tea"
-category: "fruit-tea"
+category: "tea-based"
 excerpt: "Teh melati dengan aroma bunga lembut dan rasa bersih untuk teh klasik."
 cover: "cover.jpg"
 coverAlt: "Jasmine Tea"

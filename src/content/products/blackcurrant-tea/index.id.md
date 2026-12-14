@@ -1,10 +1,10 @@
 ---
-slug: "berry-tea"
-title: "Berry Tea"
-category: "fruit-tea"
-excerpt: "Teh berry dengan campuran rasa buah beri dan rasa asam manis yang seimbang."
-cover: "cover.jpg"
-coverAlt: "Berry Tea"
+slug: "blackcurrant-tea"
+title: "Blackcurrant Tea"
+category: "tea-based"
+excerpt: "Teh blackcurrant dengan campuran rasa buah beri dan rasa asam manis yang seimbang."
+cover: "cover.webp"
+coverAlt: "Blackcurrant Tea"
 gallery: []
 highlights:
   - "Campuran buah beri"
@@ -18,9 +18,9 @@ specs:
   - label: "Penyimpanan"
     value: "Suhu ruang, kering"
 applications:
-  - "Berry tea"
-  - "Berry fizz"
-  - "Berry mocktail"
+  - "Blackcurrant tea"
+  - "Blackcurrant fizz"
+  - "Blackcurrant mocktail"
 composition: []
 featured: false
 order: 6

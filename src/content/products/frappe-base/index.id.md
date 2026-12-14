@@ -3,7 +3,7 @@ slug: "frappe-base"
 title: "Frappe Base"
 category: "blended-powder"
 excerpt: "Basis frappe instan untuk minuman blended dengan tekstur lembut dan stabil."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Frappe Base"
 gallery: []
 highlights:

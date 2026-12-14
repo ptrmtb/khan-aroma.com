@@ -3,7 +3,7 @@ slug: "popping-boba-strawberry"
 title: "Popping Boba Strawberry"
 category: "toppings"
 excerpt: "Popping boba rasa stroberi dengan isian jus manis dan tekstur kenyal."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Popping Boba Strawberry"
 gallery: []
 highlights:

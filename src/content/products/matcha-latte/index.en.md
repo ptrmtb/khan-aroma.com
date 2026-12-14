@@ -3,7 +3,7 @@ slug: "matcha-latte"
 title: "Matcha Latte"
 category: "blended-powder"
 excerpt: "Creamy matcha latte powder with a gentle green tea aroma and balanced sweetness."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Matcha Latte"
 gallery: []
 highlights:

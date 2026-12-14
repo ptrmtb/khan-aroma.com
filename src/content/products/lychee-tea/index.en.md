@@ -1,9 +1,9 @@
 ---
 slug: "lychee-tea"
 title: "Lychee Tea"
-category: "fruit-tea"
+category: "tea-based"
 excerpt: "Lychee tea with a sweet fruit aroma and a fresh taste for cold menus."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Lychee Tea"
 gallery: []
 highlights:

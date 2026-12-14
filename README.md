@@ -46,7 +46,7 @@ src/content/
   pages/privacy-policy.{id,en}.md   long-form legal pages
   settings/site.{id,en}.json        singleton: site-wide settings
   settings/home.{id,en}.json        singleton: homepage sections
-  settings/about|business|contact.{id,en}.json
+  settings/about|distributor|menu-development|contact.{id,en}.json
 src/i18n.ts               locales, locale-aware URLs, dates (one module)
 src/lib/                  content + copy queries, SEO/JSON-LD helpers
 src/pages/[locale]/…      all routes (locale is a static path segment)
@@ -132,7 +132,7 @@ needs network access. If you need a reproducible version, pin the URL
 | Articles | entry, i18n `multiple_files` | Markdown body, paginated archive |
 | Clients | entry, i18n `multiple_files` | "Our Clients" wall; JSON bundles, logo named `<client-name>-logo.webp` |
 | Legal pages | file collection | privacy policy & terms |
-| **Singletons** | `singletons:` | `site`, `home`, `about`, `business`, `contact` |
+| **Singletons** | `singletons:` | `site`, `home`, `about`, `distributor`, `menu-development`, `contact` |
 
 `output.omit_empty_optional_fields: true` is required because Astro's Zod
 `.optional()` accepts missing keys, not empty values.
@@ -241,7 +241,7 @@ Grow Your Business band with floating card → three promo cards → recipes tea
 /id/                                  /id/recipes/recipe/<slug>/
 /id/about-us/                         /id/articles/  (+ /articles/<page>/)
 /id/products/                         /id/articles/<slug>/
-/id/products/<department>/            /id/business/  /id/contact-us/
+/id/products/<department>/            /id/distributor-reseller/  /id/menu-development/  /id/contact-us/
 /id/products/<department>/<category>/
 /id/products/<department>/<category>/<slug>/
 /id/privacy-policy/  /id/terms/        /id/credits/  /id/search/  /404

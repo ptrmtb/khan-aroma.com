@@ -1,7 +1,7 @@
 ---
 slug: "peach-tea"
 title: "Peach Tea"
-category: "fruit-tea"
+category: "tea-based"
 excerpt: "Peach tea with a gentle fruit aroma and a light sweetness."
 cover: "cover.jpg"
 coverAlt: "Peach Tea"

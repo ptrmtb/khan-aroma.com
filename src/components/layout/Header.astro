@@ -43,8 +43,6 @@ const links = copy.nav.map((item) => ({
   href: localeHref(locale, item.href),
 }));
 
-const nonProductLinks = links.filter((link) => link.href !== productUrl);
-
 const isActive = (href: string) =>
   currentPath === href || currentPath.startsWith(`${href.replace(/\/$/, "")}/`);
 
@@ -82,12 +80,14 @@ const waHref = whatsappLink(
         aria-label={copy.ui.nav.menu}
       >
         <ul class="menu menu-horizontal gap-0.5 px-0 text-[13px] font-medium">
-          <li>
-            <details
-              class="dropdown"
-              data-mega
-              data-hover-dropdown
-            >
+          {links.map((link) =>
+            link.href === productUrl ? (
+              <li>
+                <details
+                  class="dropdown"
+                  data-mega
+                  data-hover-dropdown
+                >
               <summary
                 class:list={[
                   "flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 transition-colors [&::-webkit-details-marker]:hidden",
@@ -167,11 +167,10 @@ const waHref = whatsappLink(
                 </div>
               </div>
             </details>
-          </li>
-
-          {nonProductLinks.map((link) => (
-            <li>
-              <a
+              </li>
+            ) : (
+              <li>
+                <a
                 href={link.href}
                 class:list={[
                   "px-3 py-2 transition-colors",
@@ -183,8 +182,9 @@ const waHref = whatsappLink(
               >
                 {link.label}
               </a>
-            </li>
-          ))}
+              </li>
+            )
+          )}
         </ul>
       </nav>
 

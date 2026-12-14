@@ -99,6 +99,7 @@ const copyId = {
     requestSample: 'Minta Sampel',
     viewCatalog: 'Lihat Katalog',
     learnMore: 'Pelajari Lebih Lanjut',
+    menuDevelopment: 'Pelajari Pengembangan Menu',
   },
   footer: {
     legal: 'Lainnya',
@@ -214,6 +215,7 @@ export const UI_COPY: Record<Locale, typeof copyId> = {
       requestSample: 'Request a Sample',
       viewCatalog: 'View Catalogue',
       learnMore: 'Learn More',
+      menuDevelopment: 'Explore Menu Development',
     },
     footer: {
       legal: 'Others',

@@ -6,6 +6,7 @@ cover: "cover.jpg"
 coverAlt: "Syrup"
 icon: "droplet"
 order: 5
+hidden: true
 department: "khan-beverage"
 locale: "en"
 ---

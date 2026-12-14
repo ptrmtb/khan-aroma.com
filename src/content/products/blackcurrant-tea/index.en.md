@@ -1,10 +1,10 @@
 ---
-slug: "berry-tea"
-title: "Berry Tea"
-category: "fruit-tea"
-excerpt: "Berry tea with a mix of berry flavours and a balanced sweet-and-sour taste."
-cover: "cover.jpg"
-coverAlt: "Berry Tea"
+slug: "blackcurrant-tea"
+title: "Blackcurrant Tea"
+category: "tea-based"
+excerpt: "Blackcurrant tea with a mix of berry flavours and a balanced sweet-and-sour taste."
+cover: "cover.webp"
+coverAlt: "Blackcurrant Tea"
 gallery: []
 highlights:
   - "Mixed berry flavours"
@@ -18,9 +18,9 @@ specs:
   - label: "Storage"
     value: "Room temperature, dry"
 applications:
-  - "Berry tea"
-  - "Berry fizz"
-  - "Berry mocktail"
+  - "Blackcurrant tea"
+  - "Blackcurrant fizz"
+  - "Blackcurrant mocktail"
 composition: []
 featured: false
 order: 6

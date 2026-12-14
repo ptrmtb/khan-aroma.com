@@ -82,6 +82,7 @@ export const contentCollections = {
         coverAlt: z.string().default(""),
         icon: z.string().default("sparkles"),
         order: z.number().default(0),
+        hidden: z.boolean().default(false),
         department: z.string(),
       }),
   }),
@@ -117,6 +118,7 @@ export const contentCollections = {
         composition: z.array(z.string()).default([]),
         packaging: z.string().optional(),
         featured: z.boolean().default(false),
+        hidden: z.boolean().default(false),
         order: z.number().default(0),
         updatedDate: z.coerce.date().optional(),
         seo: seoSchema,
@@ -346,8 +348,45 @@ export const singletons = {
       }),
   }),
 
-  businessPage: defineCollection({
-    loader: settingsLoader("business.*.json"),
+  distributorPage: defineCollection({
+    loader: settingsLoader("distributor.*.json"),
+    schema: ({ image }) =>
+      z.object({
+        locale: localeSchema,
+        hero: z.object({
+          eyebrow: z.string(),
+          title: z.string(),
+          description: z.string(),
+          image: image(),
+          imageAlt: z.string().default(""),
+          primaryCta: ctaSchema,
+        }),
+        models: z
+          .array(
+            z.object({
+              title: z.string(),
+              description: z.string(),
+              features: z.array(z.string()).default([]),
+            }),
+          )
+          .default([]),
+        process: z
+          .array(z.object({ title: z.string(), description: z.string() }))
+          .default([]),
+        specialties: z
+          .array(z.object({ title: z.string(), description: z.string() }))
+          .default([]),
+        cta: z.object({
+          title: z.string(),
+          description: z.string(),
+          primaryCta: ctaSchema,
+          secondaryCta: ctaSchema,
+        }),
+      }),
+  }),
+
+  menuDevelopmentPage: defineCollection({
+    loader: settingsLoader("menu-development.*.json"),
     schema: ({ image }) =>
       z.object({
         locale: localeSchema,
@@ -395,14 +434,6 @@ export const singletons = {
           image: image(),
           imageAlt: z.string().default(""),
         }),
-        channels: z
-          .array(
-            z.object({
-              label: z.string(),
-              phone: z.string(),
-            }),
-          )
-          .default([]),
         offices: z
           .array(
             z.object({

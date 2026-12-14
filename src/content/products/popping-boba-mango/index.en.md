@@ -3,7 +3,7 @@ slug: "popping-boba-mango"
 title: "Popping Boba Mango"
 category: "toppings"
 excerpt: "Mango popping boba with a juicy filling that bursts in the mouth."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Popping Boba Mango"
 gallery: []
 highlights:

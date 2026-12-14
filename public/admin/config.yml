@@ -347,10 +347,10 @@ singletons:
               - { name: label, label: Label, i18n: true }
               - { name: href, label: Link, i18n: duplicate }
 
-  - name: business
-    label: Partnership Page
+  - name: distributor
+    label: Distributor & Reseller Page
     icon: handshake
-    file: src/content/settings/business.{{locale}}.json
+    file: src/content/settings/distributor.{{locale}}.json
     media_folder: ""
     public_folder: ""
     i18n:
@@ -383,6 +383,7 @@ singletons:
       - name: models
         label: Partnership models
         widget: list
+        required: false
         i18n: true
         fields:
           - { name: title, label: Title, i18n: true }
@@ -391,6 +392,7 @@ singletons:
       - name: process
         label: Process steps
         widget: list
+        required: false
         i18n: true
         fields:
           - { name: title, label: Title, i18n: true }
@@ -398,6 +400,87 @@ singletons:
       - name: specialties
         label: Support services
         widget: list
+        required: false
+        i18n: true
+        fields:
+          - { name: title, label: Title, i18n: true }
+          - { name: description, label: Description, widget: text, i18n: true }
+      - name: cta
+        label: Call to action
+        widget: object
+        i18n: true
+        fields:
+          - { name: title, label: Title, i18n: true }
+          - { name: description, label: Description, widget: text, i18n: true }
+          - name: primaryCta
+            label: Primary button
+            widget: object
+            i18n: true
+            fields:
+              - { name: label, label: Label, i18n: true }
+              - { name: href, label: Link, i18n: duplicate }
+          - name: secondaryCta
+            label: Secondary button
+            widget: object
+            i18n: true
+            fields:
+              - { name: label, label: Label, i18n: true }
+              - { name: href, label: Link, i18n: duplicate }
+
+  - name: menu-development
+    label: Menu Development Page
+    icon: restaurant_menu
+    file: src/content/settings/menu-development.{{locale}}.json
+    media_folder: ""
+    public_folder: ""
+    i18n:
+      omit_default_locale_from_file_path: false
+    fields:
+      - {
+          name: locale,
+          label: Locale,
+          widget: hidden,
+          default: "{{locale}}",
+          i18n: duplicate,
+        }
+      - name: hero
+        label: Hero
+        widget: object
+        i18n: true
+        fields:
+          - { name: eyebrow, label: Eyebrow, i18n: true }
+          - { name: title, label: Title, i18n: true }
+          - { name: description, label: Description, widget: text, i18n: true }
+          - { name: image, label: Image, widget: image, i18n: true }
+          - { name: imageAlt, label: Image alt text, i18n: true }
+          - name: primaryCta
+            label: Primary button
+            widget: object
+            i18n: true
+            fields:
+              - { name: label, label: Label, i18n: true }
+              - { name: href, label: Link, i18n: duplicate }
+      - name: models
+        label: Partnership models
+        widget: list
+        required: false
+        i18n: true
+        fields:
+          - { name: title, label: Title, i18n: true }
+          - { name: description, label: Description, widget: text, i18n: true }
+          - { name: features, label: Features, widget: list, required: false, i18n: true }
+      - name: process
+        label: Process steps
+        widget: list
+        required: false
+        i18n: true
+        fields:
+          - { name: title, label: Title, i18n: true }
+          - { name: description, label: Description, widget: text, i18n: true }
+      - name: specialties
+        label: Support services
+        widget: list
+        required: false
         i18n: true
         fields:
           - { name: title, label: Title, i18n: true }
@@ -450,14 +533,6 @@ singletons:
           - { name: description, label: Description, widget: text, i18n: true }
           - { name: image, label: Image, widget: image, i18n: true }
           - { name: imageAlt, label: Image alt text, i18n: true }
-      - name: channels
-        label: Contact channels
-        widget: list
-        required: false
-        i18n: true
-        fields:
-          - { name: label, label: Label, i18n: true }
-          - { name: phone, label: Phone, i18n: duplicate }
       - name: offices
         label: Offices
         widget: list
@@ -578,6 +653,13 @@ collections:
           i18n: duplicate,
         }
       - {
+          name: hidden,
+          label: Hide from website,
+          widget: boolean,
+          default: false,
+          i18n: duplicate,
+        }
+      - {
           name: order,
           label: Sort order,
           widget: number,
@@ -651,6 +733,13 @@ collections:
             flask,
           ]
         default: sparkles
+      - {
+          name: hidden,
+          label: Hide from website,
+          widget: boolean,
+          default: false,
+          i18n: duplicate,
+        }
       - {
           name: order,
           label: Sort order,

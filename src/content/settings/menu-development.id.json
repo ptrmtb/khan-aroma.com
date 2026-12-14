@@ -1,36 +1,18 @@
 {
   "hero": {
-    "eyebrow": "Kemitraan Bisnis",
-    "title": "Tumbuh bersama KHAN-Aroma",
+    "eyebrow": "Pengembangan Menu",
+    "title": "Pengembangan Menu untuk Bisnis Anda",
     "description": "Kami membantu kedai minuman, kafe, hotel, dan jaringan F&B membangun menu yang konsisten dan menguntungkan — dari pemilihan bahan hingga pelatihan barista.",
     "image": "business-hero.jpg",
-    "imageAlt": "Diskusi menu bersama beverage specialist",
+    "imageAlt": "Sesi pengembangan menu bersama beverage specialist",
     "primaryCta": {
-      "label": "Ajukan Kerja Sama",
+      "label": "Ajukan Konsultasi",
       "href": "/contact-us/"
     }
   },
   "models": [
     {
-      "title": "Distributor & Reseller",
-      "description": "Dukungan stok, harga khusus, dan materi promosi untuk wilayah Anda.",
-      "features": [
-        "Harga grosir bertingkat",
-        "Dukungan materi promosi",
-        "Pengiriman terjadwal"
-      ]
-    },
-    {
-      "title": "Private Label",
-      "description": "Produksi bahan baku dengan merek Anda sendiri, termasuk pengembangan formulasi.",
-      "features": [
-        "Formulasi khusus",
-        "Desain kemasan",
-        "MOQ fleksibel"
-      ]
-    },
-    {
-      "title": "Menu Development",
+      "title": "Pengembangan Menu",
       "description": "Penyusunan menu baru bersama beverage specialist kami, termasuk simulasi resep.",
       "features": [
         "Sesi uji resep",

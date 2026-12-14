@@ -11,7 +11,8 @@ export type LegalPage = CollectionEntry<"pages">;
 export type SiteSettings = CollectionEntry<"siteSettings">;
 export type HomePage = CollectionEntry<"homePage">;
 export type AboutPage = CollectionEntry<"aboutPage">;
-export type BusinessPage = CollectionEntry<"businessPage">;
+export type DistributorPage = CollectionEntry<"distributorPage">;
+export type MenuDevelopmentPage = CollectionEntry<"menuDevelopmentPage">;
 export type ContactPage = CollectionEntry<"contactPage">;
 
 const byOrder = (
@@ -64,13 +65,22 @@ export async function getAboutPage(locale: Locale) {
   return requireSingleton(entries, "aboutPage", locale);
 }
 
-export async function getBusinessPage(locale: Locale) {
+export async function getDistributorPage(locale: Locale) {
   const entries = await getCollection(
-    "businessPage",
+    "distributorPage",
     ({ data }) => data.locale === locale,
   );
 
-  return requireSingleton(entries, "businessPage", locale);
+  return requireSingleton(entries, "distributorPage", locale);
+}
+
+export async function getMenuDevelopmentPage(locale: Locale) {
+  const entries = await getCollection(
+    "menuDevelopmentPage",
+    ({ data }) => data.locale === locale,
+  );
+
+  return requireSingleton(entries, "menuDevelopmentPage", locale);
 }
 
 export async function getContactPage(locale: Locale) {
@@ -96,19 +106,30 @@ export async function getClients(locale: Locale) {
 export async function getCategories(locale: Locale) {
   const entries = await getCollection(
     "categories",
-    ({ data }) => data.locale === locale,
+    ({ data }) => data.locale === locale && !data.hidden,
   );
 
   return entries.sort(byOrder);
 }
 
 export async function getProducts(locale: Locale) {
-  const entries = await getCollection(
-    "products",
-    ({ data }) => data.locale === locale,
+  const [entries, categories] = await Promise.all([
+    getCollection(
+      "products",
+      ({ data }) => data.locale === locale && !data.hidden,
+    ),
+    getCollection("categories", ({ data }) => data.locale === locale),
+  ]);
+
+  const hiddenCategories = new Set(
+    categories
+      .filter((category) => category.data.hidden)
+      .map((category) => category.data.slug),
   );
 
-  return entries.sort(byOrder);
+  return entries
+    .filter((entry) => !hiddenCategories.has(entry.data.category))
+    .sort(byOrder);
 }
 
 export async function getRecipes(locale: Locale) {

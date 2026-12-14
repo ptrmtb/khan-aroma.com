@@ -1,9 +1,9 @@
 ---
 slug: "lemon-tea"
 title: "Lemon Tea"
-category: "fruit-tea"
+category: "tea-based"
 excerpt: "Teh lemon dengan rasa asam segar dan aroma citrus yang kuat untuk minuman dingin."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Lemon Tea"
 gallery: []
 highlights:

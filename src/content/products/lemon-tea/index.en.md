@@ -1,9 +1,9 @@
 ---
 slug: "lemon-tea"
 title: "Lemon Tea"
-category: "fruit-tea"
+category: "tea-based"
 excerpt: "Lemon tea with a fresh sour taste and a strong citrus aroma for cold drinks."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Lemon Tea"
 gallery: []
 highlights:

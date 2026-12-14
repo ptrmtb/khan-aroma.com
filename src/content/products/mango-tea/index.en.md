@@ -1,9 +1,9 @@
 ---
 slug: "mango-tea"
 title: "Mango Tea"
-category: "fruit-tea"
+category: "tea-based"
 excerpt: "Mango tea with a sweet tropical taste and an attractive colour for seasonal menus."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Mango Tea"
 gallery: []
 highlights:

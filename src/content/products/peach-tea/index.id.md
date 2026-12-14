@@ -1,7 +1,7 @@
 ---
 slug: "peach-tea"
 title: "Peach Tea"
-category: "fruit-tea"
+category: "tea-based"
 excerpt: "Teh persik dengan aroma buah lembut dan rasa manis ringan."
 cover: "cover.jpg"
 coverAlt: "Peach Tea"

@@ -1,9 +1,9 @@
 ---
 slug: "mango-tea"
 title: "Mango Tea"
-category: "fruit-tea"
+category: "tea-based"
 excerpt: "Teh mangga dengan rasa tropis manis dan warna menarik untuk menu musiman."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Mango Tea"
 gallery: []
 highlights:

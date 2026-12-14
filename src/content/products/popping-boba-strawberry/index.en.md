@@ -3,7 +3,7 @@ slug: "popping-boba-strawberry"
 title: "Popping Boba Strawberry"
 category: "toppings"
 excerpt: "Strawberry popping boba with a sweet juice filling and a chewy texture."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Popping Boba Strawberry"
 gallery: []
 highlights:

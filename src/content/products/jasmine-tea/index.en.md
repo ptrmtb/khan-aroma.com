@@ -1,7 +1,7 @@
 ---
 slug: "jasmine-tea"
 title: "Jasmine Tea"
-category: "fruit-tea"
+category: "tea-based"
 excerpt: "Jasmine tea with a gentle floral aroma and a clean taste for classic tea menus."
 cover: "cover.jpg"
 coverAlt: "Jasmine Tea"

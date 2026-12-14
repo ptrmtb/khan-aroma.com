@@ -96,7 +96,7 @@ khan-aroma.com/
 │  └─ screenshot.mjs         visual-check helper
 │
 ├─ src/
-│  ├─ content.config.ts      Zod schemas: 7 collections + 5 singletons
+│  ├─ content.config.ts      Zod schemas: 7 collections + 6 singletons
 │  ├─ i18n.ts                locale config, URL helpers, date formatting, UI_COPY
 │  ├─ assets/brand/          logo (imported so Astro optimises it)
 │  ├─ components/
@@ -108,7 +108,7 @@ khan-aroma.com/
 │  │  ├─ departments|categories|products|recipes|articles/<slug>/index.<locale>.md + media next to it
 │  │  ├─ clients/<slug>/index.<locale>.json                             + logo beside it
 │  │  ├─ pages/*.<locale>.md                                            privacy, terms
-│  │  └─ settings/*.<locale>.json                                       site, home, about, business, contact
+│  │  └─ settings/*.<locale>.json                                       site, home, about, distributor, menu-development, contact
 │  ├─ data/image-credits.json  Unsplash credit metadata for /credits
 │  ├─ layouts/BaseLayout.astro document shell: head, SEO, chrome, JSON-LD
 │  ├─ lib/
@@ -147,7 +147,7 @@ khan-aroma.com/
 flowchart TD
   A["pnpm check<br/>astro check — types + schemas"] --> B["check-media.mjs<br/>every referenced image exists"]
   B --> C["astro build<br/>content sync → getStaticPaths → render → image optimisation"]
-  C --> D[135 pages in dist/<br/>67 × id, 67 × en, /, /404]
+  C --> D[129 pages in dist/<br/>64 × id, 64 × en, /, /404]
   D --> E["pagefind --site dist<br/>search index"]
   E --> F["check-links.mjs<br/>no broken internal links"]
   F --> G["wrangler deploy<br/>Cloudflare static assets"]
@@ -182,15 +182,16 @@ Dynamic segments do the same for their collection (`[department]`, `[category]`,
 | --- | --- | --- |
 | `[locale]/index.astro` | `/{locale}/` | — |
 | `[locale]/about-us.astro` | `/{locale}/about-us/` | — |
-| `[locale]/business.astro` | `/{locale}/business/` | — |
+| `[locale]/distributor-reseller.astro` | `/{locale}/distributor-reseller/` | — |
+| `[locale]/menu-development.astro` | `/{locale}/menu-development/` | — |
 | `[locale]/contact-us.astro` | `/{locale}/contact-us/` | — |
 | `[locale]/credits.astro` | `/{locale}/credits/` (noindex) | — |
 | `[locale]/search.astro` | `/{locale}/search/` (noindex) | — |
 | `[locale]/[slug].astro` | `/{locale}/{slug}/` — legal pages | `pages` (`privacy-policy`, `terms`) |
 | `[locale]/products/index.astro` | `/{locale}/products/` | — |
 | `[locale]/products/[department]/index.astro` | `/{locale}/products/{department}/` | `departments` (2) |
-| `[locale]/products/[department]/[category]/index.astro` | `/{locale}/products/{department}/{category}/` | `categories` (7) |
-| `[locale]/products/[department]/[category]/[slug]/index.astro` | `/{locale}/products/{department}/{category}/{slug}/` | `products` (30) |
+| `[locale]/products/[department]/[category]/index.astro` | `/{locale}/products/{department}/{category}/` | `categories` (7, 1 hidden → 6 visible) |
+| `[locale]/products/[department]/[category]/[slug]/index.astro` | `/{locale}/products/{department}/{category}/{slug}/` | `products` (30, 3 hidden → 27 visible) |
 | `[locale]/recipes/index.astro` | `/{locale}/recipes/` | — |
 | `[locale]/recipes/recipe/[slug].astro` | `/{locale}/recipes/recipe/{slug}/` | `recipes` (9) |
 | `[locale]/articles/[...page].astro` | `/{locale}/articles/`, `…/articles/2/` | `articles` (8), 9 per page |
@@ -207,8 +208,8 @@ flowchart TD
   root --> enLocale(/en/…)
   gsp[getStaticPaths()] --> fixed[fixed routes × 2 locales]
   gsp --> dept[2 departments × 2]
-  gsp --> cats[7 categories × 2]
-  gsp --> prod[30 products × 2]
+  gsp --> cats[6 visible categories × 2]
+  gsp --> prod[27 visible products × 2]
   gsp --> rec[9 recipes × 2]
   gsp --> art[8 articles × 2]
   gsp --> legal[2 legal pages × 2]
@@ -230,7 +231,7 @@ flowchart TD
 
 ## 6. Content model
 
-Seven **collections** (many entries) and five **singletons** (one entry per locale), all declared in `src/content.config.ts` — the same schema the CMS mirrors in `public/admin/config.yml`.
+Seven **collections** (many entries) and six **singletons** (one entry per locale), all declared in `src/content.config.ts` — the same schema the CMS mirrors in `public/admin/config.yml`.
 
 **Entry bundles.** Collections store one folder per entry with both locales side by side:
 
@@ -294,8 +295,9 @@ erDiagram
 | `siteSettings` | `settings/site.<locale>.json` | brand, contact details, socials, `nav` items |
 | `homePage` | `settings/home.<locale>.json` | banners, story, business CTA, promos, stats, `headings.clients` |
 | `aboutPage` | `settings/about.<locale>.json` | hero, story, milestones, values, why-us, certifications, gallery, CTA |
-| `businessPage` | `settings/business.<locale>.json` | hero, partnership models, process, specialties, CTA |
-| `contactPage` | `settings/contact.<locale>.json` | hero, channels, offices, `formNote` |
+| `distributorPage` | `settings/distributor.<locale>.json` | hero, partnership models, process, specialties, CTA |
+| `menuDevelopmentPage` | `settings/menu-development.<locale>.json` | hero, menu development model, process, specialties, CTA |
+| `contactPage` | `settings/contact.<locale>.json` | hero, offices, `formNote` |
 
 **Relations are soft strings, not foreign keys.** `categories.department` must equal a `departments` slug, and `product.category` must equal a `categories` slug. `getCatalogue()` validates both chains at build time; a typo fails the build with the offending slug.
 
@@ -304,6 +306,7 @@ Four details that bite people:
 - `recipes.category` is **free text** (a translated label); `articles.category` is an **enum** (`news | tips | trends | business`) — see §12 for the visible consequence.
 - `optional()` fields must be **omitted**, not empty strings, which is why the CMS config sets `output: omit_empty_optional_fields: true`. Most arrays default to `[]`, so a new entry only needs its required fields.
 - `check-media.mjs` scans every JSON/Markdown value for image-looking filenames and fails the build when the file is missing. That script — not a runtime fallback — is the media safety net.
+- `categories.hidden` and `products.hidden` are "Hide from website" toggles in the CMS: `getCategories()` / `getProducts()` filter them (and products belonging to a hidden category) out of the catalogue, nav, home page and generated routes. The Syrup category is currently hidden.
 - `categories.icon` and `products.featured` are rendered in the new catalogue. Still unwired: `seo` (products/recipes/articles), `products.packaging`, and `products.updatedDate`. Read §12.4 #8 before adding a new field.
 
 ---
@@ -383,7 +386,7 @@ flowchart TD
 | Group | Components | Props you will touch |
 | --- | --- | --- |
 | Layout | `layout/Header`, `layout/Footer`, `layout/LanguageSwitcher`, `layout/WhatsAppFab` | `locale`, `currentPath` (header/switcher) |
-| Sections | `HomeCarousel`, `StatsBand`, `OurClients`, `OurStory`, `OurProducts`, `GrowYourBusiness`, `PromoRow`, `PageHeader`, `ContactForm` | Data comes from `homePage`/`contactPage` singletons via props, e.g. `<OurStory locale story={home.data.story} />`; `OurProducts` receives the nested catalogue (`departments` with categories) |
+| Sections | `HomeCarousel`, `StatsBand`, `OurClients`, `OurStory`, `OurProducts`, `ProcessSpecialties`, `GrowYourBusiness`, `PromoRow`, `PageHeader`, `ContactForm` | Data comes from `homePage`/`contactPage`/`menuDevelopmentPage` singletons via props, e.g. `<OurStory locale story={home.data.story} />`; `OurProducts` receives the nested catalogue (`departments` with categories); `ProcessSpecialties` is shared by the home page and `/menu-development/` |
 | Cards | `ArticleCard`, `ProductCard`, `RecipeCard` | `{ article \| product \| recipe, locale }` |
 | UI | `Icon`, `CarouselProgress`, `Breadcrumbs` | `Icon`: `name`, `size`, `strokeWidth`, `class`, `label`. `CarouselProgress`: `variant`, `class`, default slot (the play/pause button). `Breadcrumbs`: `label`, `items`. |
 
@@ -415,7 +418,7 @@ flowchart LR
 
 | Function | Returns / does | Used by |
 | --- | --- | --- |
-| `getSiteSettings`, `getHomePage`, `getAboutPage`, `getBusinessPage`, `getContactPage` | One singleton entry per locale; **throws** if the file is missing | pages, `Header`, `Footer`, `WhatsAppFab` |
+| `getSiteSettings`, `getHomePage`, `getAboutPage`, `getDistributorPage`, `getMenuDevelopmentPage`, `getContactPage` | One singleton entry per locale; **throws** if the file is missing | pages, `Header`, `Footer`, `WhatsAppFab` |
 | `getDepartments`, `getCategories`, `getProducts`, `getRecipes`, `getClients` | Entries of one locale, sorted by `order` | catalogue pages, `Header`, detail pages, home |
 | `getCatalogue(locale)` | Departments with nested categories and products; validates both soft references and **throws** on a broken slug | products index, department/category/product pages |
 | `getCatalogueNav(locale)` | Departments with categories only, for navigation | `Header`, `CatalogueNav` |
@@ -607,7 +610,7 @@ Only articles paginate (9 per page); products and recipes render everything. Tha
 | Term | Meaning here |
 | --- | --- |
 | **Collection** | A folder of entries validated by one Zod schema (`departments`, `categories`, `products`, `recipes`, `articles`, `clients`, `pages`) |
-| **Singleton** | A collection with exactly one entry per locale (`site`, `home`, `about`, `business`, `contact`) |
+| **Singleton** | A collection with exactly one entry per locale (`site`, `home`, `about`, `distributor`, `menu-development`, `contact`) |
 | **Entry bundle** | `<slug>/index.<locale>.md` plus its media, stored together so `image()` can optimise it |
 | **Department** | Top level of the catalogue (`khan-beverage`, `khan-food`); categories reference it |
 | **Category** | Middle level of the catalogue; products reference it |

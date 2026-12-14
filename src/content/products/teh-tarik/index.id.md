@@ -1,10 +1,10 @@
 ---
-slug: "milk-tea"
-title: "Milk Tea"
+slug: "teh-tarik"
+title: "Teh Tarik"
 category: "blended-powder"
-excerpt: "Basis milk tea creamy dengan rasa teh dan susu seimbang untuk menu klasik."
-cover: "cover.jpg"
-coverAlt: "Milk Tea"
+excerpt: "Basis teh tarik creamy dengan rasa teh dan susu seimbang untuk menu klasik."
+cover: "cover.webp"
+coverAlt: "Teh Tarik"
 gallery: []
 highlights:
   - "Rasa teh dan susu seimbang"
@@ -18,9 +18,9 @@ specs:
   - label: "Penyimpanan"
     value: "Suhu ruang, kering"
 applications:
-  - "Milk tea klasik"
-  - "Boba milk tea"
-  - "Milk tea float"
+  - "Teh tarik klasik"
+  - "Boba teh tarik"
+  - "Teh tarik float"
 composition: []
 featured: true
 order: 8

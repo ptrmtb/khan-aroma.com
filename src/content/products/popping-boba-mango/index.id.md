@@ -3,7 +3,7 @@ slug: "popping-boba-mango"
 title: "Popping Boba Mango"
 category: "toppings"
 excerpt: "Popping boba rasa mangga dengan isian jus yang meledak di mulut."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Popping Boba Mango"
 gallery: []
 highlights:

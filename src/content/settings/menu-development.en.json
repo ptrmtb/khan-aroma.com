@@ -1,34 +1,16 @@
 {
   "hero": {
-    "eyebrow": "Business Partnership",
-    "title": "Grow together with KHAN-Aroma",
+    "eyebrow": "Menu Development",
+    "title": "Menu Development for Your Business",
     "description": "We help drink shops, cafés, hotels and F&B chains build consistent, profitable menus — from ingredient selection to barista training.",
     "image": "business-hero.jpg",
-    "imageAlt": "Menu discussion with a beverage specialist",
+    "imageAlt": "Menu development session with a beverage specialist",
     "primaryCta": {
-      "label": "Request a Partnership",
+      "label": "Request a Consultation",
       "href": "/contact-us/"
     }
   },
   "models": [
-    {
-      "title": "Distributor & Reseller",
-      "description": "Stock support, special pricing and promotional material for your region.",
-      "features": [
-        "Tiered wholesale pricing",
-        "Promotional material support",
-        "Scheduled deliveries"
-      ]
-    },
-    {
-      "title": "Private Label",
-      "description": "Ingredient production under your own brand, including formulation development.",
-      "features": [
-        "Custom formulation",
-        "Packaging design",
-        "Flexible MOQ"
-      ]
-    },
     {
       "title": "Menu Development",
       "description": "New menu creation with our beverage specialists, including recipe simulation.",

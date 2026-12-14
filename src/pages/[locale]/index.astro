@@ -5,6 +5,7 @@ import HomeCarousel from "@/components/sections/HomeCarousel.astro";
 import OurClients from "@/components/sections/OurClients.astro";
 import OurProducts from "@/components/sections/OurProducts.astro";
 import OurStory from "@/components/sections/OurStory.astro";
+import ProcessSpecialties from "@/components/sections/ProcessSpecialties.astro";
 import PromoRow from "@/components/sections/PromoRow.astro";
 import { locales, type Locale } from "@/i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -14,6 +15,7 @@ import {
   getClients,
   getFeaturedRecipes,
   getHomePage,
+  getMenuDevelopmentPage,
   getSiteCopy,
   getSiteSettings,
 } from "@/lib/content";
@@ -25,7 +27,7 @@ export function getStaticPaths() {
 
 const locale = Astro.params.locale as Locale;
 
-const [home, copy, settings, departments, clients, recipes, articles] =
+const [home, copy, settings, departments, clients, recipes, articles, menuDevelopment] =
   await Promise.all([
     getHomePage(locale),
     getSiteCopy(locale),
@@ -34,6 +36,7 @@ const [home, copy, settings, departments, clients, recipes, articles] =
     getClients(locale),
     getFeaturedRecipes(locale, 4),
     getArticles(locale),
+    getMenuDevelopmentPage(locale),
   ]);
 
 const latestArticles = articles.slice(0, 3);
@@ -69,6 +72,13 @@ const jsonLd = [
     locale={locale}
     title={copy.listings.products.title}
     departments={departments}
+  />
+  <ProcessSpecialties
+    locale={locale}
+    title={menuDevelopment.data.process[0]?.title ?? ''}
+    process={menuDevelopment.data.process}
+    specialties={menuDevelopment.data.specialties}
+    cta={{ label: copy.cta.menuDevelopment, href: '/menu-development/' }}
   />
   <GrowYourBusiness
     locale={locale}

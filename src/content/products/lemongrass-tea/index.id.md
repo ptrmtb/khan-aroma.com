@@ -1,9 +1,9 @@
 ---
 slug: "lemongrass-tea"
 title: "Lemongrass Tea"
-category: "fruit-tea"
+category: "tea-based"
 excerpt: "Teh sereh dengan aroma herbal hangat dan rasa ringan yang menyegarkan."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Lemongrass Tea"
 gallery: []
 highlights:

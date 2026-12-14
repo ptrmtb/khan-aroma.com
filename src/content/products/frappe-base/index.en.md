@@ -3,7 +3,7 @@ slug: "frappe-base"
 title: "Frappe Base"
 category: "blended-powder"
 excerpt: "Instant frappe base for blended drinks with a smooth, stable texture."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Frappe Base"
 gallery: []
 highlights:

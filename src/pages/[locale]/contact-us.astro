@@ -37,24 +37,6 @@ const waHref = whatsappLink(
 
   <div class="container-page section grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
     <div class="flex flex-col gap-6">
-      {
-        contact.data.channels.length > 0 && (
-          <section>
-            <h2 class="text-sm font-bold text-ink">{copy.ui.labels.contactChannels}</h2>
-            <ul class="mt-4 flex flex-col">
-              {contact.data.channels.map((channel) => (
-                <li class="flex items-center justify-between gap-4 border-b border-base-300 py-2.5 text-[13px]">
-                  <span class="text-ink-soft">{channel.label}</span>
-                  <a href={telLink(channel.phone)} class="shrink-0 font-semibold text-gold-700 hover:underline">
-                    {channel.phone}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )
-      }
-
       <section>
         <h2 class="text-sm font-bold text-ink">{copy.footer.contactHeading}</h2>
         <div class="mt-4 flex flex-col gap-1">

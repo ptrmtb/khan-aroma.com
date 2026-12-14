@@ -1,0 +1,65 @@
+{
+  "hero": {
+    "eyebrow": "Business Partnership",
+    "title": "Distributor & Reseller",
+    "description": "Stock support, special pricing, and promotional material to help your business reach more customers in your area.",
+    "image": "business-hero.jpg",
+    "imageAlt": "Partnership discussion with the KHAN-Aroma team",
+    "primaryCta": {
+      "label": "Request a Partnership",
+      "href": "/contact-us/"
+    }
+  },
+  "models": [
+    {
+      "title": "Distributor & Reseller",
+      "description": "Stock support, special pricing and promotional material for your region.",
+      "features": [
+        "Tiered wholesale pricing",
+        "Promotional material support",
+        "Scheduled deliveries"
+      ]
+    },
+    {
+      "title": "Private Label",
+      "description": "Ingredient production under your own brand, including formulation development.",
+      "features": [
+        "Custom formulation",
+        "Packaging design",
+        "Flexible MOQ"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "title": "Needs consultation",
+      "description": "We map your outlet type, volume, and distribution area."
+    },
+    {
+      "title": "Samples & tasting",
+      "description": "Samples are shipped for your team to test directly."
+    },
+    {
+      "title": "Offer & special pricing",
+      "description": "Tiered wholesale pricing and promotional material support for your region."
+    },
+    {
+      "title": "Regular supply",
+      "description": "Scheduled deliveries with buffer stock in regional warehouses."
+    }
+  ],
+  "specialties": [],
+  "cta": {
+    "title": "Ready to become our distribution partner?",
+    "description": "Tell us about your business plan and our team will prepare an offer and samples.",
+    "primaryCta": {
+      "label": "Contact Our Team",
+      "href": "/contact-us/"
+    },
+    "secondaryCta": {
+      "label": "View Catalogue",
+      "href": "/products/"
+    }
+  },
+  "locale": "en"
+}

@@ -1,7 +1,7 @@
 {
   "brandName": "KHAN-Aroma",
   "tagline": "Beverage & Food Solutions",
-  "description": "KHAN-Aroma supplies beverage and food ingredients for HORECA and F&B businesses in Indonesia: beverage powders, syrups, fruit teas, toppings, Omigyu, and Paradiso Tomato.",
+  "description": "KHAN-Aroma supplies beverage and food ingredients for HORECA and F&B businesses in Indonesia: beverage powders, tea based, toppings, Omigyu, and Paradiso Tomato.",
   "phone": "+62 811-2801-3122",
   "whatsapp": "6281128013122",
   "email": "order@khan-aroma.com",
@@ -30,16 +30,12 @@
       "href": "/products/"
     },
     {
-      "label": "Recipes",
-      "href": "/recipes/"
+      "label": "Distributor & Reseller",
+      "href": "/distributor-reseller/"
     },
     {
-      "label": "Articles",
-      "href": "/articles/"
-    },
-    {
-      "label": "Business",
-      "href": "/business/"
+      "label": "Menu Development",
+      "href": "/menu-development/"
     },
     {
       "label": "Contact",

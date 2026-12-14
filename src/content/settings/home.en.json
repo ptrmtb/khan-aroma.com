@@ -15,7 +15,7 @@
       "image": "banner-1.jpg",
       "imageAlt": "KHAN-Aroma beverage ingredients arranged on a table",
       "title": "Your Excellent Beverage Partner",
-      "subtitle": "Premium beverage powders, syrups, fruit teas, toppings, and food ingredients for drink shops, cafes, and F&B chains across Indonesia.",
+      "subtitle": "Premium beverage powders, tea based, toppings, and food ingredients for drink shops, cafes, and F&B chains across Indonesia.",
       "cta": {
         "label": "See Our Products",
         "href": "/products/"
@@ -62,7 +62,7 @@
     "imageAlt": "Barista preparing drinks at the café bar",
     "cta": {
       "label": "Learn More",
-      "href": "/business/"
+      "href": "/contact-us/"
     }
   },
   "promos": [
@@ -79,10 +79,10 @@
       "href": "/recipes/"
     },
     {
-      "title": "Menu Development",
-      "description": "We help develop the beverage concept for your business.",
+      "title": "Distributor & Reseller",
+      "description": "Stock support, special pricing, and promotional material for your region.",
       "image": "promo-business.jpg",
-      "href": "/business/"
+      "href": "/distributor-reseller/"
     }
   ],
   "stats": [

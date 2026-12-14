@@ -1,10 +1,10 @@
 ---
-slug: "milk-tea"
-title: "Milk Tea"
+slug: "teh-tarik"
+title: "Teh Tarik"
 category: "blended-powder"
-excerpt: "Creamy milk tea base with balanced tea and milk notes for classic menus."
-cover: "cover.jpg"
-coverAlt: "Milk Tea"
+excerpt: "Creamy teh tarik base with balanced tea and milk notes for classic menus."
+cover: "cover.webp"
+coverAlt: "Teh Tarik"
 gallery: []
 highlights:
   - "Balanced tea and milk notes"
@@ -18,9 +18,9 @@ specs:
   - label: "Storage"
     value: "Room temperature, dry"
 applications:
-  - "Classic milk tea"
-  - "Boba milk tea"
-  - "Milk tea float"
+  - "Classic teh tarik"
+  - "Boba teh tarik"
+  - "Teh tarik float"
 composition: []
 featured: true
 order: 8

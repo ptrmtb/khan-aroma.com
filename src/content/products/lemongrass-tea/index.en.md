@@ -1,9 +1,9 @@
 ---
 slug: "lemongrass-tea"
 title: "Lemongrass Tea"
-category: "fruit-tea"
+category: "tea-based"
 excerpt: "Lemongrass tea with a warm herbal aroma and a light, refreshing taste."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Lemongrass Tea"
 gallery: []
 highlights:

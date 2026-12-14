@@ -15,7 +15,7 @@
       "image": "banner-1.jpg",
       "imageAlt": "Bahan baku minuman KHAN-Aroma ditata di atas meja",
       "title": "Mitra Minuman Terbaik Anda",
-      "subtitle": "Serbuk minuman premium, sirup, fruit tea, topping, serta bahan makanan untuk kedai, kafe, dan jaringan F&B di seluruh Indonesia.",
+      "subtitle": "Serbuk minuman premium, tea based, topping, serta bahan makanan untuk kedai, kafe, dan jaringan F&B di seluruh Indonesia.",
       "cta": {
         "label": "Lihat Produk",
         "href": "/products/"
@@ -62,7 +62,7 @@
     "imageAlt": "Barista menyiapkan minuman di bar kafe",
     "cta": {
       "label": "Pelajari Lebih Lanjut",
-      "href": "/business/"
+      "href": "/contact-us/"
     }
   },
   "promos": [
@@ -79,10 +79,10 @@
       "href": "/recipes/"
     },
     {
-      "title": "Pengembangan Menu",
-      "description": "Kami siap membantu mengembangkan konsep minuman bisnis Anda.",
+      "title": "Distributor & Reseller",
+      "description": "Dukungan stok, harga khusus, dan materi promosi untuk wilayah Anda.",
       "image": "promo-business.jpg",
-      "href": "/business/"
+      "href": "/distributor-reseller/"
     }
   ],
   "stats": [

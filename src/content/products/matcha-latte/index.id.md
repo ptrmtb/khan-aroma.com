@@ -3,7 +3,7 @@ slug: "matcha-latte"
 title: "Matcha Latte"
 category: "blended-powder"
 excerpt: "Serbuk matcha latte creamy dengan aroma teh hijau yang lembut dan rasa manis seimbang."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Matcha Latte"
 gallery: []
 highlights:
