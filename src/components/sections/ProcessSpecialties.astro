@@ -18,31 +18,37 @@ const { locale, title, process, specialties = [], cta } = Astro.props;
     <section class='section'>
       <div class='container-page'>
         <h2 class='heading-section'>{title}</h2>
-        <ol class='mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4'>
+        <ol class='mt-4 grid grid-cols-2 gap-x-4 gap-y-5 sm:mt-6 sm:gap-8 lg:grid-cols-4'>
           {process.map((step, index) => (
-            <li class='border-t border-base-300 pt-4'>
-              <span class='grid size-7 place-items-center rounded-full bg-ink text-[11px] font-bold text-white'>
+            <li class='border-t border-base-300 pt-3 sm:pt-4'>
+              <span class='grid size-6 place-items-center rounded-full bg-ink text-[10px] font-bold text-white sm:size-7 sm:text-[11px]'>
                 {index + 1}
               </span>
-              <h3 class='mt-2 text-sm font-bold'>{step.title}</h3>
-              <p class='mt-1 text-[13px] leading-relaxed text-ink-soft'>{step.description}</p>
+              <h3 class='mt-1.5 text-[13px] leading-snug font-bold sm:mt-2 sm:text-sm'>
+                {step.title}
+              </h3>
+              <p class='mt-1 text-[12px] leading-[1.45] text-ink-soft sm:text-[13px] sm:leading-relaxed'>
+                {step.description}
+              </p>
             </li>
           ))}
         </ol>
 
         {specialties.length > 0 && (
-          <ul class='mt-10 grid gap-4 sm:grid-cols-3'>
+          <ul class='mt-6 grid gap-3 sm:mt-10 sm:grid-cols-3 sm:gap-4'>
             {specialties.map((specialty) => (
-              <li class='rounded-[0.5rem] bg-base-200 p-5'>
-                <h3 class='text-sm font-bold'>{specialty.title}</h3>
-                <p class='mt-1 text-[13px] leading-relaxed text-ink-soft'>{specialty.description}</p>
+              <li class='rounded-[0.5rem] bg-base-200 p-4 sm:p-5'>
+                <h3 class='text-[13px] font-bold sm:text-sm'>{specialty.title}</h3>
+                <p class='mt-1 text-[12px] leading-[1.45] text-ink-soft sm:text-[13px] sm:leading-relaxed'>
+                  {specialty.description}
+                </p>
               </li>
             ))}
           </ul>
         )}
 
         {cta && (
-          <a href={localeHref(locale, cta.href)} class='btn-dark mt-8 w-fit'>
+          <a href={localeHref(locale, cta.href)} class='btn-dark mt-6 w-fit sm:mt-8'>
             {cta.label}
             <Icon name='arrow-right' size={13} strokeWidth={2.4} />
           </a>
