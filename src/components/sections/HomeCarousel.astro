@@ -51,6 +51,12 @@ const copy = await getSiteCopy(locale);
                     aria-hidden="true"
                   />
                 )}
+                {!(slide.title || slide.subtitle || slide.cta) && (
+                  <div
+                    class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink/70 via-ink/25 to-transparent"
+                    aria-hidden="true"
+                  />
+                )}
                 <div class="absolute inset-0 flex flex-col justify-center gap-3 p-6 sm:p-9 lg:gap-4 lg:p-14">
                   {slide.title && (
                     <h2 class="max-w-[18ch] text-2xl leading-[1.15] font-bold text-white sm:text-3xl lg:text-[2.5rem]">
