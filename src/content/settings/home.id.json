@@ -2,9 +2,14 @@
   "locale": "id",
   "slides": [
     {
-      "image": "banner_a.webp",
-      "imageMobile": "banner_1_mobile.webp",
+      "image": "banner_1_5_2_id.webp",
+      "imageMobile": "banner_1_1_1_id.webp",
       "imageAlt": "Partner terpercaya untuk produk makanan dan minuman"
+    },
+    {
+      "image": "banner_2_5_2_id.webp",
+      "imageMobile": "banner_2_1_1_id.webp",
+      "imageAlt": "Produk Best-Seller"
     },
     {
       "image": "banner-1.jpg",
