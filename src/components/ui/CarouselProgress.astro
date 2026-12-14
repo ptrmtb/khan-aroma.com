@@ -1,17 +1,22 @@
 ---
 interface Props {
-  variant?: 'default' | 'light';
+  variant?: "default" | "light";
   class?: string;
 }
 
-const { variant = 'default', class: className = '' } = Astro.props;
+const { variant = "default", class: className = "" } = Astro.props;
 
-const trackClass = variant === 'light' ? 'text-white/35' : 'text-base-300';
-const progressClass = variant === 'light' ? 'text-gold-400' : 'text-gold-500';
+const trackClass =
+  variant === "light" ? "text-ink/30 lg:text-white/35" : "text-base-300";
+const progressClass =
+  variant === "light" ? "text-gold-600 lg:text-gold-400" : "text-gold-500";
 ---
 
 <span
-  class:list={['relative inline-grid size-10 shrink-0 place-items-center', className]}
+  class:list={[
+    "relative inline-grid size-10 shrink-0 place-items-center",
+    className,
+  ]}
   data-carousel-progress
   data-state="paused"
 >

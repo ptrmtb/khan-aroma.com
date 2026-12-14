@@ -3,6 +3,7 @@
   "slides": [
     {
       "image": "banner_a.webp",
+      "imageMobile": "banner_1_mobile.webp",
       "imageAlt": "Your Trusted Partner, for Food & Beverage Product Solutions"
     },
     {

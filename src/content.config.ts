@@ -234,11 +234,12 @@ export const singletons = {
       z.object({
         locale: localeSchema,
 
-        /* Reference: homepage banner carousel (5:2 artwork, dots). */
+        /* Reference: homepage banner carousel (5:2 desktop + optional 1:1 mobile artwork, dots). */
         slides: z
           .array(
             z.object({
               image: image(),
+              imageMobile: image().optional(),
               imageAlt: z.string().default(""),
               title: z.string().default(""),
               subtitle: z.string().default(""),

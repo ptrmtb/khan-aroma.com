@@ -221,13 +221,11 @@ const waHref = whatsappLink(
           </button>
         </form>
 
-        <div class="hidden lg:block">
-          <LanguageSwitcher
-            locale={locale}
-            currentPath={currentPath}
-            variant="compact"
-          />
-        </div>
+        <LanguageSwitcher
+          locale={locale}
+          currentPath={currentPath}
+          variant="compact"
+        />
 
         <a
           href={contactUrl}
@@ -356,12 +354,7 @@ const waHref = whatsappLink(
         ))}
       </nav>
 
-      <div class="mt-4 flex flex-col gap-3">
-        <LanguageSwitcher
-          locale={locale}
-          currentPath={currentPath}
-          variant="full"
-        />
+      <div class="mt-4">
         <a
           href={waHref}
           target="_blank"
