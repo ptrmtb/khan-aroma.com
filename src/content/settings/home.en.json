@@ -2,6 +2,10 @@
   "locale": "en",
   "slides": [
     {
+      "image": "banner_a.webp",
+      "imageAlt": "Your Trusted Partner, for Food & Beverage Product Solutions"
+    },
+    {
       "image": "banner-1.jpg",
       "imageAlt": "KHAN-Aroma beverage ingredients arranged on a table",
       "title": "Your Excellent Beverage Partner",

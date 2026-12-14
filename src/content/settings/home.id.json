@@ -2,6 +2,10 @@
   "locale": "id",
   "slides": [
     {
+      "image": "banner_a.webp",
+      "imageAlt": "Partner terpercaya untuk produk makanan dan minuman"
+    },
+    {
       "image": "banner-1.jpg",
       "imageAlt": "Bahan baku minuman KHAN-Aroma ditata di atas meja",
       "title": "Mitra Minuman Terbaik Anda",

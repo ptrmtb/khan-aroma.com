@@ -71,33 +71,37 @@ singletons:
           default: "{{locale}}",
           i18n: duplicate,
         }
-      - { name: brandName, label: Brand name }
-      - { name: tagline, label: Tagline }
-      - { name: description, label: Meta description, widget: text }
-      - { name: phone, label: Phone number }
+      - { name: brandName, label: Brand name, i18n: duplicate }
+      - { name: tagline, label: Tagline, i18n: true }
+      - { name: description, label: Meta description, widget: text, i18n: true }
+      - { name: phone, label: Phone number, i18n: duplicate }
       - {
           name: whatsapp,
           label: WhatsApp number (digits only),
           hint: "Example: 6281128013122",
+          i18n: duplicate,
         }
-      - { name: email, label: Email }
-      - { name: address, label: Address, widget: text }
-      - { name: hours, label: Opening hours }
-      - { name: mapsUrl, label: Google Maps URL, required: false }
+      - { name: email, label: Email, i18n: duplicate }
+      - { name: address, label: Address, widget: text, i18n: duplicate }
+      - { name: hours, label: Opening hours, i18n: true }
+      - { name: mapsUrl, label: Google Maps URL, required: false, i18n: duplicate }
       - name: socials
         label: Social profiles
         widget: list
         required: false
+        i18n: duplicate
         fields:
           - name: platform
             label: Platform
             widget: select
+            i18n: duplicate
             options: [instagram, tiktok, facebook, youtube, linkedin]
-          - { name: url, label: URL }
-      - { name: footerNote, label: Footer note, widget: text, required: false }
+          - { name: url, label: URL, i18n: duplicate }
+      - { name: footerNote, label: Footer note, widget: text, required: false, i18n: true }
       - name: nav
         label: Main navigation
         widget: list
+        i18n: true
         summary: "{{fields.label}}"
         fields:
           - { name: label, label: Label, i18n: true }
@@ -127,95 +131,115 @@ singletons:
       - name: slides
         label: Banner carousel
         widget: list
+        i18n: true
         summary: "{{fields.title}}"
         fields:
-          - { name: image, label: Image (5:2 crop), widget: image }
-          - { name: imageAlt, label: Image alt text }
-          - { name: title, label: Headline }
+          - { name: image, label: Image (5:2 crop), widget: image, i18n: true }
+          - { name: imageAlt, label: Image alt text, i18n: true }
+          - { name: title, label: Headline, required: false, i18n: true }
           - {
               name: subtitle,
               label: Sub-headline,
               widget: text,
               required: false,
+              i18n: true,
             }
           - name: cta
             label: Button
             widget: object
+            required: false
+            i18n: true
             fields:
-              - { name: label, label: Label }
-              - { name: href, label: Link }
+              - { name: label, label: Label, i18n: true }
+              - { name: href, label: Link, i18n: duplicate }
       - name: story
         label: Our Story
         widget: object
+        i18n: true
         fields:
-          - { name: title, label: Title }
+          - { name: title, label: Title, i18n: true }
           - {
               name: paragraphs,
               label: Paragraphs,
               widget: list,
-              field: { name: paragraph, label: Paragraph, widget: text },
+              i18n: true,
+              field: { name: paragraph, label: Paragraph, widget: text, i18n: true },
             }
-          - { name: image, label: Image (1:1 crop), widget: image }
-          - { name: imageAlt, label: Image alt text }
+          - { name: image, label: Image (1:1 crop), widget: image, i18n: true }
+          - { name: imageAlt, label: Image alt text, i18n: true }
           - {
               name: imageBack,
               label: Back image (1:1 crop),
               widget: image,
               required: false,
+              i18n: true,
             }
-          - { name: imageBackAlt, label: Back image alt text, required: false }
+          - {
+              name: imageBackAlt,
+              label: Back image alt text,
+              required: false,
+              i18n: true,
+            }
           - name: certifications
             label: Certification logos
             widget: list
             required: false
+            i18n: true
             summary: "{{fields.name}}"
             fields:
-              - { name: name, label: Name }
-              - { name: logo, label: Logo, widget: image, required: false }
+              - { name: name, label: Name, i18n: true }
+              - { name: logo, label: Logo, widget: image, required: false, i18n: true }
           - name: cta
             label: Read more link
             widget: object
+            i18n: true
             fields:
-              - { name: label, label: Label }
-              - { name: href, label: Link }
+              - { name: label, label: Label, i18n: true }
+              - { name: href, label: Link, i18n: duplicate }
       - name: businessCta
         label: Grow-your-business band
         widget: object
+        i18n: true
         fields:
-          - { name: title, label: Title }
-          - { name: description, label: Description, widget: text }
-          - { name: image, label: Background image (wide crop), widget: image }
-          - { name: imageAlt, label: Image alt text }
+          - { name: title, label: Title, i18n: true }
+          - { name: description, label: Description, widget: text, i18n: true }
+          - { name: image, label: Background image (wide crop), widget: image, i18n: true }
+          - { name: imageAlt, label: Image alt text, i18n: true }
           - name: cta
             label: Button
             widget: object
+            i18n: true
             fields:
-              - { name: label, label: Label }
-              - { name: href, label: Link }
+              - { name: label, label: Label, i18n: true }
+              - { name: href, label: Link, i18n: duplicate }
       - name: promos
         label: Three promo cards
         widget: list
+        i18n: true
         summary: "{{fields.title}}"
         fields:
-          - { name: title, label: Title }
+          - { name: title, label: Title, i18n: true }
           - {
               name: description,
               label: Description,
               widget: text,
               required: false,
+              i18n: true,
             }
-          - { name: image, label: Image (1:1 crop), widget: image }
-          - { name: href, label: Link }
+          - { name: image, label: Image (1:1 crop), widget: image, i18n: true }
+          - { name: href, label: Link, i18n: duplicate }
       - name: stats
         label: Statistics band
         widget: list
         required: false
+        i18n: true
         fields:
-          - { name: value, label: Value }
-          - { name: label, label: Label }
+          - { name: value, label: Value, i18n: true }
+          - { name: label, label: Label, i18n: true }
       - name: headings
         label: Section headings
         widget: object
+        i18n: true
         fields:
           - { name: clients, label: Clients section, i18n: true }
 
@@ -238,71 +262,82 @@ singletons:
       - name: hero
         label: Hero
         widget: object
+        i18n: true
         fields:
-          - { name: eyebrow, label: Eyebrow }
-          - { name: title, label: Title }
-          - { name: description, label: Description, widget: text }
-          - { name: image, label: Image, widget: image }
-          - { name: imageAlt, label: Image alt text }
+          - { name: eyebrow, label: Eyebrow, i18n: true }
+          - { name: title, label: Title, i18n: true }
+          - { name: description, label: Description, widget: text, i18n: true }
+          - { name: image, label: Image, widget: image, i18n: true }
+          - { name: imageAlt, label: Image alt text, i18n: true }
       - name: story
         label: Story
         widget: object
+        i18n: true
         fields:
-          - { name: title, label: Title }
+          - { name: title, label: Title, i18n: true }
           - name: paragraphs
             label: Paragraphs
             widget: list
-            field: { name: paragraph, label: Paragraph, widget: text }
-          - { name: image, label: Image, widget: image }
-          - { name: imageAlt, label: Image alt text }
+            i18n: true
+            field: { name: paragraph, label: Paragraph, widget: text, i18n: true }
+          - { name: image, label: Image, widget: image, i18n: true }
+          - { name: imageAlt, label: Image alt text, i18n: true }
       - name: milestones
         label: Milestones
         widget: list
+        i18n: true
         fields:
-          - { name: year, label: Year }
-          - { name: title, label: Title }
-          - { name: description, label: Description, widget: text }
+          - { name: year, label: Year, i18n: true }
+          - { name: title, label: Title, i18n: true }
+          - { name: description, label: Description, widget: text, i18n: true }
       - name: values
         label: Values
         widget: list
+        i18n: true
         fields:
-          - { name: title, label: Title }
-          - { name: description, label: Description, widget: text }
+          - { name: title, label: Title, i18n: true }
+          - { name: description, label: Description, widget: text, i18n: true }
       - name: whyUs
         label: Why us
         widget: list
+        i18n: true
         fields:
-          - { name: title, label: Title }
-          - { name: description, label: Description, widget: text }
+          - { name: title, label: Title, i18n: true }
+          - { name: description, label: Description, widget: text, i18n: true }
       - name: certifications
         label: Certifications
         widget: list
+        i18n: true
         fields:
-          - { name: name, label: Name }
-          - { name: description, label: Description, required: false }
+          - { name: name, label: Name, i18n: true }
+          - { name: description, label: Description, required: false, i18n: true }
       - name: gallery
         label: Gallery
         widget: list
         required: false
-        field: { name: image, label: Image, widget: image }
+        i18n: true
+        field: { name: image, label: Image, widget: image, i18n: true }
       - name: cta
         label: Call to action
         widget: object
+        i18n: true
         fields:
-          - { name: title, label: Title }
-          - { name: description, label: Description, widget: text }
+          - { name: title, label: Title, i18n: true }
+          - { name: description, label: Description, widget: text, i18n: true }
           - name: primaryCta
             label: Primary button
             widget: object
+            i18n: true
             fields:
-              - { name: label, label: Label }
-              - { name: href, label: Link }
+              - { name: label, label: Label, i18n: true }
+              - { name: href, label: Link, i18n: duplicate }
           - name: secondaryCta
             label: Secondary button
             widget: object
+            i18n: true
             fields:
-              - { name: label, label: Label }
-              - { name: href, label: Link }
+              - { name: label, label: Label, i18n: true }
+              - { name: href, label: Link, i18n: duplicate }
 
   - name: business
     label: Partnership Page
@@ -323,55 +358,63 @@ singletons:
       - name: hero
         label: Hero
         widget: object
+        i18n: true
         fields:
-          - { name: eyebrow, label: Eyebrow }
-          - { name: title, label: Title }
-          - { name: description, label: Description, widget: text }
-          - { name: image, label: Image, widget: image }
-          - { name: imageAlt, label: Image alt text }
+          - { name: eyebrow, label: Eyebrow, i18n: true }
+          - { name: title, label: Title, i18n: true }
+          - { name: description, label: Description, widget: text, i18n: true }
+          - { name: image, label: Image, widget: image, i18n: true }
+          - { name: imageAlt, label: Image alt text, i18n: true }
           - name: primaryCta
             label: Primary button
             widget: object
+            i18n: true
             fields:
-              - { name: label, label: Label }
-              - { name: href, label: Link }
+              - { name: label, label: Label, i18n: true }
+              - { name: href, label: Link, i18n: duplicate }
       - name: models
         label: Partnership models
         widget: list
+        i18n: true
         fields:
-          - { name: title, label: Title }
-          - { name: description, label: Description, widget: text }
-          - { name: features, label: Features, widget: list, required: false }
+          - { name: title, label: Title, i18n: true }
+          - { name: description, label: Description, widget: text, i18n: true }
+          - { name: features, label: Features, widget: list, required: false, i18n: true }
       - name: process
         label: Process steps
         widget: list
+        i18n: true
         fields:
-          - { name: title, label: Title }
-          - { name: description, label: Description, widget: text }
+          - { name: title, label: Title, i18n: true }
+          - { name: description, label: Description, widget: text, i18n: true }
       - name: specialties
         label: Support services
         widget: list
+        i18n: true
         fields:
-          - { name: title, label: Title }
-          - { name: description, label: Description, widget: text }
+          - { name: title, label: Title, i18n: true }
+          - { name: description, label: Description, widget: text, i18n: true }
       - name: cta
         label: Call to action
         widget: object
+        i18n: true
         fields:
-          - { name: title, label: Title }
-          - { name: description, label: Description, widget: text }
+          - { name: title, label: Title, i18n: true }
+          - { name: description, label: Description, widget: text, i18n: true }
           - name: primaryCta
             label: Primary button
             widget: object
+            i18n: true
             fields:
-              - { name: label, label: Label }
-              - { name: href, label: Link }
+              - { name: label, label: Label, i18n: true }
+              - { name: href, label: Link, i18n: duplicate }
           - name: secondaryCta
             label: Secondary button
             widget: object
+            i18n: true
             fields:
-              - { name: label, label: Label }
-              - { name: href, label: Link }
+              - { name: label, label: Label, i18n: true }
+              - { name: href, label: Link, i18n: duplicate }
 
   - name: contact
     label: Contact Page
@@ -392,29 +435,32 @@ singletons:
       - name: hero
         label: Hero
         widget: object
+        i18n: true
         fields:
-          - { name: eyebrow, label: Eyebrow }
-          - { name: title, label: Title }
-          - { name: description, label: Description, widget: text }
-          - { name: image, label: Image, widget: image }
-          - { name: imageAlt, label: Image alt text }
+          - { name: eyebrow, label: Eyebrow, i18n: true }
+          - { name: title, label: Title, i18n: true }
+          - { name: description, label: Description, widget: text, i18n: true }
+          - { name: image, label: Image, widget: image, i18n: true }
+          - { name: imageAlt, label: Image alt text, i18n: true }
       - name: channels
         label: Contact channels
         widget: list
         required: false
+        i18n: true
         fields:
-          - { name: label, label: Label }
-          - { name: phone, label: Phone }
+          - { name: label, label: Label, i18n: true }
+          - { name: phone, label: Phone, i18n: duplicate }
       - name: offices
         label: Offices
         widget: list
         required: false
+        i18n: true
         fields:
-          - { name: name, label: Name }
-          - { name: address, label: Address, widget: text }
-          - { name: phone, label: Phone, required: false }
-          - { name: mapsUrl, label: Google Maps URL, required: false }
-      - { name: formNote, label: Form note, widget: text, required: false }
+          - { name: name, label: Name, i18n: true }
+          - { name: address, label: Address, widget: text, i18n: duplicate }
+          - { name: phone, label: Phone, required: false, i18n: duplicate }
+          - { name: mapsUrl, label: Google Maps URL, required: false, i18n: duplicate }
+      - { name: formNote, label: Form note, widget: text, required: false, i18n: true }
 
 collections:
   - name: departments

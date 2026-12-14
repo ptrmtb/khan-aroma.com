@@ -240,9 +240,9 @@ export const singletons = {
             z.object({
               image: image(),
               imageAlt: z.string().default(""),
-              title: z.string(),
+              title: z.string().default(""),
               subtitle: z.string().default(""),
-              cta: ctaSchema,
+              cta: ctaSchema.optional(),
             }),
           )
           .default([]),

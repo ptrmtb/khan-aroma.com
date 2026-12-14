@@ -45,23 +45,29 @@ const copy = await getSiteCopy(locale);
                   loading={index === 0 ? 'eager' : 'lazy'}
                   fetchpriority={index === 0 ? 'high' : undefined}
                 />
-                <div
-                  class="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/45 to-ink/5"
-                  aria-hidden="true"
-                />
+                {(slide.title || slide.subtitle || slide.cta) && (
+                  <div
+                    class="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/45 to-ink/5"
+                    aria-hidden="true"
+                  />
+                )}
                 <div class="absolute inset-0 flex flex-col justify-center gap-3 p-6 sm:p-9 lg:gap-4 lg:p-14">
-                  <h2 class="max-w-[18ch] text-2xl leading-[1.15] font-bold text-white sm:text-3xl lg:text-[2.5rem]">
-                    {slide.title}
-                  </h2>
+                  {slide.title && (
+                    <h2 class="max-w-[18ch] text-2xl leading-[1.15] font-bold text-white sm:text-3xl lg:text-[2.5rem]">
+                      {slide.title}
+                    </h2>
+                  )}
                   {slide.subtitle && (
                     <p class="max-w-[46ch] text-sm leading-relaxed text-white/85 lg:text-[15px]">
                       {slide.subtitle}
                     </p>
                   )}
-                  <a href={localeHref(locale, slide.cta.href)} class="btn btn-primary group mt-2 w-fit">
-                    {slide.cta.label}
-                    <Icon name="arrow-right" size={13} strokeWidth={2.4} class='group-hover:translate-x-2 transition-transform' />
-                  </a>
+                  {slide.cta && (
+                    <a href={localeHref(locale, slide.cta.href)} class="btn btn-primary group mt-2 w-fit">
+                      {slide.cta.label}
+                      <Icon name="arrow-right" size={13} strokeWidth={2.4} class='group-hover:translate-x-2 transition-transform' />
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -80,7 +86,7 @@ const copy = await getSiteCopy(locale);
                 'h-2 rounded-full transition-all',
                 index === 0 ? 'w-6 bg-gold-500' : 'w-2 bg-white/60',
               ]}
-              aria-label={`${index + 1}: ${slide.title}`}
+              aria-label={slide.title ? `${index + 1}: ${slide.title}` : `${index + 1} / ${slides.length}`}
               aria-current={index === 0 ? 'true' : 'false'}
             />
           ))
