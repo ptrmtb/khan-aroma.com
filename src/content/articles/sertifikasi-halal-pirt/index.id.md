@@ -1,9 +1,9 @@
 ---
-slug: "sertifikasi-halal-bpom"
-title: "Kenapa Sertifikasi Halal dan BPOM Penting untuk Bahan Baku Minuman"
+slug: "sertifikasi-halal-pirt"
+title: "Kenapa Sertifikasi Halal MUI dan PIRT Penting untuk Bahan Baku Minuman"
 excerpt: "Sertifikasi bukan sekadar stempel. Ini alasan bisnis dan kepercayaan pelanggan Anda bergantung padanya."
 cover: "cover.jpg"
-coverAlt: "Kenapa Sertifikasi Halal dan BPOM Penting untuk Bahan Baku Minuman"
+coverAlt: "Kenapa Sertifikasi Halal MUI dan PIRT Penting untuk Bahan Baku Minuman"
 category: "news"
 author: "Tim KHAN-Aroma"
 pubDate: "2026-06-05"
@@ -20,14 +20,14 @@ Ketika Anda membeli bahan baku minuman, yang Anda beli bukan hanya rasa, tetapi 
 Logo halal di kemasan membantu pelanggan mengambil keputusan tanpa bertanya. Untuk outlet dengan pelanggan muslim mayoritas, ini sering menjadi faktor penentu pembelian.
 
 ## Kepastian untuk operasional
-Bahan baku yang memiliki izin edar BPOM sudah melewati evaluasi keamanan pangan, termasuk batas penggunaan bahan tambahan pangan.
+Bahan baku yang telah bersertifikasi Halal MUI dan memiliki izin PIRT sudah melewati evaluasi keamanan pangan serta terjamin kehalalannya.
 
 ## Kepastian untuk ekspansi
 Jika outlet Anda berencana masuk ke marketplace besar, hotel, atau institusi, dokumen sertifikasi hampir selalu diminta pada tahap vendor assessment.
 
 ## Yang perlu Anda periksa
-- Nomor izin edar BPOM pada kemasan.
+- Nomor PIRT pada kemasan.
 - Sertifikat halal yang mencakup fasilitas produksi, bukan hanya produk.
 - Masa berlaku sertifikat dan rencana pembaruannya.
 
-Seluruh produk KHAN-Aroma diproduksi di fasilitas dengan sertifikasi Halal MUI, BPOM, dan ISO 22000:2018. Dokumen pendukung dapat kami kirimkan untuk kebutuhan pengadaan Anda.
+Seluruh produk KHAN-Aroma diproduksi di fasilitas dengan sertifikasi Halal MUI dan PIRT. Dokumen pendukung dapat kami kirimkan untuk kebutuhan pengadaan Anda.

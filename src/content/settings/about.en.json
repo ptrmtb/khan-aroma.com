@@ -23,8 +23,8 @@
     },
     {
       "year": "2014",
-      "title": "Halal & BPOM certification",
-      "description": "The full product line receives official certification."
+      "title": "Halal MUI & PIRT certification",
+      "description": "The full product line receives Halal MUI and PIRT certification."
     },
     {
       "year": "2019",
@@ -54,7 +54,7 @@
   "whyUs": [
     {
       "title": "High quality products",
-      "description": "Selected ingredients produced under ISO 22000:2018 standards."
+      "description": "Selected ingredients certified Halal MUI and PIRT."
     },
     {
       "title": "Fast delivery",
@@ -71,12 +71,8 @@
       "description": "Halal certification for products and the production facility."
     },
     {
-      "name": "BPOM",
-      "description": "Distribution permits for every product we sell."
-    },
-    {
-      "name": "ISO 22000:2018",
-      "description": "International food safety management system."
+      "name": "PIRT",
+      "description": "PIRT distribution permit for every product we sell."
     }
   ],
   "gallery": [

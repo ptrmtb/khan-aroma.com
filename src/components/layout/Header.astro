@@ -66,9 +66,9 @@ const waHref = whatsappLink(
           <Image
             src={logo}
             alt={settings.data.brandName}
-            widths={[120, 180, 240]}
-            sizes="150px"
-            class="h-10 w-auto lg:h-11"
+            widths={[180, 270, 360]}
+            sizes="(min-width: 1024px) 240px, 200px"
+            class="h-16 w-auto lg:h-[68px]"
             loading="eager"
             fetchpriority="high"
           />
@@ -79,7 +79,7 @@ const waHref = whatsappLink(
         class="navbar-center hidden min-w-0 flex-1 justify-center lg:flex"
         aria-label={copy.ui.nav.menu}
       >
-        <ul class="menu menu-horizontal gap-0.5 px-0 text-[13px] font-medium">
+        <ul class="menu menu-horizontal flex-nowrap items-center gap-0.5 px-0 text-[13px] font-medium">
           {links.map((link) =>
             link.href === productUrl ? (
               <li>
@@ -90,7 +90,7 @@ const waHref = whatsappLink(
                 >
               <summary
                 class:list={[
-                  "flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 transition-colors [&::-webkit-details-marker]:hidden",
+                  "flex max-w-[120px] cursor-pointer list-none items-center justify-center gap-1.5 px-2.5 py-2 text-center leading-[1.15] whitespace-normal transition-colors [&::-webkit-details-marker]:hidden",
                   isActive(productUrl)
                     ? "font-semibold text-gold-700"
                     : "hover:text-gold-700",
@@ -173,7 +173,7 @@ const waHref = whatsappLink(
                 <a
                 href={link.href}
                 class:list={[
-                  "px-3 py-2 transition-colors",
+                  "flex max-w-[120px] items-center justify-center px-2.5 py-2 text-center leading-[1.15] whitespace-normal transition-colors",
                   isActive(link.href)
                     ? "font-semibold text-gold-700"
                     : "hover:text-gold-700",
@@ -274,7 +274,7 @@ const waHref = whatsappLink(
     data-nav-panel
     hidden
   >
-    <div class="container-page max-h-[calc(100dvh-4rem)] overflow-y-auto py-4">
+    <div class="container-page max-h-[calc(100dvh-5rem)] overflow-y-auto py-4">
       <form
         action={searchUrl}
         method="get"

@@ -23,8 +23,8 @@
     },
     {
       "year": "2014",
-      "title": "Sertifikasi Halal & BPOM",
-      "description": "Seluruh lini produk memperoleh sertifikasi resmi."
+      "title": "Sertifikasi Halal MUI & PIRT",
+      "description": "Seluruh lini produk memperoleh sertifikasi Halal MUI dan PIRT."
     },
     {
       "year": "2019",
@@ -54,7 +54,7 @@
   "whyUs": [
     {
       "title": "Produk berkualitas tinggi",
-      "description": "Bahan baku pilihan dengan standar produksi ISO 22000:2018."
+      "description": "Bahan baku pilihan yang telah tersertifikasi Halal MUI dan PIRT."
     },
     {
       "title": "Pengiriman cepat",
@@ -71,12 +71,8 @@
       "description": "Sertifikasi halal untuk produk dan fasilitas produksi."
     },
     {
-      "name": "BPOM",
-      "description": "Izin edar untuk seluruh produk yang dipasarkan."
-    },
-    {
-      "name": "ISO 22000:2018",
-      "description": "Sistem manajemen keamanan pangan internasional."
+      "name": "PIRT",
+      "description": "Izin edar PIRT untuk seluruh produk yang dipasarkan."
     }
   ],
   "gallery": [

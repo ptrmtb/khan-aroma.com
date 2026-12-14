@@ -88,7 +88,7 @@ const jsonLd = [
 
         {
           department.categories.length > 0 ? (
-            <ul class='mt-8 grid grid-cols-2 gap-x-3.5 gap-y-8 sm:grid-cols-3 lg:grid-cols-4'>
+            <ul class='category-row mt-8'>
               {department.categories.map((category) => (
                 <CategoryCard locale={locale} department={department.data.slug} category={category} />
               ))}

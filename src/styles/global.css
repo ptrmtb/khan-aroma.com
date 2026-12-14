@@ -248,6 +248,36 @@
     border-radius: 0.5rem;
     background-color: #fff;
   }
+
+  /* Category card rows: fixed card widths per breakpoint so partial rows
+   * (e.g. a department with only 2 categories) centre cleanly on desktop. */
+  .category-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    column-gap: 0.875rem;
+    row-gap: 2rem;
+  }
+
+  .category-row > * {
+    width: calc(50% - 0.4375rem);
+  }
+
+  @media (min-width: 640px) {
+    .category-row > * {
+      width: calc(33.3333% - 0.5833rem);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .category-row {
+      justify-content: center;
+    }
+
+    .category-row > * {
+      width: calc(25% - 0.65625rem);
+    }
+  }
 }
 
 /* Markdown rendered through <Content /> */

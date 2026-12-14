@@ -183,7 +183,7 @@ const POOLS = [
     targets: [
       { file: settingsImage('about-story.jpg') },
       { file: settingsImage('about-gallery-2.jpg') },
-      { file: content('articles', 'sertifikasi-halal-bpom') },
+      { file: content('articles', 'sertifikasi-halal-pirt') },
     ],
   },
   {

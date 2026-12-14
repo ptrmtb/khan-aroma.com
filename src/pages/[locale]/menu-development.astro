@@ -84,17 +84,19 @@ const waHref = whatsappLink(
       <div>
         <h2 class="heading-section">{page.data.cta.title}</h2>
         <p class="body-copy mt-3">{page.data.cta.description}</p>
-        <a
-          href={localeHref(locale, page.data.cta.secondaryCta.href)}
-          class="link-more mt-4 w-fit"
-        >
-          {page.data.cta.secondaryCta.label}
-          <Icon name="arrow-right" size={13} strokeWidth={2.2} />
-        </a>
-        <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn-dark mt-5 w-fit">
-          <Icon name="whatsapp" size={14} />
-          {copy.cta.whatsapp}
-        </a>
+        <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <a
+            href={localeHref(locale, page.data.cta.secondaryCta.href)}
+            class="link-more w-fit"
+          >
+            {page.data.cta.secondaryCta.label}
+            <Icon name="arrow-right" size={13} strokeWidth={2.2} />
+          </a>
+          <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn-dark w-fit">
+            <Icon name="whatsapp" size={14} />
+            {copy.cta.whatsapp}
+          </a>
+        </div>
       </div>
 
       <div>
