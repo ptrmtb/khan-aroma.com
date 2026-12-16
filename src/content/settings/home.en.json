@@ -2,33 +2,33 @@
   "locale": "en",
   "slides": [
     {
-      "image": "banner_a.webp",
-      "imageMobile": "banner_1_mobile.webp",
+      "image": "banner_1_5_2_en.webp",
+      "imageMobile": "banner_1_1_1_en.webp",
       "imageAlt": "Your Trusted Partner, for Food & Beverage Product Solutions"
     },
     {
       "image": "banner_2_5_2_en.webp",
       "imageMobile": "banner_2_1_1_en.webp",
-      "imageAlt": "Our Recommended Products"
+      "imageAlt": "Our Best Seller"
     },
     {
-      "image": "banner-1.jpg",
-      "imageAlt": "KHAN-Aroma beverage ingredients arranged on a table",
-      "title": "Your Excellent Beverage Partner",
-      "subtitle": "Premium beverage powders, tea based, toppings, and food ingredients for drink shops, cafes, and F&B chains across Indonesia.",
+      "image": "photo-r-d-khan-maklon-alt-2.webp",
+      "imageAlt": "Develop your menu with KHAN!",
+      "title": "Have Your Own Drink Idea? KHAN Helps Make It a Reality!",
+      "subtitle": "Production of your signature beverage, with raw materials and a formula specially made just for you. Production can start from 50 Kg!",
       "cta": {
-        "label": "See Our Products",
-        "href": "/products/"
+        "label": "Learn More",
+        "href": "/menu-development/"
       }
     },
     {
-      "image": "banner-2.jpg",
-      "imageAlt": "Iced matcha latte and ready-to-serve drinks",
-      "title": "Consistent Taste in Every Batch",
-      "subtitle": "A production facility certified Halal MUI and PIRT with quality control at every step.",
+      "image": "photo-experience-center-alt-2.webp",
+      "imageAlt": "Research and Development at KHAN",
+      "title": "Your Ideas, Our Expertise, Your Signature Menu!",
+      "subtitle": "We help turn ideas into Special recipes for your business.",
       "cta": {
-        "label": "About Us",
-        "href": "/about-us/"
+        "label": "Visit us",
+        "href": "/contact-us/"
       }
     }
   ],
