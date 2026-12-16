@@ -1,15 +1,17 @@
 ---
-import Icon from '@/components/ui/Icon.astro';
-import { type Locale, localeHref } from '@/i18n';
-import { getSiteCopy, type HomePage } from '@/lib/content';
-import { Image } from 'astro:assets';
+// src\components\sections\OurStory.astro
+import Icon from "@/components/ui/Icon.astro";
+import { type Locale, localeHref } from "@/i18n";
+import { getSiteCopy, type HomePage, type SiteSettings } from "@/lib/content";
+import { Image } from "astro:assets";
 
 interface Props {
   locale: Locale;
-  story: HomePage['data']['story'];
+  story: HomePage["data"]["story"];
+  tagline: SiteSettings["data"]["tagline"];
 }
 
-const { locale, story } = Astro.props;
+const { locale, story, tagline } = Astro.props;
 const copy = await getSiteCopy(locale);
 const backImage = story.imageBack ?? story.image;
 ---
@@ -17,38 +19,52 @@ const backImage = story.imageBack ?? story.image;
 <section class="section">
   <div class="container-page grid items-start gap-8 md:grid-cols-2 md:gap-[84px]">
     <div class="flex flex-col gap-5">
-      <h2 class="heading-section">{story.title}</h2>
+      <div class="flex flex-col gap-2">
+        <h2 class="heading-section">{story.title}</h2>
+        {tagline && (
+          <p class="font-display text-base leading-snug font-semibold text-gold-700 md:text-lg">
+            {tagline}
+          </p>
+        )}
+      </div>
 
-      {story.paragraphs.map((paragraph) => <p class="body-copy">{paragraph}</p>)}
+      {story.paragraphs.map((paragraph) => (
+        <p class="body-copy">{paragraph}</p>
+      ))}
 
-      {
-        story.certifications.length > 0 && (
-          <ul class="mt-1 flex flex-wrap items-center gap-x-1 md:gap-x-7 gap-y-4">
-            {story.certifications.map((certification) => (
-              <li class="flex items-center">
-                {certification.logo ? (
-                  <Image
-                    src={certification.logo}
-                    alt={certification.name}
-                    widths={[120, 180]}
-                    sizes="90px"
-                    class="h-14 w-auto object-contain"
-                    loading="lazy"
-                  />
-                ) : (
-                  <span class="rounded-[0.375rem] border border-base-300 px-3 py-2 text-[11px] font-bold tracking-wide text-ink uppercase">
-                    {certification.name}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        )
-      }
+      {story.certifications.length > 0 && (
+        <ul class="mt-1 flex flex-wrap items-center gap-x-1 md:gap-x-7 gap-y-4">
+          {story.certifications.map((certification) => (
+            <li class="flex items-center">
+              {certification.logo ? (
+                <Image
+                  src={certification.logo}
+                  alt={certification.name}
+                  widths={[120, 180]}
+                  sizes="90px"
+                  class="h-14 w-auto object-contain"
+                  loading="lazy"
+                />
+              ) : (
+                <span class="rounded-[0.375rem] border border-base-300 px-3 py-2 text-[11px] font-bold tracking-wide text-ink uppercase">
+                  {certification.name}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
 
-      <a href={localeHref(locale, story.cta.href)} class="link-more mt-1 w-fit">
+      <a
+        href={localeHref(locale, story.cta.href)}
+        class="link-more mt-1 w-fit"
+      >
         {story.cta.label}
-        <Icon name="arrow-right" size={14} strokeWidth={2} />
+        <Icon
+          name="arrow-right"
+          size={14}
+          strokeWidth={2}
+        />
       </a>
     </div>
 
@@ -71,7 +87,9 @@ const backImage = story.imageBack ?? story.image;
                 loading="lazy"
               />
             </figure>
-            {Array.from({ length: 8 }).map(() => <div></div>)}
+            {Array.from({ length: 8 }).map(() => (
+              <div></div>
+            ))}
           </div>
         </div>
         <div class="swap-off w-full peer-checked:pointer-events-none">
@@ -86,7 +104,9 @@ const backImage = story.imageBack ?? story.image;
                 loading="lazy"
               />
             </figure>
-            {Array.from({ length: 8 }).map(() => <div></div>)}
+            {Array.from({ length: 8 }).map(() => (
+              <div></div>
+            ))}
           </div>
         </div>
       </label>

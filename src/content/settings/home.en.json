@@ -33,23 +33,15 @@
     }
   ],
   "story": {
-    "title": "Our Story",
+    "title": "Getting to Know KHAN",
     "paragraphs": [
-      "KHAN-Aroma supplies beverage ingredients for HORECA and B2B customers, covering a wide range of high-quality, internationally standardised ready-to-drink products.",
-      "Our products are certified by Halal MUI and PIRT, backed by a production facility and research & development laboratory in South Tangerang."
+      "PT Kharisma Aroma Nusantara (KHAN) is a company engaged in the production of powdered beverages and the supply of raw materials for the Food & Beverage (F&B) industry. We present a diverse range of product solutions, from powdered beverages, coffee, syrup, to various supporting ingredients for the business needs of cafes, restaurants, hotels, and other F&B industries. \n\nWith the support of our R&D team, production facilities, as well as product development and toll manufacturing (OEM) services, KHAN is committed to helping customers create quality products according to market needs and the character of each business.",
+      "More than just a supplier, we are present as a business partner that supports every stage of your F&B business development through product innovation, solution flexibility, and customer-need-oriented service."
     ],
     "image": "story.jpg",
-    "imageAlt": "Beverages made with KHAN-Aroma powders",
+    "imageAlt": "Various powdered beverages KHAN-Aroma",
     "imageBack": "about-home.jpg",
-    "imageBackAlt": "KHAN-Aroma production facility and team",
-    "certifications": [
-      {
-        "name": "Halal MUI"
-      },
-      {
-        "name": "PIRT"
-      }
-    ],
+    "imageBackAlt": "KHAN-Aroma production facilities and team",
     "cta": {
       "label": "Read More",
       "href": "/about-us/"
