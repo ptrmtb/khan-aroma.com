@@ -58,12 +58,6 @@
   },
   "promos": [
     {
-      "title": "Berita & Artikel",
-      "description": "Simak berita dan artikel terbaru seputar industri minuman.",
-      "image": "promo-articles.jpg",
-      "href": "/articles/"
-    },
-    {
       "title": "Resep",
       "description": "Temukan ide kreasi minuman untuk bisnis Anda.",
       "image": "promo-recipes.jpg",

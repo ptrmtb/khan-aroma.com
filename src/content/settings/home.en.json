@@ -58,12 +58,6 @@
   },
   "promos": [
     {
-      "title": "News & Article",
-      "description": "Read the latest news and articles from the beverage industry.",
-      "image": "promo-articles.jpg",
-      "href": "/articles/"
-    },
-    {
       "title": "Recipes",
       "description": "Find drink creations for your business.",
       "image": "promo-recipes.jpg",
