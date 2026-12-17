@@ -18,13 +18,12 @@ const { locale, data } = Astro.props;
     <div class="card overflow-hidden border border-base-300 bg-tint shadow-soft">
       <div class="grid items-stretch lg:grid-cols-[1.05fr_0.95fr]">
         <div class="flex flex-col gap-4 p-6 md:p-8 lg:p-10">
-          {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
           <h2 class="heading-section max-w-[22ch]">{data.tagline}</h2>
           <p class="body-copy max-w-[52ch]">{data.caption}</p>
           <div class="card-actions mt-2">
             <a
               href={localeHref(locale, data.cta.href)}
-              class="btn-dark"
+              class="btn-dark text-xs"
             >
               {data.cta.label}
               <Icon
