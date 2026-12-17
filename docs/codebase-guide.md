@@ -99,6 +99,7 @@ khan-aroma.com/
 │  ├─ content.config.ts      Zod schemas: 7 collections + 6 singletons
 │  ├─ i18n.ts                locale config, URL helpers, date formatting, UI_COPY
 │  ├─ assets/brand/          logo (imported so Astro optimises it)
+│  ├─ assets/media/          video clips (imported with ?url → hashed /_astro/ URL)
 │  ├─ components/
 │  │  ├─ layout/             Header, Footer, LanguageSwitcher, WhatsAppFab
 │  │  ├─ sections/           page blocks: carousel, story, clients, products, catalogue nav, form…
@@ -293,7 +294,7 @@ erDiagram
 | Singleton | File | Owns |
 | --- | --- | --- |
 | `siteSettings` | `settings/site.<locale>.json` | brand, contact details, socials, `nav` items |
-| `homePage` | `settings/home.<locale>.json` | banners, story, business CTA, partner banner, promos, stats, `headings.clients` |
+| `homePage` | `settings/home.<locale>.json` | banners, story, video feature, business CTA, partner banner, promos, stats, `headings.clients` |
 | `aboutPage` | `settings/about.<locale>.json` | hero, story, milestones, values, why-us, certifications, gallery, CTA |
 | `distributorPage` | `settings/distributor.<locale>.json` | hero, partnership models, process, specialties, CTA |
 | `menuDevelopmentPage` | `settings/menu-development.<locale>.json` | hero, menu development model, process, specialties, CTA |
@@ -386,7 +387,7 @@ flowchart TD
 | Group | Components | Props you will touch |
 | --- | --- | --- |
 | Layout | `layout/Header`, `layout/Footer`, `layout/LanguageSwitcher`, `layout/WhatsAppFab` | `locale`, `currentPath` (header/switcher) |
-| Sections | `HomeCarousel`, `StatsBand`, `OurClients`, `OurStory`, `OurProducts`, `ProcessSpecialties`, `GrowYourBusiness`, `PartnerWithUs`, `PromoRow`, `PageHeader`, `ContactForm` | Data comes from `homePage`/`contactPage`/`menuDevelopmentPage` singletons via props, e.g. `<OurStory locale story={home.data.story} />`; `OurProducts` receives the nested catalogue (`departments` with categories); `ProcessSpecialties` is shared by the home page and `/menu-development/`; `PartnerWithUs` is the contained split banner above `PromoRow` (`home.data.partner`) |
+| Sections | `HomeCarousel`, `StatsBand`, `OurClients`, `OurStory`, `OurProducts`, `ProcessSpecialties`, `VideoFeature`, `GrowYourBusiness`, `PartnerWithUs`, `PromoRow`, `PageHeader`, `ContactForm` | Data comes from `homePage`/`contactPage`/`menuDevelopmentPage` singletons via props, e.g. `<OurStory locale story={home.data.story} />`; `OurProducts` receives the nested catalogue (`departments` with categories); `ProcessSpecialties` is shared by the home page and `/menu-development/`; `PartnerWithUs` is the contained split banner above `PromoRow` (`home.data.partner`); `VideoFeature` is the portrait 9:16 reel between `OurProducts` and `GrowYourBusiness` (`home.data.videoFeature`, poster via `image()` + `getImage`, clip imported from `src/assets/media/` with `preload="none"` + click-to-play) |
 | Cards | `ArticleCard`, `ProductCard`, `RecipeCard` | `{ article \| product \| recipe, locale }` |
 | UI | `Icon`, `CarouselProgress`, `Breadcrumbs` | `Icon`: `name`, `size`, `strokeWidth`, `class`, `label`. `CarouselProgress`: `variant`, `class`, default slot (the play/pause button). `Breadcrumbs`: `label`, `items`. |
 

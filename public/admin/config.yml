@@ -229,6 +229,36 @@ singletons:
             fields:
               - { name: label, label: Label, i18n: true }
               - { name: href, label: Link, i18n: duplicate }
+      - name: videoFeature
+        label: Video feature
+        widget: object
+        i18n: true
+        fields:
+          - {
+              name: eyebrow,
+              label: Eyebrow,
+              required: false,
+              i18n: true,
+              hint: "Small label above the title, e.g. How It's Served",
+            }
+          - { name: title, label: Title, i18n: true }
+          - { name: caption, label: Caption, widget: text, i18n: true }
+          - {
+              name: poster,
+              label: Poster image (9:16 portrait still),
+              widget: image,
+              i18n: true,
+              hint: "The clip itself is a repo asset: src/assets/media/feature-reel.mp4 (over the 5 MB CMS upload limit).",
+            }
+          - { name: posterAlt, label: Poster alt text, i18n: true }
+          - name: cta
+            label: Button
+            widget: object
+            required: false
+            i18n: true
+            fields:
+              - { name: label, label: Label, i18n: true }
+              - { name: href, label: Link, i18n: duplicate }
       - name: businessCta
         label: Grow-your-business band
         widget: object

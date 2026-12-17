@@ -269,6 +269,16 @@ export const singletons = {
           cta: ctaSchema,
         }),
 
+        /* Product-in-use reel: portrait video card beside copy (poster + click-to-play). */
+        videoFeature: z.object({
+          eyebrow: z.string().default(""),
+          title: z.string(),
+          caption: z.string(),
+          poster: image(),
+          posterAlt: z.string().default(""),
+          cta: ctaSchema.optional(),
+        }),
+
         /* Reference: full-bleed band with an overlapping white card. */
         businessCta: z.object({
           title: z.string(),

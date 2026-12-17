@@ -8,6 +8,7 @@ import OurProducts from "@/components/sections/OurProducts.astro";
 import OurStory from "@/components/sections/OurStory.astro";
 import PartnerWithUs from "@/components/sections/PartnerWithUs.astro";
 import PromoRow from "@/components/sections/PromoRow.astro";
+import VideoFeature from "@/components/sections/VideoFeature.astro";
 import { locales, type Locale } from "@/i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import {
@@ -81,6 +82,10 @@ const jsonLd = [
     locale={locale}
     title={copy.listings.products.title}
     departments={departments}
+  />
+  <VideoFeature
+    locale={locale}
+    data={home.data.videoFeature}
   />
   <GrowYourBusiness
     locale={locale}

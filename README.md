@@ -105,6 +105,11 @@ relative to the entry file and optimises it at build time (AVIF/WebP, responsive
 - Upload content images through the field, **not** the Asset Library: the library has
   no entry context and writes to the repository root.
 - Nothing is served from `public/uploads`; that folder intentionally does not exist.
+- Video is a repository asset, not a CMS upload: Sveltia's 5 MB cap is below the
+  size of a reel. Drop the mp4 in `src/assets/media/` and import it with `?url`
+  (see `src/components/sections/VideoFeature.astro`) — Vite emits a hashed
+  `/_astro/…` URL that `public/_headers` already marks immutable. The poster is a
+  normal `image()` field in `src/content/settings/`.
 - Placeholder photos come from Unsplash — see `pnpm seed:images` below.
 
 ## Sveltia CMS
@@ -229,8 +234,8 @@ story card and product listing use daisyUI components:
 
 **Homepage order (reference + our extras):** banner carousel → stats band *(extra)* →
 Our Clients logo wall → Our Story (+ certification row) → Our Products department sections →
-Grow Your Business band with floating card → Partner With Us split banner → three promo cards → recipes teaser
-*(extra)* → articles teaser *(extra)*.
+Video feature (portrait reel) → Grow Your Business band with floating card → Partner With Us split banner →
+three promo cards → recipes teaser *(extra)* → articles teaser *(extra)*.
 
 **Inner pages:** compact `h1` + paragraph header (`PageHeader`), products index with a nested department/category rail and department sections, category pages with a 4-column product grid, product detail in three columns (gallery ∥ details + spec grid ∥ serving suggestion & composition card) followed by Explore More, recipes in a 4-column grid, articles in a 3-column grid.
 

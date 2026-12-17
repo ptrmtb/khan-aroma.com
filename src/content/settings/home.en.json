@@ -46,6 +46,17 @@
       "href": "/about-us/"
     }
   },
+  "videoFeature": {
+    "eyebrow": "How It's Served",
+    "title": "From trasa Powder to a Glass of Lemongrass Tea",
+    "caption": "See how KHAN beverage ingredients come together in minutes — pour, shake, add ice, then serve. Practical for your outlet's operation, with a consistent taste in every glass.",
+    "poster": "video-feature-poster.webp",
+    "posterAlt": "A glass of iced Lemongrass Tea beside a trasa Lemon Grass Tea pouch",
+    "cta": {
+      "label": "View Lemongrass Tea",
+      "href": "/products/khan-beverage/tea-based/lemongrass-tea/"
+    }
+  },
   "businessCta": {
     "title": "From Idea to Product, From Creation to Signature Menu",
     "description": "KHAN serves as a partner for the development of your food and beverage products and menus. From contract manufacturing under your own brand to creating unique, signature menus tailored specifically for you, we help transform your ideas and innovations into tangible business opportunities.",

@@ -46,6 +46,17 @@
       "href": "/about-us/"
     }
   },
+  "videoFeature": {
+    "eyebrow": "Cara Penyajian",
+    "title": "Dari Bubuk trasa Menjadi Segelas Lemon Grass Tea",
+    "caption": "Lihat bagaimana bahan minuman KHAN diolah dalam hitungan menit — tuang, kocok, tambahkan es, lalu sajikan. Praktis untuk operasional outlet Anda, dengan rasa yang konsisten di setiap penyajian.",
+    "poster": "video-feature-poster.webp",
+    "posterAlt": "Segelas es Lemon Grass Tea di samping kemasan trasa Lemon Grass Tea",
+    "cta": {
+      "label": "Lihat Produk Lemongrass Tea",
+      "href": "/products/khan-beverage/tea-based/lemongrass-tea/"
+    }
+  },
   "businessCta": {
     "title": "Dari Ide Menjadi Produk, Dari Kreasi Menjadi Signature Menu",
     "description": "KHAN merupakan partner bagi pengembangan produk dan menu Food & Beverage Anda. Mulai dari maklon dengan merek sendiri hingga menciptakan signature menu yang unik khusus bagi Anda. kami membantu mewujudkan ide dan inovasi menjadi peluang bisnis yang nyata.",
