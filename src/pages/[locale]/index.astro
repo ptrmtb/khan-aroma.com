@@ -1,14 +1,15 @@
 ---
 // src\pages\[locale]\index.astro
 import logo from "@/assets/brand/khan-logo.png";
+import RecipeCard from "@/components/cards/RecipeCard.astro";
 import GrowYourBusiness from "@/components/sections/GrowYourBusiness.astro";
 import HomeCarousel from "@/components/sections/HomeCarousel.astro";
 import OurClients from "@/components/sections/OurClients.astro";
 import OurProducts from "@/components/sections/OurProducts.astro";
 import OurStory from "@/components/sections/OurStory.astro";
-import ProcessSpecialties from "@/components/sections/ProcessSpecialties.astro";
 import PromoRow from "@/components/sections/PromoRow.astro";
-import { locales, type Locale } from "@/i18n";
+import Icon from "@/components/ui/Icon.astro";
+import { localeHref, locales, type Locale } from "@/i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import {
   getArticles,
@@ -19,6 +20,7 @@ import {
   getMenuDevelopmentPage,
   getSiteCopy,
   getSiteSettings,
+  navLabel,
 } from "@/lib/content";
 import { absoluteUrl, organizationJsonLd } from "@/lib/seo";
 
@@ -72,7 +74,6 @@ const jsonLd = [
     title={home.data.headings.clients}
     clients={clients.map(({ data }) => data)}
   />
-  <!-- <StatsBand locale={locale} stats={home.data.stats} /> -->
   <OurStory
     locale={locale}
     story={home.data.story}
@@ -83,13 +84,6 @@ const jsonLd = [
     title={copy.listings.products.title}
     departments={departments}
   />
-  <ProcessSpecialties
-    locale={locale}
-    title={menuDevelopment.data.process[0]?.title ?? ""}
-    process={menuDevelopment.data.process}
-    specialties={menuDevelopment.data.specialties}
-    cta={{ label: copy.cta.menuDevelopment, href: "/menu-development/" }}
-  />
   <GrowYourBusiness
     locale={locale}
     data={home.data.businessCta}
@@ -98,8 +92,7 @@ const jsonLd = [
     locale={locale}
     promos={home.data.promos}
   />
-
-  <!-- <section class="section">
+  <section class="section">
     <div class="container-page">
       <div class="flex items-end justify-between gap-4">
         <h2 class="heading-section">{navLabel(copy.nav, "/recipes/")}</h2>
@@ -127,7 +120,7 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="section">
+  <!-- <section class="section">
     <div class="container-page">
       <div class="flex items-end justify-between gap-4">
         <h2 class="heading-section">{navLabel(copy.nav, "/articles/")}</h2>
