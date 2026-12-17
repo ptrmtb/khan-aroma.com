@@ -35,13 +35,12 @@
   "story": {
     "title": "Mengenal KHAN",
     "paragraphs": [
-      "PT Kharisma Aroma Nusantara (KHAN) adalah perusahaan yang bergerak di bidang produksi minuman bubuk dan penyediaan bahan baku untuk industri Food & Beverage (F&B). Kami menghadirkan beragam solusi produk, mulai dari minuman bubuk, kopi, sirup, hingga berbagai bahan pendukung untuk kebutuhan bisnis kafe, restoran, hotel, dan industri F&B lainnya. \n\nDengan dukungan tim R&D, fasilitas produksi, serta layanan pengembangan produk dan maklon (OEM), KHAN berkomitmen membantu pelanggan menciptakan produk berkualitas sesuai kebutuhan pasar dan karakter bisnis masing-masing.",
+      "PT Kharisma Aroma Nusantara (KHAN) adalah perusahaan yang bergerak di bidang produksi minuman bubuk dan penyediaan bahan baku untuk industri Food & Beverage (F&B). Kami menghadirkan beragam solusi produk, mulai dari minuman bubuk, kopi, sirup, hingga berbagai bahan pendukung untuk kebutuhan bisnis kafe, restoran, hotel, dan industri F&B lainnya.",
+      "Dengan dukungan tim R&D, fasilitas produksi, serta layanan pengembangan produk dan maklon (OEM), KHAN berkomitmen membantu pelanggan menciptakan produk berkualitas sesuai kebutuhan pasar dan karakter bisnis masing-masing.",
       "Lebih dari sekadar pemasok, kami hadir sebagai mitra bisnis yang mendukung setiap tahap pengembangan usaha F&B Anda melalui inovasi produk, fleksibilitas solusi, dan pelayanan yang berorientasi pada kebutuhan pelanggan."
     ],
-    "image": "lemon-tea.co_zmqch_1xdyue.webp",
+    "image": "mengenal-kami.webp",
     "imageAlt": "Aneka minuman berbahan serbuk KHAN-Aroma",
-    "imageBack": "matcha-latte.34q7jkdu_1lkw1k.webp",
-    "imageBackAlt": "Fasilitas dan tim produksi KHAN-Aroma",
     "cta": {
       "label": "Baca Selengkapnya",
       "href": "/about-us/"
