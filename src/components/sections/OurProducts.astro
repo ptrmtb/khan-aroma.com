@@ -22,6 +22,7 @@ const copy = await getSiteCopy(locale);
 {departments.length > 0 && (
   <section class="section">
     <div class="container-page">
+      <div class="divider"></div>
       <div class="flex flex-col">
         <div class="flex justify-between">
           <h2 class="heading-section min-w-0 text-left">{title}</h2>
@@ -54,7 +55,7 @@ const copy = await getSiteCopy(locale);
         <div class="mt-10">
           <div class="flex relative items-end sm:items-center justify-between sm:justify-center gap-4">
             <div>
-              <h3 class="text-lg font-bold text-ink">
+              <h3 class="text-xl sm:text-3xl font-bold text-ink">
                 {department.data.title}
               </h3>
             </div>
@@ -81,6 +82,7 @@ const copy = await getSiteCopy(locale);
           </ul>
         </div>
       ))}
+      <div class="divider"></div>
     </div>
   </section>
 )}

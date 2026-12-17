@@ -1,12 +1,12 @@
 ---
-slug: "omigyu"
-title: "Omigyu"
-description: "Premium wagyu with fine marbling for steak and yakiniku menus."
-cover: "cover.jpg"
-coverAlt: "Omigyu"
-icon: "box"
+locale: en
+slug: omigyu
+title: Ibuki Omigyu
+description: Premium wagyu with fine marbling for steak and yakiniku menus.
+cover: 27.webp
+coverAlt: Omigyu
+department: khan-food
+icon: box
+hidden: false
 order: 6
-department: "khan-food"
-locale: "en"
 ---
-
