@@ -278,6 +278,16 @@ export const singletons = {
           cta: ctaSchema,
         }),
 
+        /* Partnership banner: contained split card, tinted copy panel + product line-up. */
+        partner: z.object({
+          eyebrow: z.string().default(""),
+          tagline: z.string(),
+          caption: z.string(),
+          image: image(),
+          imageAlt: z.string().default(""),
+          cta: ctaSchema,
+        }),
+
         /* Reference: three square promo cards (Articles / Recipes / Menu Development). */
         promos: z
           .array(

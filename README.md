@@ -229,7 +229,7 @@ story card and product listing use daisyUI components:
 
 **Homepage order (reference + our extras):** banner carousel → stats band *(extra)* →
 Our Clients logo wall → Our Story (+ certification row) → Our Products department sections →
-Grow Your Business band with floating card → three promo cards → recipes teaser
+Grow Your Business band with floating card → Partner With Us split banner → three promo cards → recipes teaser
 *(extra)* → articles teaser *(extra)*.
 
 **Inner pages:** compact `h1` + paragraph header (`PageHeader`), products index with a nested department/category rail and department sections, category pages with a 4-column product grid, product detail in three columns (gallery ∥ details + spec grid ∥ serving suggestion & composition card) followed by Explore More, recipes in a 4-column grid, articles in a 3-column grid.

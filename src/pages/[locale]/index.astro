@@ -1,15 +1,14 @@
 ---
 // src\pages\[locale]\index.astro
 import logo from "@/assets/brand/khan-logo.png";
-import RecipeCard from "@/components/cards/RecipeCard.astro";
 import GrowYourBusiness from "@/components/sections/GrowYourBusiness.astro";
 import HomeCarousel from "@/components/sections/HomeCarousel.astro";
 import OurClients from "@/components/sections/OurClients.astro";
 import OurProducts from "@/components/sections/OurProducts.astro";
 import OurStory from "@/components/sections/OurStory.astro";
+import PartnerWithUs from "@/components/sections/PartnerWithUs.astro";
 import PromoRow from "@/components/sections/PromoRow.astro";
-import Icon from "@/components/ui/Icon.astro";
-import { localeHref, locales, type Locale } from "@/i18n";
+import { locales, type Locale } from "@/i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import {
   getArticles,
@@ -20,7 +19,6 @@ import {
   getMenuDevelopmentPage,
   getSiteCopy,
   getSiteSettings,
-  navLabel,
 } from "@/lib/content";
 import { absoluteUrl, organizationJsonLd } from "@/lib/seo";
 
@@ -88,11 +86,15 @@ const jsonLd = [
     locale={locale}
     data={home.data.businessCta}
   />
+  <PartnerWithUs
+    locale={locale}
+    data={home.data.partner}
+  />
   <PromoRow
     locale={locale}
     promos={home.data.promos}
   />
-  <section class="section">
+  <!-- <section class="section">
     <div class="container-page">
       <div class="flex items-end justify-between gap-4">
         <h2 class="heading-section">{navLabel(copy.nav, "/recipes/")}</h2>
@@ -118,7 +120,7 @@ const jsonLd = [
         ))}
       </ul>
     </div>
-  </section>
+  </section> -->
 
   <!-- <section class="section">
     <div class="container-page">

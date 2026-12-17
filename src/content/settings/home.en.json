@@ -56,6 +56,17 @@
       "href": "/contact-us/"
     }
   },
+  "partner": {
+    "eyebrow": "Business Partnership",
+    "tagline": "Partner with KHAN: Grow Your Business, Boost Your Income!",
+    "caption": "Through KHAN's distributor & reseller program, you now have the opportunity to start and grow a business with a wide selection of quality KHAN Beverage products. We offer 3 partnership packages that can be tailored to your needs and business plan, along with a range of support to help you get the most out of growing your business.",
+    "image": "partner-banner.jpg",
+    "imageAlt": "A range of powdered drink products in standing pouches",
+    "cta": {
+      "label": "Explore the Partnership Program",
+      "href": "/distributor-reseller/"
+    }
+  },
   "promos": [
     {
       "title": "Recipes",

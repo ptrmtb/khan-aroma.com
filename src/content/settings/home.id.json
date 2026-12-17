@@ -56,6 +56,17 @@
       "href": "/contact-us/"
     }
   },
+  "partner": {
+    "eyebrow": "Kemitraan Bisnis",
+    "tagline": "Kemitraan bersama KHAN, Kembangkan Usaha dan Tambah Penghasilan!",
+    "caption": "Melalui program distributor & reseller KHAN, kini Anda memiliki kesempatan untuk memulai dan mengembangkan bisnis dengan berbagai pilihan produk KHAN Beverage yang berkualitas. Kami menyediakan 3 pilihan paket kemitraan yang bisa disesuaikan dengan kebutuhan dan rencana bisnis Anda, disertai dengan berbagai dukungan untuk memaksimalkan pengembangan bisnis Anda.",
+    "image": "partner-banner.jpg",
+    "imageAlt": "Aneka produk minuman bubuk kemasan standing pouch",
+    "cta": {
+      "label": "Pelajari Program Kemitraan",
+      "href": "/distributor-reseller/"
+    }
+  },
   "promos": [
     {
       "title": "Resep",

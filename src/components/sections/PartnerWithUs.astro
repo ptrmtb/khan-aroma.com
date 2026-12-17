@@ -1,0 +1,52 @@
+---
+// src/components/sections/PartnerWithUs.astro
+import Icon from "@/components/ui/Icon.astro";
+import { type Locale, localeHref } from "@/i18n";
+import type { HomePage } from "@/lib/content";
+import { Image } from "astro:assets";
+
+interface Props {
+  locale: Locale;
+  data: HomePage["data"]["partner"];
+}
+
+const { locale, data } = Astro.props;
+---
+
+<section class="section">
+  <div class="container-page">
+    <div class="card overflow-hidden border border-base-300 bg-tint shadow-soft">
+      <div class="grid items-stretch lg:grid-cols-[1.05fr_0.95fr]">
+        <div class="flex flex-col gap-4 p-6 md:p-8 lg:p-10">
+          {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
+          <h2 class="heading-section max-w-[22ch]">{data.tagline}</h2>
+          <p class="body-copy max-w-[52ch]">{data.caption}</p>
+          <div class="card-actions mt-2">
+            <a
+              href={localeHref(locale, data.cta.href)}
+              class="btn-dark"
+            >
+              {data.cta.label}
+              <Icon
+                name="arrow-right"
+                size={13}
+                strokeWidth={2.4}
+              />
+            </a>
+          </div>
+        </div>
+
+        <figure class="flex items-center bg-white">
+          <Image
+            src={data.image}
+            alt={data.imageAlt || data.tagline}
+            widths={[480, 720, 960]}
+            sizes="(min-width: 1024px) 570px, 100vw"
+            class="aspect-[3/1] w-full object-cover object-bottom lg:aspect-[16/9] lg:object-contain"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
