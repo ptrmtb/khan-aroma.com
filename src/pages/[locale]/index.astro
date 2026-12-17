@@ -1,4 +1,5 @@
 ---
+// src\pages\[locale]\index.astro
 import logo from "@/assets/brand/khan-logo.png";
 import GrowYourBusiness from "@/components/sections/GrowYourBusiness.astro";
 import HomeCarousel from "@/components/sections/HomeCarousel.astro";
@@ -27,17 +28,25 @@ export function getStaticPaths() {
 
 const locale = Astro.params.locale as Locale;
 
-const [home, copy, settings, departments, clients, recipes, articles, menuDevelopment] =
-  await Promise.all([
-    getHomePage(locale),
-    getSiteCopy(locale),
-    getSiteSettings(locale),
-    getCatalogue(locale),
-    getClients(locale),
-    getFeaturedRecipes(locale, 4),
-    getArticles(locale),
-    getMenuDevelopmentPage(locale),
-  ]);
+const [
+  home,
+  copy,
+  settings,
+  departments,
+  clients,
+  recipes,
+  articles,
+  menuDevelopment,
+] = await Promise.all([
+  getHomePage(locale),
+  getSiteCopy(locale),
+  getSiteSettings(locale),
+  getCatalogue(locale),
+  getClients(locale),
+  getFeaturedRecipes(locale, 4),
+  getArticles(locale),
+  getMenuDevelopmentPage(locale),
+]);
 
 const latestArticles = articles.slice(0, 3);
 
@@ -76,10 +85,10 @@ const jsonLd = [
   />
   <ProcessSpecialties
     locale={locale}
-    title={menuDevelopment.data.process[0]?.title ?? ''}
+    title={menuDevelopment.data.process[0]?.title ?? ""}
     process={menuDevelopment.data.process}
     specialties={menuDevelopment.data.specialties}
-    cta={{ label: copy.cta.menuDevelopment, href: '/menu-development/' }}
+    cta={{ label: copy.cta.menuDevelopment, href: "/menu-development/" }}
   />
   <GrowYourBusiness
     locale={locale}
