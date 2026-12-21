@@ -42,6 +42,8 @@ const links = copy.nav.map((item) => ({
   label: item.label,
   href: localeHref(locale, item.href),
 }));
+// The yellow CTA is the desktop Contact item; keep the text link for mobile.
+const desktopLinks = links.filter((link) => link.href !== contactUrl);
 
 const isActive = (href: string) =>
   currentPath === href || currentPath.startsWith(`${href.replace(/\/$/, "")}/`);
@@ -80,7 +82,7 @@ const waHref = whatsappLink(
         aria-label={copy.ui.nav.menu}
       >
         <ul class="menu menu-horizontal flex-nowrap items-stretch gap-0.5 px-0 text-[13px] font-medium">
-          {links.map((link) =>
+          {desktopLinks.map((link) =>
             link.href === productUrl ? (
               <li>
                 <details
@@ -208,7 +210,7 @@ const waHref = whatsappLink(
             type="search"
             name="q"
             placeholder={copy.ui.search.placeholder}
-            class="input input-sm join-item w-36 2xl:w-52"
+            class="input input-sm join-item w-32"
           />
           <button
             type="submit"
@@ -232,6 +234,7 @@ const waHref = whatsappLink(
         <a
           href={contactUrl}
           class="btn btn-primary btn-sm hidden rounded-full lg:inline-flex"
+          aria-current={isActive(contactUrl) ? "page" : undefined}
         >
           {copy.cta.contact}
           <Icon
