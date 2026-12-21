@@ -1,7 +1,7 @@
 # Client revision traceability — Website KHAN Parts 6 & 7
 
 - **Implemented:** 22 December 2026
-- **Scope:** Part 6 (Tentang Kami & Produk), Part 7 (Distributor & Pengembangan Menu), including the client's follow-up answers and urgent annotated screenshots `revisions-01.png` / `revisions-02.png`.
+- **Scope:** Part 6 (Tentang Kami & Produk), Part 7 (Distributor & Pengembangan Menu), including the client's follow-up answers, urgent annotated screenshots `revisions-01.png` / `revisions-02.png`, and the desktop navbar follow-up.
 - **Branch:** `main` — each area below is a separate commit so it can be reverted independently.
 - **Client-facing follow-up:** [part-6-7-client-follow-up.md](part-6-7-client-follow-up.md)
 
@@ -29,6 +29,7 @@
 | **SPRAY-IMG** | [spray-dried-icon.jpeg](../../.revisions/spray-dried-icon.jpeg) |
 | **R1** | [revisions-01.png](../../.revisions/revisions-01.png) — urgent client annotation on the home promo row |
 | **R2** | [revisions-02.png](../../.revisions/revisions-02.png) — urgent client note on the home video feature placement |
+| **NAV** | Internal screenshot of the staging header at ≥1536px (1232px-wide content crop) showing the overlap, followed by the user's decision “Do option 1 and option 2” on 22 December 2026 |
 | **Q#** | Confirmed answers supplied by the user on 22 December 2026 (question numbers from the clarification round) |
 
 ## Commit index
@@ -47,8 +48,9 @@
 | `3434403` | Navigation labels/order, global tagline, header fit fix |
 | `4e98dc0` | Review fix: tighten nav padding below `xl` so the Indonesian last item clears the language switcher at 1024px |
 | `10e34dd` | README and codebase-guide reference updates |
-| `29d1642`, `05aaf48` | This tracker and the client follow-up document (initial version + deployment record) |
+| `29d1642`, `05aaf48`, `224d6bb`, _this docs commit_ | This tracker and the client follow-up document (initial version, deployment records, urgent addendum) |
 | `906ebd6` | Urgent annotation `revisions-01.png`: remove duplicate Distributor & Reseller promo card and center the remaining single promo |
+| `225c1fa` | Navbar follow-up options 1+2: cap search at `w-32`, make the gold CTA the only desktop contact item, keep contact text link in mobile menu |
 
 ## Change trace
 
@@ -152,7 +154,7 @@
 | G-01 | English translations for all revised copy | Q#21 | Every new/updated page, category and product copy exists in both `id` and `en` | **Done** | all content commits above |
 | G-02 | Clean up obvious typos/missing spaces without changing meaning | Q#22 | Corrected spacing and spelling in source copy (e.g. produk2, Yohgurt, Manggo, Blackcurrent, distribute); meaning preserved | **Done** | all content commits above |
 | G-03 | Use only consumer-facing label copy on the website, not the print-only manufacturer/lot/PIRT blocks | Q#23 | Product detail pages show descriptor, characteristics, composition, net weight/specs and serving directions only | **Done** | `97214a8`, `4808c35` |
-| G-04 | Keep new nav label from colliding with header controls | engineering follow-up | Long OEM label widened to 190px only for long labels; search width reduced at xl breakpoint; horizontal padding tightened below xl after independent review found an 8px overlap at 1024–1032px. Swept 24 widths from 1024–1440px in both locales: no overlap (≥11px gap at 1024px), correct hit-test on every last nav link, no horizontal overflow | **Done** | `3434403`, `4e98dc0` |
+| G-04 | Keep new nav label from colliding with header controls | engineering follow-up | Long OEM label widened to 190px only for long labels; search width reduced at xl; horizontal padding tightened below xl after independent review found an 8px overlap at 1024–1032px. That initial sweep stopped at 1440px; a later screenshot exposed the `2xl` search expansion at 1536–1920px, resolved in N-01/N-02. Final sweep covered 1024–1920px every 2px in both locales. | **Done** | `3434403`, `4e98dc0`, `225c1fa` |
 | G-05 | Keep developer docs accurate | engineering follow-up | Route, models, counts, component list refreshed | **Done** | `10e34dd` |
 
 ### Urgent annotated screenshots (22 December 2026)
@@ -161,6 +163,13 @@
 | --- | --- | --- | --- | --- | --- |
 | U-01 | Take out the **Distributor & Reseller** promo card at the bottom of the home page because the partnership banner is already above it | R1 | Removed the second `promos` item from both `home.id.json` and `home.en.json`; Home still links to the partnership page from the PartnerWithUs banner and nav. Updated `PromoRow` so the remaining single Resep/Recipes card is centered at a max width of 576px on desktop instead of sitting in a half-empty two-column grid. | **Done** | `906ebd6` |
 | U-02 | “Penempatannya masih agak ragu apakah cocok disini, tapi nanti aku lihat di versi web” — the video feature placement is still a question the client will review later, not a confirmed move/removal instruction | R2 | No layout change made. The VideoFeature remains between OurProducts and GrowYourBusiness and still has its poster, play button, CTA and copy. Logged as GAP-16 pending the client's decision after web review. | **Pending client decision** | — |
+
+### Desktop navbar follow-up (22 December 2026)
+
+| ID | Request | Source | Implementation | Status | Commit |
+| --- | --- | --- | --- | --- | --- |
+| N-01 | Option 1 — cap the search field so the navbar stops colliding at wide desktop | NAV | `#header-search` is now always `w-32` (128px) from `xl` up; removed the `2xl:w-52` growth that stole 64px at 1536px+. Before: overlap −55.2px (ID) / −6.7px (EN) at 1536–1920px. After: ≥75.5px gap (ID) / ≥87.7px (EN) from 1280px up. | **Done** | `225c1fa` |
+| N-02 | Option 2 — make the gold Contact button the single desktop contact item | NAV | Desktop nav maps `desktopLinks` (filters out the duplicate `/contact-us/` text link); the gold **Hubungi Kami / Contact Us** button remains at the right and receives `aria-current` on the contact page. The mobile menu still includes the text **Hubungi Kami / Contact Us** link. | **Done** | `225c1fa` |
 
 ## Gap register — not satisfied / awaiting client input
 
@@ -190,7 +199,7 @@ These are the only known items that are not fully closed. They are written as a 
 - `pnpm check` — 0 errors, 0 warnings (3 pre-existing hints in `index.astro`).
 - `pnpm build` — 113 HTML pages generated; Pagefind indexed both languages.
 - `pnpm check:links` — after the urgent promo removal, 115 HTML files and 201 unique internal references; no broken links (one duplicate partnership promo link removed).
-- Browser checks against the production build (desktop 1440px, mobile 390px; header swept at 24 widths from 1024–1440px in both locales) in both locales:
+- Browser checks against the production build (desktop 1440px, mobile 390px) in both locales:
   - product order and link/non-link state per category;
   - six upcoming products have no detail page, nine hidden/upcoming/removed product detail URLs return 404; Apple Tea and the other active details return 200;
   - new Menu Development URL returns 200; old URL returns 404; home CTA links point to new URL;
@@ -198,6 +207,7 @@ These are the only known items that are not fully closed. They are written as a 
   - no horizontal overflow; no broken images on checked pages; header language switcher does not cover the last nav link at any swept width;
   - three package placeholders render under custom form headings; both forms present. 
 - Urgent follow-up checks against the production build and live staging: home page in ID/EN shows exactly one promo card (Resep/Recipes only), centered at 390/768/1024/1280/1440px; no horizontal overflow; no broken images; only one main-area link to `/distributor-reseller/` remains (the PartnerWithUs CTA); VideoFeature is still present in its original section position.
+- Final navbar sweep after options 1+2, against the production build and live staging: every 2px from 1024–1920px in both locales (449 widths per locale). Desktop nav shows four text links (Contact represented by the gold CTA); minimum gap to the right controls is **66.5px** (ID at 1024px) and **78.7px** (EN at 1024px); from 1280px up it is ≥75.5px (ID) / ≥87.7px (EN). Hit-test at the last desktop text link is correct at every width; no horizontal overflow; header height 85px; search input is 128px wide and visible at `xl+`; the mobile menu still contains the fifth **Hubungi Kami / Contact Us** link. On the contact page the CTA carries `aria-current="page"`.
 - Staging was verified live after deploy with the same content assertions: all checks passed (`PROBLEMS none`); canonical URLs point to `https://staging.khan-aroma.com`.
 
 ## Staging deployment
@@ -206,7 +216,7 @@ These are the only known items that are not fully closed. They are written as a 
 | --- | --- |
 | URL | <https://staging.khan-aroma.com> |
 | Deployed | 22 December 2026 (Asia/Jakarta) |
-| Deployed commit | `906ebd6` (`main`; urgent promo revision; docs record follows) |
-| Wrangler version ID | `858ab302-ddcb-46e7-aa2a-c9deabcda45d` |
+| Deployed commit | `225c1fa` (`main`; navbar options 1+2; docs record follows) |
+| Wrangler version ID | `dc7926ee-2bb4-45ba-9322-d82e108592a0` |
 | Build | `SITE_URL=https://staging.khan-aroma.com`; `pnpm check`, `pnpm build`, `pnpm check:links` all passed before deploy |
-| Smoke checks | Live staging home ID/EN 200: one centered Resep/Recipes promo card only, no partnership promo, only PartnerWithUs CTA links to partnership in main content, video feature still present, no broken images or overflow. Earlier Part 6–7 routes still live from prior deploy; canonical URLs remain staging. |
+| Smoke checks | Live staging header sweep passed in ID/EN at all widths 1024–1920px (minimum gap 66.5px/78.7px): four desktop text links plus gold Contact CTA, search 128px, correct hit-testing, mobile menu retains Contact text link. Live home still shows the single centered Resep/Recipes promo card and intact VideoFeature. Earlier Part 6–7 routes remain live; canonical URLs remain staging. |

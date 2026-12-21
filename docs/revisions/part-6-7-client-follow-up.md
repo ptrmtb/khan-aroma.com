@@ -4,7 +4,7 @@ Halo Tim KHAN,
 
 Revisi untuk halaman Tentang Kami, Produk, Distributor & Reseller, serta OEM/Private Label & Pengembangan Menu sudah kami terapkan di staging. Masih ada beberapa konten dan aset yang kami perlukan dari tim KHAN agar halaman dapat disempurnakan:
 
-**Pembaruan terakhir:** kartu promo **Distributor & Reseller** di bagian bawah beranda sudah kami hapus karena bagian kemitraan sudah tampil di atasnya. Kartu **Resep** tetap dipertahankan dan ditampilkan di tengah.
+**Pembaruan terakhir:** kartu promo **Distributor & Reseller** di bagian bawah beranda sudah kami hapus karena bagian kemitraan sudah tampil di atasnya. Kartu **Resep** tetap dipertahankan dan ditampilkan di tengah. Pada tampilan desktop, tautan teks **Hubungi Kami / Contact Us** di navbar kini digabung ke tombol kuning di sisi kanan agar navbar lebih lega; tautan tersebut tetap tersedia di menu mobile.
 
 ## 1. Teks produk yang belum tersedia
 
