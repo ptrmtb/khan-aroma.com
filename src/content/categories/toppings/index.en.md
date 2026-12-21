@@ -2,7 +2,7 @@
 locale: en
 slug: toppings
 title: Toppings
-description: Ready-to-use popping boba toppings that add texture and a fun drinking experience.
+description: Complete your beverage and dessert creations with a range of toppings that add texture, flavor, and visual appeal. The perfect complement for a more special product experience.
 cover: mango-boba.webp
 coverAlt: Toppings
 department: khan-beverage
