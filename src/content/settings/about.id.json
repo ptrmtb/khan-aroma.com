@@ -1,70 +1,47 @@
 {
+  "locale": "id",
   "hero": {
     "eyebrow": "Tentang Kami",
-    "title": "Dari satu fasilitas produksi, untuk ribuan gelas setiap hari",
-    "description": "KHAN-Aroma berdiri sejak 2007 sebagai supplier bahan baku minuman untuk HOREKA dan bisnis F&B di Indonesia.",
+    "title": "Mitra Terpercaya untuk Solusi Produk dan Kebutuhan Bisnis F&B Anda.",
+    "description": "Kami menghadirkan produk berkualitas, inovasi, dan solusi terintegrasi untuk membantu bisnis Food & Beverage Anda berkembang.",
     "image": "about-hero.jpg",
     "imageAlt": "Fasilitas produksi bahan baku minuman"
   },
   "story": {
-    "title": "Rasa yang konsisten, pasokan yang bisa diandalkan",
     "paragraphs": [
-      "Berawal dari satu lini produksi di Tangerang, kami mengembangkan formulasi serbuk dan sirup yang stabil untuk kebutuhan outlet dengan volume tinggi. Setiap batch diuji warna, aroma, dan rasanya sebelum dikirim.",
-      "Hari ini lebih dari 1.200 outlet di 24 kota mempercayakan kebutuhan bahan baku mereka kepada kami — dari kedai minuman satu gerai hingga jaringan restoran dengan puluhan cabang."
+      "PT Kharisma Aroma Nusantara (KHAN) adalah perusahaan yang bergerak di bidang produksi minuman bubuk, penyediaan bahan baku, serta pengembangan produk untuk industri Food & Beverage (F&B). Kami hadir untuk menjadi mitra terpercaya bagi pelaku usaha, mulai dari UMKM, pemilik brand, coffee shop, restoran, hotel, hingga perusahaan F&B berskala besar.",
+      "Melalui berbagai pilihan produk dan layanan, KHAN menyediakan solusi yang mendukung setiap kebutuhan bisnis F&B Anda. Mulai dari beragam produk minuman dan bahan baku berkualitas melalui KHAN Beverage dan KHAN Food, layanan maklon (OEM/Private Label) untuk membantu Anda membangun brand produk sendiri, hingga pengembangan resep dan signature menu melalui KHAN Experience Center.",
+      "Didukung oleh tim R&D, tenaga profesional, serta pendekatan yang berorientasi pada kebutuhan pelanggan, kami membantu mewujudkan ide menjadi produk dan kreasi menjadi peluang bisnis. Kami memahami bahwa setiap bisnis memiliki karakter, kebutuhan, dan target pasar yang berbeda. Karena itu, kami mengutamakan fleksibilitas, inovasi, kualitas produk, dan solusi yang dapat disesuaikan dengan kebutuhan setiap pelanggan.",
+      "Bagi kami, keberhasilan pelanggan adalah bagian dari keberhasilan KHAN. Lebih dari sekadar penyedia produk, kami berkomitmen membangun kemitraan jangka panjang dan menjadi partner yang dapat diandalkan dalam setiap langkah pertumbuhan bisnis Food & Beverage Anda."
     ],
     "image": "about-story.jpg",
     "imageAlt": "Laboratorium research and development"
   },
-  "milestones": [
-    {
-      "year": "2007",
-      "title": "Berdiri di Tangerang",
-      "description": "Memulai produksi serbuk minuman untuk pasar lokal."
-    },
-    {
-      "year": "2014",
-      "title": "Sertifikasi Halal MUI & PIRT",
-      "description": "Seluruh lini produk memperoleh sertifikasi Halal MUI dan PIRT."
-    },
-    {
-      "year": "2019",
-      "title": "Distribusi nasional",
-      "description": "Jaringan distribusi menjangkau Jawa, Bali, dan Sumatera."
-    },
-    {
-      "year": "2024",
-      "title": "Beverage Creative Centre",
-      "description": "Fasilitas uji resep dan pelatihan barista dibuka untuk mitra."
-    }
-  ],
-  "values": [
-    {
-      "title": "Konsistensi",
-      "description": "Setiap batch melewati kontrol kualitas yang sama sebelum dikirim ke outlet Anda."
-    },
-    {
-      "title": "Kolaboratif",
-      "description": "Kami bekerja sebagai bagian dari tim Anda, bukan sekadar pemasok."
-    },
-    {
-      "title": "Transparan",
-      "description": "Spesifikasi, sertifikasi, dan masa simpan produk selalu tersedia untuk mitra."
-    }
-  ],
-  "whyUs": [
-    {
-      "title": "Produk berkualitas tinggi",
-      "description": "Bahan baku pilihan yang telah tersertifikasi Halal MUI dan PIRT."
-    },
-    {
-      "title": "Pengiriman cepat",
-      "description": "Stok siap kirim di gudang regional dan pengiriman terjadwal."
-    },
-    {
-      "title": "Dukungan beverage specialist",
-      "description": "Pendampingan menu tanpa biaya tambahan untuk mitra aktif."
-    }
-  ],
+  "whyKhan": {
+    "title": "Mengapa KHAN?",
+    "items": [
+      {
+        "title": "One-Stop F&B Product Solutions",
+        "description": "Berbagai pilihan produk minuman, bahan baku, dan kebutuhan pendukung bisnis F&B dalam satu mitra."
+      },
+      {
+        "title": "Product Development & OEM",
+        "description": "Dukungan pengembangan formula dan layanan maklon untuk membantu Anda memiliki produk dengan brand sendiri, termasuk pilihan produksi mulai dari skala kecil hingga besar."
+      },
+      {
+        "title": "Custom Recipe & Signature Menu",
+        "description": "Pendampingan pengembangan resep bersama tim dan barista KHAN untuk menciptakan menu yang sesuai dengan karakter bisnis Anda."
+      },
+      {
+        "title": "Business Partnership",
+        "description": "Mendukung pertumbuhan bisnis melalui kerja sama distributor, reseller, dan kemitraan dengan berbagai skala usaha."
+      },
+      {
+        "title": "Customer-Oriented Service",
+        "description": "Mengutamakan kebutuhan pelanggan melalui solusi yang fleksibel, komunikasi yang baik, dan hubungan kemitraan jangka panjang."
+      }
+    ]
+  },
   "certifications": [
     {
       "name": "Halal MUI",
@@ -79,18 +56,5 @@
     "about-gallery-1.jpg",
     "about-gallery-2.jpg",
     "about-gallery-3.jpg"
-  ],
-  "cta": {
-    "title": "Ingin melihat proses produksi kami?",
-    "description": "Jadwalkan kunjungan atau konsultasi dengan tim kami untuk kebutuhan bahan baku bisnis Anda.",
-    "primaryCta": {
-      "label": "Jadwalkan Kunjungan",
-      "href": "/contact-us/"
-    },
-    "secondaryCta": {
-      "label": "Lihat Produk",
-      "href": "/products/"
-    }
-  },
-  "locale": "id"
+  ]
 }

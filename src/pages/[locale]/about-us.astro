@@ -2,8 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
-import Icon from '@/components/ui/Icon.astro';
-import { locales, type Locale, localeHref } from '@/i18n';
+import { locales, type Locale } from '@/i18n';
 import { getAboutPage, getSiteSettings } from '@/lib/content';
 import { organizationJsonLd } from '@/lib/seo';
 
@@ -50,7 +49,7 @@ const jsonLd = [organizationJsonLd(settings, Astro.site)];
 
     <Image
       src={about.data.story.image}
-      alt={about.data.story.imageAlt || about.data.story.title}
+      alt={about.data.story.imageAlt || about.data.hero.title}
       widths={[480, 720, 960]}
       sizes="(min-width: 768px) 560px, 92vw"
       class="aspect-square w-full object-cover"
@@ -59,56 +58,24 @@ const jsonLd = [organizationJsonLd(settings, Astro.site)];
   </div>
 
   {
-    about.data.milestones.length > 0 && (
+    about.data.whyKhan.items.length > 0 && (
       <section class="section">
         <div class="container-page">
-          <h2 class="heading-section">{about.data.story.title}</h2>
-          <ol class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {about.data.milestones.map((milestone) => (
-              <li class="border-t border-base-300 pt-4">
-                <span class="text-xl font-bold text-gold-600">{milestone.year}</span>
-                <h3 class="mt-1 text-sm font-bold text-ink">{milestone.title}</h3>
-                <p class="mt-1 text-[13px] leading-relaxed text-ink-soft">
-                  {milestone.description}
-                </p>
+          <h2 class="heading-section">{about.data.whyKhan.title}</h2>
+          <ol class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {about.data.whyKhan.items.map((item, index) => (
+              <li class="rounded-[0.5rem] bg-base-200 p-5">
+                <span
+                  class="grid size-8 place-items-center rounded-full bg-gold-100 text-xs font-bold text-gold-800"
+                  aria-hidden="true"
+                >
+                  {String.fromCharCode(65 + index)}
+                </span>
+                <h3 class="mt-3 text-sm font-bold text-ink">{item.title}</h3>
+                <p class="mt-1 text-[13px] leading-relaxed text-ink-soft">{item.description}</p>
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-    )
-  }
-
-  {
-    about.data.values.length > 0 && (
-      <section class="section">
-        <div class="container-page">
-          <h2 class="heading-section">{about.data.whyUs[0]?.title ?? about.data.hero.eyebrow}</h2>
-          <ul class="mt-6 grid gap-6 md:grid-cols-3">
-            {about.data.values.map((value) => (
-              <li class="rounded-[0.5rem] bg-base-200 p-5">
-                <span class="grid size-9 place-items-center rounded-full bg-primary text-primary-content">
-                  <Icon name="check" size={16} strokeWidth={2.6} />
-                </span>
-                <h3 class="mt-3 text-sm font-bold">{value.title}</h3>
-                <p class="mt-1 text-[13px] leading-relaxed text-ink-soft">{value.description}</p>
-              </li>
-            ))}
-          </ul>
-
-          <ul class="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
-            {about.data.whyUs.map((item) => (
-              <li class="flex gap-3 border-t border-base-300 pt-3">
-                <span class="mt-0.5 text-gold-600">
-                  <Icon name="check" size={15} strokeWidth={2.6} />
-                </span>
-                <div>
-                  <h3 class="text-sm font-bold">{item.title}</h3>
-                  <p class="mt-1 text-[13px] leading-relaxed text-ink-soft">{item.description}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     )
@@ -132,22 +99,4 @@ const jsonLd = [organizationJsonLd(settings, Astro.site)];
       </section>
     )
   }
-
-  <section class="section">
-    <div class="container-page rounded-[0.5rem] bg-tint p-6 md:p-8">
-      <div class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
-        <div>
-          <h2 class="heading-section">{about.data.cta.title}</h2>
-          <p class="body-copy mt-2 max-w-2xl">{about.data.cta.description}</p>
-        </div>
-        <a
-          href={localeHref(locale, about.data.cta.primaryCta.href)}
-          class="btn-dark shrink-0"
-        >
-          {about.data.cta.primaryCta.label}
-          <Icon name="arrow-right" size={13} strokeWidth={2.4} />
-        </a>
-      </div>
-    </div>
-  </section>
 </BaseLayout>

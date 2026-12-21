@@ -1,70 +1,47 @@
 {
+  "locale": "en",
   "hero": {
     "eyebrow": "About Us",
-    "title": "From one production facility to thousands of glasses every day",
-    "description": "KHAN-Aroma has supplied beverage ingredients to HORECA and F&B businesses in Indonesia since 2007.",
+    "title": "A Trusted Partner for Product Solutions and Your F&B Business Needs",
+    "description": "We deliver quality products, innovation, and integrated solutions to help your Food & Beverage business grow.",
     "image": "about-hero.jpg",
     "imageAlt": "Beverage ingredient production facility"
   },
   "story": {
-    "title": "Consistent taste, dependable supply",
     "paragraphs": [
-      "Starting from a single production line in Tangerang, we developed powder and syrup formulations that stay stable under high-volume outlet conditions. Every batch is tested for colour, aroma and taste before shipping.",
-      "Today more than 1,200 outlets in 24 cities trust us with their ingredients — from single-store drink shops to restaurant chains with dozens of branches."
+      "PT Kharisma Aroma Nusantara (KHAN) is a company engaged in powdered beverage production, raw material supply, and product development for the Food & Beverage (F&B) industry. We are here to be a trusted partner for business players, from MSMEs and brand owners to coffee shops, restaurants, hotels, and large-scale F&B companies.",
+      "Through a wide range of products and services, KHAN provides solutions that support every need of your F&B business. From diverse beverage products and quality raw materials through KHAN Beverage and KHAN Food, toll manufacturing (OEM/Private Label) services to help you build your own product brand, to recipe and signature menu development through the KHAN Experience Center.",
+      "Supported by an R&D team, professionals, and a customer-needs-oriented approach, we help turn ideas into products and creations into business opportunities. We understand that every business has a different character, needs, and target market. Therefore, we prioritize flexibility, innovation, product quality, and solutions that can be tailored to each customer's needs.",
+      "For us, our customers' success is part of KHAN's success. More than just a product provider, we are committed to building long-term partnerships and being a reliable partner at every step of your Food & Beverage business growth."
     ],
     "image": "about-story.jpg",
     "imageAlt": "Research and development laboratory"
   },
-  "milestones": [
-    {
-      "year": "2007",
-      "title": "Founded in Tangerang",
-      "description": "Starting beverage powder production for the local market."
-    },
-    {
-      "year": "2014",
-      "title": "Halal MUI & PIRT certification",
-      "description": "The full product line receives Halal MUI and PIRT certification."
-    },
-    {
-      "year": "2019",
-      "title": "National distribution",
-      "description": "Distribution reaches Java, Bali and Sumatra."
-    },
-    {
-      "year": "2024",
-      "title": "Beverage Creative Centre",
-      "description": "A recipe testing and barista training facility opens for partners."
-    }
-  ],
-  "values": [
-    {
-      "title": "Consistency",
-      "description": "Every batch passes the same quality control before it ships to your outlet."
-    },
-    {
-      "title": "Collaborative",
-      "description": "We work as part of your team, not just as a supplier."
-    },
-    {
-      "title": "Transparent",
-      "description": "Specifications, certifications and shelf life are always available to partners."
-    }
-  ],
-  "whyUs": [
-    {
-      "title": "High quality products",
-      "description": "Selected ingredients certified Halal MUI and PIRT."
-    },
-    {
-      "title": "Fast delivery",
-      "description": "Ready stock in regional warehouses with scheduled deliveries."
-    },
-    {
-      "title": "Beverage specialist support",
-      "description": "Menu support at no extra cost for active partners."
-    }
-  ],
+  "whyKhan": {
+    "title": "Why KHAN?",
+    "items": [
+      {
+        "title": "One-Stop F&B Product Solutions",
+        "description": "A range of beverage products, raw materials, and supporting needs for F&B businesses from a single partner."
+      },
+      {
+        "title": "Product Development & OEM",
+        "description": "Formula development support and toll manufacturing services to help you own a product under your own brand, including production options from small to large scale."
+      },
+      {
+        "title": "Custom Recipe & Signature Menu",
+        "description": "Recipe development guidance with the KHAN team and baristas to create a menu that fits your business character."
+      },
+      {
+        "title": "Business Partnership",
+        "description": "Support business growth through distributor, reseller, and partnership collaborations at various business scales."
+      },
+      {
+        "title": "Customer-Oriented Service",
+        "description": "Prioritizing customer needs through flexible solutions, good communication, and long-term partnership relationships."
+      }
+    ]
+  },
   "certifications": [
     {
       "name": "Halal MUI",
@@ -79,18 +56,5 @@
     "about-gallery-1.jpg",
     "about-gallery-2.jpg",
     "about-gallery-3.jpg"
-  ],
-  "cta": {
-    "title": "Would you like to see our production process?",
-    "description": "Schedule a visit or a consultation with our team for your business ingredient needs.",
-    "primaryCta": {
-      "label": "Schedule a Visit",
-      "href": "/contact-us/"
-    },
-    "secondaryCta": {
-      "label": "View Products",
-      "href": "/products/"
-    }
-  },
-  "locale": "en"
+  ]
 }
