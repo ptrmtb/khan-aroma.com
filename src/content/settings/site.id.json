@@ -1,7 +1,7 @@
 {
   "locale": "id",
   "brandName": "KHAN-Aroma",
-  "tagline": "Mitra Terpercaya untuk Solusi Produk dan Kebutuhan Bisnis Food & Beverage",
+  "tagline": "Mitra Terpercaya untuk Solusi Produk dan Kebutuhan Bisnis Food & Beverage Anda",
   "description": "KHAN-Aroma adalah supplier bahan baku minuman dan makanan untuk HOREKA dan bisnis F&B di Indonesia: serbuk minuman, tea based, topping, Omigyu, dan Paradiso Tomato.",
   "phone": "+62 811-2801-3122",
   "whatsapp": "6281128013122",
@@ -22,7 +22,7 @@
   "footerNote": "Beverage & Food Solutions - mitra bahan baku untuk bisnis Anda.",
   "nav": [
     {
-      "label": "Tentang Kami",
+      "label": "Tentang KHAN",
       "href": "/about-us/"
     },
     {
@@ -30,15 +30,15 @@
       "href": "/products/"
     },
     {
+      "label": "OEM/Private Label & Pengembangan Menu",
+      "href": "/oem-private-label-menu-development/"
+    },
+    {
       "label": "Distributor & Reseller",
       "href": "/distributor-reseller/"
     },
     {
-      "label": "Pengembangan Menu",
-      "href": "/menu-development/"
-    },
-    {
-      "label": "Kontak",
+      "label": "Hubungi Kami",
       "href": "/contact-us/"
     }
   ]
