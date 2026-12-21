@@ -90,7 +90,7 @@ const waHref = whatsappLink(
                 >
                   <summary
                     class:list={[
-                      "flex max-w-[120px] cursor-pointer list-none items-center justify-center gap-1.5 px-2.5 py-2 text-center leading-[1.15] whitespace-normal transition-colors [&::-webkit-details-marker]:hidden",
+                      "flex max-w-[120px] cursor-pointer list-none items-center justify-center gap-1.5 px-1.5 py-2 text-center leading-[1.15] whitespace-normal transition-colors xl:px-2.5 [&::-webkit-details-marker]:hidden",
                       isActive(productUrl)
                         ? "font-semibold text-gold-700"
                         : "hover:text-gold-700",
@@ -171,12 +171,12 @@ const waHref = whatsappLink(
               </li>
             ) : (
               <li>
-                  <a
-                    href={link.href}
-                    class:list={[
-                      "flex h-full items-stretch justify-center px-2.5 py-2 text-center leading-[1.15] whitespace-normal transition-colors",
-                      link.label.length > 24 ? "max-w-[190px]" : "max-w-[120px]",
-                      isActive(link.href)
+                <a
+                  href={link.href}
+                  class:list={[
+                    "flex h-full items-stretch justify-center px-1.5 py-2 text-center leading-[1.15] whitespace-normal transition-colors xl:px-2.5",
+                    link.label.length > 24 ? "max-w-[190px]" : "max-w-[120px]",
+                    isActive(link.href)
                       ? "font-semibold text-gold-700"
                       : "hover:text-gold-700",
                   ]}
