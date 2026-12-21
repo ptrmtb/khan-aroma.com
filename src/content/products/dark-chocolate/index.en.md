@@ -1,29 +1,31 @@
 ---
-slug: "dark-chocolate"
-title: "Dark Chocolate"
-category: "blended-powder"
-excerpt: "Rich chocolate powder with balanced sweetness for iced chocolate, lattes, and frappes."
-cover: "cover.jpg"
-coverAlt: "Dark Chocolate"
+slug: dark-chocolate
+title: Dark Chocolate
+category: blended-powder
+excerpt: Powdered chocolate drink.
+cover: cover.jpg
+coverAlt: Dark Chocolate
 gallery: []
-highlights:
-  - "Rich chocolate taste"
-  - "Dissolves quickly in hot or cold milk"
-  - "Ideal for daily menus"
+highlights: []
 specs:
-  - label: "Packaging"
-    value: "1 kg / aluminium foil pouch"
-  - label: "Shelf life"
-    value: "12 months"
-  - label: "Storage"
-    value: "Room temperature, dry"
+  - label: Packaging
+    value: 1 kg / aluminium foil pouch
+  - label: Shelf life
+    value: 12 months
+  - label: Storage
+    value: Room temperature, dry
 applications:
-  - "Iced chocolate"
-  - "Chocolate latte"
-  - "Chocolate frappe"
-composition: []
+  - "Hot: Dissolve 30 g of chocolate powder in 150 mL of hot water."
+  - "Iced: Dissolve 30 g of chocolate powder in 100 mL of hot water, then add ice cubes as desired."
+composition:
+  - Cocoa powder
+  - sugar
+  - creamer
+  - anticaking agent
+  - salt
 featured: false
-order: 1
-locale: "en"
+order: 4
+locale: en
+characteristics: A rich chocolate taste with the characteristic bitterness of dark chocolate, balanced with a touch of sweetness.
+upcoming: true
 ---
-

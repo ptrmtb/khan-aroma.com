@@ -1,29 +1,30 @@
 ---
-slug: "matcha-latte"
-title: "Matcha Latte"
-category: "blended-powder"
-excerpt: "Serbuk matcha latte creamy dengan aroma teh hijau yang lembut dan rasa manis seimbang."
-cover: "cover.webp"
-coverAlt: "Matcha Latte"
+slug: matcha-latte
+title: Matcha Latte
+category: blended-powder
+excerpt: Ekstrak teh hijau dengan rasa creamy.
+cover: cover.webp
+coverAlt: Matcha Latte
 gallery: []
-highlights:
-  - "Aroma matcha lembut"
-  - "Tekstur creamy"
-  - "Mudah disajikan panas atau dingin"
+highlights: []
 specs:
-  - label: "Kemasan"
-    value: "1 kg / pouch aluminium foil"
-  - label: "Masa simpan"
-    value: "12 bulan"
-  - label: "Penyimpanan"
-    value: "Suhu ruang, kering"
+  - label: Kemasan
+    value: 1 kg / pouch aluminium foil
+  - label: Masa simpan
+    value: 12 bulan
+  - label: Penyimpanan
+    value: Suhu ruang, kering
 applications:
-  - "Es matcha latte"
-  - "Matcha milk tea"
-  - "Matcha frappe"
-composition: []
+  - "Panas: Larutkan 30 gram powder matcha latte dengan 150 mL air panas."
+  - "Dingin: Larutkan 30 gram powder matcha latte dengan 100 mL air panas, tambahkan es batu secukupnya."
+composition:
+  - Gula
+  - krimer
+  - ekstrak teh hijau
+  - garam
+  - antikempal
 featured: true
 order: 2
-locale: "id"
+locale: id
+characteristics: Rasa matcha yang lembut dengan sedikit sentuhan rasa pahit, rasa manis yang seimbang dan sensasi akhir yang creamy.
 ---
-

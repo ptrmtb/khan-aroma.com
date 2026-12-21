@@ -1,29 +1,30 @@
 ---
-slug: "frappe-base"
-title: "Frappe Base"
-category: "blended-powder"
-excerpt: "Instant frappe base for blended drinks with a smooth, stable texture."
-cover: "cover.webp"
-coverAlt: "Frappe Base"
+slug: frappe-base
+title: Frappe Base
+category: blended-powder
+excerpt: Powdered beverage mix for frappes.
+cover: cover.webp
+coverAlt: Frappe Base
 gallery: []
-highlights:
-  - "Stable blended texture"
-  - "Dissolves evenly"
-  - "Ideal for takeaway menus"
+highlights: []
 specs:
-  - label: "Packaging"
-    value: "1 kg / aluminium foil pouch"
-  - label: "Shelf life"
-    value: "12 months"
-  - label: "Storage"
-    value: "Room temperature, dry"
+  - label: Packaging
+    value: 1 kg / aluminium foil pouch
+  - label: Shelf life
+    value: 12 months
+  - label: Storage
+    value: Room temperature, dry
 applications:
-  - "Chocolate frappe"
-  - "Matcha frappe"
-  - "Fruit frappe"
-composition: []
+  - Chocolate frappe
+  - Matcha frappe
+  - Fruit frappe
+composition:
+  - Sugar
+  - non-dairy creamer
+  - xanthan gum
+  - anticaking agent
 featured: false
-order: 10
-locale: "en"
+order: 1
+locale: en
+characteristics: Creamy and sweet with a smooth texture.
 ---
-

@@ -1,29 +1,30 @@
 ---
-slug: "frappe-base"
-title: "Frappe Base"
-category: "blended-powder"
-excerpt: "Basis frappe instan untuk minuman blended dengan tekstur lembut dan stabil."
-cover: "cover.webp"
-coverAlt: "Frappe Base"
+slug: frappe-base
+title: Frappe Base
+category: blended-powder
+excerpt: Minuman serbuk untuk frappe.
+cover: cover.webp
+coverAlt: Frappe Base
 gallery: []
-highlights:
-  - "Tekstur blended stabil"
-  - "Larut merata"
-  - "Cocok untuk menu takeaway"
+highlights: []
 specs:
-  - label: "Kemasan"
-    value: "1 kg / pouch aluminium foil"
-  - label: "Masa simpan"
-    value: "12 bulan"
-  - label: "Penyimpanan"
-    value: "Suhu ruang, kering"
+  - label: Kemasan
+    value: 1 kg / pouch aluminium foil
+  - label: Masa simpan
+    value: 12 bulan
+  - label: Penyimpanan
+    value: Suhu ruang, kering
 applications:
-  - "Frappe cokelat"
-  - "Frappe matcha"
-  - "Frappe buah"
-composition: []
+  - Frappe cokelat
+  - Frappe matcha
+  - Frappe buah
+composition:
+  - Gula
+  - krimer nabati
+  - xanthan gum
+  - antikempal
 featured: false
-order: 10
-locale: "id"
+order: 1
+locale: id
+characteristics: Rasa creamy dan manis dengan tekstur yang lembut.
 ---
-
