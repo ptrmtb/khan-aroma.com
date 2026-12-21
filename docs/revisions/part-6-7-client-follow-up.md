@@ -4,6 +4,8 @@ Halo Tim KHAN,
 
 Revisi untuk halaman Tentang Kami, Produk, Distributor & Reseller, serta OEM/Private Label & Pengembangan Menu sudah kami terapkan di staging. Masih ada beberapa konten dan aset yang kami perlukan dari tim KHAN agar halaman dapat disempurnakan:
 
+**Pembaruan terakhir:** kartu promo **Distributor & Reseller** di bagian bawah beranda sudah kami hapus karena bagian kemitraan sudah tampil di atasnya. Kartu **Resep** tetap dipertahankan dan ditampilkan di tengah.
+
 ## 1. Teks produk yang belum tersedia
 
 - **Teh Tarik** — salinan detail produk terbaru (deskripsi, karakteristik, komposisi, berat bersih, dan saran penyajian). Untuk sementara deskripsi sebelumnya masih digunakan.
@@ -34,3 +36,7 @@ Revisi untuk halaman Tentang Kami, Produk, Distributor & Reseller, serta OEM/Pri
 ## 5. Catatan terjemahan
 
 - Terjemahan bahasa Inggris untuk konten baru kami buat sendiri. Jika tim KHAN memiliki istilah resmi atau ingin meninjau hasil terjemahannya, silakan beri tahu kami.
+
+## 6. Konfirmasi penempatan video
+
+- Kami menerima catatan bahwa penempatan video **“Cara Penyajian: Dari Bubuk trasa Menjadi Segelas Lemon Grass Tea”** di beranda masih diragukan dan akan dicek kembali di versi web. Untuk sementara video tersebut tetap kami tampilkan di posisinya sekarang. Mohon konfirmasi setelah pengecekan apakah posisinya sudah sesuai atau perlu dipindahkan/dihapus.

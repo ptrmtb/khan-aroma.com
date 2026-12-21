@@ -1,7 +1,7 @@
 # Client revision traceability — Website KHAN Parts 6 & 7
 
 - **Implemented:** 22 December 2026
-- **Scope:** Part 6 (Tentang Kami & Produk) and Part 7 (Distributor & Pengembangan Menu), including the client's follow-up answers.
+- **Scope:** Part 6 (Tentang Kami & Produk), Part 7 (Distributor & Pengembangan Menu), including the client's follow-up answers and urgent annotated screenshots `revisions-01.png` / `revisions-02.png`.
 - **Branch:** `main` — each area below is a separate commit so it can be reverted independently.
 - **Client-facing follow-up:** [part-6-7-client-follow-up.md](part-6-7-client-follow-up.md)
 
@@ -27,6 +27,8 @@
 | **FB-MD** | [frappe-base.md](../../.revisions/frappe-base.md) |
 | **COFFEE-IMG** | [coffee-icon.png](../../.revisions/coffee-icon.png) |
 | **SPRAY-IMG** | [spray-dried-icon.jpeg](../../.revisions/spray-dried-icon.jpeg) |
+| **R1** | [revisions-01.png](../../.revisions/revisions-01.png) — urgent client annotation on the home promo row |
+| **R2** | [revisions-02.png](../../.revisions/revisions-02.png) — urgent client note on the home video feature placement |
 | **Q#** | Confirmed answers supplied by the user on 22 December 2026 (question numbers from the clarification round) |
 
 ## Commit index
@@ -45,7 +47,8 @@
 | `3434403` | Navigation labels/order, global tagline, header fit fix |
 | `4e98dc0` | Review fix: tighten nav padding below `xl` so the Indonesian last item clears the language switcher at 1024px |
 | `10e34dd` | README and codebase-guide reference updates |
-| _this docs commit_ | This tracker and the client follow-up document |
+| `29d1642`, `05aaf48` | This tracker and the client follow-up document (initial version + deployment record) |
+| `906ebd6` | Urgent annotation `revisions-01.png`: remove duplicate Distributor & Reseller promo card and center the remaining single promo |
 
 ## Change trace
 
@@ -152,6 +155,13 @@
 | G-04 | Keep new nav label from colliding with header controls | engineering follow-up | Long OEM label widened to 190px only for long labels; search width reduced at xl breakpoint; horizontal padding tightened below xl after independent review found an 8px overlap at 1024–1032px. Swept 24 widths from 1024–1440px in both locales: no overlap (≥11px gap at 1024px), correct hit-test on every last nav link, no horizontal overflow | **Done** | `3434403`, `4e98dc0` |
 | G-05 | Keep developer docs accurate | engineering follow-up | Route, models, counts, component list refreshed | **Done** | `10e34dd` |
 
+### Urgent annotated screenshots (22 December 2026)
+
+| ID | Client request | Source | Implementation | Status | Commit |
+| --- | --- | --- | --- | --- | --- |
+| U-01 | Take out the **Distributor & Reseller** promo card at the bottom of the home page because the partnership banner is already above it | R1 | Removed the second `promos` item from both `home.id.json` and `home.en.json`; Home still links to the partnership page from the PartnerWithUs banner and nav. Updated `PromoRow` so the remaining single Resep/Recipes card is centered at a max width of 576px on desktop instead of sitting in a half-empty two-column grid. | **Done** | `906ebd6` |
+| U-02 | “Penempatannya masih agak ragu apakah cocok disini, tapi nanti aku lihat di versi web” — the video feature placement is still a question the client will review later, not a confirmed move/removal instruction | R2 | No layout change made. The VideoFeature remains between OurProducts and GrowYourBusiness and still has its poster, play button, CTA and copy. Logged as GAP-16 pending the client's decision after web review. | **Pending client decision** | — |
+
 ## Gap register — not satisfied / awaiting client input
 
 These are the only known items that are not fully closed. They are written as a ready-to-send message in the [client follow-up document](part-6-7-client-follow-up.md).
@@ -173,12 +183,13 @@ These are the only known items that are not fully closed. They are written as a 
 | GAP-13 | **Robusta** is named in the new Coffee category copy but has no catalogue entry/product details | P6 p.5 vs current catalogue | Copy published as supplied; no product invented |
 | GAP-14 | **Lemongrass Tea composition lists “ekstrak lemon”** in the workbook | XLSX row 8 | Published verbatim; flagged for client confirmation |
 | GAP-15 | Client review of our **English translations** | Q#21 asked us to translate | English content is live; client may request wording changes |
+| GAP-16 | **Placement of the “Cara Penyajian” video feature** is still doubtful to the client; they will review the web version before deciding | R2 | Video feature left at its existing position between OurProducts and GrowYourBusiness; no move/removal until client confirms |
 
 ## Verification performed
 
 - `pnpm check` — 0 errors, 0 warnings (3 pre-existing hints in `index.astro`).
 - `pnpm build` — 113 HTML pages generated; Pagefind indexed both languages.
-- `pnpm check:links` — 115 HTML files and 202 unique internal references; no broken links.
+- `pnpm check:links` — after the urgent promo removal, 115 HTML files and 201 unique internal references; no broken links (one duplicate partnership promo link removed).
 - Browser checks against the production build (desktop 1440px, mobile 390px; header swept at 24 widths from 1024–1440px in both locales) in both locales:
   - product order and link/non-link state per category;
   - six upcoming products have no detail page, nine hidden/upcoming/removed product detail URLs return 404; Apple Tea and the other active details return 200;
@@ -186,6 +197,7 @@ These are the only known items that are not fully closed. They are written as a 
   - recipe “Products Used” links no longer point to hidden or upcoming products;
   - no horizontal overflow; no broken images on checked pages; header language switcher does not cover the last nav link at any swept width;
   - three package placeholders render under custom form headings; both forms present. 
+- Urgent follow-up checks against the production build and live staging: home page in ID/EN shows exactly one promo card (Resep/Recipes only), centered at 390/768/1024/1280/1440px; no horizontal overflow; no broken images; only one main-area link to `/distributor-reseller/` remains (the PartnerWithUs CTA); VideoFeature is still present in its original section position.
 - Staging was verified live after deploy with the same content assertions: all checks passed (`PROBLEMS none`); canonical URLs point to `https://staging.khan-aroma.com`.
 
 ## Staging deployment
@@ -194,7 +206,7 @@ These are the only known items that are not fully closed. They are written as a 
 | --- | --- |
 | URL | <https://staging.khan-aroma.com> |
 | Deployed | 22 December 2026 (Asia/Jakarta) |
-| Deployed commit | `29d1642` (`main`; code last changed in `4e98dc0`, docs commit adds this record) |
-| Wrangler version ID | `1426d829-541a-444e-8557-2d056a946559` |
+| Deployed commit | `906ebd6` (`main`; urgent promo revision; docs record follows) |
+| Wrangler version ID | `858ab302-ddcb-46e7-aa2a-c9deabcda45d` |
 | Build | `SITE_URL=https://staging.khan-aroma.com`; `pnpm check`, `pnpm build`, `pnpm check:links` all passed before deploy |
-| Smoke checks | `/id/` and `/en/` fixed pages 200; new Menu Development route 200/404 old; Apple Tea + active details 200; hidden/upcoming detail URLs 404; canonical URLs match staging; live browser assertions `PROBLEMS none`; header 1024px collision clear in ID and EN |
+| Smoke checks | Live staging home ID/EN 200: one centered Resep/Recipes promo card only, no partnership promo, only PartnerWithUs CTA links to partnership in main content, video feature still present, no broken images or overflow. Earlier Part 6–7 routes still live from prior deploy; canonical URLs remain staging. |
