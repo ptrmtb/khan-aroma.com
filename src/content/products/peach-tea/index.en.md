@@ -1,29 +1,29 @@
 ---
-slug: "peach-tea"
-title: "Peach Tea"
-category: "tea-based"
-excerpt: "Peach tea with a gentle fruit aroma and a light sweetness."
-cover: "cover.jpg"
-coverAlt: "Peach Tea"
+slug: peach-tea
+title: Peach Tea
+category: tea-based
+excerpt: Peach tea with a gentle fruit aroma and a light sweetness.
+cover: cover.jpg
+coverAlt: Peach Tea
 gallery: []
 highlights:
-  - "Peach aroma"
-  - "Light sweetness"
-  - "Ideal for cold menus"
+  - Peach aroma
+  - Light sweetness
+  - Ideal for cold menus
 specs:
-  - label: "Packaging"
-    value: "1 kg / pouch"
-  - label: "Shelf life"
-    value: "18 months"
-  - label: "Storage"
-    value: "Room temperature, dry"
+  - label: Packaging
+    value: 1 kg / pouch
+  - label: Shelf life
+    value: 18 months
+  - label: Storage
+    value: Room temperature, dry
 applications:
-  - "Iced peach tea"
-  - "Peach soda"
-  - "Peach mocktail"
+  - Iced peach tea
+  - Peach soda
+  - Peach mocktail
 composition: []
 featured: false
-order: 7
-locale: "en"
+order: 8
+locale: en
+upcoming: true
 ---
-

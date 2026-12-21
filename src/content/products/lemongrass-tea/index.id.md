@@ -1,29 +1,31 @@
 ---
-slug: "lemongrass-tea"
-title: "Lemongrass Tea"
-category: "tea-based"
-excerpt: "Teh sereh dengan aroma herbal hangat dan rasa ringan yang menyegarkan."
-cover: "cover.webp"
-coverAlt: "Lemongrass Tea"
+slug: lemongrass-tea
+title: Lemongrass Tea
+category: tea-based
+excerpt: Ekstrak teh hitam premium dengan rasa serai.
+cover: cover.webp
+coverAlt: Lemongrass Tea
 gallery: []
-highlights:
-  - "Aroma sereh"
-  - "Rasa ringan"
-  - "Cocok panas atau dingin"
+highlights: []
 specs:
-  - label: "Kemasan"
-    value: "1 kg / pouch"
-  - label: "Masa simpan"
-    value: "18 bulan"
-  - label: "Penyimpanan"
-    value: "Suhu ruang, kering"
+  - label: Kemasan
+    value: 1 kg / pouch
+  - label: Masa simpan
+    value: 18 bulan
+  - label: Penyimpanan
+    value: Suhu ruang, kering
 applications:
-  - "Es sereh"
-  - "Sereh tea"
-  - "Herbal mocktail"
-composition: []
+  - "Panas: Larutkan 30 gram powder teh serai dengan 150 mL air panas."
+  - "Dingin: Larutkan 30 gram powder teh serai dengan 100 mL air panas, tambahkan es batu secukupnya."
+composition:
+  - Gula
+  - ekstrak lemon
+  - ekstrak teh hitam
+  - pengatur keasaman asam sitrat
+  - perisa sintetik serai
+  - antikempal
 featured: false
 order: 2
-locale: "id"
+locale: id
+characteristics: Manis sedikit asam, segar, sentuhan rasa serai.
 ---
-

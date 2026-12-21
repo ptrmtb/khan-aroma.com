@@ -1,29 +1,30 @@
 ---
-slug: "mango-tea"
-title: "Mango Tea"
-category: "tea-based"
-excerpt: "Mango tea with a sweet tropical taste and an attractive colour for seasonal menus."
-cover: "cover.webp"
-coverAlt: "Mango Tea"
+slug: mango-tea
+title: Mango Tea
+category: tea-based
+excerpt: Premium black tea extract with mango flavor.
+cover: cover.webp
+coverAlt: Mango Tea
 gallery: []
-highlights:
-  - "Tropical mango taste"
-  - "Bright colour"
-  - "Ideal for seasonal menus"
+highlights: []
 specs:
-  - label: "Packaging"
-    value: "1 kg / pouch"
-  - label: "Shelf life"
-    value: "18 months"
-  - label: "Storage"
-    value: "Room temperature, dry"
+  - label: Packaging
+    value: 1 kg / pouch
+  - label: Shelf life
+    value: 18 months
+  - label: Storage
+    value: Room temperature, dry
 applications:
-  - "Iced mango tea"
-  - "Mango fizz"
-  - "Mango mocktail"
-composition: []
+  - "Hot: Dissolve 30 g of mango tea powder in 150 mL of hot water."
+  - "Iced: Dissolve 30 g of mango tea powder in 100 mL of hot water, then add ice cubes as desired."
+composition:
+  - Sugar
+  - black tea extract
+  - acidity regulator citric acid
+  - synthetic mango flavor
+  - anticaking agent
 featured: false
 order: 4
-locale: "en"
+locale: en
+characteristics: Sweet with a slight tartness, refreshing, with a mango flavor note.
 ---
-
