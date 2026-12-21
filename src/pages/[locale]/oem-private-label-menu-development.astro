@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import ContactForm from '@/components/sections/ContactForm.astro';
+import { locales, type Locale } from '@/i18n';
+import { getMenuDevelopmentPage } from '@/lib/content';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const page = await getMenuDevelopmentPage(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={page.data.hero.title}
+  description={page.data.hero.description}
+  image={page.data.hero.image}
+  imageAlt={page.data.hero.imageAlt}
+>
+  <PageHeader title={page.data.hero.title} description={page.data.hero.description} />
+
+  <div class="container-page section grid gap-8 md:grid-cols-[1.05fr_0.95fr] md:items-start md:gap-[84px]">
+    <div class="flex flex-col gap-4">
+      {page.data.intro.map((paragraph) => <p class="body-copy">{paragraph}</p>)}
+    </div>
+
+    <Image
+      src={page.data.hero.image}
+      alt={page.data.hero.imageAlt || page.data.hero.title}
+      widths={[480, 720, 960]}
+      sizes="(min-width: 768px) 540px, 92vw"
+      class="aspect-square w-full object-cover"
+      loading="lazy"
+    />
+  </div>
+
+  <section class="section">
+    <div class="container-page">
+      <h2 class="heading-section">{page.data.benefitsTitle}</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          page.data.benefits.map((benefit) => (
+            <li class="rounded-[0.5rem] bg-base-200 p-5">
+              <h3 class="text-sm font-bold text-ink">{benefit.title}</h3>
+              <p class="mt-2 text-[13px] leading-relaxed text-ink-soft">{benefit.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page">
+      <div class="flex max-w-3xl flex-col gap-4">
+        {page.data.experience.map((paragraph) => <p class="body-copy">{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="heading-section mb-5">{page.data.formHeading}</h2>
+        <ContactForm locale={locale} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

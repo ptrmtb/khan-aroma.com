@@ -1,69 +1,46 @@
 {
+  "locale": "id",
   "hero": {
-    "eyebrow": "Pengembangan Menu",
-    "title": "Pengembangan Menu untuk Bisnis Anda",
-    "description": "Kami membantu kedai minuman, kafe, hotel, dan jaringan F&B membangun menu yang konsisten dan menguntungkan — dari pemilihan bahan hingga pelatihan barista.",
+    "eyebrow": "OEM/Private Label & Pengembangan Menu",
+    "title": "Punya Ide Produk atau Menu? Mari Wujudkan Bersama KHAN!",
+    "description": "Setiap bisnis F&B memiliki ide, karakter, dan cita rasa yang ingin ditawarkan kepada pelanggan. KHAN hadir sebagai partner pengembangan produk dan menu untuk membantu mewujudkan ide tersebut menjadi kreasi yang siap dikembangkan menjadi peluang bisnis.",
     "image": "business-hero.jpg",
-    "imageAlt": "Sesi pengembangan menu bersama beverage specialist",
-    "primaryCta": {
-      "label": "Ajukan Konsultasi",
-      "href": "/contact-us/"
-    }
+    "imageAlt": "Sesi pengembangan menu bersama beverage specialist"
   },
-  "models": [
+  "intro": [
+    "Melalui layanan Maklon (OEM/Private Label), Anda dapat menciptakan produk minuman bubuk dengan merek sendiri tanpa harus memiliki fasilitas produksi. Didukung tim R&D dan proses pengembangan formula, kami membantu Anda merancang produk sesuai konsep, kebutuhan, dan target pasar. Dengan minimum produksi mulai dari 50 kg, Anda dapat memulai pengembangan brand dengan lebih fleksibel."
+  ],
+  "benefitsTitle": "Keunggulan Maklon Bersama KHAN",
+  "benefits": [
     {
-      "title": "Pengembangan Menu",
-      "description": "Penyusunan menu baru bersama beverage specialist kami, termasuk simulasi resep.",
-      "features": [
-        "Sesi uji resep",
-        "Kalkulasi HPP",
-        "Pelatihan barista"
-      ]
+      "title": "Minimum Produksi Mulai dari 50 Kg",
+      "description": "Tidak perlu memulai dengan produksi dalam jumlah besar. Kami memberikan fleksibilitas bagi Anda untuk memulai pengembangan brand dengan skala produksi yang lebih terjangkau."
+    },
+    {
+      "title": "Pengembangan Formula oleh Tim R&D",
+      "description": "Tim R&D kami siap membantu mengembangkan dan menyempurnakan formula minuman sesuai konsep, karakter rasa, serta kebutuhan target pasar Anda."
+    },
+    {
+      "title": "Pilihan Bahan Baku Berkualitas",
+      "description": "Kami mendukung pengembangan produk dengan pilihan bahan baku yang disesuaikan dengan spesifikasi dan kebutuhan produk Anda."
+    },
+    {
+      "title": "Fleksibilitas Pengembangan Produk",
+      "description": "Ciptakan produk minuman dengan karakter dan identitas brand Anda sendiri, mulai dari eksplorasi rasa hingga formulasi produk."
+    },
+    {
+      "title": "Harga Kompetitif",
+      "description": "Kami membantu mengembangkan produk dengan mempertimbangkan kualitas, spesifikasi, dan efisiensi biaya agar sesuai dengan kebutuhan bisnis Anda."
+    },
+    {
+      "title": "Partner dari Ide hingga Produksi",
+      "description": "Anda tidak harus memahami seluruh proses manufaktur. Tim KHAN siap mendampingi proses pengembangan formula dan produksi agar ide Anda dapat diwujudkan menjadi produk."
     }
   ],
-  "process": [
-    {
-      "title": "Konsultasi kebutuhan",
-      "description": "Kami memetakan jenis outlet, volume, dan target menu Anda."
-    },
-    {
-      "title": "Sampel & uji rasa",
-      "description": "Kirim sampel produk untuk diuji langsung oleh tim Anda."
-    },
-    {
-      "title": "Simulasi menu",
-      "description": "Beverage specialist membantu menyusun resep dan biaya per cup."
-    },
-    {
-      "title": "Pasokan rutin",
-      "description": "Pengiriman terjadwal dengan stok penyangga di gudang regional."
-    }
+  "experience": [
+    "Selain itu, melalui KHAN Experience Center, Anda dapat mengeksplorasi berbagai kreasi minuman dan mengembangkan signature menu bersama barista kami. Kami membantu meracik resep khusus yang disesuaikan dengan konsep bisnis, karakter rasa, dan kebutuhan operasional usaha Anda.",
+    "Dari pengembangan produk hingga penciptaan menu, KHAN siap menjadi partner untuk mewujudkan ide, menghadirkan inovasi, dan mendukung pertumbuhan bisnis Food & Beverage Anda.",
+    "Mari mulai kreasi Anda bersama KHAN!"
   ],
-  "specialties": [
-    {
-      "title": "Beverage Creative Centre",
-      "description": "Fasilitas uji resep dengan peralatan bar lengkap di Tangerang Selatan."
-    },
-    {
-      "title": "Pelatihan barista",
-      "description": "Pelatihan teknis untuk tim outlet baru maupun penyegaran tim lama."
-    },
-    {
-      "title": "Kalkulasi HPP",
-      "description": "Pendampingan menghitung biaya per cup agar margin tetap sehat."
-    }
-  ],
-  "cta": {
-    "title": "Siap mengembangkan menu berikutnya?",
-    "description": "Ceritakan rencana bisnis Anda, tim kami akan menyiapkan rekomendasi bahan dan sampelnya.",
-    "primaryCta": {
-      "label": "Hubungi Tim Kami",
-      "href": "/contact-us/"
-    },
-    "secondaryCta": {
-      "label": "Lihat Katalog",
-      "href": "/products/"
-    }
-  },
-  "locale": "id"
+  "formHeading": "Konsultasikan kebutuhan Anda bersama Tim KHAN"
 }

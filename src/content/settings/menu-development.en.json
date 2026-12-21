@@ -1,69 +1,46 @@
 {
+  "locale": "en",
   "hero": {
-    "eyebrow": "Menu Development",
-    "title": "Menu Development for Your Business",
-    "description": "We help drink shops, cafés, hotels and F&B chains build consistent, profitable menus — from ingredient selection to barista training.",
+    "eyebrow": "OEM/Private Label & Menu Development",
+    "title": "Have a Product or Menu Idea? Let's Bring It to Life with KHAN!",
+    "description": "Every F&B business has ideas, character, and flavors it wants to offer to its customers. KHAN is here as a product and menu development partner to help turn those ideas into creations ready to grow into business opportunities.",
     "image": "business-hero.jpg",
-    "imageAlt": "Menu development session with a beverage specialist",
-    "primaryCta": {
-      "label": "Request a Consultation",
-      "href": "/contact-us/"
-    }
+    "imageAlt": "Menu development session with a beverage specialist"
   },
-  "models": [
+  "intro": [
+    "Through our toll manufacturing (OEM/Private Label) service, you can create your own branded powdered beverage products without owning a production facility. Supported by an R&D team and a formula development process, we help you design products that fit your concept, needs, and target market. With a minimum production of 50 kg, you can start building your brand with greater flexibility."
+  ],
+  "benefitsTitle": "Advantages of Toll Manufacturing with KHAN",
+  "benefits": [
     {
-      "title": "Menu Development",
-      "description": "New menu creation with our beverage specialists, including recipe simulation.",
-      "features": [
-        "Recipe testing sessions",
-        "COGS calculation",
-        "Barista training"
-      ]
+      "title": "Minimum Production Starting from 50 kg",
+      "description": "You don't have to start with a large production volume. We give you the flexibility to start developing your brand at a more affordable production scale."
+    },
+    {
+      "title": "Formula Development by Our R&D Team",
+      "description": "Our R&D team is ready to help develop and refine your beverage formula to match your concept, flavor character, and target market needs."
+    },
+    {
+      "title": "Quality Raw Material Options",
+      "description": "We support product development with raw material options tailored to your product specifications and needs."
+    },
+    {
+      "title": "Flexible Product Development",
+      "description": "Create a beverage product with your own brand character and identity, from flavor exploration to product formulation."
+    },
+    {
+      "title": "Competitive Pricing",
+      "description": "We help develop products by taking quality, specifications, and cost efficiency into account so they fit your business needs."
+    },
+    {
+      "title": "A Partner from Idea to Production",
+      "description": "You don't need to understand the entire manufacturing process. The KHAN team is ready to guide you through formula development and production so your idea can become a product."
     }
   ],
-  "process": [
-    {
-      "title": "Needs consultation",
-      "description": "We map your outlet type, volume and menu targets."
-    },
-    {
-      "title": "Samples & tasting",
-      "description": "Samples are shipped for your team to test directly."
-    },
-    {
-      "title": "Menu simulation",
-      "description": "Our specialists help build recipes and cost per cup."
-    },
-    {
-      "title": "Regular supply",
-      "description": "Scheduled deliveries with buffer stock in regional warehouses."
-    }
+  "experience": [
+    "In addition, through the KHAN Experience Center, you can explore a variety of beverage creations and develop a signature menu with our baristas. We help craft special recipes tailored to your business concept, flavor character, and operational needs.",
+    "From product development to menu creation, KHAN is ready to be your partner in bringing ideas to life, delivering innovation, and supporting the growth of your Food & Beverage business.",
+    "Let's start your creation with KHAN!"
   ],
-  "specialties": [
-    {
-      "title": "Beverage Creative Centre",
-      "description": "A recipe testing facility with a full bar setup in South Tangerang."
-    },
-    {
-      "title": "Barista training",
-      "description": "Technical training for new outlet teams or refreshers for existing staff."
-    },
-    {
-      "title": "COGS calculation",
-      "description": "Guidance on cost per cup so your margins stay healthy."
-    }
-  ],
-  "cta": {
-    "title": "Ready to build your next menu?",
-    "description": "Tell us about your business plan and our team will prepare ingredient recommendations and samples.",
-    "primaryCta": {
-      "label": "Contact Our Team",
-      "href": "/contact-us/"
-    },
-    "secondaryCta": {
-      "label": "View Catalogue",
-      "href": "/products/"
-    }
-  },
-  "locale": "en"
+  "formHeading": "Consult your needs with the KHAN Team"
 }
