@@ -184,7 +184,7 @@ Dynamic segments do the same for their collection (`[department]`, `[category]`,
 | `[locale]/index.astro` | `/{locale}/` | — |
 | `[locale]/about-us.astro` | `/{locale}/about-us/` | — |
 | `[locale]/distributor-reseller.astro` | `/{locale}/distributor-reseller/` | — |
-| `[locale]/menu-development.astro` | `/{locale}/menu-development/` | — |
+| `[locale]/oem-private-label-menu-development.astro` | `/{locale}/oem-private-label-menu-development/` | — |
 | `[locale]/contact-us.astro` | `/{locale}/contact-us/` | — |
 | `[locale]/credits.astro` | `/{locale}/credits/` (noindex) | — |
 | `[locale]/search.astro` | `/{locale}/search/` (noindex) | — |
@@ -192,7 +192,7 @@ Dynamic segments do the same for their collection (`[department]`, `[category]`,
 | `[locale]/products/index.astro` | `/{locale}/products/` | — |
 | `[locale]/products/[department]/index.astro` | `/{locale}/products/{department}/` | `departments` (2) |
 | `[locale]/products/[department]/[category]/index.astro` | `/{locale}/products/{department}/{category}/` | `categories` (7, 1 hidden → 6 visible) |
-| `[locale]/products/[department]/[category]/[slug]/index.astro` | `/{locale}/products/{department}/{category}/{slug}/` | `products` (30, 3 hidden → 27 visible) |
+| `[locale]/products/[department]/[category]/[slug]/index.astro` | `/{locale}/products/{department}/{category}/{slug}/` | `products` (31; 3 hidden, 6 upcoming → 22 detail pages) |
 | `[locale]/recipes/index.astro` | `/{locale}/recipes/` | — |
 | `[locale]/recipes/recipe/[slug].astro` | `/{locale}/recipes/recipe/{slug}/` | `recipes` (9) |
 | `[locale]/articles/[...page].astro` | `/{locale}/articles/`, `…/articles/2/` | `articles` (8), 9 per page |
@@ -210,7 +210,7 @@ flowchart TD
   gsp[getStaticPaths()] --> fixed[fixed routes × 2 locales]
   gsp --> dept[2 departments × 2]
   gsp --> cats[6 visible categories × 2]
-  gsp --> prod[27 visible products × 2]
+  gsp --> prod[22 active detail pages × 2]
   gsp --> rec[9 recipes × 2]
   gsp --> art[8 articles × 2]
   gsp --> legal[2 legal pages × 2]
@@ -286,7 +286,7 @@ erDiagram
 | `departments` | `departments/<slug>/index.<locale>.md` | `slug`, `title`, `description`, `cover`, `coverAlt`, `order` | `order` |
 | `categories` | `categories/<slug>/index.<locale>.md` | `slug`, `department`, `title`, `description`, `cover`, `coverAlt`, `icon`, `order` | `order` |
 | `clients` | `clients/<slug>/index.<locale>.json` | `slug`, `name`, `logo` (optional), `order` | `order` |
-| `products` | `products/<slug>/index.<locale>.md` | `slug`, `title`, `category`, `excerpt`, `cover`, `coverAlt`, `gallery[]`, `highlights[]`, `specs[]`, `applications[]`, `composition[]`, `packaging`, `featured`, `order`, `updatedDate`, `seo` | `order` |
+| `products` | `products/<slug>/index.<locale>.md` | `slug`, `title`, `category`, `excerpt`, `characteristics`, `cover`, `coverAlt`, `gallery[]`, `highlights[]`, `specs[]`, `applications[]`, `composition[]`, `packaging`, `featured`, `hidden`, `upcoming`, `order`, `updatedDate`, `seo` | `order` |
 | `recipes` | `recipes/<slug>/index.<locale>.md` | `slug`, `title`, `category`, `excerpt`, `cover`, `coverAlt`, `prepTime`, `servings`, `difficulty`, `ingredients[]`, `steps[]`, `products[]`, `tags[]`, `featured`, `order`, `seo` | `order` |
 | `articles` | `articles/<slug>/index.<locale>.md` | `slug`, `title`, `excerpt`, `cover`, `coverAlt`, `category`, `author`, `pubDate`, `updatedDate`, `tags[]`, `featured`, `seo` | `pubDate` desc |
 | `pages` | `pages/<slug>.<locale>.md` | `locale`, `slug`, `title`, `description`, `updatedDate` | `slug` |
@@ -295,9 +295,9 @@ erDiagram
 | --- | --- | --- |
 | `siteSettings` | `settings/site.<locale>.json` | brand, contact details, socials, `nav` items |
 | `homePage` | `settings/home.<locale>.json` | banners, story, video feature, business CTA, partner banner, promos, stats, `headings.clients` |
-| `aboutPage` | `settings/about.<locale>.json` | hero, story, milestones, values, why-us, certifications, gallery, CTA |
-| `distributorPage` | `settings/distributor.<locale>.json` | hero, partnership models, process, specialties, CTA |
-| `menuDevelopmentPage` | `settings/menu-development.<locale>.json` | hero, menu development model, process, specialties, CTA |
+| `aboutPage` | `settings/about.<locale>.json` | hero, story paragraphs, `whyKhan` items, certifications, gallery |
+| `distributorPage` | `settings/distributor.<locale>.json` | hero, intro paragraphs, partnership packages, benefits, closing, form heading |
+| `menuDevelopmentPage` | `settings/menu-development.<locale>.json` | hero, intro paragraphs, Maklon benefits, Experience Center paragraphs, form heading |
 | `contactPage` | `settings/contact.<locale>.json` | hero, offices, `formNote` |
 
 **Relations are soft strings, not foreign keys.** `categories.department` must equal a `departments` slug, and `product.category` must equal a `categories` slug. `getCatalogue()` validates both chains at build time; a typo fails the build with the offending slug.
@@ -307,7 +307,8 @@ Four details that bite people:
 - `recipes.category` is **free text** (a translated label); `articles.category` is an **enum** (`news | tips | trends | business`) — see §12 for the visible consequence.
 - `optional()` fields must be **omitted**, not empty strings, which is why the CMS config sets `output: omit_empty_optional_fields: true`. Most arrays default to `[]`, so a new entry only needs its required fields.
 - `check-media.mjs` scans every JSON/Markdown value for image-looking filenames and fails the build when the file is missing. That script — not a runtime fallback — is the media safety net.
-- `categories.hidden` and `products.hidden` are "Hide from website" toggles in the CMS: `getCategories()` / `getProducts()` filter them (and products belonging to a hidden category) out of the catalogue, nav, home page and generated routes. The Syrup category is currently hidden.
+- `categories.hidden` and `products.hidden` are "Hide from website" toggles in the CMS: `getCategories()` / `getProducts()` filter them (and products belonging to a hidden category) out of the catalogue, nav, home page and generated routes. The Syrup category and products Pure Matcha, Yoghurt, and Creamer are currently hidden.
+- `products.upcoming` keeps a product visible in its category with a non-interactive “Coming Soon” card, but excludes it from detail routes, related products, featured products, and recipe product links. Six products are currently upcoming: Dark Chocolate, Milky Chocolate, Taro Latte, Coconut Candy, Jasmine Tea, and Peach Tea.
 - `categories.icon` and `products.featured` are rendered in the new catalogue. Still unwired: `seo` (products/recipes/articles), `products.packaging`, and `products.updatedDate`. Read §12.4 #8 before adding a new field.
 
 ---
@@ -387,7 +388,7 @@ flowchart TD
 | Group | Components | Props you will touch |
 | --- | --- | --- |
 | Layout | `layout/Header`, `layout/Footer`, `layout/LanguageSwitcher`, `layout/WhatsAppFab` | `locale`, `currentPath` (header/switcher) |
-| Sections | `HomeCarousel`, `StatsBand`, `OurClients`, `OurStory`, `OurProducts`, `ProcessSpecialties`, `VideoFeature`, `GrowYourBusiness`, `PartnerWithUs`, `PromoRow`, `PageHeader`, `ContactForm` | Data comes from `homePage`/`contactPage`/`menuDevelopmentPage` singletons via props, e.g. `<OurStory locale story={home.data.story} />`; `OurProducts` receives the nested catalogue (`departments` with categories); `ProcessSpecialties` is shared by the home page and `/menu-development/`; `PartnerWithUs` is the contained split banner above `PromoRow` (`home.data.partner`); `VideoFeature` is the portrait 9:16 reel between `OurProducts` and `GrowYourBusiness` (`home.data.videoFeature`, poster via `image()` + `getImage`, clip imported from `src/assets/media/` with `preload="none"` + click-to-play) |
+| Sections | `HomeCarousel`, `StatsBand`, `OurClients`, `OurStory`, `OurProducts`, `PartnershipPackages`, `VideoFeature`, `GrowYourBusiness`, `PartnerWithUs`, `PromoRow`, `PageHeader`, `ContactForm` | Data comes from `homePage`/`contactPage`/`distributorPage`/`menuDevelopmentPage` singletons via props, e.g. `<OurStory locale story={home.data.story} />`; `OurProducts` receives the nested catalogue (`departments` with categories); `PartnershipPackages` renders the comparison cards from `distributorPage.packages`; `PartnerWithUs` is the contained split banner above `PromoRow` (`home.data.partner`); `VideoFeature` is the portrait 9:16 reel between `OurProducts` and `GrowYourBusiness` (`home.data.videoFeature`, poster via `image()` + `getImage`, clip imported from `src/assets/media/` with `preload="none"` + click-to-play) |
 | Cards | `ArticleCard`, `ProductCard`, `RecipeCard` | `{ article \| product \| recipe, locale }` |
 | UI | `Icon`, `CarouselProgress`, `Breadcrumbs` | `Icon`: `name`, `size`, `strokeWidth`, `class`, `label`. `CarouselProgress`: `variant`, `class`, default slot (the play/pause button). `Breadcrumbs`: `label`, `items`. |
 
@@ -627,7 +628,6 @@ Only articles paginate (9 per page); products and recipes render everything. Tha
 ### Keeping this file honest
 
 If you change the folder layout, add a collection, or move a block between chrome and content, update the matching diagram/table in the same PR. The document is deliberately table-heavy so that updating it costs one line — an out-of-date map is worse than no map.
-
 
 
 

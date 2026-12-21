@@ -246,7 +246,7 @@ three promo cards → recipes teaser *(extra)* → articles teaser *(extra)*.
 /id/                                  /id/recipes/recipe/<slug>/
 /id/about-us/                         /id/articles/  (+ /articles/<page>/)
 /id/products/                         /id/articles/<slug>/
-/id/products/<department>/            /id/distributor-reseller/  /id/menu-development/  /id/contact-us/
+/id/products/<department>/            /id/distributor-reseller/  /id/oem-private-label-menu-development/  /id/contact-us/
 /id/products/<department>/<category>/
 /id/products/<department>/<category>/<slug>/
 /id/privacy-policy/  /id/terms/        /id/credits/  /id/search/  /404
@@ -339,4 +339,3 @@ No output = config is valid.
   `index.en.md` collide (only one locale would survive).
 - No user login, no accounts, no order history — the only authenticated surface is
   the CMS at `/admin/` (GitHub OAuth).
-
