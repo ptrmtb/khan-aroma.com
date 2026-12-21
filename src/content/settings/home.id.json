@@ -84,12 +84,6 @@
       "description": "Temukan ide kreasi minuman untuk bisnis Anda.",
       "image": "icon-bagian-resep.webp",
       "href": "/recipes/"
-    },
-    {
-      "title": "Distributor & Reseller",
-      "description": "Dukungan stok, harga khusus, dan materi promosi untuk wilayah Anda.",
-      "image": "promo-business.jpg",
-      "href": "/distributor-reseller/"
     }
   ],
   "stats": [

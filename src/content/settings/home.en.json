@@ -84,12 +84,6 @@
       "description": "Find drink creations for your business.",
       "image": "icon-bagian-resep.webp",
       "href": "/recipes/"
-    },
-    {
-      "title": "Distributor & Reseller",
-      "description": "Stock support, special pricing, and promotional material for your region.",
-      "image": "promo-business.jpg",
-      "href": "/distributor-reseller/"
     }
   ],
   "stats": [

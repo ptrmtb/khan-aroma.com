@@ -15,9 +15,16 @@ const { locale, promos } = Astro.props;
 const copy = await getSiteCopy(locale);
 ---
 
-<section class="section">
-  <div class="container-page">
-    <ul class="grid grid-cols-2 gap-x-2 md:gap-x-4 mx-auto">
+{
+  promos.length > 0 && (
+    <section class="section">
+      <div class="container-page">
+        <ul
+          class:list={[
+            "mx-auto grid gap-x-2 md:gap-x-4",
+            promos.length === 1 ? "max-w-md grid-cols-1 md:max-w-xl" : "grid-cols-2",
+          ]}
+        >
       {promos.map((promo) => (
         <li class="grid grid-rows-subgrid row-span-4">
           <a
@@ -28,7 +35,7 @@ const copy = await getSiteCopy(locale);
               src={promo.image}
               alt={promo.title}
               widths={[360, 540, 720]}
-              sizes="(min-width: 768px) 30vw, 92vw"
+              sizes={promos.length === 1 ? "(min-width: 768px) 560px, 92vw" : "(min-width: 768px) 30vw, 92vw"}
               class="aspect-square w-full rounded-[0.5rem] object-cover"
               loading="lazy"
             />
@@ -51,6 +58,8 @@ const copy = await getSiteCopy(locale);
           </a>
         </li>
       ))}
-    </ul>
-  </div>
-</section>
+        </ul>
+      </div>
+    </section>
+  )
+}
