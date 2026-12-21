@@ -186,4 +186,15 @@ These are the only known items that are not fully closed. They are written as a 
   - recipe “Products Used” links no longer point to hidden or upcoming products;
   - no horizontal overflow; no broken images on checked pages; header language switcher does not cover the last nav link at any swept width;
   - three package placeholders render under custom form headings; both forms present. 
-- Staging deploy is performed only after the final build; see the deployment record in the handoff/final message.
+- Staging was verified live after deploy with the same content assertions: all checks passed (`PROBLEMS none`); canonical URLs point to `https://staging.khan-aroma.com`.
+
+## Staging deployment
+
+| Field | Value |
+| --- | --- |
+| URL | <https://staging.khan-aroma.com> |
+| Deployed | 22 December 2026 (Asia/Jakarta) |
+| Deployed commit | `29d1642` (`main`; code last changed in `4e98dc0`, docs commit adds this record) |
+| Wrangler version ID | `1426d829-541a-444e-8557-2d056a946559` |
+| Build | `SITE_URL=https://staging.khan-aroma.com`; `pnpm check`, `pnpm build`, `pnpm check:links` all passed before deploy |
+| Smoke checks | `/id/` and `/en/` fixed pages 200; new Menu Development route 200/404 old; Apple Tea + active details 200; hidden/upcoming detail URLs 404; canonical URLs match staging; live browser assertions `PROBLEMS none`; header 1024px collision clear in ID and EN |
