@@ -12,7 +12,7 @@ highlights:
   - "Siap pakai"
 specs:
   - label: "Kemasan"
-    value: "3 kg / kaleng"
+    value: "1.2 kg / kaleng"
   - label: "Masa simpan"
     value: "12 bulan"
   - label: "Penyimpanan"
@@ -26,4 +26,3 @@ featured: false
 order: 2
 locale: "id"
 ---
-

@@ -12,7 +12,7 @@ highlights:
   - "Ready to use"
 specs:
   - label: "Packaging"
-    value: "3 kg / can"
+    value: "1.2 kg / can"
   - label: "Shelf life"
     value: "12 months"
   - label: "Storage"
@@ -26,4 +26,3 @@ featured: false
 order: 2
 locale: "en"
 ---
-
