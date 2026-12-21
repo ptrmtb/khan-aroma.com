@@ -1,3 +1,6 @@
+# revisions
+.revisions/
+
 # build output
 dist/
 .astro/
