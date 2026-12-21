@@ -1,65 +1,61 @@
 {
+  "locale": "id",
   "hero": {
     "eyebrow": "Kemitraan Bisnis",
-    "title": "Distributor & Reseller",
-    "description": "Dukungan stok, harga khusus, dan materi promosi untuk membantu bisnis Anda menjangkau lebih banyak pelanggan di wilayah Anda.",
+    "title": "Kemitraan bersama KHAN, Kembangkan Usaha dan Tambah Penghasilan!",
+    "description": "Mulai bisnis dengan beragam pilihan produk KHAN Beverage, harga khusus mitra, dan peluang keuntungan menarik. Pilih paket Starter, Grow, atau Master sesuai kebutuhan bisnis Anda!",
     "image": "business-hero.jpg",
-    "imageAlt": "Diskusi kemitraan bersama tim KHAN-Aroma",
-    "primaryCta": {
-      "label": "Ajukan Kerja Sama",
-      "href": "/contact-us/"
-    }
+    "imageAlt": "Diskusi kemitraan bersama tim KHAN-Aroma"
   },
-  "models": [
+  "body": [
+    "Melalui program kemitraan KHAN, Anda dapat memasarkan beragam pilihan produk minuman bubuk dan toppings dengan harga khusus mitra dengan peluang margin keuntungan menarik.",
+    "Kami menyediakan tiga pilihan paket kemitraan, yaitu Starter, Grow, dan Master, dengan tingkatan diskon dan benefit yang berbeda.",
+    "Anda dapat memilih paket sesuai dengan kebutuhan, kapasitas, dan target pengembangan bisnis."
+  ],
+  "packagesHeading": "Bandingkan Paket Kemitraan",
+  "packages": [
     {
-      "title": "Distributor & Reseller",
-      "description": "Dukungan stok, harga khusus, dan materi promosi untuk wilayah Anda.",
-      "features": [
-        "Harga grosir bertingkat",
-        "Dukungan materi promosi",
-        "Pengiriman terjadwal"
-      ]
+      "name": "Starter",
+      "discount": "",
+      "benefits": [],
+      "comingSoon": true
     },
     {
-      "title": "Private Label",
-      "description": "Produksi bahan baku dengan merek Anda sendiri, termasuk pengembangan formulasi.",
-      "features": [
-        "Formulasi khusus",
-        "Desain kemasan",
-        "MOQ fleksibel"
-      ]
+      "name": "Grow",
+      "discount": "",
+      "benefits": [],
+      "comingSoon": true
+    },
+    {
+      "name": "Master",
+      "discount": "",
+      "benefits": [],
+      "comingSoon": true
     }
   ],
-  "process": [
+  "benefitsTitle": "Mengapa Bergabung dengan KHAN?",
+  "benefits": [
     {
-      "title": "Konsultasi kebutuhan",
-      "description": "Kami memetakan jenis outlet, volume, dan wilayah distribusi Anda."
+      "title": "Produk Beragam",
+      "description": "Akses ke berbagai pilihan produk untuk memenuhi kebutuhan pasar."
     },
     {
-      "title": "Sampel & uji rasa",
-      "description": "Kirim sampel produk untuk diuji langsung oleh tim Anda."
+      "title": "Harga Khusus Mitra",
+      "description": "Dapatkan harga kemitraan untuk mendukung margin keuntungan bisnis Anda."
     },
     {
-      "title": "Penawaran & harga khusus",
-      "description": "Harga grosir bertingkat dan dukungan materi promosi untuk wilayah Anda."
+      "title": "Pilihan Paket Fleksibel",
+      "description": "Tersedia paket Starter, Grow, dan Master sesuai skala dan kebutuhan usaha."
     },
     {
-      "title": "Pasokan rutin",
-      "description": "Pengiriman terjadwal dengan stok penyangga di gudang regional."
+      "title": "Peluang Penghasilan Tambahan",
+      "description": "Bangun sumber pendapatan melalui penjualan produk KHAN."
+    },
+    {
+      "title": "Partner yang Mendukung",
+      "description": "Didukung oleh KHAN sebagai penyedia produk dan solusi kebutuhan bisnis F&B Anda."
     }
   ],
-  "specialties": [],
-  "cta": {
-    "title": "Siap menjadi mitra distribusi kami?",
-    "description": "Ceritakan rencana bisnis Anda, tim kami akan menyiapkan penawaran dan sampelnya.",
-    "primaryCta": {
-      "label": "Hubungi Tim Kami",
-      "href": "/contact-us/"
-    },
-    "secondaryCta": {
-      "label": "Lihat Katalog",
-      "href": "/products/"
-    }
-  },
-  "locale": "id"
+  "closing": "Saatnya ambil langkah pertama, jadilah mitra KHAN dan bertumbuh bersama!",
+  "formHeading": "Hubungi Tim Kemitraan KHAN"
 }

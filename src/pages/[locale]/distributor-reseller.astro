@@ -2,30 +2,18 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
-import ProcessSpecialties from '@/components/sections/ProcessSpecialties.astro';
+import PartnershipPackages from '@/components/sections/PartnershipPackages.astro';
 import ContactForm from '@/components/sections/ContactForm.astro';
 import Icon from '@/components/ui/Icon.astro';
-import { locales, type Locale, localeHref } from '@/i18n';
-import { getDistributorPage, getSiteCopy, getSiteSettings, whatsappLink, navLabel } from '@/lib/content';
+import { locales, type Locale } from '@/i18n';
+import { getDistributorPage } from '@/lib/content';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
 }
 
 const locale = Astro.params.locale as Locale;
-
-const [page, settings, copy] = await Promise.all([
-  getDistributorPage(locale),
-  getSiteSettings(locale),
-  getSiteCopy(locale),
-]);
-
-const waHref = whatsappLink(
-  settings.data.whatsapp,
-  locale === 'id'
-    ? 'Halo KHAN-Aroma, saya ingin mendiskusikan kemitraan bisnis.'
-    : 'Hello KHAN-Aroma, I would like to discuss a business partnership.',
-);
+const page = await getDistributorPage(locale);
 ---
 
 <BaseLayout
@@ -39,27 +27,7 @@ const waHref = whatsappLink(
 
   <div class="container-page section grid gap-8 md:grid-cols-[1.05fr_0.95fr] md:items-start md:gap-[84px]">
     <div class="flex flex-col gap-4">
-      <h2 class="heading-section">
-        {page.data.models[0]?.title ?? navLabel(copy.nav, '/distributor-reseller/')}
-      </h2>
-      <ul class="flex flex-col gap-5">
-        {
-          page.data.models.map((model) => (
-            <li class="border-t border-base-300 pt-4">
-              <h3 class="text-[15px] font-bold text-ink">{model.title}</h3>
-              <p class="body-copy mt-1">{model.description}</p>
-              <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-                {model.features.map((feature) => (
-                  <li class="flex items-center gap-1.5 text-[12px] text-ink-soft">
-                    <Icon name="check" size={12} strokeWidth={2.6} class="text-gold-600" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))
-        }
-      </ul>
+      {page.data.body.map((paragraph) => <p class="body-copy">{paragraph}</p>)}
     </div>
 
     <Image
@@ -72,35 +40,45 @@ const waHref = whatsappLink(
     />
   </div>
 
-  <ProcessSpecialties
+  <PartnershipPackages
     locale={locale}
-    title={page.data.process[0]?.title ?? navLabel(copy.nav, '/distributor-reseller/')}
-    process={page.data.process}
-    specialties={page.data.specialties}
+    heading={page.data.packagesHeading}
+    packages={page.data.packages}
   />
 
   <section class="section">
-    <div class="container-page grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-      <div>
-        <h2 class="heading-section">{page.data.cta.title}</h2>
-        <p class="body-copy mt-3">{page.data.cta.description}</p>
-        <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <a
-            href={localeHref(locale, page.data.cta.secondaryCta.href)}
-            class="link-more w-fit"
-          >
-            {page.data.cta.secondaryCta.label}
-            <Icon name="arrow-right" size={13} strokeWidth={2.2} />
-          </a>
-          <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn-dark w-fit">
-            <Icon name="whatsapp" size={14} />
-            {copy.cta.whatsapp}
-          </a>
-        </div>
-      </div>
+    <div class="container-page">
+      <h2 class="heading-section">{page.data.benefitsTitle}</h2>
+      <ul class="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+        {
+          page.data.benefits.map((benefit) => (
+            <li class="flex gap-3 border-t border-base-300 pt-3">
+              <span class="mt-0.5 shrink-0 text-gold-600">
+                <Icon name="check" size={15} strokeWidth={2.6} />
+              </span>
+              <div>
+                <h3 class="text-sm font-bold text-ink">{benefit.title}</h3>
+                <p class="mt-1 text-[13px] leading-relaxed text-ink-soft">{benefit.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 
-      <div>
-        <h2 class="heading-section mb-5">{copy.form.heading}</h2>
+  <section class="section">
+    <div class="container-page">
+      <p class="max-w-3xl font-display text-xl leading-snug font-bold text-ink md:text-2xl">
+        {page.data.closing}
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="heading-section mb-5">{page.data.formHeading}</h2>
         <ContactForm locale={locale} />
       </div>
     </div>

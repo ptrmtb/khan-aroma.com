@@ -1,65 +1,61 @@
 {
+  "locale": "en",
   "hero": {
     "eyebrow": "Business Partnership",
-    "title": "Distributor & Reseller",
-    "description": "Stock support, special pricing, and promotional material to help your business reach more customers in your area.",
+    "title": "Partner with KHAN: Grow Your Business, Boost Your Income!",
+    "description": "Start your business with a wide range of KHAN Beverage products, special partner pricing, and attractive profit opportunities. Choose the Starter, Grow, or Master package to suit your business needs!",
     "image": "business-hero.jpg",
-    "imageAlt": "Partnership discussion with the KHAN-Aroma team",
-    "primaryCta": {
-      "label": "Request a Partnership",
-      "href": "/contact-us/"
-    }
+    "imageAlt": "Partnership discussion with the KHAN-Aroma team"
   },
-  "models": [
+  "body": [
+    "Through KHAN's partnership program, you can market a wide range of powdered beverage products and toppings at special partner prices with attractive profit margins.",
+    "We offer three partnership packages — Starter, Grow, and Master — with different discount levels and benefits.",
+    "You can choose the package that fits your business needs, capacity, and growth targets."
+  ],
+  "packagesHeading": "Compare Partnership Packages",
+  "packages": [
     {
-      "title": "Distributor & Reseller",
-      "description": "Stock support, special pricing and promotional material for your region.",
-      "features": [
-        "Tiered wholesale pricing",
-        "Promotional material support",
-        "Scheduled deliveries"
-      ]
+      "name": "Starter",
+      "discount": "",
+      "benefits": [],
+      "comingSoon": true
     },
     {
-      "title": "Private Label",
-      "description": "Ingredient production under your own brand, including formulation development.",
-      "features": [
-        "Custom formulation",
-        "Packaging design",
-        "Flexible MOQ"
-      ]
+      "name": "Grow",
+      "discount": "",
+      "benefits": [],
+      "comingSoon": true
+    },
+    {
+      "name": "Master",
+      "discount": "",
+      "benefits": [],
+      "comingSoon": true
     }
   ],
-  "process": [
+  "benefitsTitle": "Why Join KHAN?",
+  "benefits": [
     {
-      "title": "Needs consultation",
-      "description": "We map your outlet type, volume, and distribution area."
+      "title": "Diverse Products",
+      "description": "Access a wide range of products to meet market needs."
     },
     {
-      "title": "Samples & tasting",
-      "description": "Samples are shipped for your team to test directly."
+      "title": "Special Partner Pricing",
+      "description": "Get partnership pricing to support your business profit margins."
     },
     {
-      "title": "Offer & special pricing",
-      "description": "Tiered wholesale pricing and promotional material support for your region."
+      "title": "Flexible Package Options",
+      "description": "Starter, Grow, and Master packages are available to suit your business scale and needs."
     },
     {
-      "title": "Regular supply",
-      "description": "Scheduled deliveries with buffer stock in regional warehouses."
+      "title": "Additional Income Opportunities",
+      "description": "Build an additional income stream through sales of KHAN products."
+    },
+    {
+      "title": "A Supportive Partner",
+      "description": "Backed by KHAN as a provider of products and solutions for your F&B business needs."
     }
   ],
-  "specialties": [],
-  "cta": {
-    "title": "Ready to become our distribution partner?",
-    "description": "Tell us about your business plan and our team will prepare an offer and samples.",
-    "primaryCta": {
-      "label": "Contact Our Team",
-      "href": "/contact-us/"
-    },
-    "secondaryCta": {
-      "label": "View Catalogue",
-      "href": "/products/"
-    }
-  },
-  "locale": "en"
+  "closing": "It's time to take the first step — become a KHAN partner and grow together!",
+  "formHeading": "Contact the KHAN Partnership Team"
 }
