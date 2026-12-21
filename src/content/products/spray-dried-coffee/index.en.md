@@ -3,7 +3,7 @@ slug: "spray-dried-coffee"
 title: "Spray-Dried Coffee"
 category: "coffee"
 excerpt: "Spray-dried coffee that dissolves quickly with a consistent aroma and taste."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Spray-Dried Coffee"
 gallery: []
 highlights:
@@ -26,4 +26,3 @@ featured: false
 order: 3
 locale: "en"
 ---
-

@@ -3,7 +3,7 @@ slug: "spray-dried-coffee"
 title: "Spray-Dried Coffee"
 category: "coffee"
 excerpt: "Kopi spray-dried yang larut cepat dengan aroma dan rasa konsisten."
-cover: "cover.jpg"
+cover: "cover.webp"
 coverAlt: "Spray-Dried Coffee"
 gallery: []
 highlights:
@@ -26,4 +26,3 @@ featured: false
 order: 3
 locale: "id"
 ---
-
