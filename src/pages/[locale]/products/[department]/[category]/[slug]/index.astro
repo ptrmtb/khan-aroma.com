@@ -26,6 +26,8 @@ export async function getStaticPaths() {
     for (const department of catalogue) {
       for (const category of department.categories) {
         for (const product of category.products) {
+          if (product.data.upcoming) continue;
+
           paths.push({
             params: {
               locale,
@@ -79,7 +81,9 @@ const productUrl = localeHref(
 );
 
 const relatedItems = category.products
-  .filter((entry) => entry.data.slug !== product.data.slug)
+  .filter(
+    (entry) => entry.data.slug !== product.data.slug && !entry.data.upcoming,
+  )
   .slice(0, 4)
   .map((entry) => ({ product: entry, category }));
 
@@ -89,6 +93,7 @@ for (const other of department.categories) {
 
   for (const entry of other.products) {
     if (relatedItems.length >= 4) break;
+    if (entry.data.upcoming) continue;
     relatedItems.push({ product: entry, category: other });
   }
 }
@@ -209,6 +214,17 @@ const jsonLd = [
             {product.data.title}
           </h1>
           <p class="body-copy">{product.data.excerpt}</p>
+
+          {product.data.characteristics && (
+            <div>
+              <h2 class="text-[13px] font-bold text-ink">
+                {copy.ui.labels.characteristics}
+              </h2>
+              <p class="mt-1 text-[13px] leading-relaxed text-ink-soft">
+                {product.data.characteristics}
+              </p>
+            </div>
+          )}
 
           {product.body && (
             <div class="prose-khan">

@@ -109,6 +109,7 @@ export const contentCollections = {
         title: z.string(),
         category: z.string(),
         excerpt: z.string(),
+        characteristics: z.string().default(""),
         cover: image(),
         coverAlt: z.string().default(""),
         gallery: z.array(image()).default([]),
@@ -119,6 +120,7 @@ export const contentCollections = {
         packaging: z.string().optional(),
         featured: z.boolean().default(false),
         hidden: z.boolean().default(false),
+        upcoming: z.boolean().default(false),
         order: z.number().default(0),
         updatedDate: z.coerce.date().optional(),
         seo: seoSchema,
@@ -333,38 +335,22 @@ export const singletons = {
           imageAlt: z.string().default(""),
         }),
         story: z.object({
-          title: z.string(),
           paragraphs: z.array(z.string()).default([]),
           image: image(),
           imageAlt: z.string().default(""),
         }),
-        milestones: z
-          .array(
-            z.object({
-              year: z.string(),
-              title: z.string(),
-              description: z.string(),
-            }),
-          )
-          .default([]),
-        values: z
-          .array(z.object({ title: z.string(), description: z.string() }))
-          .default([]),
-        whyUs: z
-          .array(z.object({ title: z.string(), description: z.string() }))
-          .default([]),
+        whyKhan: z.object({
+          title: z.string(),
+          items: z
+            .array(z.object({ title: z.string(), description: z.string() }))
+            .default([]),
+        }),
         certifications: z
           .array(
             z.object({ name: z.string(), description: z.string().default("") }),
           )
           .default([]),
         gallery: z.array(image()).default([]),
-        cta: z.object({
-          title: z.string(),
-          description: z.string(),
-          primaryCta: ctaSchema,
-          secondaryCta: ctaSchema,
-        }),
       }),
   }),
 
@@ -379,29 +365,25 @@ export const singletons = {
           description: z.string(),
           image: image(),
           imageAlt: z.string().default(""),
-          primaryCta: ctaSchema,
         }),
-        models: z
+        body: z.array(z.string()).default([]),
+        packagesHeading: z.string().default(""),
+        packages: z
           .array(
             z.object({
-              title: z.string(),
-              description: z.string(),
-              features: z.array(z.string()).default([]),
+              name: z.string(),
+              discount: z.string().default(""),
+              benefits: z.array(z.string()).default([]),
+              comingSoon: z.boolean().default(true),
             }),
           )
           .default([]),
-        process: z
+        benefitsTitle: z.string(),
+        benefits: z
           .array(z.object({ title: z.string(), description: z.string() }))
           .default([]),
-        specialties: z
-          .array(z.object({ title: z.string(), description: z.string() }))
-          .default([]),
-        cta: z.object({
-          title: z.string(),
-          description: z.string(),
-          primaryCta: ctaSchema,
-          secondaryCta: ctaSchema,
-        }),
+        closing: z.string().default(""),
+        formHeading: z.string(),
       }),
   }),
 
@@ -416,29 +398,14 @@ export const singletons = {
           description: z.string(),
           image: image(),
           imageAlt: z.string().default(""),
-          primaryCta: ctaSchema,
         }),
-        models: z
-          .array(
-            z.object({
-              title: z.string(),
-              description: z.string(),
-              features: z.array(z.string()).default([]),
-            }),
-          )
-          .default([]),
-        process: z
+        intro: z.array(z.string()).default([]),
+        benefitsTitle: z.string(),
+        benefits: z
           .array(z.object({ title: z.string(), description: z.string() }))
           .default([]),
-        specialties: z
-          .array(z.object({ title: z.string(), description: z.string() }))
-          .default([]),
-        cta: z.object({
-          title: z.string(),
-          description: z.string(),
-          primaryCta: ctaSchema,
-          secondaryCta: ctaSchema,
-        }),
+        experience: z.array(z.string()).default([]),
+        formHeading: z.string(),
       }),
   }),
 

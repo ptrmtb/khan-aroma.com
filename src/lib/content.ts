@@ -295,15 +295,18 @@ export async function getCatalogueNav(locale: Locale): Promise<CatalogueNavDepar
 
 export async function getFeaturedProducts(locale: Locale, limit = 4) {
   const entries = await getProducts(locale);
-  const featured = entries.filter((entry) => entry.data.featured);
+  const available = entries.filter((entry) => !entry.data.upcoming);
+  const featured = available.filter((entry) => entry.data.featured);
 
-  return (featured.length >= limit ? featured : entries).slice(0, limit);
+  return (featured.length >= limit ? featured : available).slice(0, limit);
 }
 
 export function locateProduct(catalogue: CatalogueDepartment[], slug: string) {
   for (const department of catalogue) {
     for (const category of department.categories) {
-      const product = category.products.find((entry) => entry.data.slug === slug);
+      const product = category.products.find(
+        (entry) => entry.data.slug === slug && !entry.data.upcoming,
+      );
 
       if (product) return { department, category, product };
     }

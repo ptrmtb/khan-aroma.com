@@ -370,7 +370,6 @@ singletons:
         widget: object
         i18n: true
         fields:
-          - { name: title, label: Title, i18n: true }
           - name: paragraphs
             label: Paragraphs
             widget: list
@@ -379,28 +378,19 @@ singletons:
               { name: paragraph, label: Paragraph, widget: text, i18n: true }
           - { name: image, label: Image, widget: image, i18n: true }
           - { name: imageAlt, label: Image alt text, i18n: true }
-      - name: milestones
-        label: Milestones
-        widget: list
-        i18n: true
-        fields:
-          - { name: year, label: Year, i18n: true }
-          - { name: title, label: Title, i18n: true }
-          - { name: description, label: Description, widget: text, i18n: true }
-      - name: values
-        label: Values
-        widget: list
+      - name: whyKhan
+        label: Why KHAN?
+        widget: object
         i18n: true
         fields:
           - { name: title, label: Title, i18n: true }
-          - { name: description, label: Description, widget: text, i18n: true }
-      - name: whyUs
-        label: Why us
-        widget: list
-        i18n: true
-        fields:
-          - { name: title, label: Title, i18n: true }
-          - { name: description, label: Description, widget: text, i18n: true }
+          - name: items
+            label: Items
+            widget: list
+            i18n: true
+            fields:
+              - { name: title, label: Title, i18n: true }
+              - { name: description, label: Description, widget: text, i18n: true }
       - name: certifications
         label: Certifications
         widget: list
@@ -419,27 +409,6 @@ singletons:
         required: false
         i18n: true
         field: { name: image, label: Image, widget: image, i18n: true }
-      - name: cta
-        label: Call to action
-        widget: object
-        i18n: true
-        fields:
-          - { name: title, label: Title, i18n: true }
-          - { name: description, label: Description, widget: text, i18n: true }
-          - name: primaryCta
-            label: Primary button
-            widget: object
-            i18n: true
-            fields:
-              - { name: label, label: Label, i18n: true }
-              - { name: href, label: Link, i18n: duplicate }
-          - name: secondaryCta
-            label: Secondary button
-            widget: object
-            i18n: true
-            fields:
-              - { name: label, label: Label, i18n: true }
-              - { name: href, label: Link, i18n: duplicate }
 
   - name: distributor
     label: Distributor & Reseller Page
@@ -467,68 +436,55 @@ singletons:
           - { name: description, label: Description, widget: text, i18n: true }
           - { name: image, label: Image, widget: image, i18n: true }
           - { name: imageAlt, label: Image alt text, i18n: true }
-          - name: primaryCta
-            label: Primary button
-            widget: object
-            i18n: true
-            fields:
-              - { name: label, label: Label, i18n: true }
-              - { name: href, label: Link, i18n: duplicate }
-      - name: models
-        label: Partnership models
+      - name: body
+        label: Intro paragraphs
         widget: list
-        required: false
         i18n: true
+      - name: packagesHeading
+        label: Package comparison heading
+        i18n: true
+      - name: packages
+        label: Partnership packages
+        widget: list
+        i18n: true
+        hint: "Keep comingSoon enabled until the package details are ready. Fill discount and benefits when they are available."
         fields:
-          - { name: title, label: Title, i18n: true }
-          - { name: description, label: Description, widget: text, i18n: true }
+          - { name: name, label: Name, i18n: true }
+          - { name: discount, label: Discount, required: false, i18n: true }
           - {
-              name: features,
-              label: Features,
+              name: benefits,
+              label: Benefits,
               widget: list,
               required: false,
               i18n: true,
             }
-      - name: process
-        label: Process steps
+          - {
+              name: comingSoon,
+              label: Coming soon (hide details),
+              widget: boolean,
+              default: true,
+              i18n: duplicate,
+            }
+      - name: benefitsTitle
+        label: Benefits heading
+        i18n: true
+      - name: benefits
+        label: Benefits
         widget: list
-        required: false
         i18n: true
         fields:
           - { name: title, label: Title, i18n: true }
           - { name: description, label: Description, widget: text, i18n: true }
-      - name: specialties
-        label: Support services
-        widget: list
-        required: false
+      - name: closing
+        label: Closing statement
+        widget: text
         i18n: true
-        fields:
-          - { name: title, label: Title, i18n: true }
-          - { name: description, label: Description, widget: text, i18n: true }
-      - name: cta
-        label: Call to action
-        widget: object
+      - name: formHeading
+        label: Contact form heading
         i18n: true
-        fields:
-          - { name: title, label: Title, i18n: true }
-          - { name: description, label: Description, widget: text, i18n: true }
-          - name: primaryCta
-            label: Primary button
-            widget: object
-            i18n: true
-            fields:
-              - { name: label, label: Label, i18n: true }
-              - { name: href, label: Link, i18n: duplicate }
-          - name: secondaryCta
-            label: Secondary button
-            widget: object
-            i18n: true
-            fields:
-              - { name: label, label: Label, i18n: true }
-              - { name: href, label: Link, i18n: duplicate }
 
   - name: menu-development
-    label: Menu Development Page
+    label: OEM/Private Label & Menu Development Page
     icon: restaurant_menu
     file: src/content/settings/menu-development.{{locale}}.json
     media_folder: ""
@@ -553,65 +509,27 @@ singletons:
           - { name: description, label: Description, widget: text, i18n: true }
           - { name: image, label: Image, widget: image, i18n: true }
           - { name: imageAlt, label: Image alt text, i18n: true }
-          - name: primaryCta
-            label: Primary button
-            widget: object
-            i18n: true
-            fields:
-              - { name: label, label: Label, i18n: true }
-              - { name: href, label: Link, i18n: duplicate }
-      - name: models
-        label: Partnership models
+      - name: intro
+        label: Intro paragraphs
         widget: list
-        required: false
         i18n: true
-        fields:
-          - { name: title, label: Title, i18n: true }
-          - { name: description, label: Description, widget: text, i18n: true }
-          - {
-              name: features,
-              label: Features,
-              widget: list,
-              required: false,
-              i18n: true,
-            }
-      - name: process
-        label: Process steps
+      - name: benefitsTitle
+        label: Benefits heading
+        i18n: true
+      - name: benefits
+        label: Advantages
         widget: list
-        required: false
         i18n: true
         fields:
           - { name: title, label: Title, i18n: true }
           - { name: description, label: Description, widget: text, i18n: true }
-      - name: specialties
-        label: Support services
+      - name: experience
+        label: Experience paragraphs
         widget: list
-        required: false
         i18n: true
-        fields:
-          - { name: title, label: Title, i18n: true }
-          - { name: description, label: Description, widget: text, i18n: true }
-      - name: cta
-        label: Call to action
-        widget: object
+      - name: formHeading
+        label: Contact form heading
         i18n: true
-        fields:
-          - { name: title, label: Title, i18n: true }
-          - { name: description, label: Description, widget: text, i18n: true }
-          - name: primaryCta
-            label: Primary button
-            widget: object
-            i18n: true
-            fields:
-              - { name: label, label: Label, i18n: true }
-              - { name: href, label: Link, i18n: duplicate }
-          - name: secondaryCta
-            label: Secondary button
-            widget: object
-            i18n: true
-            fields:
-              - { name: label, label: Label, i18n: true }
-              - { name: href, label: Link, i18n: duplicate }
 
   - name: contact
     label: Contact Page
@@ -743,6 +661,13 @@ collections:
         i18n: duplicate
         hint: "Choose the category. The department is derived from the category."
       - { name: excerpt, label: Short description, widget: text, i18n: true }
+      - {
+          name: characteristics,
+          label: Characteristics,
+          widget: text,
+          required: false,
+          i18n: true,
+        }
       - { name: cover, label: Cover image, widget: image, i18n: duplicate }
       - { name: coverAlt, label: Cover alt text, i18n: true }
       - name: gallery
@@ -794,6 +719,14 @@ collections:
           widget: boolean,
           default: false,
           i18n: duplicate,
+        }
+      - {
+          name: upcoming,
+          label: Upcoming product (no detail page),
+          widget: boolean,
+          default: false,
+          i18n: duplicate,
+          hint: "Upcoming products stay listed but are not clickable and show a Coming Soon placeholder.",
         }
       - {
           name: order,
